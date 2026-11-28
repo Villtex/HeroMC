@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:cinderslime_ingot",
-  "ingredients": "tconstruct3:cinderslime_block",
+  "ingredients": [
+    "tconstruct3:cinderslime_block"
+  ],
   "result": {
     "id": "tconstruct3:cinderslime_ingot",
     "count": 9

@@ -1,14 +1,44 @@
 {
   "values": [
-    "#tconstruct3:seared_blocks",
-    "#tconstruct3:seared_tanks",
-    "tconstruct3:smeltery_controller",
-    "tconstruct3:seared_ladder",
-    "tconstruct3:seared_drain",
-    "tconstruct3:seared_chute",
-    "tconstruct3:seared_duct",
-    "tconstruct3:seared_glass",
-    "tconstruct3:seared_soul_glass",
-    "tconstruct3:seared_tinted_glass"
+    {
+      "id": "#tconstruct3:seared_blocks",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:seared_tanks",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:smeltery_controller",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_ladder",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_drain",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_chute",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_duct",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_soul_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_tinted_glass",
+      "required": false
+    }
   ]
 }

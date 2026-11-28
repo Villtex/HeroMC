@@ -54,6 +54,22 @@ public class FluidTextureManager implements IEarlySafeManagerReloadListener {
    * here too (the event runs during model loading, possibly before the reload listener above), then every fluid whose
    * type has a fluid texture gets a model.
    */
+  /** Fluids drawn translucent whatever their textures (1.20.1 {@code ItemBlockRenderTypes.setRenderLayer(fluid, translucent)}) */
+  private static final java.util.Set<Identifier> FORCE_TRANSLUCENT = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+  /** Port 26.3: the layer of a fluid comes from its model; this forces the translucent layer for the given fluid (by ID, callable before registration) */
+  public static void setTranslucent(Identifier fluid) {
+    FORCE_TRANSLUCENT.add(fluid);
+  }
+
+  /** Stack dependent tints (1.20.1 {@code IClientFluidTypeExtensions#getTintColor(FluidStack)}), by fluid ID */
+  private static final Map<Identifier, java.util.function.ToIntBiFunction<net.neoforged.neoforge.fluids.FluidStack, Integer>> STACK_TINTS = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Port 26.3: sets a stack dependent tint for the given fluid, the function gets the stack and the tint of the fluid texture */
+  public static void setStackTint(Identifier fluid, java.util.function.ToIntBiFunction<net.neoforged.neoforge.fluids.FluidStack, Integer> tint) {
+    STACK_TINTS.put(fluid, tint);
+  }
+
   public static void registerModels(RegisterFluidModelsEvent event) {
     INSTANCE.onReloadSafe(Minecraft.getInstance().getResourceManager());
     Map<FluidType,FluidTexture> textures = INSTANCE.textures;
@@ -67,14 +83,26 @@ public class FluidTextureManager implements IEarlySafeManagerReloadListener {
         continue;
       }
       Identifier flowing = texture.flowing();
-      if (type instanceof slimeknights.mantle.fluid.InvertedFluidType) {
+      if (type instanceof slimeknights.mantle.fluid.InvertedFluidType || type instanceof slimeknights.mantle.fluid.IInvertedFluidType) {
         flowing = flowing.withSuffix("_inverted");
       }
       int color = texture.color();
-      FluidTintSource tint = state -> color;
+      java.util.function.ToIntBiFunction<net.neoforged.neoforge.fluids.FluidStack, Integer> stackTint = STACK_TINTS.get(BuiltInRegistries.FLUID.getKey(fluid));
+      FluidTintSource tint = stackTint == null ? state -> color : new FluidTintSource() {
+        @Override
+        public int color(net.minecraft.world.level.material.FluidState state) {
+          return color;
+        }
+
+        @Override
+        public int colorAsStack(net.neoforged.neoforge.fluids.FluidStack stack) {
+          return stackTint.applyAsInt(stack, color);
+        }
+      };
       try {
-        event.register(new FluidModel.Unbaked(new Material(texture.still()), new Material(flowing),
-          texture.overlay() == null ? null : new Material(texture.overlay()), tint), fluid);
+        boolean translucent = FORCE_TRANSLUCENT.contains(BuiltInRegistries.FLUID.getKey(fluid));
+        event.register(new FluidModel.Unbaked(new Material(texture.still(), translucent), new Material(flowing, translucent),
+          texture.overlay() == null ? null : new Material(texture.overlay(), translucent), tint), fluid);
       } catch (IllegalStateException e) {
         Mantle.logger.debug("Fluid {} already has a fluid model, keeping it", BuiltInRegistries.FLUID.getKey(fluid));
       }

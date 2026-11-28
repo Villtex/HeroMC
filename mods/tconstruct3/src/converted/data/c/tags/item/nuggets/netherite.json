@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:netherite_nugget"
+    {
+      "id": "tconstruct3:netherite_nugget",
+      "required": false
+    }
   ]
 }

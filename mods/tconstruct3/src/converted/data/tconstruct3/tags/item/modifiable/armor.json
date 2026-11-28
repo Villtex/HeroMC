@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:modifiable/armor/worn",
-    "#tconstruct3:modifiable/armor/held"
+    {
+      "id": "#tconstruct3:modifiable/armor/worn",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/armor/held",
+      "required": false
+    }
   ]
 }

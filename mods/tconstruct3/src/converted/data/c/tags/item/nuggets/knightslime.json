@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:knightslime_nugget"
+    {
+      "id": "tconstruct3:knightslime_nugget",
+      "required": false
+    }
   ]
 }

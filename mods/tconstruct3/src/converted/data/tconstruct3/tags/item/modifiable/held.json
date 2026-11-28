@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:war_pick",
-    "tconstruct3:swasher",
-    "#tconstruct3:modifiable/interactable/right",
-    "#tconstruct3:modifiable/interactable/left",
-    "#tconstruct3:modifiable/armor/held"
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/interactable/right",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/interactable/left",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/armor/held",
+      "required": false
+    }
   ]
 }

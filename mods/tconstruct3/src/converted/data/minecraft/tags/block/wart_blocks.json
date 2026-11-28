@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:ichor_slime_leaves",
-    "tconstruct3:blood_slime_leaves"
+    {
+      "id": "tconstruct3:ichor_slime_leaves",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blood_slime_leaves",
+      "required": false
+    }
   ]
 }

@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:greenheart_sign",
-    "tconstruct3:skyroot_sign",
-    "tconstruct3:bloodshroom_sign",
-    "tconstruct3:enderbark_sign"
+    {
+      "id": "tconstruct3:greenheart_sign",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyroot_sign",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bloodshroom_sign",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderbark_sign",
+      "required": false
+    }
   ]
 }

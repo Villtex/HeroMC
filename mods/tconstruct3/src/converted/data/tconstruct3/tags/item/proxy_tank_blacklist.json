@@ -3,7 +3,13 @@
     "minecraft:bucket",
     "minecraft:glass_bottle",
     "minecraft:bowl",
-    "tconstruct3:copper_can",
-    "#tconstruct3:modifiable/ammo"
+    {
+      "id": "tconstruct3:copper_can",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ammo",
+      "required": false
+    }
   ]
 }

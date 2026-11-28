@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:skyroot_log",
-    "tconstruct3:stripped_skyroot_log",
-    "tconstruct3:skyroot_wood",
-    "tconstruct3:stripped_skyroot_wood"
+    {
+      "id": "tconstruct3:skyroot_log",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stripped_skyroot_log",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyroot_wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stripped_skyroot_wood",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:guides"
+    {
+      "id": "#tconstruct3:guides",
+      "required": false
+    }
   ]
 }

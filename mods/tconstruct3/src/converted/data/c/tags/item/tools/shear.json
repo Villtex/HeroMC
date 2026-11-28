@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:kama"
+    {
+      "id": "tconstruct3:kama",
+      "required": false
+    }
   ]
 }

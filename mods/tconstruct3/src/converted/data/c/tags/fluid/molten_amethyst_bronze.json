@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_amethyst_bronze"
+    {
+      "id": "#tconstruct3:molten_amethyst_bronze",
+      "required": false
+    }
   ]
 }

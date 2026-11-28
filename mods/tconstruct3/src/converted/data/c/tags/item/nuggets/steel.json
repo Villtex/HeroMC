@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:steel_nugget"
+    {
+      "id": "tconstruct3:steel_nugget",
+      "required": false
+    }
   ]
 }

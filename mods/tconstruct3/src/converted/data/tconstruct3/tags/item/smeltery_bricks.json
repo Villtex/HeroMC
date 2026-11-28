@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:seared_blocks"
+    {
+      "id": "#tconstruct3:seared_blocks",
+      "required": false
+    }
   ]
 }

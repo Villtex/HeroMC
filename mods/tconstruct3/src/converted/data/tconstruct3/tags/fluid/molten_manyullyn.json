@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_manyullyn",
-    "tconstruct3:flowing_molten_manyullyn"
+    {
+      "id": "tconstruct3:molten_manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_manyullyn",
+      "required": false
+    }
   ]
 }

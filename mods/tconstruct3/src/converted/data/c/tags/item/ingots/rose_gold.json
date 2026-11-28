@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:rose_gold_ingot"
+    {
+      "id": "tconstruct3:rose_gold_ingot",
+      "required": false
+    }
   ]
 }

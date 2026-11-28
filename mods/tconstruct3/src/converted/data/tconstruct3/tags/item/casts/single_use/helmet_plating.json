@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:helmet_plating_sand_cast",
-    "tconstruct3:helmet_plating_red_sand_cast"
+    {
+      "id": "tconstruct3:helmet_plating_sand_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:helmet_plating_red_sand_cast",
+      "required": false
+    }
   ]
 }

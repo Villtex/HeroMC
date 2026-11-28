@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:greenheart_fence_gate",
-    "tconstruct3:skyroot_fence_gate",
-    "tconstruct3:bloodshroom_fence_gate",
-    "tconstruct3:enderbark_fence_gate"
+    {
+      "id": "tconstruct3:greenheart_fence_gate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyroot_fence_gate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bloodshroom_fence_gate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderbark_fence_gate",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,16 @@
 {
   "values": [
-    "#tconstruct3:smeltery/wall",
-    "#tconstruct3:smeltery/floor",
-    "#tconstruct3:smeltery/tanks"
+    {
+      "id": "#tconstruct3:smeltery/wall",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:smeltery/floor",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:smeltery/tanks",
+      "required": false
+    }
   ]
 }

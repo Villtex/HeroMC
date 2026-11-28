@@ -1,10 +1,28 @@
 {
   "values": [
-    "tconstruct3:sledge_hammer",
-    "tconstruct3:vein_hammer",
-    "tconstruct3:excavator",
-    "tconstruct3:broad_axe",
-    "tconstruct3:scythe",
-    "tconstruct3:cleaver"
+    {
+      "id": "tconstruct3:sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:vein_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:excavator",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:broad_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scythe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cleaver",
+      "required": false
+    }
   ]
 }

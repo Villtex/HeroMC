@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:soul_glass",
-    "tconstruct3:seared_soul_glass",
-    "tconstruct3:scorched_soul_glass"
+    {
+      "id": "tconstruct3:soul_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_soul_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_soul_glass",
+      "required": false
+    }
   ]
 }

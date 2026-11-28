@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_slimesteel",
-    "tconstruct3:flowing_molten_slimesteel"
+    {
+      "id": "tconstruct3:molten_slimesteel",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_slimesteel",
+      "required": false
+    }
   ]
 }

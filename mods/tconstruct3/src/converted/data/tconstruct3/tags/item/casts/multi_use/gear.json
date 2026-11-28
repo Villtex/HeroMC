@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:gear_cast"
+    {
+      "id": "tconstruct3:gear_cast",
+      "required": false
+    }
   ]
 }

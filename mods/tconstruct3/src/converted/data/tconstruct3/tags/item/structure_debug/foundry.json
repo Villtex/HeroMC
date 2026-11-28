@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:structure_debug/general",
-    "#tconstruct3:foundry"
+    {
+      "id": "#tconstruct3:structure_debug/general",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:foundry",
+      "required": false
+    }
   ]
 }

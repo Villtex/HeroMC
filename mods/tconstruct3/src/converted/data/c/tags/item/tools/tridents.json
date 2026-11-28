@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:javelin"
+    {
+      "id": "tconstruct3:javelin",
+      "required": false
+    }
   ]
 }

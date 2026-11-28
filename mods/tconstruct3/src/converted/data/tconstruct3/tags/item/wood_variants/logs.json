@@ -10,6 +10,9 @@
     "#minecraft:cherry_logs",
     "#minecraft:crimson_stems",
     "#minecraft:warped_stems",
-    "#tconstruct3:slimy_logs"
+    {
+      "id": "#tconstruct3:slimy_logs",
+      "required": false
+    }
   ]
 }

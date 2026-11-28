@@ -1,8 +1,20 @@
 {
   "values": [
-    "#c:slime_balls/earth",
-    "#c:slime_balls/sky",
-    "#c:slime_balls/ichor",
-    "#c:slime_balls/ender"
+    {
+      "id": "#c:slime_balls/earth",
+      "required": false
+    },
+    {
+      "id": "#c:slime_balls/sky",
+      "required": false
+    },
+    {
+      "id": "#c:slime_balls/ichor",
+      "required": false
+    },
+    {
+      "id": "#c:slime_balls/ender",
+      "required": false
+    }
   ]
 }

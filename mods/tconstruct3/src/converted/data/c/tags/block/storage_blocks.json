@@ -1,19 +1,64 @@
 {
   "values": [
-    "#c:storage_blocks/cobalt",
-    "#c:storage_blocks/steel",
-    "#c:storage_blocks/slimesteel",
-    "#c:storage_blocks/amethyst_bronze",
-    "#c:storage_blocks/rose_gold",
-    "#c:storage_blocks/pig_iron",
-    "#c:storage_blocks/cinderslime",
-    "#c:storage_blocks/queens_slime",
-    "#c:storage_blocks/manyullyn",
-    "#c:storage_blocks/hepatizon",
-    "#c:storage_blocks/soulsteel",
-    "#c:storage_blocks/knightmetal",
-    "#c:storage_blocks/knightslime",
-    "#c:storage_blocks/raw_cobalt",
-    "tconstruct3:fake_storage_block"
+    {
+      "id": "#c:storage_blocks/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/steel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/slimesteel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/amethyst_bronze",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/rose_gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/pig_iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/cinderslime",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/queens_slime",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/manyullyn",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/hepatizon",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/soulsteel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/knightmetal",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/knightslime",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_cobalt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fake_storage_block",
+      "required": false
+    }
   ]
 }

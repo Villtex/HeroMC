@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:kama",
-    "tconstruct3:scythe"
+    {
+      "id": "tconstruct3:kama",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scythe",
+      "required": false
+    }
   ]
 }

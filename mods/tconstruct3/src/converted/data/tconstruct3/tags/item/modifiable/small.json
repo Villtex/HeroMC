@@ -1,12 +1,36 @@
 {
   "values": [
-    "tconstruct3:pickaxe",
-    "tconstruct3:mattock",
-    "tconstruct3:pickadze",
-    "tconstruct3:hand_axe",
-    "tconstruct3:kama",
-    "tconstruct3:dagger",
-    "tconstruct3:sword",
-    "tconstruct3:flint_and_brick"
+    {
+      "id": "tconstruct3:pickaxe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mattock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pickadze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hand_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:kama",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dagger",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sword",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flint_and_brick",
+      "required": false
+    }
   ]
 }

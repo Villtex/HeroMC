@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:dagger",
-    "tconstruct3:arrow",
-    "tconstruct3:shuriken",
-    "tconstruct3:throwing_axe"
+    {
+      "id": "tconstruct3:dagger",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:arrow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shuriken",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:throwing_axe",
+      "required": false
+    }
   ]
 }

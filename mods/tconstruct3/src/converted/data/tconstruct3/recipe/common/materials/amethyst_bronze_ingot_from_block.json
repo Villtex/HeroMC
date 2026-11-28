@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:amethyst_bronze_ingot",
-  "ingredients": "tconstruct3:amethyst_bronze_block",
+  "ingredients": [
+    "tconstruct3:amethyst_bronze_block"
+  ],
   "result": {
     "id": "tconstruct3:amethyst_bronze_ingot",
     "count": 9

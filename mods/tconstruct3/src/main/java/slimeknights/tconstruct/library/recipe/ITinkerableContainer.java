@@ -71,6 +71,12 @@ public interface ITinkerableContainer extends IRecipeContainer {
     return getInputCount() + 1;
   }
 
+  /** Port 26.3: recipe input size, the tinkerable plus the inputs */
+  @Override
+  default int size() {
+    return getInputCount() + 1;
+  }
+
   interface Mutable extends ITinkerableContainer {
     /**
      * Sets the input in the given slot

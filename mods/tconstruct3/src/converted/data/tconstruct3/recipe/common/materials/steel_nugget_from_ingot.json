@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:steel_nugget",
-  "ingredients": "tconstruct3:steel_ingot",
+  "ingredients": [
+    "tconstruct3:steel_ingot"
+  ],
   "result": {
     "id": "tconstruct3:steel_nugget",
     "count": 9

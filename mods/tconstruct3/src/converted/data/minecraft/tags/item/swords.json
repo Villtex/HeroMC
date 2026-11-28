@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:dagger",
-    "tconstruct3:sword",
-    "tconstruct3:cleaver",
-    "tconstruct3:swasher"
+    {
+      "id": "tconstruct3:dagger",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sword",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cleaver",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:nugget_sand_cast",
-    "tconstruct3:nugget_red_sand_cast"
+    {
+      "id": "tconstruct3:nugget_sand_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nugget_red_sand_cast",
+      "required": false
+    }
   ]
 }

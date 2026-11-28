@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:knightmetal_ingot"
+    {
+      "id": "tconstruct3:knightmetal_ingot",
+      "required": false
+    }
   ]
 }

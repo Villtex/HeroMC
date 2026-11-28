@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:seared_fuel_tank",
-    "tconstruct3:seared_fuel_gauge",
-    "tconstruct3:seared_ingot_tank",
-    "tconstruct3:seared_ingot_gauge"
+    {
+      "id": "tconstruct3:seared_fuel_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_fuel_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_ingot_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_ingot_gauge",
+      "required": false
+    }
   ]
 }

@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:pickaxe",
-    "tconstruct3:sledge_hammer",
-    "tconstruct3:vein_hammer",
-    "tconstruct3:war_pick"
+    {
+      "id": "tconstruct3:pickaxe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:vein_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    }
   ]
 }

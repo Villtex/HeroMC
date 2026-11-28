@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:manyullyn_block"
+    {
+      "id": "tconstruct3:manyullyn_block",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:seared_tanks"
+    {
+      "id": "#tconstruct3:seared_tanks",
+      "required": false
+    }
   ]
 }

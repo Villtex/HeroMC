@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:copper_gauge",
-    "tconstruct3:obsidian_gauge"
+    {
+      "id": "tconstruct3:copper_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:obsidian_gauge",
+      "required": false
+    }
   ]
 }

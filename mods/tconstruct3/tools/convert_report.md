@@ -114,28 +114,6 @@ umsetzen können oder nur vorläufig umgesetzt; die Teile 27b–27k arbeiten die
 - 9× `tank  (tconstruct/advancements/foundry/blaze.json)`
 - 3× `tank  (tconstruct/advancements/foundry/manyullyn_lanterns.json)`
 
-## loot functions on NBT (rewrite as copy_components/set_components when the block entity is ported) (19)
-
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/cast_chest.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/end_fluid_cannon.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/fake_storage_block.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_anvil.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_fluid_cannon.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_fuel_gauge.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_fuel_tank.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_ingot_gauge.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_ingot_tank.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/scorched_lantern.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_casting_tank.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_fluid_cannon.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_fuel_gauge.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_fuel_tank.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_ingot_gauge.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_ingot_tank.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/seared_lantern.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/tinkers_anvil.json)`
-- `minecraft:copy_nbt  (tconstruct/loot_tables/blocks/tinkers_chest.json)`
-
 ## recipe types of other mods (kept, need that mod) (2)
 
 - 2× `ceramics:kiln`

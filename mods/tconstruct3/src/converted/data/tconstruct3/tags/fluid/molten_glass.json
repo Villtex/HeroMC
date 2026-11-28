@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_glass",
-    "tconstruct3:flowing_molten_glass"
+    {
+      "id": "tconstruct3:molten_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_glass",
+      "required": false
+    }
   ]
 }

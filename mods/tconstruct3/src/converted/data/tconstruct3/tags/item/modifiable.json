@@ -1,13 +1,40 @@
 {
   "values": [
-    "#tconstruct3:modifiable/multipart",
-    "#tconstruct3:modifiable/durability",
-    "#tconstruct3:modifiable/melee",
-    "#tconstruct3:modifiable/harvest",
-    "#tconstruct3:modifiable/ranged",
-    "#tconstruct3:modifiable/ammo",
-    "#tconstruct3:modifiable/aoe",
-    "#tconstruct3:modifiable/held",
-    "#tconstruct3:modifiable/bonus_slots"
+    {
+      "id": "#tconstruct3:modifiable/multipart",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/durability",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/melee",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/harvest",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ammo",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/aoe",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/held",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/bonus_slots",
+      "required": false
+    }
   ]
 }

@@ -2,6 +2,9 @@
   "values": [
     "#minecraft:is_fire",
     "#minecraft:is_lightning",
-    "tconstruct3:shock"
+    {
+      "id": "tconstruct3:shock",
+      "required": false
+    }
   ]
 }

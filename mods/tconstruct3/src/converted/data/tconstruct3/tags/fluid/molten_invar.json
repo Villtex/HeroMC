@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_invar",
-    "tconstruct3:flowing_molten_invar"
+    {
+      "id": "tconstruct3:molten_invar",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_invar",
+      "required": false
+    }
   ]
 }

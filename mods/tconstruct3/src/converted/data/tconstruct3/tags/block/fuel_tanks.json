@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:seared_heater",
-    "#tconstruct3:seared_tanks",
-    "#tconstruct3:scorched_tanks"
+    {
+      "id": "tconstruct3:seared_heater",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:seared_tanks",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:scorched_tanks",
+      "required": false
+    }
   ]
 }

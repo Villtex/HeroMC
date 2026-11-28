@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_signalum"
+    {
+      "id": "#tconstruct3:molten_signalum",
+      "required": false
+    }
   ]
 }

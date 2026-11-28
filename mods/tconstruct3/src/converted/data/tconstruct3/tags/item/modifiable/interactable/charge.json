@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:modifiable/interactable/charge/modifier",
-    "#tconstruct3:modifiable/ranged/bows"
+    {
+      "id": "#tconstruct3:modifiable/interactable/charge/modifier",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/bows",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#c:slimes"
+    {
+      "id": "#c:slimes",
+      "required": false
+    }
   ]
 }

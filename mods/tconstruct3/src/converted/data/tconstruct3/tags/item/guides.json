@@ -1,10 +1,28 @@
 {
   "values": [
-    "tconstruct3:materials_and_you",
-    "tconstruct3:tinkers_gadgetry",
-    "tconstruct3:puny_smelting",
-    "tconstruct3:mighty_smelting",
-    "tconstruct3:fantastic_foundry",
-    "tconstruct3:encyclopedia"
+    {
+      "id": "tconstruct3:materials_and_you",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tinkers_gadgetry",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:puny_smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mighty_smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fantastic_foundry",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:encyclopedia",
+      "required": false
+    }
   ]
 }

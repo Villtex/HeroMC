@@ -1,48 +1,165 @@
 {
   "values": [
-    "tconstruct3:pickaxe",
-    "tconstruct3:sledge_hammer",
-    "tconstruct3:vein_hammer",
-    "tconstruct3:mattock",
-    "tconstruct3:pickadze",
-    "tconstruct3:excavator",
-    "tconstruct3:hand_axe",
-    "tconstruct3:broad_axe",
-    "tconstruct3:kama",
-    "tconstruct3:scythe",
-    "tconstruct3:dagger",
-    "tconstruct3:sword",
-    "tconstruct3:cleaver",
-    "tconstruct3:crossbow",
-    "tconstruct3:longbow",
-    "tconstruct3:fishing_rod",
-    "tconstruct3:javelin",
-    "tconstruct3:arrow",
-    "tconstruct3:shuriken",
-    "tconstruct3:throwing_axe",
-    "tconstruct3:melting_pan",
-    "tconstruct3:war_pick",
-    "tconstruct3:battlesign",
-    "tconstruct3:swasher",
+    {
+      "id": "tconstruct3:pickaxe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:vein_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mattock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pickadze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:excavator",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hand_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:broad_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:kama",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scythe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dagger",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sword",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cleaver",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:crossbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:longbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fishing_rod",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:javelin",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:arrow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shuriken",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:throwing_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:melting_pan",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:battlesign",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    },
     {
       "id": "tconstruct3:minotaur_axe",
       "required": false
     },
-    "tconstruct3:travelers_helmet",
-    "tconstruct3:travelers_chestplate",
-    "tconstruct3:travelers_leggings",
-    "tconstruct3:travelers_boots",
-    "tconstruct3:plate_helmet",
-    "tconstruct3:plate_chestplate",
-    "tconstruct3:plate_leggings",
-    "tconstruct3:plate_boots",
-    "tconstruct3:slimy_chestplate",
-    "tconstruct3:slime_leggings",
-    "tconstruct3:slime_boots",
-    "tconstruct3:slime_wings",
-    "tconstruct3:slime_helmet",
-    "tconstruct3:travelers_shield",
-    "tconstruct3:plate_shield",
+    {
+      "id": "tconstruct3:travelers_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_chestplate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_boots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_chestplate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_boots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slimy_chestplate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_boots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_wings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_shield",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_shield",
+      "required": false
+    },
     {
       "id": "#tconstruct3:modifiable/multipart/single",
       "required": false

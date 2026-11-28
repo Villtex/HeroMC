@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:greenheart_planks_stairs",
-    "tconstruct3:skyroot_planks_stairs",
-    "tconstruct3:bloodshroom_planks_stairs",
-    "tconstruct3:enderbark_planks_stairs"
+    {
+      "id": "tconstruct3:greenheart_planks_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyroot_planks_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bloodshroom_planks_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderbark_planks_stairs",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_electrum",
-    "tconstruct3:flowing_molten_electrum"
+    {
+      "id": "tconstruct3:molten_electrum",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_electrum",
+      "required": false
+    }
   ]
 }

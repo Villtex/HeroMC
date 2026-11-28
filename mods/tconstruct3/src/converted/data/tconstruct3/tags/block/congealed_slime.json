@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:earth_congealed_slime",
-    "tconstruct3:sky_congealed_slime",
-    "tconstruct3:ichor_congealed_slime",
-    "tconstruct3:ender_congealed_slime"
+    {
+      "id": "tconstruct3:earth_congealed_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sky_congealed_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor_congealed_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_congealed_slime",
+      "required": false
+    }
   ]
 }

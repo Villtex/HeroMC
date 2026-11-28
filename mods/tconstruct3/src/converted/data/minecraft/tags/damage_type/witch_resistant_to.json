@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:smeltery_magic",
-    "tconstruct3:fluid_magic_melee",
-    "tconstruct3:fluid_magic_ranged"
+    {
+      "id": "tconstruct3:smeltery_magic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fluid_magic_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fluid_magic_ranged",
+      "required": false
+    }
   ]
 }

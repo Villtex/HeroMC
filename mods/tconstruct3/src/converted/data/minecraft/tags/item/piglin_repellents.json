@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:zombified_piglin_head"
+    {
+      "id": "tconstruct3:zombified_piglin_head",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:seared_bricks_wall",
-    "tconstruct3:seared_cobble_wall"
+    {
+      "id": "tconstruct3:seared_bricks_wall",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_cobble_wall",
+      "required": false
+    }
   ]
 }

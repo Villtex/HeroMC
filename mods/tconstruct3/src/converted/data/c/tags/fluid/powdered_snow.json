@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:powdered_snow"
+    {
+      "id": "tconstruct3:powdered_snow",
+      "required": false
+    }
   ]
 }

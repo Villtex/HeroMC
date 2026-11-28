@@ -11,8 +11,14 @@
     "minecraft:small_dripleaf",
     "minecraft:sugar_cane",
     "#minecraft:mineable/hoe",
-    "#c:mineable/shears",
-    "#c:mineable/sword",
+    {
+      "id": "#c:mineable/shears",
+      "required": false
+    },
+    {
+      "id": "#c:mineable/sword",
+      "required": false
+    },
     "#minecraft:crops"
   ]
 }

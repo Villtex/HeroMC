@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_hepatizon"
+    {
+      "id": "#tconstruct3:molten_hepatizon",
+      "required": false
+    }
   ]
 }

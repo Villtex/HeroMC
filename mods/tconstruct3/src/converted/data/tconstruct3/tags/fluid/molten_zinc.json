@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_zinc",
-    "tconstruct3:flowing_molten_zinc"
+    {
+      "id": "tconstruct3:molten_zinc",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_zinc",
+      "required": false
+    }
   ]
 }

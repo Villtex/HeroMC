@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:bloodshroom_log",
-    "tconstruct3:stripped_bloodshroom_log",
-    "tconstruct3:bloodshroom_wood",
-    "tconstruct3:stripped_bloodshroom_wood"
+    {
+      "id": "tconstruct3:bloodshroom_log",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stripped_bloodshroom_log",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bloodshroom_wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stripped_bloodshroom_wood",
+      "required": false
+    }
   ]
 }

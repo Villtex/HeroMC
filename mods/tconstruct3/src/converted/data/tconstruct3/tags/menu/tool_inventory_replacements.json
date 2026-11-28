@@ -1,5 +1,8 @@
 {
   "values": [
-    "#mantle:replaceable"
+    {
+      "id": "#mantle:replaceable",
+      "required": false
+    }
   ]
 }

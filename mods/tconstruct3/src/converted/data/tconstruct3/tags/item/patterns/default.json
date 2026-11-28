@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:pattern"
+    {
+      "id": "tconstruct3:pattern",
+      "required": false
+    }
   ]
 }

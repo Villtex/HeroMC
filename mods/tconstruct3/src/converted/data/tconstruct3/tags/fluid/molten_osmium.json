@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_osmium",
-    "tconstruct3:flowing_molten_osmium"
+    {
+      "id": "tconstruct3:molten_osmium",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_osmium",
+      "required": false
+    }
   ]
 }

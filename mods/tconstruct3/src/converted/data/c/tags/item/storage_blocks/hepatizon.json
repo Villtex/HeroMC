@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:hepatizon_block"
+    {
+      "id": "tconstruct3:hepatizon_block",
+      "required": false
+    }
   ]
 }

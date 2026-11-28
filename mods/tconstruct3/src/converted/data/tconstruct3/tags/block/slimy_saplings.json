@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:earth_slime_sapling",
-    "tconstruct3:sky_slime_sapling",
-    "tconstruct3:ender_slime_sapling"
+    {
+      "id": "tconstruct3:earth_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sky_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_slime_sapling",
+      "required": false
+    }
   ]
 }

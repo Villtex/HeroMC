@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:honey"
+    {
+      "id": "#tconstruct3:honey",
+      "required": false
+    }
   ]
 }

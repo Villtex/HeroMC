@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:modifiable/armor/helmets"
+    {
+      "id": "#tconstruct3:modifiable/armor/helmets",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#c:ores/cobalt"
+    {
+      "id": "#c:ores/cobalt",
+      "required": false
+    }
   ]
 }

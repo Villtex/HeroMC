@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:greenheart_button",
-    "tconstruct3:skyroot_button",
-    "tconstruct3:bloodshroom_button",
-    "tconstruct3:enderbark_button"
+    {
+      "id": "tconstruct3:greenheart_button",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyroot_button",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bloodshroom_button",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderbark_button",
+      "required": false
+    }
   ]
 }

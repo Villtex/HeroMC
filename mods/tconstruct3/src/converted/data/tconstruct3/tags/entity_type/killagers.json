@@ -1,7 +1,13 @@
 {
   "values": [
-    "#c:villagers",
-    "#c:illagers",
+    {
+      "id": "#c:villagers",
+      "required": false
+    },
+    {
+      "id": "#c:illagers",
+      "required": false
+    },
     "minecraft:iron_golem",
     "minecraft:ravager"
   ]

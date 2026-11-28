@@ -1,11 +1,26 @@
 {
   "values": [
-    "#tconstruct3:patterns/default",
-    "#tconstruct3:patterns/reusable",
-    "#tconstruct3:casts/sand",
-    "#tconstruct3:casts/red_sand",
+    {
+      "id": "#tconstruct3:patterns/default",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:patterns/reusable",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:casts/sand",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:casts/red_sand",
+      "required": false
+    },
     "minecraft:sand",
     "minecraft:red_sand",
-    "tconstruct3:venom_bottle"
+    {
+      "id": "tconstruct3:venom_bottle",
+      "required": false
+    }
   ]
 }

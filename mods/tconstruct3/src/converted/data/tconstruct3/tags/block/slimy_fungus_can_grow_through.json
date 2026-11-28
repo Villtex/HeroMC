@@ -24,9 +24,21 @@
     "minecraft:big_dripleaf",
     "minecraft:big_dripleaf_stem",
     "minecraft:small_dripleaf",
-    "tconstruct3:ichor_slime_tall_grass",
-    "tconstruct3:blood_slime_tall_grass",
-    "tconstruct3:ichor_slime_fern",
-    "tconstruct3:blood_slime_fern"
+    {
+      "id": "tconstruct3:ichor_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blood_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blood_slime_fern",
+      "required": false
+    }
   ]
 }

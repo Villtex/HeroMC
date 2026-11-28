@@ -3,8 +3,17 @@
     "minecraft:pumpkin",
     "minecraft:beehive",
     "minecraft:bee_nest",
-    "#tconstruct3:harvestable/crops",
-    "#tconstruct3:harvestable/interact",
-    "#tconstruct3:harvestable/stackable"
+    {
+      "id": "#tconstruct3:harvestable/crops",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:harvestable/interact",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:harvestable/stackable",
+      "required": false
+    }
   ]
 }

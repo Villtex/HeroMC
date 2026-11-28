@@ -54,8 +54,15 @@ public final class TinkerToolParts extends TinkerModule {
                                        .build());
 
   // rock
-  /** Teil 27f: reference for the repair recipes; the item ({@code RepairKitItem}) comes with Teil 27h */
-  public static final slimeknights.mantle.registration.RegistryObject<net.minecraft.world.item.Item> repairKit = slimeknights.mantle.registration.RegistryObject.create(TConstruct.getResource("repair_kit"), net.minecraft.core.registries.Registries.ITEM);
+  // repair kits (Teil 27g: with the fake ingot, which extends it)
+  public static final ItemObject<slimeknights.tconstruct.tools.item.RepairKitItem> repairKit = ITEMS.register("repair_kit", () -> new slimeknights.tconstruct.tools.item.RepairKitItem(ITEM_PROPS));
+  /** Fake ingot tool part for the sake of compat materials that lack an ingot form. Mainly used for compat alloys such as bronze which can be activated by their components. */
+  public static final ItemObject<slimeknights.tconstruct.tools.item.FakeIngotItem> fakeIngot = ITEMS.register("fake_ingot", () -> new slimeknights.tconstruct.tools.item.FakeIngotItem(ITEM_PROPS, 1, slimeknights.tconstruct.common.TinkerTags.Materials.COMPATABILITY_METALS));
+  /** Fake block tool part for the sake of compat materials that lack an ingot form (Teil 27g: with the anvils). */
+  public static final ItemObject<slimeknights.tconstruct.library.tools.part.block.MaterialBlock> fakeStorageBlock = BLOCKS.register("fake_storage_block", () -> new slimeknights.tconstruct.library.tools.part.block.MaterialBlock(metalBuilder(net.minecraft.world.level.material.MapColor.COLOR_GRAY), slimeknights.tconstruct.library.tools.part.block.MaterialBlockEntity::new), block -> new slimeknights.tconstruct.tools.item.FakeStorageBlockItem(block, ITEM_PROPS, 9, slimeknights.tconstruct.common.TinkerTags.Materials.COMPATABILITY_BLOCKS));
+  /** Same as {@link #fakeStorageBlock} but casted to an appropriate item interface form */
+  public static final Supplier<slimeknights.tconstruct.library.tools.part.IRepairKitItem> fakeStorageBlockItem = () -> (slimeknights.tconstruct.library.tools.part.IRepairKitItem) fakeStorageBlock.asItem();
+  public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<slimeknights.tconstruct.library.tools.part.block.MaterialBlockEntity>> materialBlock = BLOCK_ENTITIES.register("material_block", slimeknights.tconstruct.library.tools.part.block.MaterialBlockEntity::new, fakeStorageBlock);
   public static final ItemObject<ToolPartItem> pickHead = ITEMS.register("pick_head", () -> new ToolPartItem(ITEM_PROPS, HeadMaterialStats.ID));
   public static final ItemObject<ToolPartItem> hammerHead = ITEMS.register("hammer_head", () -> new ToolPartItem(ITEM_PROPS, HeadMaterialStats.ID));
   // axe

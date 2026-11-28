@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:slimesteel_ingot"
+    {
+      "id": "tconstruct3:slimesteel_ingot",
+      "required": false
+    }
   ]
 }

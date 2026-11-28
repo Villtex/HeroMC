@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_duralumin",
-    "tconstruct3:flowing_molten_duralumin"
+    {
+      "id": "tconstruct3:molten_duralumin",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_duralumin",
+      "required": false
+    }
   ]
 }

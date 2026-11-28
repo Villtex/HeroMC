@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_steeleaf",
-    "tconstruct3:flowing_molten_steeleaf"
+    {
+      "id": "tconstruct3:molten_steeleaf",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_steeleaf",
+      "required": false
+    }
   ]
 }

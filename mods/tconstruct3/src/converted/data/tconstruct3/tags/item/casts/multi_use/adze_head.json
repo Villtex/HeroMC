@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:adze_head_cast"
+    {
+      "id": "tconstruct3:adze_head_cast",
+      "required": false
+    }
   ]
 }

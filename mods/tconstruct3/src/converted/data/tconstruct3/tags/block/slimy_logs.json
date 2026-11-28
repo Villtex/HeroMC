@@ -1,8 +1,20 @@
 {
   "values": [
-    "#tconstruct3:greenheart_logs",
-    "#tconstruct3:skyroot_logs",
-    "#tconstruct3:bloodshroom_logs",
-    "#tconstruct3:enderbark_logs"
+    {
+      "id": "#tconstruct3:greenheart_logs",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:skyroot_logs",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:bloodshroom_logs",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:enderbark_logs",
+      "required": false
+    }
   ]
 }

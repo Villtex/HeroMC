@@ -1,7 +1,13 @@
 {
   "values": [
     "#minecraft:planks",
-    "tconstruct3:blazewood",
-    "tconstruct3:nahuatl"
+    {
+      "id": "tconstruct3:blazewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nahuatl",
+      "required": false
+    }
   ]
 }

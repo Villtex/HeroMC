@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:manyullyn_ingot",
-  "ingredients": "tconstruct3:manyullyn_block",
+  "ingredients": [
+    "tconstruct3:manyullyn_block"
+  ],
   "result": {
     "id": "tconstruct3:manyullyn_ingot",
     "count": 9

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:crossbow",
-    "tconstruct3:war_pick"
+    {
+      "id": "tconstruct3:crossbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    }
   ]
 }

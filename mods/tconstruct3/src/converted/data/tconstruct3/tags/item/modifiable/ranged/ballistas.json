@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:longbow"
+    {
+      "id": "tconstruct3:longbow",
+      "required": false
+    }
   ]
 }

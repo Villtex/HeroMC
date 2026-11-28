@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_pewter",
-    "tconstruct3:flowing_molten_pewter"
+    {
+      "id": "tconstruct3:molten_pewter",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_pewter",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:scorched_bricks_fence",
-    "tconstruct3:blazewood_fence",
-    "tconstruct3:nahuatl_fence"
+    {
+      "id": "tconstruct3:scorched_bricks_fence",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazewood_fence",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nahuatl_fence",
+      "required": false
+    }
   ]
 }

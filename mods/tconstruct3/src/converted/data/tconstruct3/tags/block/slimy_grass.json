@@ -1,7 +1,16 @@
 {
   "values": [
-    "#tconstruct3:slimy_grass/earth",
-    "#tconstruct3:slimy_grass/sky",
-    "#tconstruct3:slimy_grass/ender"
+    {
+      "id": "#tconstruct3:slimy_grass/earth",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slimy_grass/sky",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slimy_grass/ender",
+      "required": false
+    }
   ]
 }

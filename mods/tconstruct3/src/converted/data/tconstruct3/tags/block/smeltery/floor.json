@@ -1,9 +1,24 @@
 {
   "values": [
-    "#tconstruct3:seared_blocks",
-    "tconstruct3:seared_lamp",
-    "tconstruct3:seared_drain",
-    "tconstruct3:seared_chute",
-    "tconstruct3:seared_duct"
+    {
+      "id": "#tconstruct3:seared_blocks",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_lamp",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_drain",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_chute",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_duct",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:mushroom_stew"
+    {
+      "id": "#tconstruct3:mushroom_stew",
+      "required": false
+    }
   ]
 }

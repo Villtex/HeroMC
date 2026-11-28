@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:longbow",
-    "tconstruct3:javelin"
+    {
+      "id": "tconstruct3:longbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:javelin",
+      "required": false
+    }
   ]
 }

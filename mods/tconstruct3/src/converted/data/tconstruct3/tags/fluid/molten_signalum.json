@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_signalum",
-    "tconstruct3:flowing_molten_signalum"
+    {
+      "id": "tconstruct3:molten_signalum",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_signalum",
+      "required": false
+    }
   ]
 }

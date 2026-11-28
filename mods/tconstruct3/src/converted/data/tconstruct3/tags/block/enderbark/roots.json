@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:enderbark_roots",
-    "tconstruct3:earth_enderbark_roots",
-    "tconstruct3:sky_enderbark_roots",
-    "tconstruct3:ichor_enderbark_roots",
-    "tconstruct3:ender_enderbark_roots"
+    {
+      "id": "tconstruct3:enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sky_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_enderbark_roots",
+      "required": false
+    }
   ]
 }

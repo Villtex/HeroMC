@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_refined_glowstone"
+    {
+      "id": "#tconstruct3:molten_refined_glowstone",
+      "required": false
+    }
   ]
 }

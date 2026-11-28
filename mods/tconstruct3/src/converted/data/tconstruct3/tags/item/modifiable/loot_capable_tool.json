@@ -1,7 +1,16 @@
 {
   "values": [
-    "#tconstruct3:modifiable/melee",
-    "#tconstruct3:modifiable/harvest",
-    "#tconstruct3:modifiable/fishing_rods"
+    {
+      "id": "#tconstruct3:modifiable/melee",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/harvest",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/fishing_rods",
+      "required": false
+    }
   ]
 }

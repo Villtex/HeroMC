@@ -1,7 +1,10 @@
 {
   "values": [
     "minecraft:giant",
-    "#tconstruct3:melting/blacklist",
+    {
+      "id": "#tconstruct3:melting/blacklist",
+      "required": false
+    },
     {
       "id": "#c:hidden_from_recipe_viewers",
       "required": false

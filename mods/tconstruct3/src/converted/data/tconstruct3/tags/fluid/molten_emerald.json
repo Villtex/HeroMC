@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_emerald",
-    "tconstruct3:flowing_molten_emerald"
+    {
+      "id": "tconstruct3:molten_emerald",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_emerald",
+      "required": false
+    }
   ]
 }

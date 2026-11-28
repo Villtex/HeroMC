@@ -1,8 +1,17 @@
 {
   "values": [
     "minecraft:lava",
-    "tconstruct3:powdered_snow",
-    "tconstruct3:molten_glass",
-    "tconstruct3:molten_obsidian"
+    {
+      "id": "tconstruct3:powdered_snow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:molten_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:molten_obsidian",
+      "required": false
+    }
   ]
 }

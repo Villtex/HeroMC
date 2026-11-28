@@ -16,6 +16,26 @@ from pathlib import Path
 RULES = [
     # Teil 27e: Ingredient.of(TagKey) is not lazy in 26.3 (built-in registries throw before tags are bound)
     (r'\bIngredient\.of\(((?:\w+\.)*\w*Tags\.(?:\w+\.)*[A-Z_]+)\)', r'slimeknights.mantle.util.LazyTagHolderSet.ingredient(\1)'),
+    # Teil 27g: IFluidTank is gone in NeoForge 26.3, Mantle keeps a copy
+    (r'\bnet\.(?:minecraftforge|neoforged\.neoforge)\.fluids\.IFluidTank\b', 'slimeknights.mantle.fluid.compat.IFluidTank'),
+    # Teil 27g: block API renames
+    (r'\bimport net\.minecraft\.world\.level\.block\.state\.properties\.DirectionProperty;', 'import net.minecraft.world.level.block.state.properties.EnumProperty;\nimport net.minecraft.core.Direction;'),
+    (r'\bDirectionProperty\b', 'EnumProperty<Direction>'),
+    (r'\bnet\.minecraft\.world\.level\.block\.(?:Abstract)?GlassBlock\b', 'net.minecraft.world.level.block.TransparentBlock'),
+    (r'\b(?:Abstract)?GlassBlock\b', 'TransparentBlock'),
+    (r'\bnet\.minecraft\.core\.BlockSource\b', 'net.minecraft.core.dispenser.BlockSource'),
+    (r'\bnet\.minecraft\.world\.level\.pathfinder\.BlockPathTypes\b', 'net.minecraft.world.level.pathfinder.PathType'),
+    (r'\bBlockPathTypes\b', 'PathType'),
+    # Teil 27g: common item/player/menu calls
+    (r'\.level\(\)\.random\b', '.level().getRandom()'),
+    (r'\bItemStack\.isSameItemSameTags\(', 'ItemStack.isSameItemSameComponents('),
+    (r'\.drop\((\w+), (false|true)\)', r'.drop(\1, \2, net.minecraft.util.Prediction.SERVER_ONLY)'),
+    (r'\.getCommandSenderWorld\(\)', '.level()'),
+    (r'\.onCraftedBy\((?:this\.)?(?:level|world|this\.player\.level\(\)|player\.level\(\)), ', '.onCraftedBy('),
+    (r'\.placeItemBackInInventory\((\w+)\)', r'.placeItemBackInInventory(\1, net.minecraft.util.Prediction.SERVER_ONLY)'),
+    (r'\.setBackground\(net\.minecraft\.client\.renderer\.texture\.TextureAtlas\.LOCATION_BLOCKS, ', '.setBackground('),
+    (r'\bsetBackground\((?:InventoryMenu\.BLOCK_ATLAS|net\.minecraft\.client\.renderer\.texture\.TextureAtlas\.LOCATION_BLOCKS), ', 'setBackground('),
+    (r'\b(\w+)\.getRecipeManager\(\)\.getRecipeFor\(([^,]+), ([^,]+), (\w+)\)', r'slimeknights.mantle.recipe.helper.RecipeHelper.recipeMap(\1).getRecipesFor(\2, \3, \4).findFirst().map(net.minecraft.world.item.crafting.RecipeHolder::value)'),
     # --- Minecraft renames (1.20.1 -> 26.3) ---
     (r'\bnet\.minecraft\.resources\.ResourceLocation\b', 'net.minecraft.resources.Identifier'),
     (r'\bnew ResourceLocation\(([^(),]+(?:\([^()]*\))?),\s*', r'Identifier.fromNamespaceAndPath(\1, '),
@@ -221,6 +241,9 @@ RULES = [
     # block methods with new 26.3 signatures (bodies using the removed parameters are left for the compiler)
     (r'public InteractionResult use\(BlockState (\w+), Level (\w+), BlockPos (\w+), Player (\w+), InteractionHand \w+, BlockHitResult (\w+)\)',
      r'protected InteractionResult useWithoutItem(BlockState \1, Level \2, BlockPos \3, Player \4, BlockHitResult \5)'),
+    # Teil 27g: the super call and scheduled water ticks inside the converted updateShape
+    (r'super\.updateShape\((\w+), (\w+), (\w+), (\w+), (\w+), (\w+)\)', r'super.updateShape(\1, \4, tickAccess, \5, \2, \6, \3, random)'),
+    (r'\b(?:level|world|pLevel|worldIn)\.scheduleTick\((\w+), Fluids\.WATER, Fluids\.WATER\.getTickDelay\((\w+)\)\)', r'tickAccess.scheduleTick(\1, Fluids.WATER, Fluids.WATER.getTickDelay(\2))'),
     (r'public BlockState updateShape\(BlockState (\w+), Direction (\w+), BlockState (\w+), LevelAccessor (\w+), BlockPos (\w+), BlockPos (\w+)\)',
      r'protected BlockState updateShape(BlockState \1, LevelReader \4, ScheduledTickAccess tickAccess, BlockPos \5, Direction \2, BlockPos \6, BlockState \3, RandomSource random)'),
     (r'\bpublic (VoxelShape get(?:Collision|Visual)?Shape|boolean canSurvive|RenderShape getRenderShape|BlockState rotate|BlockState mirror|boolean isSignalSource|int getSignal|int getDirectSignal|boolean hasAnalogOutputSignal|int getAnalogOutputSignal|void tick|void randomTick|boolean isRandomlyTicking|FluidState getFluidState)\(',

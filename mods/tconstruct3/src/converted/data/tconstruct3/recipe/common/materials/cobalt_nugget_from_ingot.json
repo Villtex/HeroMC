@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:cobalt_nugget",
-  "ingredients": "tconstruct3:cobalt_ingot",
+  "ingredients": [
+    "tconstruct3:cobalt_ingot"
+  ],
   "result": {
     "id": "tconstruct3:cobalt_nugget",
     "count": 9

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_osmium"
+    {
+      "id": "#tconstruct3:molten_osmium",
+      "required": false
+    }
   ]
 }

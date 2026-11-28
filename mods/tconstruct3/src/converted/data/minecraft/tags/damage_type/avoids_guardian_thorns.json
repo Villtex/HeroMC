@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:bleeding",
-    "tconstruct3:shock"
+    {
+      "id": "tconstruct3:bleeding",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shock",
+      "required": false
+    }
   ]
 }

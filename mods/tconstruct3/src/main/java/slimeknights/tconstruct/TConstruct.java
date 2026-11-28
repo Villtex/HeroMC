@@ -63,10 +63,14 @@ public final class TConstruct {
 
         // modules (Teil 27d: only the tool parts; 1.20.1 registered all Tinker* modules here)
         new TinkerCommons(modBus);
+        new slimeknights.tconstruct.shared.TinkerEffects(modBus);
+        new slimeknights.tconstruct.shared.TinkerMaterials();
+        slimeknights.tconstruct.shared.CommonsEvents.init();
+        new slimeknights.tconstruct.fluids.TinkerFluids(modBus);
         new TinkerToolParts();
         new slimeknights.tconstruct.tools.TinkerModifiers(modBus);
         // Teil 27f: recipe serializers of the tables and the smeltery (placeholders until 27g/27i)
-        slimeknights.tconstruct.tables.TinkerTables.init();
+        new slimeknights.tconstruct.tables.TinkerTables(modBus);
         slimeknights.tconstruct.smeltery.TinkerSmeltery.init();
         slimeknights.tconstruct.library.recipe.ingredient.TinkerIngredients.init(modBus);
         // Teil 27e: modifier library (1.20.1 TinkerModifiers constructor and TinkerTools#commonSetup)
@@ -111,6 +115,9 @@ public final class TConstruct {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modBus.addListener(AddClientReloadListenersEvent.class, MaterialTooltipCache::init);
             slimeknights.tconstruct.library.client.LibraryClientEvents.init(modBus);
+            slimeknights.tconstruct.fluids.FluidClientEvents.init();
+            slimeknights.tconstruct.shared.CommonsClientEvents.init(modBus);
+            slimeknights.tconstruct.tables.TableClientEvents.init(modBus);
         }
     }
 

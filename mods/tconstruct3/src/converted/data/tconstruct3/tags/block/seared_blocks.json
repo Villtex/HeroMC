@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:seared_stone",
-    "tconstruct3:seared_cracked_bricks",
-    "tconstruct3:seared_cobble",
-    "tconstruct3:seared_paver",
-    "#tconstruct3:seared_bricks"
+    {
+      "id": "tconstruct3:seared_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_cracked_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_cobble",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:seared_paver",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:seared_bricks",
+      "required": false
+    }
   ]
 }

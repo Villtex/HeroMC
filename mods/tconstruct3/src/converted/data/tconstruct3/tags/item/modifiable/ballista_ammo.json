@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:modifiable/melee/weapon",
-    "#tconstruct3:modifiable/harvest"
+    {
+      "id": "#tconstruct3:modifiable/melee/weapon",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/harvest",
+      "required": false
+    }
   ]
 }

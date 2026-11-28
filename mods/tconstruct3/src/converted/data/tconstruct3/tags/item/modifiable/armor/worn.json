@@ -1,8 +1,20 @@
 {
   "values": [
-    "#tconstruct3:modifiable/armor/boots",
-    "#tconstruct3:modifiable/armor/leggings",
-    "#tconstruct3:modifiable/armor/chestplate",
-    "#tconstruct3:modifiable/armor/helmets"
+    {
+      "id": "#tconstruct3:modifiable/armor/boots",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/armor/leggings",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/armor/chestplate",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/armor/helmets",
+      "required": false
+    }
   ]
 }

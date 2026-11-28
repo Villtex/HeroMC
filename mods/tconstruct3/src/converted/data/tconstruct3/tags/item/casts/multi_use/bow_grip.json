@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:bow_grip_cast"
+    {
+      "id": "tconstruct3:bow_grip_cast",
+      "required": false
+    }
   ]
 }

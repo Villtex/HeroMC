@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:sky_slime_vine",
-    "tconstruct3:ender_slime_vine"
+    {
+      "id": "tconstruct3:sky_slime_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_slime_vine",
+      "required": false
+    }
   ]
 }

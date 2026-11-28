@@ -1,5 +1,8 @@
 {
   "values": [
-    "#c:tridents"
+    {
+      "id": "#c:tridents",
+      "required": false
+    }
   ]
 }

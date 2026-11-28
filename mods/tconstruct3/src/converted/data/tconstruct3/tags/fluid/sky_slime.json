@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:sky_slime",
-    "tconstruct3:flowing_sky_slime"
+    {
+      "id": "tconstruct3:sky_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_sky_slime",
+      "required": false
+    }
   ]
 }

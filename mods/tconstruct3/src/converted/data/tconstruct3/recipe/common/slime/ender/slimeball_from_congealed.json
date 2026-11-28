@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:slime_balls",
-  "ingredients": "tconstruct3:ender_congealed_slime",
+  "ingredients": [
+    "tconstruct3:ender_congealed_slime"
+  ],
   "result": {
     "id": "tconstruct3:ender_slime_ball",
     "count": 4

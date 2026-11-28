@@ -376,6 +376,9 @@ def convert_recipe(o, where):
         r = o.get('result')
         if isinstance(r, str):
             o['result'] = {'id': r}
+        # 1.20.1 allowed a single ingredient for shapeless recipes, 26.3 needs a list
+        if t == 'minecraft:crafting_shapeless' and 'ingredients' in o and not isinstance(o['ingredients'], list):
+            o['ingredients'] = [o['ingredients']]
         if t == 'minecraft:stonecutting' and 'count' in o:
             o['result']['count'] = o.pop('count')
         if t == 'minecraft:smithing_transform':
@@ -575,6 +578,16 @@ def loot_function(f, where):
         f['type'] = 'minecraft:enchanted_count_increase'
         f['enchantment'] = 'minecraft:looting'
         return f
+    if t == 'minecraft:copy_nbt' and f.get('source') == 'block_entity':
+        # Teil 27g: block entities keep these as item components (collect/applyImplicitComponents)
+        nbt_components = {'color': 'minecraft:dyed_color', 'Items': 'minecraft:container',
+                          'Material': 'tconstruct3:material', 'tank': 'tconstruct3:tank'}
+        include = [nbt_components.get(op.get('source')) for op in f.get('ops', [])]
+        if all(include):
+            out = {'type': 'minecraft:copy_components', 'include': include, 'source': 'block_entity'}
+            if 'condition' in f:
+                out['condition'] = f['condition']
+            return out
     if t in ('minecraft:copy_nbt', 'minecraft:set_nbt'):
         note('loot functions on NBT (rewrite as copy_components/set_components when the block entity is ported)', t, where)
     return f
@@ -772,6 +785,14 @@ def convert(o, cat, rest, where):
         if rest.startswith('mantle/loot_injectors') or rest.startswith('mantle/loot'):
             for pool in o.get('pools', []) if isinstance(o, dict) else []:
                 pool['entries'] = [loot_entry(e, where) for e in pool.get('entries', [])]
+    elif cat == 'tags' and isinstance(o, dict) and isinstance(o.get('values'), list):
+        # Teil 27g: entries of Tinkers and other mods are optional, so the tags can be switched on before the
+        # registry entries of later parts exist (a missing required entry fails the whole tag in 26.3)
+        def optional(e):
+            if isinstance(e, str) and not e.lstrip('#').startswith('minecraft:'):
+                return {'id': e, 'required': False}
+            return e
+        o['values'] = [optional(e) for e in o['values']]
     elif cat == 'trim_material':
         note('trim materials (26.3: no ingredient/item_model_index; the item gets a provides_trim_material component)',
              rest)

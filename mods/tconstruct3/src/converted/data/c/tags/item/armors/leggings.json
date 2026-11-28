@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:travelers_leggings",
-    "tconstruct3:plate_leggings",
-    "tconstruct3:slime_leggings"
+    {
+      "id": "tconstruct3:travelers_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_leggings",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:beetroot_soup"
+    {
+      "id": "#tconstruct3:beetroot_soup",
+      "required": false
+    }
   ]
 }

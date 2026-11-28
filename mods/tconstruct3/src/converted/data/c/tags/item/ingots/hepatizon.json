@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:hepatizon_ingot"
+    {
+      "id": "tconstruct3:hepatizon_ingot",
+      "required": false
+    }
   ]
 }

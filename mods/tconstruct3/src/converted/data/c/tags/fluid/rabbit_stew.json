@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:rabbit_stew"
+    {
+      "id": "#tconstruct3:rabbit_stew",
+      "required": false
+    }
   ]
 }

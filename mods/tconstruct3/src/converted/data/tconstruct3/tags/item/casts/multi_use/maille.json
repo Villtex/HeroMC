@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:maille_cast"
+    {
+      "id": "tconstruct3:maille_cast",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:crossbow",
-    "tconstruct3:fishing_rod"
+    {
+      "id": "tconstruct3:crossbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fishing_rod",
+      "required": false
+    }
   ]
 }

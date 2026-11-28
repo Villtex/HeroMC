@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:earth_slime_crystal_block",
-    "tconstruct3:budding_earth_slime_crystal",
-    "#tconstruct3:slimy_grass/earth"
+    {
+      "id": "tconstruct3:earth_slime_crystal_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:budding_earth_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slimy_grass/earth",
+      "required": false
+    }
   ]
 }

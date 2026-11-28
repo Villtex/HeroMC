@@ -1,17 +1,53 @@
 {
   "values": [
-    "tconstruct3:pickaxe",
-    "tconstruct3:sledge_hammer",
-    "tconstruct3:vein_hammer",
-    "tconstruct3:mattock",
-    "tconstruct3:pickadze",
-    "tconstruct3:excavator",
-    "tconstruct3:hand_axe",
-    "tconstruct3:broad_axe",
-    "tconstruct3:kama",
-    "tconstruct3:scythe",
-    "tconstruct3:melting_pan",
-    "tconstruct3:war_pick",
+    {
+      "id": "tconstruct3:pickaxe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:vein_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mattock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pickadze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:excavator",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hand_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:broad_axe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:kama",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scythe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:melting_pan",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    },
     {
       "id": "tconstruct3:minotaur_axe",
       "required": false

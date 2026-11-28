@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:manyullyn_nugget"
+    {
+      "id": "tconstruct3:manyullyn_nugget",
+      "required": false
+    }
   ]
 }

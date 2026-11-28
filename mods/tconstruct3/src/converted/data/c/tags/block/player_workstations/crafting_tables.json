@@ -1,7 +1,10 @@
 {
   "values": [
     "minecraft:crafting_table",
-    "tconstruct3:crafting_station",
+    {
+      "id": "tconstruct3:crafting_station",
+      "required": false
+    },
     {
       "id": "#c:player_workstations/crafting_tables",
       "required": false

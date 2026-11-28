@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:knightslime_ingot",
-  "ingredients": "tconstruct3:knightslime_block",
+  "ingredients": [
+    "tconstruct3:knightslime_block"
+  ],
   "result": {
     "id": "tconstruct3:knightslime_ingot",
     "count": 9

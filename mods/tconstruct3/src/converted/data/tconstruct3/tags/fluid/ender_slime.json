@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:ender_slime",
-    "tconstruct3:flowing_ender_slime"
+    {
+      "id": "tconstruct3:ender_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_ender_slime",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:dagger"
+    {
+      "id": "tconstruct3:dagger",
+      "required": false
+    }
   ]
 }

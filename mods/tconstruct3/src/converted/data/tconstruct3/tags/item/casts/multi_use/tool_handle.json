@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:tool_handle_cast"
+    {
+      "id": "tconstruct3:tool_handle_cast",
+      "required": false
+    }
   ]
 }

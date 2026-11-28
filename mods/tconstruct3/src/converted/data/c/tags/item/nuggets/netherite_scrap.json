@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:debris_nugget"
+    {
+      "id": "tconstruct3:debris_nugget",
+      "required": false
+    }
   ]
 }

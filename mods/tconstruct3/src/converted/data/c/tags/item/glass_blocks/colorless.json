@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:clear_glass"
+    {
+      "id": "tconstruct3:clear_glass",
+      "required": false
+    }
   ]
 }

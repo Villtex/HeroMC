@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:bleeding"
+    {
+      "id": "tconstruct3:bleeding",
+      "required": false
+    }
   ]
 }

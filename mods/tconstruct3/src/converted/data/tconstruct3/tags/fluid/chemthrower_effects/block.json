@@ -1,10 +1,28 @@
 {
   "values": [
-    "#tconstruct3:molten_amethyst",
-    "#tconstruct3:molten_quartz",
-    "#tconstruct3:molten_emerald",
-    "#tconstruct3:molten_diamond",
-    "#tconstruct3:molten_debris",
-    "#tconstruct3:fiery_liquid"
+    {
+      "id": "#tconstruct3:molten_amethyst",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_quartz",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_emerald",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_diamond",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_debris",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:fiery_liquid",
+      "required": false
+    }
   ]
 }

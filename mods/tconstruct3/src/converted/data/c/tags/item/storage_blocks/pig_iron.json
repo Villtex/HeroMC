@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:pig_iron_block"
+    {
+      "id": "tconstruct3:pig_iron_block",
+      "required": false
+    }
   ]
 }

@@ -62,7 +62,7 @@ public abstract class TinkerModule {
   // gameplay singleton
   protected static final BlockDeferredRegisterExtension BLOCKS = new BlockDeferredRegisterExtension(TConstruct.MOD_ID);
   protected static final ItemDeferredRegisterExtension ITEMS = new ItemDeferredRegisterExtension(TConstruct.MOD_ID);
-  // TODO 27g: FLUIDS (FluidDeferredRegisterExtension needs SlimeFluidType)
+  protected static final slimeknights.tconstruct.common.registration.FluidDeferredRegisterExtension FLUIDS = new slimeknights.tconstruct.common.registration.FluidDeferredRegisterExtension(TConstruct.MOD_ID);
   protected static final EnumDeferredRegister<MobEffect> MOB_EFFECTS = new EnumDeferredRegister<>(Registries.MOB_EFFECT, TConstruct.MOD_ID);
   protected static final SynchronizedDeferredRegister<ParticleType<?>> PARTICLE_TYPES = SynchronizedDeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, TConstruct.MOD_ID);
   protected static final SynchronizedDeferredRegister<EntityDataSerializer<?>> DATA_SERIALIZERS = SynchronizedDeferredRegister.create(Keys.ENTITY_DATA_SERIALIZERS, TConstruct.MOD_ID);
@@ -91,6 +91,7 @@ public abstract class TinkerModule {
     // gameplay singleton
     BLOCKS.register(bus);
     ITEMS.register(bus);
+    FLUIDS.register(bus);
     MOB_EFFECTS.register(bus);
     PARTICLE_TYPES.register(bus);
     DATA_SERIALIZERS.register(bus);

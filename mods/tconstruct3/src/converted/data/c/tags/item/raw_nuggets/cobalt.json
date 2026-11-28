@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:cobalt_shard"
+    {
+      "id": "tconstruct3:cobalt_shard",
+      "required": false
+    }
   ]
 }

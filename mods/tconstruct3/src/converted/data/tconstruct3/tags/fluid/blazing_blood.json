@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:blazing_blood",
-    "tconstruct3:flowing_blazing_blood"
+    {
+      "id": "tconstruct3:blazing_blood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_blazing_blood",
+      "required": false
+    }
   ]
 }

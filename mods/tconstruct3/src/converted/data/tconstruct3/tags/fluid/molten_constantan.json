@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_constantan",
-    "tconstruct3:flowing_molten_constantan"
+    {
+      "id": "tconstruct3:molten_constantan",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_constantan",
+      "required": false
+    }
   ]
 }

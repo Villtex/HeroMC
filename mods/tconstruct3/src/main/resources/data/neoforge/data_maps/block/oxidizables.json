@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "worldgen152:world_type",
+      "legacy": false
+    }
+  ],
+  "values": {
+    "tconstruct3:copper_platform": {
+      "next_oxidation_stage": "tconstruct3:exposed_copper_platform"
+    },
+    "tconstruct3:exposed_copper_platform": {
+      "next_oxidation_stage": "tconstruct3:weathered_copper_platform"
+    },
+    "tconstruct3:weathered_copper_platform": {
+      "next_oxidation_stage": "tconstruct3:oxidized_copper_platform"
+    }
+  }
+}

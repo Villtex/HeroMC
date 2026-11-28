@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:crossbow",
-    "tconstruct3:longbow",
-    "tconstruct3:travelers_shield",
-    "tconstruct3:plate_shield",
-    "#tconstruct3:modifiable/interactable/dual"
+    {
+      "id": "tconstruct3:crossbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:longbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_shield",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_shield",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/interactable/dual",
+      "required": false
+    }
   ]
 }

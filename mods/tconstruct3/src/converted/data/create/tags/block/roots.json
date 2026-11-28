@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:enderbark/roots"
+    {
+      "id": "#tconstruct3:enderbark/roots",
+      "required": false
+    }
   ]
 }

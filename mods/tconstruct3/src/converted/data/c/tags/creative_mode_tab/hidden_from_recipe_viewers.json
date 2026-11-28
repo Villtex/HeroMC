@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:tables",
-    "tconstruct3:fluids"
+    {
+      "id": "tconstruct3:tables",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fluids",
+      "required": false
+    }
   ]
 }

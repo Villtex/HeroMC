@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:raw_cobalt"
+    {
+      "id": "tconstruct3:raw_cobalt",
+      "required": false
+    }
   ]
 }

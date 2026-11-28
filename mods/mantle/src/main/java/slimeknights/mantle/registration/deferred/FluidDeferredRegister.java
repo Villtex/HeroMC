@@ -211,7 +211,10 @@ public class FluidDeferredRegister extends DeferredRegisterWrapper<Fluid> {
       return flowing(BaseFlowingFluid.Source::new, BaseFlowingFluid.Flowing::new);
     }
 
-    // Port: invertedFlowing() is gone with InvertedFluid (not used by Tinkers 3.12.1, see TODO.md)
+    /** Builds a flowing fluid that flows upwards (Tinkers: ichor) */
+    public FlowingFluidObject<slimeknights.mantle.fluid.InvertedFluid> invertedFlowing() {
+      return flowing(slimeknights.mantle.fluid.InvertedFluid.Source::new, slimeknights.mantle.fluid.InvertedFluid.Flowing::new);
+    }
 
     /**
      * Builds a flowing fluid with the given constructors

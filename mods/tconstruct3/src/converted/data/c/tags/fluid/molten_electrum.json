@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_electrum"
+    {
+      "id": "#tconstruct3:molten_electrum",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_gold",
-    "tconstruct3:flowing_molten_gold"
+    {
+      "id": "tconstruct3:molten_gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_gold",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:modifiable/ranged/longbows",
-    "#tconstruct3:modifiable/ranged/crossbows"
+    {
+      "id": "#tconstruct3:modifiable/ranged/longbows",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/crossbows",
+      "required": false
+    }
   ]
 }

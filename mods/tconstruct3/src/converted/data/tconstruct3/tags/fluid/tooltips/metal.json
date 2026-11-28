@@ -1,49 +1,184 @@
 {
   "values": [
-    "#c:molten_iron",
-    "#c:molten_gold",
-    "#c:molten_copper",
-    "#c:molten_cobalt",
-    "#c:molten_steel",
-    "#tconstruct3:molten_debris",
-    "#tconstruct3:molten_slimesteel",
-    "#c:molten_amethyst_bronze",
-    "#c:molten_rose_gold",
-    "#tconstruct3:molten_pig_iron",
-    "#c:molten_manyullyn",
-    "#c:molten_hepatizon",
-    "#tconstruct3:molten_queens_slime",
-    "#tconstruct3:molten_cinderslime",
-    "#c:molten_netherite",
-    "#tconstruct3:molten_soulsteel",
-    "#tconstruct3:molten_knightmetal",
-    "#tconstruct3:molten_knightslime",
-    "#c:molten_tin",
-    "#c:molten_aluminum",
-    "#c:molten_lead",
-    "#c:molten_silver",
-    "#c:molten_nickel",
-    "#c:molten_zinc",
-    "#c:molten_platinum",
-    "#c:molten_tungsten",
-    "#c:molten_osmium",
-    "#c:molten_uranium",
-    "#c:molten_chromium",
-    "#c:molten_cadmium",
-    "#c:molten_bronze",
-    "#c:molten_brass",
-    "#c:molten_electrum",
-    "#c:molten_invar",
-    "#c:molten_constantan",
-    "#c:molten_pewter",
-    "#c:molten_enderium",
-    "#c:molten_lumium",
-    "#c:molten_signalum",
-    "#c:molten_refined_glowstone",
-    "#c:molten_refined_obsidian",
-    "#c:molten_nicrosil",
-    "#c:molten_duralumin",
-    "#c:molten_bendalloy",
-    "#tconstruct3:molten_steeleaf"
+    {
+      "id": "#c:molten_iron",
+      "required": false
+    },
+    {
+      "id": "#c:molten_gold",
+      "required": false
+    },
+    {
+      "id": "#c:molten_copper",
+      "required": false
+    },
+    {
+      "id": "#c:molten_cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:molten_steel",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_debris",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_slimesteel",
+      "required": false
+    },
+    {
+      "id": "#c:molten_amethyst_bronze",
+      "required": false
+    },
+    {
+      "id": "#c:molten_rose_gold",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_pig_iron",
+      "required": false
+    },
+    {
+      "id": "#c:molten_manyullyn",
+      "required": false
+    },
+    {
+      "id": "#c:molten_hepatizon",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_queens_slime",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_cinderslime",
+      "required": false
+    },
+    {
+      "id": "#c:molten_netherite",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_soulsteel",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_knightmetal",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_knightslime",
+      "required": false
+    },
+    {
+      "id": "#c:molten_tin",
+      "required": false
+    },
+    {
+      "id": "#c:molten_aluminum",
+      "required": false
+    },
+    {
+      "id": "#c:molten_lead",
+      "required": false
+    },
+    {
+      "id": "#c:molten_silver",
+      "required": false
+    },
+    {
+      "id": "#c:molten_nickel",
+      "required": false
+    },
+    {
+      "id": "#c:molten_zinc",
+      "required": false
+    },
+    {
+      "id": "#c:molten_platinum",
+      "required": false
+    },
+    {
+      "id": "#c:molten_tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:molten_osmium",
+      "required": false
+    },
+    {
+      "id": "#c:molten_uranium",
+      "required": false
+    },
+    {
+      "id": "#c:molten_chromium",
+      "required": false
+    },
+    {
+      "id": "#c:molten_cadmium",
+      "required": false
+    },
+    {
+      "id": "#c:molten_bronze",
+      "required": false
+    },
+    {
+      "id": "#c:molten_brass",
+      "required": false
+    },
+    {
+      "id": "#c:molten_electrum",
+      "required": false
+    },
+    {
+      "id": "#c:molten_invar",
+      "required": false
+    },
+    {
+      "id": "#c:molten_constantan",
+      "required": false
+    },
+    {
+      "id": "#c:molten_pewter",
+      "required": false
+    },
+    {
+      "id": "#c:molten_enderium",
+      "required": false
+    },
+    {
+      "id": "#c:molten_lumium",
+      "required": false
+    },
+    {
+      "id": "#c:molten_signalum",
+      "required": false
+    },
+    {
+      "id": "#c:molten_refined_glowstone",
+      "required": false
+    },
+    {
+      "id": "#c:molten_refined_obsidian",
+      "required": false
+    },
+    {
+      "id": "#c:molten_nicrosil",
+      "required": false
+    },
+    {
+      "id": "#c:molten_duralumin",
+      "required": false
+    },
+    {
+      "id": "#c:molten_bendalloy",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:molten_steeleaf",
+      "required": false
+    }
   ]
 }

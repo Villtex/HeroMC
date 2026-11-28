@@ -58,7 +58,7 @@ public class TinkerNetwork extends NetworkWrapper {
     instance = new TinkerNetwork();
 
     // shared
-    // TODO 27g: instance.registerPacket(InventorySlotSyncPacket.class, InventorySlotSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(InventorySlotSyncPacket.class, InventorySlotSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
     instance.registerPacket(UpdateNeighborsPacket.class, UpdateNeighborsPacket::new, NetworkDirection.PLAY_TO_CLIENT);
     // TODO 27f: instance.registerPacket(GeneratePartTexturesPacket.class, GeneratePartTexturesPacket::new, NetworkDirection.PLAY_TO_CLIENT);
     instance.registerPacket(SyncPersistentDataPacket.class, SyncPersistentDataPacket::new, NetworkDirection.PLAY_TO_CLIENT);
@@ -67,13 +67,13 @@ public class TinkerNetwork extends NetworkWrapper {
     // TODO 27j: instance.registerPacket(EntityMovementChangePacket.class, EntityMovementChangePacket::new, NetworkDirection.PLAY_TO_CLIENT);
 
     // tables
-    // TODO 27g/27h/27i: instance.registerPacket(StationTabPacket.class, StationTabPacket::new, NetworkDirection.PLAY_TO_SERVER);
-    // TODO 27g/27h/27i: instance.registerPacket(TinkerStationRenamePacket.class, TinkerStationRenamePacket::new, NetworkDirection.PLAY_TO_SERVER);
-    // TODO 27g/27h/27i: instance.registerPacket(UpdateCraftingRecipePacket.class, UpdateCraftingRecipePacket::new, NetworkDirection.PLAY_TO_CLIENT);
-    // TODO 27g/27h/27i: instance.registerPacket(TinkerStationSelectionPacket.class, TinkerStationSelectionPacket::new, NetworkDirection.PLAY_TO_SERVER);
+    instance.registerPacket(slimeknights.tconstruct.tables.network.StationTabPacket.class, slimeknights.tconstruct.tables.network.StationTabPacket::new, NetworkDirection.PLAY_TO_SERVER);
+    instance.registerPacket(slimeknights.tconstruct.tables.network.TinkerStationRenamePacket.class, slimeknights.tconstruct.tables.network.TinkerStationRenamePacket::new, NetworkDirection.PLAY_TO_SERVER);
+    instance.registerPacket(slimeknights.tconstruct.tables.network.UpdateCraftingRecipePacket.class, slimeknights.tconstruct.tables.network.UpdateCraftingRecipePacket::new, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(slimeknights.tconstruct.tables.network.TinkerStationSelectionPacket.class, slimeknights.tconstruct.tables.network.TinkerStationSelectionPacket::new, NetworkDirection.PLAY_TO_SERVER);
     instance.registerPacket(UpdateTinkerSlotLayoutsPacket.class, UpdateTinkerSlotLayoutsPacket::new, NetworkDirection.PLAY_TO_CLIENT);
-    // TODO 27g/27h/27i: instance.registerPacket(UpdateStationScreenPacket.class, buf -> UpdateStationScreenPacket.INSTANCE, NetworkDirection.PLAY_TO_CLIENT);
-    // TODO 27g/27h/27i: instance.registerPacket(UpdateTinkerStationRecipePacket.class, UpdateTinkerStationRecipePacket::new, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(slimeknights.tconstruct.tables.network.UpdateStationScreenPacket.class, buf -> slimeknights.tconstruct.tables.network.UpdateStationScreenPacket.INSTANCE, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(slimeknights.tconstruct.tables.network.UpdateTinkerStationRecipePacket.class, slimeknights.tconstruct.tables.network.UpdateTinkerStationRecipePacket::new, NetworkDirection.PLAY_TO_CLIENT);
 
     // tools
     instance.registerPacket(UpdateMaterialsPacket.class, UpdateMaterialsPacket::new, NetworkDirection.PLAY_TO_CLIENT);

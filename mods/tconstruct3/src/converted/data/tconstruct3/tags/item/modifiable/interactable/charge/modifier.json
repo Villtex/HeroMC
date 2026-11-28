@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:swasher",
-    "#tconstruct3:modifiable/interactable/right",
-    "#tconstruct3:modifiable/shields"
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/interactable/right",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/shields",
+      "required": false
+    }
   ]
 }

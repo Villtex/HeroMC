@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_uranium"
+    {
+      "id": "#tconstruct3:molten_uranium",
+      "required": false
+    }
   ]
 }

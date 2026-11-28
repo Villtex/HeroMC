@@ -1,6 +1,9 @@
 {
   "values": [
-    "#c:seeds",
+    {
+      "id": "#c:seeds",
+      "required": false
+    },
     "minecraft:carrot",
     "minecraft:potato",
     "minecraft:nether_wart",

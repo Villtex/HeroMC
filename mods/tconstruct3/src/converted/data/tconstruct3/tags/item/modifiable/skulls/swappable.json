@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:slime_helmet"
+    {
+      "id": "tconstruct3:slime_helmet",
+      "required": false
+    }
   ]
 }

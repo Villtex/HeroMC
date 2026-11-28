@@ -16,13 +16,9 @@
               "source": "block_entity"
             },
             {
-              "type": "minecraft:copy_nbt",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "tank",
-                  "target": "tank"
-                }
+              "type": "minecraft:copy_components",
+              "include": [
+                "tconstruct3:tank"
               ],
               "source": "block_entity"
             }

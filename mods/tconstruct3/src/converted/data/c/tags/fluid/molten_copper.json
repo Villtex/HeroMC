@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_copper"
+    {
+      "id": "#tconstruct3:molten_copper",
+      "required": false
+    }
   ]
 }

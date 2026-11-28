@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:queens_slime_nugget",
-  "ingredients": "tconstruct3:queens_slime_ingot",
+  "ingredients": [
+    "tconstruct3:queens_slime_ingot"
+  ],
   "result": {
     "id": "tconstruct3:queens_slime_nugget",
     "count": 9

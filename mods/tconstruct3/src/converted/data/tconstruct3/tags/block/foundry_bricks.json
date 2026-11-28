@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:scorched_blocks"
+    {
+      "id": "#tconstruct3:scorched_blocks",
+      "required": false
+    }
   ]
 }

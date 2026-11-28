@@ -3,15 +3,24 @@
     "minecraft:lever",
     "minecraft:ladder",
     "minecraft:iron_bars",
-    "tconstruct3:gold_bars",
+    {
+      "id": "tconstruct3:gold_bars",
+      "required": false
+    },
     "minecraft:tripwire_hook",
     "minecraft:wall_torch",
     "minecraft:soul_wall_torch",
     "minecraft:redstone_wall_torch",
     "minecraft:redstone_wire",
-    "#c:glass_panes",
+    {
+      "id": "#c:glass_panes",
+      "required": false
+    },
     "#minecraft:buttons",
-    "#c:fences",
+    {
+      "id": "#c:fences",
+      "required": false
+    },
     "#minecraft:walls",
     "#minecraft:wall_signs",
     {

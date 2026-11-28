@@ -1,6 +1,9 @@
 {
   "values": [
     "minecraft:light",
-    "tconstruct3:glow"
+    {
+      "id": "tconstruct3:glow",
+      "required": false
+    }
   ]
 }

@@ -51,4 +51,11 @@ public class ElementScreen {
   public void draw(GuiGraphicsExtractor graphics, int xPos, int yPos) {
     this.draw(graphics, xPos, yPos, 0);
   }
+
+  /**
+   * Port 26.3: draws the element tinted with the given ARGB color (1.20.1 {@code RenderSystem.setShaderColor} before drawing)
+   */
+  public void drawColored(GuiGraphicsExtractor graphics, int xPos, int yPos, int color) {
+    graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, xPos, yPos, this.x, this.y, this.w, this.h, this.texW, this.texH, color);
+  }
 }

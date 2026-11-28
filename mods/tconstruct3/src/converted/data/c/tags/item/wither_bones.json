@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:necrotic_bone",
-    "#c:bones/wither"
+    {
+      "id": "tconstruct3:necrotic_bone",
+      "required": false
+    },
+    {
+      "id": "#c:bones/wither",
+      "required": false
+    }
   ]
 }

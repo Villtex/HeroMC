@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:seared_faucet",
-    "tconstruct3:scorched_faucet"
+    {
+      "id": "tconstruct3:seared_faucet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_faucet",
+      "required": false
+    }
   ]
 }

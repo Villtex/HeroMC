@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:soulsteel_block"
+    {
+      "id": "tconstruct3:soulsteel_block",
+      "required": false
+    }
   ]
 }

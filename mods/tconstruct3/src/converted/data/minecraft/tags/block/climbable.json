@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:seared_ladder",
-    "tconstruct3:scorched_ladder"
+    {
+      "id": "tconstruct3:seared_ladder",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_ladder",
+      "required": false
+    }
   ]
 }

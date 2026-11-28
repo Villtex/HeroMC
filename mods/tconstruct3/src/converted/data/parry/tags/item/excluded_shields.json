@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:modifiable/held"
+    {
+      "id": "#tconstruct3:modifiable/held",
+      "required": false
+    }
   ]
 }

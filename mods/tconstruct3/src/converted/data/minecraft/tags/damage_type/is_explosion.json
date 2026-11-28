@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:self_destruct",
-    "tconstruct3:explosion_melee",
-    "tconstruct3:explosion_ranged",
-    "tconstruct3:mob_explosion_melee",
-    "tconstruct3:mob_explosion_ranged"
+    {
+      "id": "tconstruct3:self_destruct",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:explosion_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:explosion_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mob_explosion_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mob_explosion_ranged",
+      "required": false
+    }
   ]
 }

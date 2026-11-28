@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:magma"
+    {
+      "id": "#tconstruct3:magma",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:magma",
-    "tconstruct3:flowing_magma"
+    {
+      "id": "tconstruct3:magma",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_magma",
+      "required": false
+    }
   ]
 }

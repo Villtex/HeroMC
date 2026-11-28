@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:honey",
-    "tconstruct3:flowing_honey"
+    {
+      "id": "tconstruct3:honey",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_honey",
+      "required": false
+    }
   ]
 }

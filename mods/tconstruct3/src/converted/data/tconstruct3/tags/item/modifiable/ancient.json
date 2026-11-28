@@ -1,9 +1,21 @@
 {
   "values": [
-    "tconstruct3:melting_pan",
-    "tconstruct3:war_pick",
-    "tconstruct3:battlesign",
-    "tconstruct3:swasher",
+    {
+      "id": "tconstruct3:melting_pan",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:battlesign",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    },
     {
       "id": "tconstruct3:minotaur_axe",
       "required": false

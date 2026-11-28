@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:rod_cast"
+    {
+      "id": "tconstruct3:rod_cast",
+      "required": false
+    }
   ]
 }

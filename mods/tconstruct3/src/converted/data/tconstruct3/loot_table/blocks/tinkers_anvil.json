@@ -29,13 +29,9 @@
   ],
   "random_sequence": "tconstruct3:blocks/tinkers_anvil",
   "modifier": {
-    "type": "minecraft:copy_nbt",
-    "ops": [
-      {
-        "op": "replace",
-        "source": "Material",
-        "target": "Material"
-      }
+    "type": "minecraft:copy_components",
+    "include": [
+      "tconstruct3:material"
     ],
     "source": "block_entity"
   }

@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:earth_slime_leaves",
-    "tconstruct3:sky_slime_leaves",
-    "tconstruct3:ender_slime_leaves"
+    {
+      "id": "tconstruct3:earth_slime_leaves",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sky_slime_leaves",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_slime_leaves",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:arrow",
-    "#tconstruct3:modifiable/ammo/thrown"
+    {
+      "id": "tconstruct3:arrow",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ammo/thrown",
+      "required": false
+    }
   ]
 }

@@ -54,7 +54,9 @@ public class ShapedRetexturedRecipe extends ShapedRecipe {
     // read a second time for the key characters (the pattern keeps them private)
     ShapedRecipePattern.Data.MAP_CODEC.forGetter(raw -> null),
     Codec.either(Codec.STRING, Ingredient.CODEC).fieldOf("texture").forGetter(Raw::texture),
-    Codec.BOOL.optionalFieldOf("match_all", false).forGetter(Raw::matchAll)
+    Codec.BOOL.optionalFieldOf("match_all", false).forGetter(Raw::matchAll),
+    // Port 26.3: the result as template, building a stack while loading fails (components are not bound yet)
+    ItemStackTemplate.CODEC.fieldOf("result").forGetter(Raw::result)
   ).apply(inst, Raw::new)).flatXmap(Raw::resolve, recipe -> DataResult.error(() -> "Saving mantle:crafting_shaped_retextured is not supported"));
 
   /** Network codec */
@@ -68,20 +70,19 @@ public class ShapedRetexturedRecipe extends ShapedRecipe {
       ShapedRecipe shaped = ShapedRecipe.STREAM_CODEC.decode(buffer);
       Ingredient texture = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
       boolean matchAll = buffer.readBoolean();
-      return copy(shaped, Either.right(texture), texture, matchAll);
+      return copy(shaped, ItemStackTemplate.fromNonEmptyStack(shaped.assemble(CraftingInput.EMPTY)), Either.right(texture), texture, matchAll);
     });
 
   /** Serializer instance */
   public static final RecipeSerializer<ShapedRetexturedRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
 
   /** Builds the recipe from a shaped recipe */
-  private static ShapedRetexturedRecipe copy(ShapedRecipe shaped, Either<String,Ingredient> source, Ingredient texture, boolean matchAll) {
-    ItemStackTemplate result = ItemStackTemplate.fromNonEmptyStack(shaped.assemble(CraftingInput.EMPTY));
+  private static ShapedRetexturedRecipe copy(ShapedRecipe shaped, ItemStackTemplate result, Either<String,Ingredient> source, Ingredient texture, boolean matchAll) {
     return new ShapedRetexturedRecipe(new Recipe.CommonInfo(shaped.showNotification()), new CraftingRecipe.CraftingBookInfo(shaped.category(), shaped.group()), shaped.pattern, result, source, texture, matchAll);
   }
 
   /** Decoded form before resolving the texture key */
-  private record Raw(ShapedRecipe shaped, ShapedRecipePattern.Data data, Either<String,Ingredient> texture, boolean matchAll) {
+  private record Raw(ShapedRecipe shaped, ShapedRecipePattern.Data data, Either<String,Ingredient> texture, boolean matchAll, ItemStackTemplate result) {
     DataResult<ShapedRetexturedRecipe> resolve() {
       Ingredient resolved;
       if (texture.left().isPresent()) {
@@ -96,7 +97,7 @@ public class ShapedRetexturedRecipe extends ShapedRecipe {
       } else {
         resolved = texture.right().orElseThrow();
       }
-      return DataResult.success(copy(shaped, texture, resolved, matchAll));
+      return DataResult.success(copy(shaped, result, texture, resolved, matchAll));
     }
   }
 

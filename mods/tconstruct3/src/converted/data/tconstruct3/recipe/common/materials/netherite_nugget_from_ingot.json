@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:netherite_nugget",
-  "ingredients": "minecraft:netherite_ingot",
+  "ingredients": [
+    "minecraft:netherite_ingot"
+  ],
   "result": {
     "id": "tconstruct3:netherite_nugget",
     "count": 9

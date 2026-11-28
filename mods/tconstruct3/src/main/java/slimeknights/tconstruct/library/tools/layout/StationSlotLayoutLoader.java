@@ -109,7 +109,10 @@ public class StationSlotLayoutLoader extends JsonReloadListener {
     setSlots(builder.build());
     log.info("Loaded {} station slot layouts in {} ms", layoutMap.size(), (System.nanoTime() - time) / 1000000f);
     List<String> missing = requiredLayouts.stream().filter(name -> !layoutMap.containsKey(name)).map(Identifier::toString).collect(Collectors.toList());
-    if (!missing.isEmpty()) {
+    // Port (Hexxit): in Hexxit Legacy worlds the world type condition removes all layouts of Tinkers 3, nothing is missing then
+    if (!missing.isEmpty() && layoutMap.isEmpty()) {
+      log.debug("No station slot layouts loaded (Hexxit Legacy world), skipping the required layouts {}", String.join(", ", missing));
+    } else if (!missing.isEmpty()) {
       log.error("Failed to load the following required layouts: {}", String.join(", ", missing));
     }
   }

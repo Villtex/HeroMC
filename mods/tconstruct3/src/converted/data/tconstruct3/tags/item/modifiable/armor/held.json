@@ -1,10 +1,28 @@
 {
   "values": [
-    "tconstruct3:sky_staff",
-    "tconstruct3:earth_staff",
-    "tconstruct3:ichor_staff",
-    "tconstruct3:ender_staff",
-    "tconstruct3:melting_pan",
-    "#tconstruct3:modifiable/shields"
+    {
+      "id": "tconstruct3:sky_staff",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_staff",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor_staff",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_staff",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:melting_pan",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/shields",
+      "required": false
+    }
   ]
 }

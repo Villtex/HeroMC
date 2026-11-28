@@ -1,13 +1,40 @@
 {
   "values": [
-    "tconstruct3:travelers_helmet",
-    "tconstruct3:travelers_chestplate",
-    "tconstruct3:travelers_leggings",
-    "tconstruct3:travelers_boots",
-    "tconstruct3:slime_helmet",
-    "tconstruct3:travelers_shield",
-    "tconstruct3:plate_shield",
-    "#tconstruct3:modifiable/unsalvageable",
-    "#tconstruct3:modifiable/ancient"
+    {
+      "id": "tconstruct3:travelers_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_chestplate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_boots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_shield",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_shield",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/unsalvageable",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ancient",
+      "required": false
+    }
   ]
 }

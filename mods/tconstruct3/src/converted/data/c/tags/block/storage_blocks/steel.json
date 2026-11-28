@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:steel_block"
+    {
+      "id": "tconstruct3:steel_block",
+      "required": false
+    }
   ]
 }

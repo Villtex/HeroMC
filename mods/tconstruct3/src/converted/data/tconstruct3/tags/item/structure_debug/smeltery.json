@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:structure_debug/general",
-    "#tconstruct3:smeltery"
+    {
+      "id": "#tconstruct3:structure_debug/general",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:smeltery",
+      "required": false
+    }
   ]
 }

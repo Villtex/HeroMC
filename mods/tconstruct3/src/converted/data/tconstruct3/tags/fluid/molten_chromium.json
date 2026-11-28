@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_chromium",
-    "tconstruct3:flowing_molten_chromium"
+    {
+      "id": "tconstruct3:molten_chromium",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_chromium",
+      "required": false
+    }
   ]
 }

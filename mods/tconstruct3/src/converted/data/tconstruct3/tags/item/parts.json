@@ -1,14 +1,44 @@
 {
   "values": [
-    "tconstruct3:arrow_head",
-    "tconstruct3:arrow_shaft",
-    "tconstruct3:fletching",
-    "tconstruct3:ribcage",
-    "tconstruct3:shell",
-    "tconstruct3:laces",
-    "tconstruct3:repair_kit",
-    "tconstruct3:fake_ingot",
-    "tconstruct3:fake_storage_block",
-    "#tconstruct3:parts/bartered"
+    {
+      "id": "tconstruct3:arrow_head",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:arrow_shaft",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fletching",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ribcage",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shell",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:laces",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:repair_kit",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fake_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fake_storage_block",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:parts/bartered",
+      "required": false
+    }
   ]
 }

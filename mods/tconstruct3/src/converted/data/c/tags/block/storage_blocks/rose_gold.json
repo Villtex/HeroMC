@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:rose_gold_block"
+    {
+      "id": "tconstruct3:rose_gold_block",
+      "required": false
+    }
   ]
 }

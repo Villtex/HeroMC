@@ -16,13 +16,9 @@
               "source": "block_entity"
             },
             {
-              "type": "minecraft:copy_nbt",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "color",
-                  "target": "display.color"
-                }
+              "type": "minecraft:copy_components",
+              "include": [
+                "minecraft:dyed_color"
               ],
               "source": "block_entity"
             }

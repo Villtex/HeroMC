@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:slimy_nylium/ichor",
-    "#tconstruct3:slimy_nylium/blood"
+    {
+      "id": "#tconstruct3:slimy_nylium/ichor",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slimy_nylium/blood",
+      "required": false
+    }
   ]
 }

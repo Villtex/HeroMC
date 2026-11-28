@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_bendalloy"
+    {
+      "id": "#tconstruct3:molten_bendalloy",
+      "required": false
+    }
   ]
 }

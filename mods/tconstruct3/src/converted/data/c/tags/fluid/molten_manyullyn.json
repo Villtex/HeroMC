@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_manyullyn"
+    {
+      "id": "#tconstruct3:molten_manyullyn",
+      "required": false
+    }
   ]
 }

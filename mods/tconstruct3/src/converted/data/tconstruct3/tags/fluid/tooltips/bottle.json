@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:venom",
-    "#tconstruct3:fiery_liquid"
+    {
+      "id": "#tconstruct3:venom",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:fiery_liquid",
+      "required": false
+    }
   ]
 }

@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:scorched_stone",
-    "tconstruct3:polished_scorched_stone",
-    "tconstruct3:scorched_bricks",
-    "tconstruct3:scorched_road",
-    "tconstruct3:chiseled_scorched_bricks"
+    {
+      "id": "tconstruct3:scorched_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:polished_scorched_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_road",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:chiseled_scorched_bricks",
+      "required": false
+    }
   ]
 }

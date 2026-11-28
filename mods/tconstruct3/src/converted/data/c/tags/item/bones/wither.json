@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:necrotic_bone"
+    {
+      "id": "tconstruct3:necrotic_bone",
+      "required": false
+    }
   ]
 }

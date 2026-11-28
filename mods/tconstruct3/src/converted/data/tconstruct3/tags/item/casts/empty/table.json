@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:gold_bars"
+    {
+      "id": "tconstruct3:gold_bars",
+      "required": false
+    }
   ]
 }

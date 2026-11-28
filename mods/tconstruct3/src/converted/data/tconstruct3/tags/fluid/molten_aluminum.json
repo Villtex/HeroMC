@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_aluminum",
-    "tconstruct3:flowing_molten_aluminum"
+    {
+      "id": "tconstruct3:molten_aluminum",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_aluminum",
+      "required": false
+    }
   ]
 }

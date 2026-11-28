@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_tungsten"
+    {
+      "id": "#tconstruct3:molten_tungsten",
+      "required": false
+    }
   ]
 }

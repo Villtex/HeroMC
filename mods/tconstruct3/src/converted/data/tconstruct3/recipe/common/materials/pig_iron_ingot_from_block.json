@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:pig_iron_ingot",
-  "ingredients": "tconstruct3:pig_iron_block",
+  "ingredients": [
+    "tconstruct3:pig_iron_block"
+  ],
   "result": {
     "id": "tconstruct3:pig_iron_ingot",
     "count": 9

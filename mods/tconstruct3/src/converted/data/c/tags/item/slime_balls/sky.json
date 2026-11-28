@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:sky_slime_ball"
+    {
+      "id": "tconstruct3:sky_slime_ball",
+      "required": false
+    }
   ]
 }

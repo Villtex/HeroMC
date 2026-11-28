@@ -1,6 +1,12 @@
 {
   "values": [
-    "#tconstruct3:modifiable/melee/weapon",
-    "#tconstruct3:modifiable/melee/unarmed"
+    {
+      "id": "#tconstruct3:modifiable/melee/weapon",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/melee/unarmed",
+      "required": false
+    }
   ]
 }

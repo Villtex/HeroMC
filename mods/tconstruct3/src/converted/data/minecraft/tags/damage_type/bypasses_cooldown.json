@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:update_health"
+    {
+      "id": "tconstruct3:update_health",
+      "required": false
+    }
   ]
 }

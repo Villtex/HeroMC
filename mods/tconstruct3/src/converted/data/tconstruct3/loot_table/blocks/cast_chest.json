@@ -16,13 +16,9 @@
               "source": "block_entity"
             },
             {
-              "type": "minecraft:copy_nbt",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "Items",
-                  "target": "TinkerData.Items"
-                }
+              "type": "minecraft:copy_components",
+              "include": [
+                "minecraft:container"
               ],
               "source": "block_entity"
             }

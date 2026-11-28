@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:cinderslime_block"
+    {
+      "id": "tconstruct3:cinderslime_block",
+      "required": false
+    }
   ]
 }

@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "group": "planks",
-  "ingredients": "#tconstruct3:bloodshroom_logs",
+  "ingredients": [
+    "#tconstruct3:bloodshroom_logs"
+  ],
   "result": {
     "id": "tconstruct3:bloodshroom_planks",
     "count": 4

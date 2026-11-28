@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:shuriken",
-    "tconstruct3:throwing_axe"
+    {
+      "id": "tconstruct3:shuriken",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:throwing_axe",
+      "required": false
+    }
   ]
 }

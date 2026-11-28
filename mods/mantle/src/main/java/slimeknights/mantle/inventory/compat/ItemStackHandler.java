@@ -142,6 +142,30 @@ public class ItemStackHandler implements IItemHandlerModifiable {
     onLoad();
   }
 
+  /** Port: writes the items under {@code "Items"} without the size (Tinkers chests keep their size) */
+  public void serializeItems(ValueOutput output) {
+    ValueOutput.TypedOutputList<ItemStackWithSlot> list = output.list("Items", ItemStackWithSlot.CODEC);
+    for (int i = 0; i < stacks.size(); i++) {
+      ItemStack stack = stacks.get(i);
+      if (!stack.isEmpty()) {
+        list.add(new ItemStackWithSlot(i, stack));
+      }
+    }
+  }
+
+  /** Port: reads the items under {@code "Items"} without changing the size */
+  public void deserializeItems(ValueInput input) {
+    for (int i = 0; i < stacks.size(); i++) {
+      stacks.set(i, ItemStack.EMPTY);
+    }
+    for (ItemStackWithSlot item : input.listOrEmpty("Items", ItemStackWithSlot.CODEC)) {
+      if (item.isValidInContainer(stacks.size())) {
+        stacks.set(item.slot(), item.stack());
+      }
+    }
+    onLoad();
+  }
+
   protected void validateSlotIndex(int slot) {
     if (slot < 0 || slot >= stacks.size()) {
       throw new RuntimeException("Slot " + slot + " not in valid range - [0," + stacks.size() + ")");

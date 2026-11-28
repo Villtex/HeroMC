@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:potion"
+    {
+      "id": "tconstruct3:potion",
+      "required": false
+    }
   ]
 }

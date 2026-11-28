@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:helmet_plating_cast"
+    {
+      "id": "tconstruct3:helmet_plating_cast",
+      "required": false
+    }
   ]
 }

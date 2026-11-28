@@ -1,9 +1,21 @@
 {
   "values": [
-    "#tconstruct3:slimy_vines",
-    "#tconstruct3:slimy_saplings",
-    "#tconstruct3:congealed_slime",
-    "#tconstruct3:enderbark/roots",
+    {
+      "id": "#tconstruct3:slimy_vines",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slimy_saplings",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:congealed_slime",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:enderbark/roots",
+      "required": false
+    },
     "minecraft:snow"
   ]
 }

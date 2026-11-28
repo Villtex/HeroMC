@@ -1,18 +1,60 @@
 {
   "values": [
-    "tconstruct3:pickaxe",
-    "tconstruct3:vein_hammer",
-    "tconstruct3:mattock",
-    "tconstruct3:pickadze",
-    "tconstruct3:excavator",
-    "tconstruct3:kama",
-    "tconstruct3:crossbow",
-    "tconstruct3:longbow",
-    "tconstruct3:fishing_rod",
-    "tconstruct3:flint_and_brick",
-    "tconstruct3:war_pick",
-    "#tconstruct3:modifiable/melee/primary",
-    "#tconstruct3:modifiable/melee/sword",
-    "#tconstruct3:modifiable/melee/parry"
+    {
+      "id": "tconstruct3:pickaxe",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:vein_hammer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:mattock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pickadze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:excavator",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:kama",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:crossbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:longbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fishing_rod",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flint_and_brick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:war_pick",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/melee/primary",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/melee/sword",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/melee/parry",
+      "required": false
+    }
   ]
 }

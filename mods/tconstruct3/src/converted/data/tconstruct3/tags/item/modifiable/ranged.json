@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:javelin",
-    "#tconstruct3:modifiable/ranged/launcher",
-    "#tconstruct3:modifiable/ranged/small",
-    "#tconstruct3:modifiable/ranged/broad"
+    {
+      "id": "tconstruct3:javelin",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/launcher",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/small",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/broad",
+      "required": false
+    }
   ]
 }

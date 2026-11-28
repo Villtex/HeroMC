@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_duralumin"
+    {
+      "id": "#tconstruct3:molten_duralumin",
+      "required": false
+    }
   ]
 }

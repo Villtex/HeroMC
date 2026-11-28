@@ -1,12 +1,33 @@
 {
   "values": [
-    "#c:normal_stones",
-    "#c:blackstone",
-    "#c:granite",
-    "#c:diorite",
-    "#c:andesite",
-    "#c:deepslate",
-    "#c:basalt",
+    {
+      "id": "#c:normal_stones",
+      "required": false
+    },
+    {
+      "id": "#c:blackstone",
+      "required": false
+    },
+    {
+      "id": "#c:granite",
+      "required": false
+    },
+    {
+      "id": "#c:diorite",
+      "required": false
+    },
+    {
+      "id": "#c:andesite",
+      "required": false
+    },
+    {
+      "id": "#c:deepslate",
+      "required": false
+    },
+    {
+      "id": "#c:basalt",
+      "required": false
+    },
     "minecraft:tuff",
     "minecraft:dripstone_block",
     "minecraft:calcite",

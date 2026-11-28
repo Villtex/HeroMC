@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:crafting_station",
-    "tconstruct3:part_builder",
-    "tconstruct3:tinker_station"
+    {
+      "id": "tconstruct3:crafting_station",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:part_builder",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tinker_station",
+      "required": false
+    }
   ]
 }

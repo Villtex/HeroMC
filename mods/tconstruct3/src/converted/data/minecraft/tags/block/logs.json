@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:slimy_logs"
+    {
+      "id": "#tconstruct3:slimy_logs",
+      "required": false
+    }
   ]
 }

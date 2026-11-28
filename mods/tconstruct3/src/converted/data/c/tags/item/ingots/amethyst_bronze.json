@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:amethyst_bronze_ingot"
+    {
+      "id": "tconstruct3:amethyst_bronze_ingot",
+      "required": false
+    }
   ]
 }

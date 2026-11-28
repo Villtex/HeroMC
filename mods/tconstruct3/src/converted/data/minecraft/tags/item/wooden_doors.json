@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:greenheart_door",
-    "tconstruct3:skyroot_door",
-    "tconstruct3:bloodshroom_door",
-    "tconstruct3:enderbark_door"
+    {
+      "id": "tconstruct3:greenheart_door",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyroot_door",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bloodshroom_door",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderbark_door",
+      "required": false
+    }
   ]
 }

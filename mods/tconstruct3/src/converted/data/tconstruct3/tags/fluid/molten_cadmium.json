@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_cadmium",
-    "tconstruct3:flowing_molten_cadmium"
+    {
+      "id": "tconstruct3:molten_cadmium",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_cadmium",
+      "required": false
+    }
   ]
 }

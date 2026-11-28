@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:travelers_helmet",
-    "tconstruct3:travelers_chestplate",
-    "tconstruct3:travelers_leggings",
-    "tconstruct3:travelers_boots"
+    {
+      "id": "tconstruct3:travelers_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_chestplate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:travelers_boots",
+      "required": false
+    }
   ]
 }

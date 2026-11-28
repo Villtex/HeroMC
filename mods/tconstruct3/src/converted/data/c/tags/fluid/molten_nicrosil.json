@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_nicrosil"
+    {
+      "id": "#tconstruct3:molten_nicrosil",
+      "required": false
+    }
   ]
 }

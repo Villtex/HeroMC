@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:magma_fluid",
-    "tconstruct3:blazing_blood_fluid"
+    {
+      "id": "tconstruct3:magma_fluid",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazing_blood_fluid",
+      "required": false
+    }
   ]
 }

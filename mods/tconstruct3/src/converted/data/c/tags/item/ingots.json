@@ -1,21 +1,72 @@
 {
   "values": [
-    "tconstruct3:seared_brick",
-    "tconstruct3:scorched_brick",
-    "tconstruct3:fake_ingot",
-    "#c:ingots/netherite_scrap",
-    "#c:ingots/steel",
-    "#c:ingots/cobalt",
-    "#c:ingots/slimesteel",
-    "#c:ingots/amethyst_bronze",
-    "#c:ingots/rose_gold",
-    "#c:ingots/pig_iron",
-    "#c:ingots/cinderslime",
-    "#c:ingots/queens_slime",
-    "#c:ingots/manyullyn",
-    "#c:ingots/hepatizon",
-    "#c:ingots/soulsteel",
-    "#c:ingots/knightmetal",
-    "#c:ingots/knightslime"
+    {
+      "id": "tconstruct3:seared_brick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_brick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fake_ingot",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/netherite_scrap",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/steel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/slimesteel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/amethyst_bronze",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/rose_gold",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/pig_iron",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cinderslime",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/queens_slime",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/manyullyn",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/hepatizon",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/soulsteel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/knightmetal",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/knightslime",
+      "required": false
+    }
   ]
 }

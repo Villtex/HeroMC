@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:repair_kit_cast"
+    {
+      "id": "tconstruct3:repair_kit_cast",
+      "required": false
+    }
   ]
 }

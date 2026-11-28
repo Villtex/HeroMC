@@ -30,6 +30,15 @@ public final class ItemHandlers {
     return Optional.ofNullable(handler).map(ItemHandlers::asItemHandler);
   }
 
+  /** Item handler of the block entity (Forge: {@code be.getCapability(ITEM_HANDLER, side)}), works on both sides */
+  public static Optional<IItemHandler> getBlockEntityHandler(@Nullable net.minecraft.world.level.block.entity.BlockEntity be, @Nullable Direction side) {
+    if (be == null || be.getLevel() == null) {
+      return Optional.empty();
+    }
+    ResourceHandler<ItemResource> handler = be.getLevel().getCapability(Capabilities.Item.BLOCK, be.getBlockPos(), be.getBlockState(), be, side);
+    return Optional.ofNullable(handler).map(ItemHandlers::asItemHandler);
+  }
+
   /** The NeoForge handler as a Forge style handler; simulating opens a transaction that is not committed */
   public static IItemHandler asItemHandler(ResourceHandler<ItemResource> handler) {
     if (handler instanceof ResourceWrapper wrapper) {

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:modifiable/skulls/swappable"
+    {
+      "id": "#tconstruct3:modifiable/skulls/swappable",
+      "required": false
+    }
   ]
 }

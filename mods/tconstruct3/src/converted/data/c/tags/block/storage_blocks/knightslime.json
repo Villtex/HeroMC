@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:knightslime_block"
+    {
+      "id": "tconstruct3:knightslime_block",
+      "required": false
+    }
   ]
 }

@@ -1,8 +1,20 @@
 {
   "values": [
-    "tconstruct3:swasher",
-    "#tconstruct3:modifiable/ranged/bows",
-    "#tconstruct3:modifiable/staffs",
-    "#tconstruct3:modifiable/fishing_rods"
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/bows",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/staffs",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/fishing_rods",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_aluminum"
+    {
+      "id": "#tconstruct3:molten_aluminum",
+      "required": false
+    }
   ]
 }

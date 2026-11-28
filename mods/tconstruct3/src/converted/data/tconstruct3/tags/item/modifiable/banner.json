@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:travelers_shield",
-    "tconstruct3:plate_shield"
+    {
+      "id": "tconstruct3:travelers_shield",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:plate_shield",
+      "required": false
+    }
   ]
 }

@@ -8,13 +8,9 @@
           "type": "minecraft:item",
           "name": "tconstruct3:fake_storage_block",
           "modifier": {
-            "type": "minecraft:copy_nbt",
-            "ops": [
-              {
-                "op": "replace",
-                "source": "Material",
-                "target": "Material"
-              }
+            "type": "minecraft:copy_components",
+            "include": [
+              "tconstruct3:material"
             ],
             "source": "block_entity"
           }

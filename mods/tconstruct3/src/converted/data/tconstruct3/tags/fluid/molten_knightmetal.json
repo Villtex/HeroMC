@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_knightmetal",
-    "tconstruct3:flowing_molten_knightmetal"
+    {
+      "id": "tconstruct3:molten_knightmetal",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_knightmetal",
+      "required": false
+    }
   ]
 }

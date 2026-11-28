@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_tin"
+    {
+      "id": "#tconstruct3:molten_tin",
+      "required": false
+    }
   ]
 }

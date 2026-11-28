@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:small_blade_cast"
+    {
+      "id": "tconstruct3:small_blade_cast",
+      "required": false
+    }
   ]
 }

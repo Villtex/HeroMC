@@ -1,7 +1,16 @@
 {
   "values": [
-    "#c:magma",
-    "#c:ender",
-    "#tconstruct3:slime"
+    {
+      "id": "#c:magma",
+      "required": false
+    },
+    {
+      "id": "#c:ender",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slime",
+      "required": false
+    }
   ]
 }

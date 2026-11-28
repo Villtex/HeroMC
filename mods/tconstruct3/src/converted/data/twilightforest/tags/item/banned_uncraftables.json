@@ -1,9 +1,24 @@
 {
   "values": [
-    "#tconstruct3:modifiable",
-    "#tconstruct3:parts",
-    "tconstruct3:tinkers_anvil",
-    "tconstruct3:scorched_anvil",
-    "tconstruct3:modifier_worktable"
+    {
+      "id": "#tconstruct3:modifiable",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:parts",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tinkers_anvil",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_anvil",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:modifier_worktable",
+      "required": false
+    }
   ]
 }

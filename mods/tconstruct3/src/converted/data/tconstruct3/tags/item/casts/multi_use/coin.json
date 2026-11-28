@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:coin_cast"
+    {
+      "id": "tconstruct3:coin_cast",
+      "required": false
+    }
   ]
 }

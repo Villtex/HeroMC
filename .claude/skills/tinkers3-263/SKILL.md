@@ -1,6 +1,6 @@
 ---
 name: tinkers3-263
-description: Beim Arbeiten an Tinkers' Construct 3.12.1 und Mantle (mods/tconstruct3, mods/mantle, Teile 27a–27k) benutzen – Mod-ID tconstruct3 neben 1.4.3 (tconstruct), Quellen vom Tag holen, Daten-Konverter convert_data.py und sein Bericht, Daten ordnerweise einschalten (data-enabled.txt), Welttyp-Regel (1.4.3 nur Hexxit Legacy, 3.12.1 nur Integrated) in Daten und Code über worldgen152:world_type und HexxitWorldType, Assets aus dem Tag mit umbenanntem Namensraum. Ab 27d: Werkzeugdaten als Datenkomponenten (ToolStack, ToolDataComponents), Tinkers-IDs als ResourceId mit .location(), Ersatz für LazyOptional/Tier/Capabilities, Platzhalter TinkerTools/TinkerCommons, große Ports stufenweise mit -Pwip und die Lombok-Falle bei Fehlern im Klassenkopf. Ab 27e: Modifikator-Module, Werkzeug-Capabilities über ItemAccess, keine ItemStacks beim Datenladen (ItemOutput, LazyTagHolderSet), Ausschlüsse in data-enabled.txt. Auch für Client-Code von Mantle/Tinkers auf 26.3: GUI-Umbau (tools/gui_to_extract.py), Bildschirme, Handbücher, Modell-Lader und Blockstate-Modelle, Flüssigkeits-Modelle, Block-Renderer mit Submit-Pipeline. Ab 27f: Rezept-Typen (Serializer mit Typ, eigene Zutaten als ICustomIngredient, Werkbank-Rezepte mit Codec, fehlende Tags/Items brechen das Laden ab). Ab 27f2: Item-Modelle der Tinkers-Items (items/*.json aus dem Asset-Import, tconstruct3:tool/material, TinkerSprites, Prüfen mit item_model-Stöcken).
+description: Beim Arbeiten an Tinkers' Construct 3.12.1 und Mantle (mods/tconstruct3, mods/mantle, Teile 27a–27k) benutzen – Mod-ID tconstruct3 neben 1.4.3 (tconstruct), Quellen vom Tag holen, Daten-Konverter convert_data.py und sein Bericht, Daten ordnerweise einschalten (data-enabled.txt), Welttyp-Regel (1.4.3 nur Hexxit Legacy, 3.12.1 nur Integrated) in Daten und Code über worldgen152:world_type und HexxitWorldType, Assets aus dem Tag mit umbenanntem Namensraum. Ab 27d: Werkzeugdaten als Datenkomponenten (ToolStack, ToolDataComponents), Tinkers-IDs als ResourceId mit .location(), Ersatz für LazyOptional/Tier/Capabilities, Platzhalter TinkerTools/TinkerCommons, große Ports stufenweise mit -Pwip und die Lombok-Falle bei Fehlern im Klassenkopf. Ab 27e: Modifikator-Module, Werkzeug-Capabilities über ItemAccess, keine ItemStacks beim Datenladen (ItemOutput, LazyTagHolderSet), Ausschlüsse in data-enabled.txt. Auch für Client-Code von Mantle/Tinkers auf 26.3: GUI-Umbau (tools/gui_to_extract.py), Bildschirme, Handbücher, Modell-Lader und Blockstate-Modelle, Flüssigkeits-Modelle, Block-Renderer mit Submit-Pipeline. Ab 27f: Rezept-Typen (Serializer mit Typ, eigene Zutaten als ICustomIngredient, Werkbank-Rezepte mit Codec, fehlende Tags/Items brechen das Laden ab). Ab 27f2: Item-Modelle der Tinkers-Items (items/*.json aus dem Asset-Import, tconstruct3:tool/material, TinkerSprites, Prüfen mit item_model-Stöcken). Ab 27g: Block-Entities mit Item-Komponenten (Textur, Material, Farbe, Inhalt), Item-Handler über Mantle ItemHandlers, Tags mit optionalen Einträgen, Nahrung als Consumable, Brauen/Kessel/Oxidieren/Brennwert als Daten, Flüssigkeits-Layer/-Tönung, umgekehrte Flüssigkeiten.
 ---
 
 # Tinkers' Construct 3.12.1 + Mantle auf 26.3 (Teil 27)
@@ -242,3 +242,34 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   tconstruct3:materials=["tconstruct3:iron","tconstruct3:wood","tconstruct3:copper"],tconstruct3:upgrades=[{name:
   "tconstruct3:diamond",level:1}]]`, Teile `tconstruct3:pick_head[tconstruct3:material="tconstruct3:cobalt"]`;
   Schnellleiste ausschneiden: `convert shot.png -crop 370x40+455+550 -scale 300% bar.png` (1280×720).
+
+## 26.3-Muster aus 27g (Tische, gemeinsame Inhalte, Flüssigkeiten)
+
+- **Block-Entities:** `saveSynced/loadAdditional` mit `ValueOutput`/`ValueInput`; was 1.20.1 per Item-NBT übertrug, sind
+  Item-Komponenten: `applyImplicitComponents`/`collectImplicitComponents`/`removeComponentsFromTag` (Vorbilder
+  `RetexturedTableBlockEntity`, `MaterialBlockEntity`, `TinkersChestBlockEntity`, `AbstractChestBlockEntity`). Kein
+  `setPlacedBy`/`getCloneItemStack` dafür. Beute: Konverter macht `copy_nbt` zu `copy_components` (Tabelle in
+  `loot_function`). Inhalt fallen lassen ohne `InventoryBlockEntity`: `preRemoveSideEffects` → `InventoryBlock.onInventoryRemoved`.
+- **Item-Handler:** BE-Handler als `Capabilities.Item.BLOCK` (`InventoryBlockEntity.registerItemCapability` bzw.
+  `ItemHandlers.asResourceHandler`); Lesen mit `ItemHandlers.getBlockEntityHandler(be, side)` – liefert unseren
+  Original-Handler zurück (instanceof-Prüfungen gehen weiter).
+- **Tags:** der Konverter macht Einträge anderer Namensräume optional (`"required": false`) – Tags können vor ihren
+  Items eingeschaltet werden. Vanilla-Werkbankrezepte brechen bei fehlenden Tags ab, Mantle-Rezepte nicht.
+- **Rezepte am Client:** Typen, die Tische auf dem Client vorhersagen, mit `OnDatapackSyncEvent#sendRecipes` schicken;
+  lesen mit `RecipeHelper.recipeMap(level)`. `getRecipeFor` liefert `RecipeHolder`. Werkbank: `asPositionedCraftInput`
+  und Reste auf das 3×3-Gitter zurückrechnen (`CraftingStationBlockEntity#takeResult`).
+- **Kein ItemStack beim Laden**, auch nicht in Rezept-Konstruktoren (`ShapedRetexturedRecipe` las sein Ergebnis per
+  `assemble` → alle Rezepte still als Fehler aussortiert). Ausschluss-Liste nie ungeprüft nach Fehlertext übernehmen.
+- **Nahrung:** `TinkerFood.Food(FoodProperties, Supplier<Consumable>)`, `apply(props)` beim Bauen des Items (Effekte
+  sind Registry-Einträge). Trinken ohne Nahrung: `Consumables.defaultDrink()`; Tränke: `POTION_CONTENTS` +
+  `POTION_DURATION_SCALE` + `usingConvertsTo`.
+- **Daten statt Code:** Brauen `recipe/brewing` (`minecraft:brewing`), Brennwert `data_maps/item/furnace_fuels`, Kupfer
+  `data_maps/block/oxidizables|waxables` (erzeugen Abschaben/Wachsen/Entwachsen), alles handgeschrieben in
+  `src/main/resources` mit `worldgen152:world_type`-Bedingung. Kessel: `RegisterCauldronInteractionEvent.Interaction`.
+- **Flüssigkeiten:** Layer/Transparenz kommt aus dem Fluid-Modell: `FluidTextureManager.setTranslucent(id)`; Tönung je
+  Stapel (Trank): `setStackTint`. Nach oben fließend: Mantle `InvertedFluid` + Typ mit `IInvertedFluidType`.
+- **Effekte:** `applyEffectTick` läuft nur am Server; Bewegungs-Effekte für Spieler über `EntityTickEvent.Post`
+  (`AntigravityEffect`). Abprallen: `Properties.bounceRestitution` statt `updateEntityAfterFallOn`.
+- **GUI-Reste nach `gui_to_extract.py`:** Maustasten ab 1 (`InputConstants.MOUSE_BUTTON_LEFT`), Widgets mit
+  `MouseButtonEvent`/`extractRenderState`, Buttons `extractContents`, Slot-Hover `isHoveringSlot`, Shader-Farbe →
+  `ElementScreen.drawColored(…, ARGB.white(a))`, Tasten `KEY_LSHIFT/LCONTROL/LGUI`, `Minecraft.getInstance().hasShiftDown()`.

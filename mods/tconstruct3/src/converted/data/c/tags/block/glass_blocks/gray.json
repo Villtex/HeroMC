@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:gray_clear_stained_glass"
+    {
+      "id": "tconstruct3:gray_clear_stained_glass",
+      "required": false
+    }
   ]
 }

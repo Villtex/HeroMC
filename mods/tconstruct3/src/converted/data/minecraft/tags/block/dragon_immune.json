@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:obsidian_pane"
+    {
+      "id": "tconstruct3:obsidian_pane",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_brass",
-    "tconstruct3:flowing_molten_brass"
+    {
+      "id": "tconstruct3:molten_brass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_brass",
+      "required": false
+    }
   ]
 }

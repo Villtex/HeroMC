@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:slimy_planks"
+    {
+      "id": "#tconstruct3:slimy_planks",
+      "required": false
+    }
   ]
 }

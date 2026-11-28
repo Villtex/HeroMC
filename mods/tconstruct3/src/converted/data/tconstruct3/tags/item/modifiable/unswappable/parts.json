@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:modifiable/unswappable"
+    {
+      "id": "#tconstruct3:modifiable/unswappable",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:swasher",
-    "#tconstruct3:modifiable/ranged/longbows",
-    "#tconstruct3:modifiable/staffs"
+    {
+      "id": "tconstruct3:swasher",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/ranged/longbows",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/staffs",
+      "required": false
+    }
   ]
 }

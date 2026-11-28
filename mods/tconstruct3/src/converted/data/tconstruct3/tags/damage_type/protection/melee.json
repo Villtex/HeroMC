@@ -1,6 +1,9 @@
 {
   "values": [
-    "#tconstruct3:is_melee",
+    {
+      "id": "#tconstruct3:is_melee",
+      "required": false
+    },
     "minecraft:cramming"
   ]
 }

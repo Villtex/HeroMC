@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:earth_earth_slime_grass",
-    "tconstruct3:earth_sky_slime_grass",
-    "tconstruct3:earth_ichor_slime_grass",
-    "tconstruct3:earth_ender_slime_grass",
-    "tconstruct3:earth_vanilla_slime_grass"
+    {
+      "id": "tconstruct3:earth_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_vanilla_slime_grass",
+      "required": false
+    }
   ]
 }

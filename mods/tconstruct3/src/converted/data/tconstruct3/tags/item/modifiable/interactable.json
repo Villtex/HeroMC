@@ -1,7 +1,16 @@
 {
   "values": [
-    "#tconstruct3:modifiable/interactable/left",
-    "#tconstruct3:modifiable/interactable/right",
-    "#tconstruct3:modifiable/interactable/armor"
+    {
+      "id": "#tconstruct3:modifiable/interactable/left",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/interactable/right",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:modifiable/interactable/armor",
+      "required": false
+    }
   ]
 }

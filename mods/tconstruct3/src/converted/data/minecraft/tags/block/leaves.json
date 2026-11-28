@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:slimy_leaves"
+    {
+      "id": "#tconstruct3:slimy_leaves",
+      "required": false
+    }
   ]
 }

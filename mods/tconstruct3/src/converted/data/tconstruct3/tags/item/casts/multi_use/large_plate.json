@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:large_plate_cast"
+    {
+      "id": "tconstruct3:large_plate_cast",
+      "required": false
+    }
   ]
 }

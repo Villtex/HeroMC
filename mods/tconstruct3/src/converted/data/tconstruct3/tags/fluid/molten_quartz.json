@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_quartz",
-    "tconstruct3:flowing_molten_quartz"
+    {
+      "id": "tconstruct3:molten_quartz",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_quartz",
+      "required": false
+    }
   ]
 }

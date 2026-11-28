@@ -1,6 +1,6 @@
 # Tinkers' Construct 3.12.1 – offen (Teil 27)
 
-Stand nach 27f2 (Client der Bibliothek). Ausführlich: Skill `tinkers3-263`, Bericht des Konverters `tools/convert_report.md`.
+Stand nach 27g (Tische, gemeinsame Inhalte, Flüssigkeiten). Ausführlich: Skill `tinkers3-263`, Bericht des Konverters `tools/convert_report.md`.
 
 ## Wo der Code liegt
 
@@ -32,10 +32,13 @@ Stand nach 27f2 (Client der Bibliothek). Ausführlich: Skill `tinkers3-263`, Ber
   27g–27j). Mit jedem Teil die passenden Rezept-Ordner einschalten und die Ausschlüsse abbauen: Server starten,
   `>> Errors in element …` unter `Registry loading errors` im Log sammeln (26.3 bricht sonst den Start ab).
   `IDisplayCraftingTinkering`/`VanillaFilteredRecipe` sind portiert, aber ohne JEI-Plugin (27k).
-- **27g:** Tische und `station_layouts` einschalten (3 Layouts filtern auf das Item-Tag `tconstruct3:modifiable`, das
-  erst mit 27h gefüllt ist); `InventorySlotSyncPacket` (todo), `TinkerCommons` vervollständigen (Platzhalter mit
-  den Bedingungen und Prädikat-Ladern), `FluidDeferredRegisterExtension` (braucht `SlimeFluidType`).
-  `minecraft:copy_nbt` in 19 Block-Beute-Tabellen durch `copy_components` ersetzen (Konverter-Regel).
+- **27g2 (Client der Tische):** Bildschirme im echten Client prüfen (Maus/Tasten auf SDL3, Widgets, Transparenz über
+  `ElementScreen.drawColored`), `MaterialBlockModel`/`UniqueGuiModel` (Ambosse, Fake-Block, `gui`), `items/tinkers_chest.json`
+  mit Dye-Tönung, `TinkerClient` (todo: Soul-Glass-Overlay), Fluid-Transparenz (`FluidClientEvents`).
+- **Aus 27g offen:** Befehle `shared/command` (todo, 27h), Bücher (`TinkerBookItem.books`, 27k), Brau-Rezepte mit
+  Schleimblöcken (27j, als `recipe/brewing`-Daten wie die Flaschen), `GuiUtil.renderFluidTank` (27i), Gießrezepte bauen
+  beim Laden `ItemStack`s (`ItemCastingRecipe`, 27i: encyclopedia/mighty_smelting ausgeschlossen), Effekte der
+  Modifikatoren (`TinkerEffects.bleeding` usw., Platzhalter bis 27h), `FluidDataSerializer` (27h).
 - **27h (Werkzeuge):** `ModifiableItem` (todo; Item-API von 26.3: `use` → `InteractionResult`, Attribut-Komponente,
   Enchantments, Haltbarkeit über `minecraft:max_damage`, das `ToolStack.setStats` schon setzt), Rüstung/Fernkampf
   (`library/tools/item/{armor,ranged}`), `IndestructibleItemEntity`, `ArmorUtil`, Material-Blöcke

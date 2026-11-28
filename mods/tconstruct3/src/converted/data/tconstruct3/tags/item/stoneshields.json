@@ -1,10 +1,25 @@
 {
   "values": [
-    "#c:stones",
-    "#c:cobblestones",
-    "#c:sandstone",
-    "#c:end_stones",
-    "#c:gravels",
+    {
+      "id": "#c:stones",
+      "required": false
+    },
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    },
+    {
+      "id": "#c:sandstone",
+      "required": false
+    },
+    {
+      "id": "#c:end_stones",
+      "required": false
+    },
+    {
+      "id": "#c:gravels",
+      "required": false
+    },
     "minecraft:netherrack",
     "minecraft:basalt",
     "minecraft:polished_basalt",

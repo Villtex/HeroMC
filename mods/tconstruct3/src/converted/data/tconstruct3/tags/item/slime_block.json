@@ -1,8 +1,17 @@
 {
   "values": [
     "minecraft:slime_block",
-    "tconstruct3:sky_slime",
-    "tconstruct3:ichor_slime",
-    "tconstruct3:ender_slime"
+    {
+      "id": "tconstruct3:sky_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_slime",
+      "required": false
+    }
   ]
 }

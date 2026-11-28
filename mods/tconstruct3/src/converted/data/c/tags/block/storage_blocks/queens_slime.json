@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:queens_slime_block"
+    {
+      "id": "tconstruct3:queens_slime_block",
+      "required": false
+    }
   ]
 }

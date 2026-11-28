@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:earth_slime",
-    "tconstruct3:flowing_earth_slime"
+    {
+      "id": "tconstruct3:earth_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_earth_slime",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:sword",
-    "tconstruct3:cleaver"
+    {
+      "id": "tconstruct3:sword",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cleaver",
+      "required": false
+    }
   ]
 }

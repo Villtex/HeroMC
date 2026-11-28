@@ -1,5 +1,8 @@
 {
   "values": [
-    "tconstruct3:splash_bottle"
+    {
+      "id": "tconstruct3:splash_bottle",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_iron"
+    {
+      "id": "#tconstruct3:molten_iron",
+      "required": false
+    }
   ]
 }

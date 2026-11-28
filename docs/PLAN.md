@@ -86,7 +86,8 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27e | Tinkers 3 E: Modifikator-System (Hooks, Module, Flüssigkeits-Effekte, Modifikator-Rezepte) | ~30.000 | 27d | Opus 5.5, hoch | ✅ erledigt |
 | 27f | Tinkers 3 F: Rezept-Typen (Gießen, Schmelzen, Legieren, Teile-Bau, Tüftlertisch) | ~18.000 | 27e | Opus 5.5, hoch | ✅ erledigt |
 | 27f2 | Tinkers 3 F2: Client der Bibliothek (Material-/Werkzeugmodelle als 26.3-Item-Modelle, `items/*.json`, Modifikator-Modelle, Render-Infos) | ~10.000 | 27f, 27c | Fable 5.2, hoch | ✅ erledigt |
-| 27g | Tinkers 3 G: Tische und Menüs, gemeinsame Blöcke/Items, Flüssigkeiten | ~28.000 | 27f | Opus 5.5, mittel | offen |
+| 27g | Tinkers 3 G: Tische und Menüs, gemeinsame Blöcke/Items, Flüssigkeiten | ~28.000 | 27f | Opus 5.5, mittel | ✅ erledigt |
+| 27g2 | Tinkers 3 G2: Client der Tische (Bildschirme im echten Client prüfen, Block-Modelle `material_block`/`gui`, Item-Tönung Tüftlerkiste, Soul-Glass-Overlay) | ~1.500 | 27g | Opus 5.5, mittel | offen |
 | 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | offen |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | offen |
 | 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | offen |
@@ -2665,6 +2666,41 @@ erst in 27h: bis dahin Teile und `ToolStack.createTool` auf einem Test-Item).
 ### Teil 27g – Tische, gemeinsame Inhalte, Flüssigkeiten
 `tables` (Teilebauer, Tüftlertisch, Tüftler-Amboss, Werkzeugschmiede, Muster-/Teile-Truhen, Menüs, Bildschirme; Skill
 `menu-gui-263`), `common`, `shared` (Erze, Metalle, Rohstoffe, Holz), `fluids`.
+
+#### Teil 27g – Stand (✅ erledigt, Client-Prüfung → 27g2)
+- **Umfang:** `fluids` (alle Flüssigkeiten, Eimer, Schleim-/Gift-/Magma-Flaschen, Trank-Flüssigkeit und -Eimer, Wurf-/
+  Verweilflaschen), `shared` ohne Befehle (`TinkerCommons`, `TinkerMaterials`, `TinkerEffects` mit Tränken, `TinkerFood`,
+  Blöcke, Käse, Bücher als Items, Fluid-Partikel, Fortschritts-Auslöser), `tables` komplett (Blöcke, Block-Entities,
+  Menüs, Bildschirme, Pakete), Material-Blöcke, Fake-Barren/-Block, Reparatur-Kit. Platzhalter `TinkerTables`/
+  `TinkerCommons`/`TinkerEffects` durch das Original ersetzt.
+- **26.3-Wege:** Nahrung = `FoodProperties` + `Consumable` (`TinkerFood.Food#apply`); Brauen, Brennwert, Kupfer-
+  Oxidieren/Wachsen als Daten (`recipe/brewing`, `data_maps` in `src/main/resources`, mit Welttyp-Bedingung); Kessel über
+  `RegisterCauldronInteractionEvent`; Block-Entities speichern über `ValueOutput` und geben Textur
+  (`mantle:block_texture`), Material (`tconstruct3:material`), Kistenfarbe (`dyed_color`) und Kisteninhalt
+  (`container`) als Item-Komponenten weiter; Item-Handler als `Capabilities.Item.BLOCK` (Mantle `ItemHandlers`);
+  Tisch-Rezepttypen werden zum Client geschickt (`OnDatapackSyncEvent#sendRecipes`).
+- **Mantle ergänzt:** `InvertedFluid` (Ichor, für die 26.3-Flüssigkeitslogik neu), `IInvertedFluidType`, `IFluidTank`,
+  `FluidTextureManager.setTranslucent/setStackTint`, `ItemHandlers.getBlockEntityHandler`, `ItemStackHandler.
+  serializeItems/deserializeItems`, `ElementScreen.drawColored`. Fehler aus 27c behoben: `ShapedRetexturedRecipe` baute
+  beim Laden einen `ItemStack` – alle retexturierten Werkbank-Rezepte fehlten.
+- **Konverter:** `copy_nbt` → `copy_components`; Shapeless-Rezepte mit Einzelzutat → Liste; **Tag-Einträge anderer
+  Namensräume sind optional** (`"required": false`), dadurch laden alle Tags schon jetzt.
+- **Daten an:** `recipe/common`, `recipe/tables`, `loot_table/blocks`, Tags (`tconstruct3`, `c`, `minecraft`), Layouts von
+  Tüftlertisch und Ambossen; ~300 Dateien mit Items späterer Teile per `!` aus (`data-enabled.txt`, nach Grund).
+- **Geprüft:** `CI=true ./gradlew pack` grün; Testserver Integrated bis `Done`, 0 ERROR; per Crafter: Muster, Teilebauer,
+  Tüftlertisch und Werkbank-Station mit Textur-Komponente, Käse, Plattform wachsen; Abbauen gibt Kistenfarbe/
+  Tischtextur als Komponente, Kisteninhalt fällt heraus; Ichor fließt nach oben. Legacy-Welt: bis `Done`, 0 ERROR,
+  kein 3.12.1-Rezept.
+- **Offen:** Client (27g2): Bildschirme im echten Client, `material_block`-/`gui`-Modelle (Ambosse, Fake-Block), Tönung
+  der Tüftlerkiste in `items/*.json`, Soul-Glass-Overlay (`TinkerClient.renderBlockOverlay`), Transparenz der Flüssig-
+  keiten prüfen. Befehle `shared/command` (27h), Bücher-Bildschirme (27k, `TinkerBookItem.books`), Brauen mit
+  Schleimblöcken und Schleimflaschen (27j), Fluid-Tank-Zeichnen in `GuiUtil` (27i), `FluidDataSerializer` (27h),
+  Antigravitation: Decken-/Leiter-Verhalten ungeprüft.
+
+### Teil 27g2 – Client der Tische
+Bildschirme der Tische im echten Client (Skill `headless-client`), `MaterialBlockModel` (`tconstruct3:material_block`) und
+`UniqueGuiModel` (`gui`) als 26.3-Blockstate-/Item-Modelle, `items/tinkers_chest.json` mit `minecraft:dye`-Tönung
+(Ausnahme in `ImportTagAssets.writeItemDefinitions`), Overlay für Seelenglas, Flüssigkeits-Transparenz prüfen.
 
 ### Teil 27h – Werkzeuge
 `tools` (Items, `modules`, `modifiers`, `logic`, `entity`, `recipe`, `stats`, `menu`, `network`, `client`): alle

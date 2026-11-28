@@ -1,5 +1,8 @@
 {
   "values": [
-    "#tconstruct3:molten_constantan"
+    {
+      "id": "#tconstruct3:molten_constantan",
+      "required": false
+    }
   ]
 }

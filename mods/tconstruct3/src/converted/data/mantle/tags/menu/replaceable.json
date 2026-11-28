@@ -1,14 +1,44 @@
 {
   "values": [
-    "tconstruct3:tool_container",
-    "tconstruct3:tinker_chest",
-    "tconstruct3:single_item",
-    "tconstruct3:crafting_station",
-    "tconstruct3:part_builder",
-    "tconstruct3:tinker_station",
-    "tconstruct3:modifier_worktable",
-    "tconstruct3:melter",
-    "tconstruct3:alloyer",
-    "tconstruct3:smeltery"
+    {
+      "id": "tconstruct3:tool_container",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tinker_chest",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:single_item",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:crafting_station",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:part_builder",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tinker_station",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:modifier_worktable",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:melter",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:alloyer",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:smeltery",
+      "required": false
+    }
   ]
 }

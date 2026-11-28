@@ -1,0 +1,7 @@
+{
+  "neoforge:conditions": [{"type": "worldgen152:world_type", "legacy": false}],
+  "type": "minecraft:brewing",
+  "input": {"item": "minecraft:glass_bottle"},
+  "reagent": {"item": "minecraft:gunpowder"},
+  "output": {"id": "tconstruct3:splash_bottle"}
+}

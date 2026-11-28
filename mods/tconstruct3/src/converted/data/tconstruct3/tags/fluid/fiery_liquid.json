@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:fiery_liquid",
-    "tconstruct3:flowing_fiery_liquid"
+    {
+      "id": "tconstruct3:fiery_liquid",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_fiery_liquid",
+      "required": false
+    }
   ]
 }

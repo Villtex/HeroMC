@@ -1,9 +1,24 @@
 {
   "values": [
-    "tconstruct3:slime_helmet",
-    "tconstruct3:slimy_chestplate",
-    "tconstruct3:slime_leggings",
-    "tconstruct3:slime_boots",
-    "tconstruct3:slime_wings"
+    {
+      "id": "tconstruct3:slime_helmet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slimy_chestplate",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_leggings",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_boots",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slime_wings",
+      "required": false
+    }
   ]
 }

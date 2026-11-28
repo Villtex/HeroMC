@@ -16,7 +16,7 @@ import java.util.function.Predicate;
  * {@code "id"}, {@code "amount"}, {@code "components"}, through the registry access of the running game), and
  * {@link #save(ValueOutput, String)} / {@link #load(ValueInput, String)} are the 26.3 block entity way.
  */
-public class FluidTank implements IFluidHandler {
+public class FluidTank implements IFluidHandler, IFluidTank {
   protected Predicate<FluidStack> validator;
   protected FluidStack fluid = FluidStack.EMPTY;
   protected int capacity;

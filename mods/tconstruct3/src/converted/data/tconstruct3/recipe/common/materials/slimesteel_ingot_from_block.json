@@ -8,7 +8,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "tconstruct3:slimesteel_ingot",
-  "ingredients": "tconstruct3:slimesteel_block",
+  "ingredients": [
+    "tconstruct3:slimesteel_block"
+  ],
   "result": {
     "id": "tconstruct3:slimesteel_ingot",
     "count": 9

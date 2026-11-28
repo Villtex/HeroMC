@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:faucet",
-    "tconstruct3:channel"
+    {
+      "id": "tconstruct3:faucet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:channel",
+      "required": false
+    }
   ]
 }

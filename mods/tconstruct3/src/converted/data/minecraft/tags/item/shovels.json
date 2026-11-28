@@ -1,7 +1,16 @@
 {
   "values": [
-    "tconstruct3:mattock",
-    "tconstruct3:pickadze",
-    "tconstruct3:excavator"
+    {
+      "id": "tconstruct3:mattock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pickadze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:excavator",
+      "required": false
+    }
   ]
 }

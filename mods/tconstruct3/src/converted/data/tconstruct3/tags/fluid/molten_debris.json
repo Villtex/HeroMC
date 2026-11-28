@@ -1,6 +1,12 @@
 {
   "values": [
-    "tconstruct3:molten_debris",
-    "tconstruct3:flowing_molten_debris"
+    {
+      "id": "tconstruct3:molten_debris",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flowing_molten_debris",
+      "required": false
+    }
   ]
 }
