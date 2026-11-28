@@ -200,6 +200,12 @@ abstract class ImportTagAssets extends DefaultTask {
     ]
 
     /**
+     * Items whose definition is written by hand in the mod's resources (tints of 1.20.1 item colors), skipped here so the
+     * file is not twice in the jar: Tinkers' chest ({@code minecraft:dye}, Teil 27g2)
+     */
+    private static final Set<String> HANDWRITTEN_ITEMS = ['tconstruct3:tinkers_chest'] as Set
+
+    /**
      * 26.3 draws an item only with an item model definition {@code assets/<ns>/items/<id>.json}; the 1.20.1 assets have
      * none. For every top-level item model {@code models/item/<id>.json} of the namespace this writes one: the model
      * itself ({@code minecraft:model}, or the Tinkers type of its loader, {@link #ITEM_MODEL_TYPES}), and for each
@@ -246,7 +252,7 @@ abstract class ImportTagAssets extends DefaultTask {
         Files.list(itemModels).filter { Files.isRegularFile(it) && it.toString().endsWith('.json') }.sorted().each { Path file ->
             String name = file.fileName.toString().replaceAll(/\.json$/, '')
             Path dst = items.resolve(name + '.json')
-            if (Files.exists(dst)) {
+            if (Files.exists(dst) || "${namespace}:${name}".toString() in HANDWRITTEN_ITEMS) {
                 return
             }
             def json
