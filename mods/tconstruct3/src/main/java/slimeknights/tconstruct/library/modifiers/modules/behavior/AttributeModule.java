@@ -79,9 +79,10 @@ public record AttributeModule(String unique, Attribute attribute, Operation oper
 
   /** Converts a list of slots to an array of UUIDs at each index */
   public static UUID[] slotsToUUIDs(String name, Collection<EquipmentSlot> slots) {
-    UUID[] slotUUIDs = new UUID[6];
+    // Port (Teil 27f2): 26.3 has more slots (body, saddle) whose IDs overlap others, index by ordinal
+    UUID[] slotUUIDs = new UUID[EquipmentSlot.values().length];
     for (EquipmentSlot slot : slots) {
-      slotUUIDs[slot.getId()] = getUUID(name, slot);
+      slotUUIDs[slot.ordinal()] = getUUID(name, slot);
     }
     return slotUUIDs;
   }
@@ -90,7 +91,7 @@ public record AttributeModule(String unique, Attribute attribute, Operation oper
   public static Set<EquipmentSlot> uuidsToSlots(UUID[] uuids) {
     Set<EquipmentSlot> set = EnumSet.noneOf(EquipmentSlot.class);
     for (EquipmentSlot slot : EquipmentSlot.values()) {
-      if (uuids[slot.getId()] != null) {
+      if (uuids[slot.ordinal()] != null) {
         set.add(slot);
       }
     }
@@ -104,7 +105,7 @@ public record AttributeModule(String unique, Attribute attribute, Operation oper
   /** Gets the UUID for this slot */
   @Nullable
   private UUID getUUID(EquipmentSlot slot) {
-    return slotUUIDs[slot.getId()];
+    return slotUUIDs[slot.ordinal()];
   }
 
   /** Creates an attribute for the given slot */

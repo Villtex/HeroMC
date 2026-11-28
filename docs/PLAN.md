@@ -85,7 +85,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27d | Tinkers 3 D: Werkzeug-Datenmodell (Materialien, Stats, Werkzeugdaten als Komponenten, Definitionen, Teile, JSON-Variablen) | ~35.000 | 27b | Fable 5.2, hoch | ✅ erledigt |
 | 27e | Tinkers 3 E: Modifikator-System (Hooks, Module, Flüssigkeits-Effekte, Modifikator-Rezepte) | ~30.000 | 27d | Opus 5.5, hoch | ✅ erledigt |
 | 27f | Tinkers 3 F: Rezept-Typen (Gießen, Schmelzen, Legieren, Teile-Bau, Tüftlertisch) | ~18.000 | 27e | Opus 5.5, hoch | ✅ erledigt |
-| 27f2 | Tinkers 3 F2: Client der Bibliothek (Material-/Werkzeugmodelle als 26.3-Item-Modelle, `items/*.json`, Modifikator-Modelle, Render-Infos) | ~10.000 | 27f, 27c | Fable 5.2, hoch | offen |
+| 27f2 | Tinkers 3 F2: Client der Bibliothek (Material-/Werkzeugmodelle als 26.3-Item-Modelle, `items/*.json`, Modifikator-Modelle, Render-Infos) | ~10.000 | 27f, 27c | Fable 5.2, hoch | ✅ erledigt |
 | 27g | Tinkers 3 G: Tische und Menüs, gemeinsame Blöcke/Items, Flüssigkeiten | ~28.000 | 27f | Opus 5.5, mittel | offen |
 | 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | offen |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | offen |
@@ -2624,6 +2624,43 @@ Werkzeugmodelle als 26.3-Item-Modelle mit `items/*.json` aus dem Asset-Import, M
 Item-Eigenschaften, Flüssigkeits-Behälter- und Tank-Modelle. Prüfen im echten Client (Skill `headless-client`) mit
 einem temporären Befehl, der Teile und Werkzeuge mit Materialien ins Inventar legt (die Werkzeug-Items selbst kommen
 erst in 27h: bis dahin Teile und `ToolStack.createTool` auf einem Test-Item).
+
+#### Teil 27f2 – Stand (✅ erledigt)
+- **Umfang:** `library/client/materials` (Render-Infos), `library/client/modifiers/**` (Modifikator-Modelle alter und
+  neuer Art, Modell-Karten, Icons), Material-, Werkzeug- und Flüssigkeitsbehälter-Modell, Item-Eigenschaften,
+  Registrierung in `library/client/LibraryClientEvents` (aus `TinkerClient.onConstruct`/`ToolClientEvents`).
+- **26.3-Weg:** Die 1.20.1-Modelldateien bleiben und werden von den Block-Modell-Ladern `tconstruct3:material`/
+  `tool`/`fluid_container` gelesen (Einstellungen + einfacher Ersatz-Bake). Die Item-Modell-Typen gleichen Namens
+  (`items/<id>.json`, `{"type":"tconstruct3:tool","model":"tconstruct3:item/pickaxe"}`) bauen die Quads erst beim
+  ersten Zeichnen je Material-/Modifikator-Kombination (Cache im Modell, verworfen beim Reload): Render-Infos und
+  Atlanten sind dann sicher geladen (`TinkerSprites`: Item-Atlas, dann Block-Atlas, über `AtlasIds`). GUI nimmt nur
+  die Vorderseiten, Hände die großen Quads, `registerSmallTool`-Kontexte die kleinen; die Identität für den GUI-Cache
+  von 26.3 ist der Cache-Schlüssel. Farben aus dem 1.20.1-Item-Color-Handler sind Tints der Ebene, Munition wird als
+  Ebenen des Munitions-Item-Modells angehängt (Transform per Reflection auf `ItemStackRenderState`).
+- **`items/*.json`:** `ImportTagAssets` erzeugt sie (`tag_assets_item_definitions=true`) für alle `models/item/*.json`:
+  Typ nach Lader der Kette, jede 1.20.1-`override` als `minecraft:condition` mit `tconstruct3:predicate`
+  (`{"tconstruct3:charging": 2}`: alle Werte mindestens so groß; letzter Override zuerst). 679 Definitionen.
+- **Dateinamen:** Material- und Modifikator-Texturen heißen weiter `…_tconstruct_<id>`; `MaterialRenderInfo.getSuffix`
+  und `ModifierModelManager.getModifierTexture` bilden `tconstruct3` darauf ab.
+- **Flüssigkeitsbehälter:** an NeoForges `DynamicFluidContainerModel` übergeben (Flüssigkeit des Stapels, Tönung,
+  Licht); Eimer von Flüssigkeiten späterer Teile ergeben still ein leeres Modell.
+- **Korrekturen früherer Teile:** Mantle `MantleItemLayerModel` baute nur das erste Quad (NeoForge 26.3 löscht Sprite,
+  Render-Typen und Licht nach jedem `bakeQuad`) – betraf alle `mantle:item_layer`-Items. `AttributeModule` (27e) lief
+  beim Synchronisieren der Modifikatoren über (26.3 hat 8 Ausrüstungsplätze): jeder Client wurde beim Beitritt
+  getrennt. `MaterialItem` färbt den Namen nach Material-Seltenheit.
+- **Geprüft:** `CI=true ./gradlew pack` grün; Testserver Integrated bis `Done`, 0 ERROR; Client (Skill
+  `headless-client`) tritt bei, ohne Absturz. Per RCON `give Dev tconstruct3:pick_head[tconstruct3:material="tconstruct3:cobalt"]`
+  und Werkzeug-Attrappen `give Dev stick[item_model="tconstruct3:pickaxe",tconstruct3:materials=[…],tconstruct3:upgrades=[…]]`:
+  Teile (Eisen, Kobalt, Holz, Kupfer, ohne Material), Spitzhacken, Schwert, Breitaxt mit richtigen Material-Texturen,
+  Breitaxt in der Hand mit den großen Texturen, Modifikatoren Diamant/Smaragd/Verstärkt sichtbar, Verzauberungsglanz.
+- **Offen:** Block-Modelle `tconstruct3:tank`, `fluid_texture`, `material_block` und `gui` (`UniqueGuiModel`) mit
+  ihren Blöcken in 27g/27i (bis dahin „Failed to load model“ für diese Dateien im Client-Log, wie vorher);
+  Modifikator-Modelle `trim`, `banner` (`todo/java/.../client/modifiers`), `overslime`, `slimeskull`,
+  `smashing_fluid` mit 27h; Eigenschaft „gebrochen“, Munition und Ladezustände nur mit echten Werkzeugen prüfbar (27h);
+  Flüssigkeitsbehälter mit den Flüssigkeiten (27g); Item-Farben (Tints) von Schleim-Blöcken/-Gras in den
+  `items/*.json` mit ihren Teilen (27g/27j); Erzeugen von Teil-Texturen für fremde Materialien zur Laufzeit
+  (`data/spritetransformer`, `GeneratePartTexturesPacket`) – nur für Addon-Materialien nötig, frühestens 27k;
+  `MaterialItem.verifyTag` mit 27h.
 
 ### Teil 27g – Tische, gemeinsame Inhalte, Flüssigkeiten
 `tables` (Teilebauer, Tüftlertisch, Tüftler-Amboss, Werkzeugschmiede, Muster-/Teile-Truhen, Menüs, Bildschirme; Skill

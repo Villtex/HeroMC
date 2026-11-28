@@ -3,6 +3,7 @@ package slimeknights.tconstruct.library.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;
 import com.mojang.math.Transformation;
@@ -38,7 +39,7 @@ public final class TinkerSprites {
       return null;
     }
     var manager = Minecraft.getInstance().getAtlasManager();
-    for (Identifier atlasId : new Identifier[] { TextureAtlas.LOCATION_ITEMS, TextureAtlas.LOCATION_BLOCKS }) {
+    for (Identifier atlasId : new Identifier[] { AtlasIds.ITEMS, AtlasIds.BLOCKS }) {
       TextureAtlas atlas = manager.getAtlasOrThrow(atlasId);
       TextureAtlasSprite sprite = atlas.getSprite(texture);
       if (sprite != atlas.missingSprite()) {
@@ -67,7 +68,7 @@ public final class TinkerSprites {
 
   /** Missing sprite of the item atlas */
   public static TextureAtlasSprite missing() {
-    return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(TextureAtlas.LOCATION_ITEMS).missingSprite();
+    return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS).missingSprite();
   }
 
   /**

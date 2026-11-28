@@ -150,7 +150,9 @@ public class ModifierModelManager implements IEarlySafeManagerReloadListener {
    */
   @SuppressWarnings("removal")
   private static Material getModifierTexture(Identifier modifierRoot, Identifier modifierId, String suffix) {
-    return new Material(Identifier.fromNamespaceAndPath(modifierRoot.getNamespace(), modifierRoot.getPath() + modifierId.getNamespace() + "_" + modifierId.getPath() + suffix));
+    // Port (Teil 27f2): the textures keep the names of the original (tconstruct_<modifier>), the modifiers are tconstruct3 now
+    String namespace = slimeknights.tconstruct.TConstruct.MOD_ID.equals(modifierId.getNamespace()) ? "tconstruct" : modifierId.getNamespace();
+    return new Material(Identifier.fromNamespaceAndPath(modifierRoot.getNamespace(), modifierRoot.getPath() + namespace + "_" + modifierId.getPath() + suffix));
   }
 
   /**

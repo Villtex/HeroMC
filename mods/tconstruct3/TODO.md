@@ -1,6 +1,6 @@
 # Tinkers' Construct 3.12.1 – offen (Teil 27)
 
-Stand nach 27f (Rezept-Typen). Ausführlich: Skill `tinkers3-263`, Bericht des Konverters `tools/convert_report.md`.
+Stand nach 27f2 (Client der Bibliothek). Ausführlich: Skill `tinkers3-263`, Bericht des Konverters `tools/convert_report.md`.
 
 ## Wo der Code liegt
 
@@ -20,10 +20,14 @@ Stand nach 27f (Rezept-Typen). Ausführlich: Skill `tinkers3-263`, Bericht des K
   Flasche/Bottle der Trank-Flüssigkeiten in `TagPredicate.legacyTag` (27g), `LayoutIcon` baut beim Laden einen
   `ItemStack` (vor dem Einschalten der Tisch-Layouts in 27g auf `ItemOutput` umstellen), BlockItem-Prüfung von
   `BlockItemProviderModule` (entfiel mit `ItemOutput`), `TinkerModifiers`/`TinkerTables` aus dem Original ergänzen.
-- **27f2 (Client):** `library/client` ohne `book` (27k) und `armor` (27h) – siehe `docs/PLAN.md`, Teil 27f „Offen“.
-  Material-Texturen liegen fertig vor (Dateinamen mit Suffix `_tconstruct_<material>`, Namensraum jetzt `tconstruct3`),
-  `items/*.json` fehlen für alle Items, `TinkerNetwork`: `GeneratePartTexturesPacket`. `MaterialItem`: Rarität und
-  Namensfarbe, `verifyTag` beim Laden von Stapeln.
+- **Aus 27f2 offen (Client):** Block-Modell-Lader `tank`, `fluid_texture` (27i), `material_block`, `gui`
+  (`UniqueGuiModel`, 27g) – ihre Modelldateien geben bis dahin „Failed to load model“ im Client-Log; Modifikator-
+  Modelle `trim`/`banner` (in `todo/java/.../library/client/modifiers`), `overslime`, `slimeskull`, `smashing_fluid`
+  mit 27h in `LibraryClientEvents` bzw. den Werkzeug-Client-Events registrieren; `ToolModel.registerSmallTool` für die
+  Gieß-/Schmelz-Anzeigen (27i); Item-Tints (Schleimgras, -blätter …) als eigene `items/*.json` mit ihren Blöcken
+  (Ausnahme in `ImportTagAssets.writeItemDefinitions` ergänzen, sonst doppelt im Jar); `GeneratePartTexturesPacket`/Sprite-Transformer (nur für
+  Addon-Materialien); `MaterialItem.verifyTag` (27h). Werkzeuge rufen `ToolStack.from` beim Zeichnen: auf
+  Nicht-Werkzeugen (Test-Stöcke mit `item_model`) warnt das bei jedem Bild, mit echten Werkzeugen nicht.
 - **Rezept-Daten:** eingeschaltet ist nur `recipe/tools/materials/` (47 Dateien mit `!` aus, Items/Flüssigkeiten von
   27g–27j). Mit jedem Teil die passenden Rezept-Ordner einschalten und die Ausschlüsse abbauen: Server starten,
   `>> Errors in element …` unter `Registry loading errors` im Log sammeln (26.3 bricht sonst den Start ab).

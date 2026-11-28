@@ -107,14 +107,31 @@ public class MantleItemLayerModel extends DelegateUnbakedModel {
   /** Port: quad builder of 26.3 that hands every finished quad to a consumer */
   private static class QuadSink extends QuadBakingVertexConsumer {
     private final Consumer<BakedQuad> output;
+    private final Material.Baked material;
+    private final int tint;
+    private final int emissivity;
 
-    QuadSink(Consumer<BakedQuad> output) {
+    QuadSink(Consumer<BakedQuad> output, Material.Baked material, int tint, int emissivity) {
       this.output = output;
+      this.material = material;
+      this.tint = tint;
+      this.emissivity = emissivity;
+      setup();
+    }
+
+    /** Port (Teil 27f2): NeoForge 26.3 clears sprite, render types and light after every quad, so set them again */
+    private void setup() {
+      setSprite(material);
+      setTintIndex(tint);
+      setLightEmission(emissivity);
+      // Port: 1.20.1 set shade false; 26.3 has no shade flag per quad, item layers are lit like vanilla item/generated
+      setAmbientOcclusion(true);
     }
 
     /** Bakes the four vertices put so far */
     void finish() {
       output.accept(bakeQuad());
+      setup();
     }
   }
 
@@ -197,13 +214,8 @@ public class MantleItemLayerModel extends DelegateUnbakedModel {
     }
 
     // setup quad builder
-    QuadSink quadBuilder = new QuadSink(builder::add);
-    // common settings
-    quadBuilder.setSprite(new Material.Baked(sprite, false));
-    quadBuilder.setTintIndex(tint);
-    quadBuilder.setLightEmission(emissivity);
-    // Port: 1.20.1 set shade false; 26.3 has no shade flag per quad, item layers are lit like vanilla item/generated
-    quadBuilder.setAmbientOcclusion(true);
+    // common settings, set again after each quad
+    QuadSink quadBuilder = new QuadSink(builder::add, new Material.Baked(sprite, false), tint, emissivity);
     // only need to set up transforms once, isn't that nice?
     VertexConsumer quadConsumer = quadBuilder;
     if (!transform.isIdentity()) {
@@ -331,12 +343,7 @@ public class MantleItemLayerModel extends DelegateUnbakedModel {
   public static BakedQuad getQuadForGui(int color, int tint, TextureAtlasSprite sprite, Transformation transform, int emissivity) {
     // setup quad builder
     List<BakedQuad> result = new ArrayList<>(1);
-    QuadSink quadBuilder = new QuadSink(result::add);
-    // common settings
-    quadBuilder.setSprite(new Material.Baked(sprite, false));
-    quadBuilder.setTintIndex(tint);
-    quadBuilder.setLightEmission(emissivity);
-    quadBuilder.setAmbientOcclusion(true);
+    QuadSink quadBuilder = new QuadSink(result::add, new Material.Baked(sprite, false), tint, emissivity);
     // only need to set up transforms once, isn't that nice?
     VertexConsumer quadConsumer = quadBuilder;
     if (!transform.isIdentity()) {
