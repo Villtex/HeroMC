@@ -132,7 +132,7 @@ public class ItemElement extends SizedBookElement {
 
   @Override
   public void mouseClicked(double mouseX, double mouseY, int mouseButton) {
-    if (mouseButton == 0 && this.isHovered(mouseX, mouseY) && this.currentItem < this.itemCycle.size()) {
+    if (mouseButton == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && this.isHovered(mouseX, mouseY) && this.currentItem < this.itemCycle.size()) {
       if (!StringUtil.isNullOrEmpty(this.action)) {
         StringActionProcessor.process(this.action, this.parent);
       }

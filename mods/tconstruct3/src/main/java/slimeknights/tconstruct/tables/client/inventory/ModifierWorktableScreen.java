@@ -119,7 +119,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
 
   @Override
   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    this.extractScreenBackground(graphics, mouseX, mouseY, partialTicks);
     this.drawBackground(graphics, BACKGROUND);
 
     // draw scrollbar
@@ -134,7 +134,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
     }
     this.drawModifierIcons(graphics, this.cornerX + MODIFIER_LEFT, this.cornerY + MODIFIER_TOP);
 
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    this.extractModuleBackgrounds(graphics, mouseX, mouseY, partialTicks);
 
     renderArmorStand(graphics);
   }

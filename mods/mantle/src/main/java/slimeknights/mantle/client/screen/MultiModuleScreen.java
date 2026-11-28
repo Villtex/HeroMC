@@ -89,7 +89,21 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
 
   @Override
   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    extractScreenBackground(graphics, mouseX, mouseY, partialTicks);
+    extractModuleBackgrounds(graphics, mouseX, mouseY, partialTicks);
+  }
+
+  /**
+   * Port 26.3: the background of the screen behind the container (darkening, blur). Screens drawing their own texture
+   * call this first, then draw, then {@link #extractModuleBackgrounds} (was {@code super.renderBg} in 1.20.1); calling
+   * {@code super.extractBackground} after drawing would darken the texture.
+   */
+  protected void extractScreenBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
     super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  }
+
+  /** Draws the backgrounds of the modules (1.20.1 {@code MultiModuleScreen#renderBg}) */
+  protected void extractModuleBackgrounds(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
     for (ModuleScreen<?,?> module : this.modules) {
       module.handleDrawGuiContainerBackgroundLayer(graphics, partialTicks, mouseX, mouseY);
     }

@@ -341,7 +341,7 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
 
   @Override
   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    this.extractScreenBackground(graphics, mouseX, mouseY, partialTicks);
     this.drawBackground(graphics, TINKER_TEXTURE);
 
     int x = 0;
@@ -425,7 +425,7 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
       }
     }
 
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    this.extractModuleBackgrounds(graphics, mouseX, mouseY, partialTicks);
 
     this.buttonsScreen.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 

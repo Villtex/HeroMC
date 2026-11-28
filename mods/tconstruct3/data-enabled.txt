@@ -189,6 +189,7 @@ data/tconstruct3/tinkering/station_layouts/tinkers_anvil.json
 data/tconstruct3/tinkering/station_layouts/scorched_anvil.json
 data/tconstruct3/recipe/common/
 data/tconstruct3/recipe/tables/
+# data/tconstruct3/recipe/tools/parts/builder/ (27i: pattern_item names the casts, *_cast; platings need dummy items of 27h)
 data/tconstruct3/loot_table/blocks/
 # Teil 27g: tags (the converter makes entries of Tinkers and other mods optional, "required": false)
 data/tconstruct3/tags/

@@ -47,7 +47,7 @@ public class TextElement extends SizedBookElement {
 
   @Override
   public void mouseClicked(double mouseX, double mouseY, int mouseButton) {
-    if (mouseButton == 0 && !lastAction.isEmpty()) {
+    if (mouseButton == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && !lastAction.isEmpty()) {
       StringActionProcessor.process(lastAction, this.parent);
     }
   }

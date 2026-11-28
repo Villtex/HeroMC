@@ -206,7 +206,7 @@ public class SliderWidget extends Widget {
 
   @Override
   public void handleMouseClicked(int mouseX, int mouseY, int mouseButton) {
-    if (mouseButton == 0) {
+    if (mouseButton == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
       this.leftMouseDown = true;
     }
   }

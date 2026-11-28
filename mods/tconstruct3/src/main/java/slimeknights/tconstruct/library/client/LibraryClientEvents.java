@@ -55,6 +55,8 @@ public final class LibraryClientEvents {
     modBus.addListener(ModelEvent.RegisterLoaders.class, LibraryClientEvents::registerModelLoaders);
     modBus.addListener(RegisterItemModelsEvent.class, LibraryClientEvents::registerItemModels);
     modBus.addListener(net.neoforged.neoforge.client.event.RegisterBlockStateModels.class, LibraryClientEvents::registerBlockStateModels);
+    modBus.addListener(net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent.class, event -> event.register(
+      slimeknights.tconstruct.tools.client.ShieldBannerModifierSpriteSource.ID, slimeknights.tconstruct.tools.client.ShieldBannerModifierSpriteSource.CODEC));
     modBus.addListener(RegisterConditionalItemModelPropertyEvent.class, TinkerItemProperties::registerConditions);
     modBus.addListener(AddClientReloadListenersEvent.class, LibraryClientEvents::addReloadListeners);
     modBus.addListener(ModifierModelRegistrationEvent.class, LibraryClientEvents::registerModifierModels);

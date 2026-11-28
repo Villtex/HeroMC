@@ -87,7 +87,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27f | Tinkers 3 F: Rezept-Typen (Gießen, Schmelzen, Legieren, Teile-Bau, Tüftlertisch) | ~18.000 | 27e | Opus 5.5, hoch | ✅ erledigt |
 | 27f2 | Tinkers 3 F2: Client der Bibliothek (Material-/Werkzeugmodelle als 26.3-Item-Modelle, `items/*.json`, Modifikator-Modelle, Render-Infos) | ~10.000 | 27f, 27c | Fable 5.2, hoch | ✅ erledigt |
 | 27g | Tinkers 3 G: Tische und Menüs, gemeinsame Blöcke/Items, Flüssigkeiten | ~28.000 | 27f | Opus 5.5, mittel | ✅ erledigt |
-| 27g2 | Tinkers 3 G2: Client der Tische (Bildschirme im echten Client prüfen, Block-Modelle `material_block`/`gui`, Item-Tönung Tüftlerkiste, Soul-Glass-Overlay) | ~1.500 | 27g | Opus 5.5, mittel | offen |
+| 27g2 | Tinkers 3 G2: Client der Tische (Bildschirme im echten Client prüfen, Block-Modelle `material_block`/`gui`, Item-Tönung Tüftlerkiste, Soul-Glass-Overlay) | ~1.500 | 27g | Opus 5.5, mittel | ✅ erledigt |
 | 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | offen |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | offen |
 | 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | offen |
@@ -2701,6 +2701,30 @@ erst in 27h: bis dahin Teile und `ToolStack.createTool` auf einem Test-Item).
 Bildschirme der Tische im echten Client (Skill `headless-client`), `MaterialBlockModel` (`tconstruct3:material_block`) und
 `UniqueGuiModel` (`gui`) als 26.3-Blockstate-/Item-Modelle, `items/tinkers_chest.json` mit `minecraft:dye`-Tönung
 (Ausnahme in `ImportTagAssets.writeItemDefinitions`), Overlay für Seelenglas, Flüssigkeits-Transparenz prüfen.
+
+#### Teil 27g2 – Stand (✅ erledigt)
+- **Modelle:** `MaterialBlockModel` (`tconstruct3:material_block`) als Lader, Blockstate-Modell (Ambosse, Fake-Block:
+  Material aus `ModelProperties.MATERIAL` mit Farbe/Leuchten der Render-Info, Ambosse auch Block-Textur) und Item-Modell
+  (Komponenten `tconstruct3:material`/`mantle:block_texture`); Flächen je Texturname beim Backen getrennt, Sprite zur
+  Laufzeit getauscht. `UniqueGuiModel` (`tconstruct3:gui`, Item-Modell mit eigener GUI-Geometrie; Proxy-Tank 27i).
+  Mantle `RetexturedModel.ItemUnbaked` (`mantle:retextured`): Tisch-Items zeigen ihre Textur. Asset-Import: Typen in
+  `BLOCKSTATE_LOADERS`/`ITEM_MODEL_TYPES`, Ausnahmen `HANDWRITTEN_ITEMS` (Tüftlerkiste mit `minecraft:dye`), Untertitel-
+  Schlüssel in `sounds.json` umbenannt.
+- **Seelenglas:** `CommonsClientEvents.extractBlockOverlay` (`ExtractBlockScreenEffectEvent` + eigener Renderer, hell statt
+  dunkel, nur bei echter Kopf-Kollision).
+- **Im Client behoben:** Panels der Tische waren abgedunkelt (`super.extractBackground` dunkelt in 26.3 ab → Mantle
+  `extractScreenBackground`/`extractModuleBackgrounds`); Reiter/Schieber/Buch-Links reagierten nicht (linke Maustaste ist
+  in 26.3 `1`) und schnelle Klicks gingen verloren (`TabsWidget.clickPending`); Absturz beim Tüftlertisch (Rüstungs-
+  ständer ohne Entity-ID); Reiter-Symbole ohne Textur (BE-Komponenten an `getCloneItemStack` hängen); Block-Atlas von
+  Tinkers wurde verworfen (`shield_banner_to_modifier` unbekannt → Platzhalter `ShieldBannerModifierSpriteSource`).
+- **Geprüft (Client + Server Integrated):** Welt: Tische mit Fichte/Birke/Dunkeleiche, Ambosse Kobalt/Goldblock/ohne
+  Material, Manyullyn-Fake-Block, platzierte rote Tüftlerkiste; Items in der Schnellleiste entsprechend; Bildschirme
+  Werkbank, Teilebauer (Material-Info), Tüftlertisch, Amboss, Kiste, Reiterwechsel; Seelenglas-Overlay; Honig/Schleim
+  durchscheinend. `CI=true ./gradlew pack` grün, Testserver bis `Done` ohne ERROR.
+- **Offen:** Teilebauer-Rezepte (`recipe/tools/parts/builder`) nennen Gussformen → mit 27i einschalten (Platten mit
+  27h); Banner-Sprites des Schilds (27h, echter `ShieldBannerModifierSpriteSource`); linke Layout-Leiste des
+  Tüftlertischs bei 854×480 nur angeschnitten (Fenstergröße des Tests, nicht weiter geprüft); `setblock` einer Kiste
+  mit Farbe zeigt sie erst nach Neuladen des Chunks (wie im Original, `shouldSyncOnUpdate`).
 
 ### Teil 27h – Werkzeuge
 `tools` (Items, `modules`, `modifiers`, `logic`, `entity`, `recipe`, `stats`, `menu`, `network`, `client`): alle

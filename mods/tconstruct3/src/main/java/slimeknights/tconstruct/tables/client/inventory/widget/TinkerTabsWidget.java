@@ -83,6 +83,11 @@ public class TinkerTabsWidget implements Renderable, GuiEventListener, Narratabl
         BlockState state = pair.getRight();
         BlockPos blockPos = pair.getLeft();
         ItemStack stack = state.getCloneItemStack(level, blockPos, true);
+        // Port 26.3: the block entity data (table texture, chest colour) is added by the pick block code, not getCloneItemStack
+        BlockEntity tile = level.getBlockEntity(blockPos);
+        if (tile != null && !stack.isEmpty()) {
+          stack.applyComponents(tile.collectComponents());
+        }
         tabs.add(Pair.of(stack, blockPos));
       }
     }

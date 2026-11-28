@@ -83,6 +83,8 @@ public abstract class ToolTableScreen<T extends BlockEntity, C extends TabbedCon
       assert this.minecraft != null;
       assert this.minecraft.level != null;
       this.armorStandPreview = new ArmorStand(this.minecraft.level, 0.0D, 0.0D, 0.0D);
+      // Port 26.3: rendering reads the entity ID (item model seed), an entity never added to the level has none
+      this.armorStandPreview.setId(-1);
       this.armorStandPreview.setNoBasePlate(true);
       this.armorStandPreview.setShowArms(true);
       this.armorStandPreview.yBodyRot = 210.0F;

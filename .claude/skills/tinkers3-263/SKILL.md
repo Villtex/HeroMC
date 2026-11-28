@@ -273,3 +273,20 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
 - **GUI-Reste nach `gui_to_extract.py`:** Maustasten ab 1 (`InputConstants.MOUSE_BUTTON_LEFT`), Widgets mit
   `MouseButtonEvent`/`extractRenderState`, Buttons `extractContents`, Slot-Hover `isHoveringSlot`, Shader-Farbe →
   `ElementScreen.drawColored(…, ARGB.white(a))`, Tasten `KEY_LSHIFT/LCONTROL/LGUI`, `Minecraft.getInstance().hasShiftDown()`.
+
+## 26.3-Muster aus 27g2 (Client der Tische)
+
+- **Bildschirme:** `Screen.extractBackground` dunkelt in 26.3 ab. In `MultiModuleScreen`-Unterklassen zuerst
+  `extractScreenBackground(...)`, dann eigene Textur, dann `extractModuleBackgrounds(...)` (statt zweimal `super`).
+  Linke Maustaste ist `InputConstants.MOUSE_BUTTON_LEFT` (= 1), nie `== 0`. Entities nur zur Anzeige (Rüstungsständer):
+  `setId(-1)`, sonst Absturz „entity ID before ID assignment“. Item mit BE-Daten: `getCloneItemStack` +
+  `stack.applyComponents(be.collectComponents())`.
+- **Block mit Material/Textur aus der BE:** Vorbild `library/client/model/tools/MaterialBlockModel` (Lader +
+  Blockstate-Modell + Item-Modell in einer Klasse; Typ in `ImportTagAssets.BLOCKSTATE_LOADERS` und `ITEM_MODEL_TYPES`).
+  Item-Modell eines Block-Modells: Quads mit `ModelRenderProperties.fromResolvedModel` + `applyToLayer`, Identität
+  für den GUI-Cache anhängen. Retexturierte Items: `mantle:retextured`.
+- **Atlas-Dateien:** ein unbekannter `"type"` in `atlases/*.json` verwirft die ganze Datei (GUI-Symbole fehlen,
+  Magenta) – Sprite-Source registrieren (`RegisterSpriteSourcesEvent`), notfalls Platzhalter wie
+  `tools/client/ShieldBannerModifierSpriteSource`.
+- **Block-Overlay im Kopf:** `ExtractBlockScreenEffectEvent` (Typ `BLOCK`) + `setCustomRenderer` (Vorbild
+  `shared/CommonsClientEvents`).

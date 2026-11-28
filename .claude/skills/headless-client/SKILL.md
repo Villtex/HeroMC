@@ -87,3 +87,13 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
   `shaderPack=<datei>.zip`. Stand 26.3.0.102: Iris 1.11.7 stürzt in `FrontendRenderPass.validateDraw` ab, auch ohne
   Hexxit-Mods. Gegenprobe ohne eigene Mods: vorübergehender Run mit `loadedMods = []` und eigenem `gameDirectory`.
 - Bei `tutorialStep:none` in `run/client/options.txt` verdeckt kein Tutorial-Hinweis die rechte Bildhälfte.
+
+## Erfahrungen aus Teil 27g2
+
+- Offline-Server: `whitelist add Dev` hilft nicht (falsche UUID) → `rcon whitelist off`, dann in der Serverliste den
+  Eintrag doppelklicken (bei 1280×720 etwa 480,290, „Back to Server List“ 638,416).
+- Fokus ohne Linksklick in die Welt (der baut im Kreativmodus den Block im Fadenkreuz ab): `key Escape`, dann
+  „Back to Game“ (638,275) anklicken; danach kommt `click 3` an.
+- Nur den Client beenden: Java-Prozess mit Arbeitsverzeichnis `run/client` killen
+  (`for p in $(pgrep java); do [ "$(readlink /proc/$p/cwd)" = "$PWD/run/client" ] && kill $p; done`), der Server läuft weiter.
+- Bei schwarzem Bild: `run/client/crash-reports/` ansehen; ein Absturz in einem Bildschirm beendet den Client.

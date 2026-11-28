@@ -27,6 +27,8 @@ public class TabsWidget extends Widget {
   private final MultiModuleScreen<?> parent;
   private boolean clicked = false;
   private boolean leftMouseDown = false;
+  /** Port: a click whose release came before the next frame (fast clicks, low frame rates) still selects a tab */
+  private boolean clickPending = false;
 
   public TabsWidget(MultiModuleScreen<?> parent, ElementScreen tabLeft, ElementScreen tabCenter, ElementScreen tabRight, ElementScreen activeLeft, ElementScreen activeCenter, ElementScreen activeRight) {
     this.parent = parent;
@@ -52,8 +54,9 @@ public class TabsWidget extends Widget {
 
   @Override
   public void handleMouseClicked(int mouseX, int mouseY, int mouseButton) {
-    if (mouseButton == 0) {
+    if (mouseButton == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
       this.leftMouseDown = true;
+      this.clickPending = true;
     }
   }
 
@@ -86,16 +89,18 @@ public class TabsWidget extends Widget {
       }
     }
 
+    boolean mouseDown = this.leftMouseDown || this.clickPending;
+    this.clickPending = false;
     // already clicked
     if (this.clicked) {
       // still clicking
-      if (!this.leftMouseDown) {
+      if (!mouseDown) {
         this.clicked = false;
       }
       return;
     }
     // new click
-    else if (this.leftMouseDown) {
+    else if (mouseDown) {
       this.clicked = true;
     }
     // no click - do nothing

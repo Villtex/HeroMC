@@ -104,6 +104,10 @@ abstract class ImportTagAssets extends DefaultTask {
                             m.matches() ? m.group(1) + m.group(2).replaceAll(keyPattern, to) + m.group(3) : line
                         }.join('\n')
                     }
+                    if (name == 'sounds.json') {
+                        // subtitle keys point into the renamed lang keys (Teil 27g2)
+                        text = text.replaceAll(/("subtitle"\s*:\s*")([^"]*)"/) { all, pre, key -> pre + key.replaceAll(keyPattern, to) + '"' }
+                    }
                     Files.writeString(dst, text, StandardCharsets.UTF_8)
                 } else {
                     Files.copy(file, dst)
