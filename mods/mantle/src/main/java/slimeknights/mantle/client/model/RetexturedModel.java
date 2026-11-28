@@ -237,4 +237,118 @@ public class RetexturedModel extends ColoredBlockModel {
       return new BlockModel(plain, staticQuads.build(), retexturedQuads.build());
     }
   }
+
+  /* Items (Port, Teil 27g2: were item overrides reading the texture of the stack) */
+
+  /** Item model definition {@code {"type": "mantle:retextured", "model": "<model>"}}, retextured by {@link RetexturedHelper#getTexture(net.minecraft.world.item.ItemStack)} */
+  public record ItemUnbaked(Identifier model) implements net.minecraft.client.renderer.item.ItemModel.Unbaked {
+    public static final MapCodec<ItemUnbaked> MAP_CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(inst -> inst.group(
+      Identifier.CODEC.fieldOf("model").forGetter(ItemUnbaked::model)
+    ).apply(inst, ItemUnbaked::new));
+
+    @Override
+    public MapCodec<ItemUnbaked> type() {
+      return MAP_CODEC;
+    }
+
+    @Override
+    public void resolveDependencies(ResolvableModel.Resolver resolver) {
+      resolver.markDependency(model);
+    }
+
+    @Override
+    public net.minecraft.client.renderer.item.ItemModel bake(net.minecraft.client.renderer.item.ItemModel.BakingContext context, org.joml.Matrix4fc transformation) {
+      ModelBaker baker = context.blockModelBaker();
+      ResolvedModel resolved = baker.getModel(model);
+      TextureSlots slots = resolved.getTopTextureSlots();
+      net.minecraft.client.renderer.item.ModelRenderProperties properties = net.minecraft.client.renderer.item.ModelRenderProperties.fromResolvedModel(baker, resolved, slots);
+      ModelState state = net.minecraft.client.renderer.block.dispatch.BlockModelRotation.IDENTITY;
+      RetexturedModel config = find(resolved);
+      List<StatedElement> elements = config == null ? null : QuadRetexture.elements(resolved, state);
+      QuadCollection.Builder staticQuads = new QuadCollection.Builder();
+      QuadCollection.Builder retexturedQuads = new QuadCollection.Builder();
+      if (elements == null) {
+        staticQuads.addAll(resolved.bakeTopGeometry(slots, baker, state));
+      } else {
+        List<TextureSlots.Data> chain = QuadRetexture.textureChain(resolved);
+        for (StatedElement stated : elements) {
+          CuboidModelElement element = stated.element();
+          Map<Direction,CuboidFace> plainFaces = new EnumMap<>(Direction.class);
+          Map<Direction,CuboidFace> retexturedFaces = new EnumMap<>(Direction.class);
+          for (Map.Entry<Direction,CuboidFace> entry : element.faces().entrySet()) {
+            String texture = QuadRetexture.findTextureName(entry.getValue().texture(), chain, config.retextured::contains);
+            (texture.isEmpty() ? plainFaces : retexturedFaces).put(entry.getKey(), entry.getValue());
+          }
+          if (!plainFaces.isEmpty()) {
+            staticQuads.addAll(QuadRetexture.bake(List.of(QuadRetexture.withFaces(element, plainFaces)), slots, baker, stated.state(), resolved));
+          }
+          if (!retexturedFaces.isEmpty()) {
+            retexturedQuads.addAll(QuadRetexture.bake(List.of(QuadRetexture.withFaces(element, retexturedFaces)), slots, baker, stated.state(), resolved));
+          }
+        }
+      }
+      return new Item(staticQuads.build(), retexturedQuads.build(), properties, transformation);
+    }
+  }
+
+  /** Item model with the texture block of the stack */
+  public static class Item implements net.minecraft.client.renderer.item.ItemModel {
+    private final QuadCollection staticQuads;
+    private final QuadCollection retexturedQuads;
+    private final net.minecraft.client.renderer.item.ModelRenderProperties properties;
+    private final org.joml.Matrix4fc transformation;
+    private final ItemQuadSet plain;
+    private final Map<Block,ItemQuadSet> cache = new ConcurrentHashMap<>();
+
+    private record ItemQuadSet(net.minecraft.client.resources.model.geometry.ItemQuads quads, java.util.function.Supplier<org.joml.Vector3fc[]> extents, boolean animated) {
+      static ItemQuadSet of(QuadCollection quads) {
+        List<net.minecraft.client.resources.model.geometry.BakedQuad> all = quads.getAll();
+        return new ItemQuadSet(net.minecraft.client.resources.model.geometry.ItemQuads.split(all),
+          com.google.common.base.Suppliers.memoize(() -> net.minecraft.client.renderer.item.CuboidItemModelWrapper.computeExtents(all)), quads.hasMaterialFlag(2));
+      }
+    }
+
+    Item(QuadCollection staticQuads, QuadCollection retexturedQuads, net.minecraft.client.renderer.item.ModelRenderProperties properties, org.joml.Matrix4fc transformation) {
+      this.staticQuads = staticQuads;
+      this.retexturedQuads = retexturedQuads;
+      this.properties = properties;
+      this.transformation = transformation;
+      this.plain = ItemQuadSet.of(new QuadCollection.Builder().addAll(staticQuads).addAll(retexturedQuads).build());
+    }
+
+    private ItemQuadSet get(Block block) {
+      if (block == net.minecraft.world.level.block.Blocks.AIR) {
+        return plain;
+      }
+      return cache.computeIfAbsent(block, b -> {
+        TextureAtlasSprite sprite = getSprite(b);
+        if (sprite == null) {
+          return plain;
+        }
+        QuadCollection.Builder builder = new QuadCollection.Builder().addAll(staticQuads);
+        QuadRetexture.addSwapped(builder, retexturedQuads, old -> sprite);
+        return ItemQuadSet.of(builder.build());
+      });
+    }
+
+    @Override
+    public void update(net.minecraft.client.renderer.item.ItemStackRenderState output, net.minecraft.world.item.ItemStack stack, net.minecraft.client.renderer.item.ItemModelResolver resolver,
+                       net.minecraft.world.item.ItemDisplayContext context, @Nullable net.minecraft.client.multiplayer.ClientLevel level, @Nullable net.minecraft.world.entity.ItemOwner owner, int seed) {
+      ItemQuadSet quads = get(RetexturedHelper.getTexture(stack));
+      output.appendModelIdentityElement(quads);
+      net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState layer = output.newLayer();
+      if (stack.hasFoil()) {
+        layer.setFoilType(net.minecraft.client.renderer.item.ItemStackRenderState.FoilType.STANDARD);
+        output.setAnimated();
+        output.appendModelIdentityElement(net.minecraft.client.renderer.item.ItemStackRenderState.FoilType.STANDARD);
+      }
+      layer.setExtents(quads.extents());
+      layer.setLocalTransform(transformation);
+      properties.applyToLayer(layer, context);
+      layer.setQuads(quads.quads());
+      if (quads.animated()) {
+        output.setAnimated();
+      }
+    }
+  }
 }

@@ -48,6 +48,7 @@ public final class MantleClient {
     bus.addListener(ModelEvent.RegisterLoaders.class, MantleClient::registerModelLoaders);
     MantleHud.register(bus);
     bus.addListener(RegisterBlockStateModels.class, MantleClient::registerBlockStateModels);
+    bus.addListener(net.neoforged.neoforge.client.event.RegisterItemModelsEvent.class, event -> event.register(RetexturedModel.ID, RetexturedModel.ItemUnbaked.MAP_CODEC));
   }
 
   /** Model loaders (model JSON {@code "loader"}) */

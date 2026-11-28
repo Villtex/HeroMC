@@ -123,7 +123,7 @@ abstract class ImportTagAssets extends DefaultTask {
     }
 
     /** Model loaders whose blocks need a world-aware block state model in 26.3 (Mantle, Teil 27c) */
-    private static final Set<String> BLOCKSTATE_LOADERS = ['mantle:connected', 'mantle:retextured'] as Set
+    private static final Set<String> BLOCKSTATE_LOADERS = ['mantle:connected', 'mantle:retextured', 'tconstruct3:material_block'] as Set
 
     /**
      * 26.3 only lets block state models see the world (neighbours, block entity data). Every block state variant whose
@@ -197,6 +197,9 @@ abstract class ImportTagAssets extends DefaultTask {
         'tconstruct3:tool': 'tconstruct3:tool',
         'tconstruct3:material': 'tconstruct3:material',
         'tconstruct3:fluid_container': 'tconstruct3:fluid_container',
+        'tconstruct3:material_block': 'tconstruct3:material_block',
+        'tconstruct3:gui': 'tconstruct3:gui',
+        'mantle:retextured': 'mantle:retextured',
     ]
 
     /**
