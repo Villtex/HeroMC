@@ -259,12 +259,12 @@ public class ToolDamageUtil {
     return false;
   }
 
-  /** Implements {@link net.minecraft.world.item.Item#damageItem(ItemStack, int, LivingEntity, Consumer)} for a modifiable item */
-  public static <T extends LivingEntity> void handleDamageItem(ItemStack stack, int amount, T damager, Consumer<T> onBroken) {
+  /** Implements {@link net.minecraft.world.item.Item#damageItem} for a modifiable item */
+  public static <T extends LivingEntity> void handleDamageItem(ItemStack stack, int amount, @javax.annotation.Nullable T damager, Consumer<ItemStack> onBroken) {
     // We basically emulate Itemstack.damageItem here. We always return 0 to skip the handling in ItemStack.
     // If we don't tools ignore our damage logic
     if (ToolDamageUtil.damage(ToolStack.from(stack), amount, damager, stack)) {
-      onBroken.accept(damager);
+      onBroken.accept(stack);
     }
   }
 

@@ -74,6 +74,12 @@ subprojects {
     // -Pwip (e.g. ./gradlew :tconstruct3:compileJava -Pwip). The normal build ignores them and stays green.
     if (rootProject.hasProperty('wip') && file('wip/java').isDirectory()) {
         sourceSets.main.java.srcDir('wip/java')
+        // a file in wip/java replaces the one of the same path in src/main/java (placeholders of earlier parts)
+        def mainDir = file('src/main/java').toPath()
+        def wipDir = file('wip/java')
+        sourceSets.main.java.exclude { el ->
+            el.file.toPath().startsWith(mainDir) && new File(wipDir, el.relativePath.pathString).isFile()
+        }
     }
     // "mod_uses_lombok=true": original sources written with Lombok and JSR-305 annotations (Teil 27: Mantle, Tinkers 3)
     if ((findProperty('mod_uses_lombok') ?: 'false').toBoolean()) {

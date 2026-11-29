@@ -14,6 +14,31 @@ from pathlib import Path
 
 # (regex, replacement) applied in order to the whole file text
 RULES = [
+    # Teil 27h: loot context parameters
+    (r'\.getParamOrNull\(', '.getOptional('),
+    (r'\.getParam\(LootContextParams', '.getOptional(LootContextParams'),
+    # Teil 27h: package moves of vanilla classes (1.20.1 -> 26.3)
+    (r'\bnet\.minecraft\.world\.entity\.monster\.EnderMan\b', 'net.minecraft.world.entity.monster.Enderman'),
+    (r'\bEnderMan\b', 'Enderman'),
+    (r'\bnet\.minecraft\.world\.entity\.animal\.Sheep\b', 'net.minecraft.world.entity.animal.sheep.Sheep'),
+    (r'\bnet\.minecraft\.world\.entity\.animal\.SnowGolem\b', 'net.minecraft.world.entity.animal.golem.SnowGolem'),
+    (r'\bnet\.minecraft\.world\.entity\.animal\.IronGolem\b', 'net.minecraft.world.entity.animal.golem.IronGolem'),
+    (r'\bnet\.minecraft\.world\.entity\.animal\.MushroomCow\b', 'net.minecraft.world.entity.animal.cow.MushroomCow'),
+    (r'\bnet\.minecraft\.world\.entity\.animal\.Cow\b', 'net.minecraft.world.entity.animal.cow.Cow'),
+    (r'\bnet\.minecraft\.world\.entity\.projectile\.(AbstractHurtingProjectile|Fireball|LargeFireball|SmallFireball|DragonFireball|WitherSkull)\b', r'net.minecraft.world.entity.projectile.hurtingprojectile.\1'),
+    (r'\bnet\.minecraft\.world\.entity\.projectile\.(AbstractArrow|Arrow|SpectralArrow|ThrownTrident)\b', r'net.minecraft.world.entity.projectile.arrow.\1'),
+    (r'\bnet\.minecraft\.world\.entity\.projectile\.(ThrowableItemProjectile|Snowball|ThrownEgg|ThrownEnderpearl|ThrownExperienceBottle)\b', r'net.minecraft.world.entity.projectile.throwableitemprojectile.\1'),
+    (r'\bnet\.minecraft\.world\.level\.GameRules\b', 'net.minecraft.world.level.gamerules.GameRules'),
+    (r'\bnet\.minecraft\.world\.item\.armortrim\.', 'net.minecraft.world.item.equipment.trim.'),
+    (r'\bnet\.minecraft\.world\.item\.ArmorMaterial\b', 'net.minecraft.world.item.equipment.ArmorMaterial'),
+    (r'\bnet\.minecraft\.core\.dispenser\.AbstractProjectileDispenseBehavior\b', 'net.minecraft.core.dispenser.ProjectileDispenseBehavior'),
+    (r'\bnet\.neoforged\.neoforge\.common\.IForgeShearable\b', 'net.neoforged.neoforge.common.IShearable'),
+    (r'\bIForgeShearable\b', 'IShearable'),
+    (r'\bnet\.neoforged\.neoforge\.event\.entity\.living\.ShieldBlockEvent\b', 'net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent'),
+    (r'\bShieldBlockEvent\b', 'LivingShieldBlockEvent'),
+    (r'\bInteractionResultHolder\.(pass|fail|success|consume)\(\w+\)', lambda m: 'InteractionResult.' + {'pass':'PASS','fail':'FAIL','success':'SUCCESS','consume':'CONSUME'}[m.group(1)]),
+    (r'\bimport net\.minecraft\.world\.InteractionResultHolder;\n', ''),
+    (r'\bInteractionResultHolder<ItemStack>', 'InteractionResult'),
     # Teil 27e: Ingredient.of(TagKey) is not lazy in 26.3 (built-in registries throw before tags are bound)
     (r'\bIngredient\.of\(((?:\w+\.)*\w*Tags\.(?:\w+\.)*[A-Z_]+)\)', r'slimeknights.mantle.util.LazyTagHolderSet.ingredient(\1)'),
     # Teil 27g: IFluidTank is gone in NeoForge 26.3, Mantle keeps a copy

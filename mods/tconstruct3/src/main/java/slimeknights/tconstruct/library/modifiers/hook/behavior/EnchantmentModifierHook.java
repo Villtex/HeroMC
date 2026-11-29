@@ -73,6 +73,17 @@ public interface EnchantmentModifierHook {
     EnchantmentHelper.setEnchantments(stack, mutable.toImmutable());
   }
 
+  /** Builds the enchantment component from the map (26.3 {@code IItemExtension#getAllEnchantments}) */
+  static ItemEnchantments toEnchantments(Map<ResourceKey<Enchantment>,Integer> map, HolderLookup.RegistryLookup<Enchantment> lookup) {
+    ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+    map.forEach((enchantment, level) -> {
+      if (level != null && level > 0) {
+        lookup.get(enchantment).ifPresent(holder -> mutable.set(holder, level));
+      }
+    });
+    return mutable.toImmutable();
+  }
+
   static void addEnchantment(Map<ResourceKey<Enchantment>,Integer> map, ResourceKey<Enchantment> enchantment, int amount) {
     if (amount != 0) {
       map.put(enchantment, map.getOrDefault(enchantment, 0) + amount);

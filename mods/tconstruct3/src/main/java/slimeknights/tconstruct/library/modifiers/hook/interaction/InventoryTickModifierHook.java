@@ -35,6 +35,24 @@ public interface InventoryTickModifierHook {
    * @param itemSlot    Slot with the tool
    * @param isSelected  If true, the tool is selected
    */
+  /**
+   * 26.3 form of {@link #heldInventoryTick(ItemStack, Level, Entity, int, boolean)}: vanilla passes the equipment slot
+   * (null outside of equipment) instead of the inventory index, the index is looked up for players.
+   */
+  static void heldInventoryTick(ItemStack stack, Level worldIn, Entity entityIn, @javax.annotation.Nullable net.minecraft.world.entity.EquipmentSlot slot) {
+    int itemSlot = -1;
+    if (entityIn instanceof net.minecraft.world.entity.player.Player player) {
+      net.minecraft.world.entity.player.Inventory inventory = player.getInventory();
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+        if (inventory.getItem(i) == stack) {
+          itemSlot = i;
+          break;
+        }
+      }
+    }
+    heldInventoryTick(stack, worldIn, entityIn, itemSlot, slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+  }
+
   static void heldInventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
     // don't care about non-living, they skip most tool context
     if (entityIn instanceof LivingEntity) {

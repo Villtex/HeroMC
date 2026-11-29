@@ -659,6 +659,9 @@ public class ToolStack implements IToolStackView {
     return volatileModData;
   }
 
+  /** Volatile flag of {@code ModifiableArmorItem#ELYTRA} */
+  private static final net.minecraft.resources.Identifier ELYTRA_FLAG = slimeknights.tconstruct.TConstruct.getResource("elyta");
+
   protected void setVolatileModData(ToolDataNBT modData) {
     CompoundTag data = modData.getData();
     if (data.isEmpty()) {
@@ -667,6 +670,21 @@ public class ToolStack implements IToolStackView {
     } else {
       volatileModData = modData;
       stack.set(ToolDataComponents.VOLATILE_DATA.get(), data.copy());
+    }
+    // Port 26.3: the rarity is a component (1.20.1 Item#getRarity read the volatile data)
+    if (stack.getItem() instanceof IModifiable) {
+      int rarity = data.getIntOr(slimeknights.tconstruct.library.modifiers.modules.build.RarityModule.RARITY.toString(), 0);
+      net.minecraft.world.item.Rarity[] values = net.minecraft.world.item.Rarity.values();
+      stack.set(DataComponents.RARITY, values[net.minecraft.util.Mth.clamp(rarity, 0, values.length - 1)]);
+    }
+    // Port 26.3: elytra flight is the glider component (1.20.1 ModifiableArmorItem#canElytraFly), only on chestplates
+    net.minecraft.world.item.equipment.Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+    if (stack.getItem() instanceof IModifiable && equippable != null && equippable.slot() == net.minecraft.world.entity.EquipmentSlot.CHEST) {
+      if (data.getBooleanOr(ELYTRA_FLAG.toString(), false) && !isBroken()) {
+        stack.set(DataComponents.GLIDER, net.minecraft.util.Unit.INSTANCE);
+      } else {
+        stack.remove(DataComponents.GLIDER);
+      }
     }
   }
 
