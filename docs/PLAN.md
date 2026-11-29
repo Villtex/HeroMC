@@ -89,7 +89,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27g | Tinkers 3 G: Tische und Menüs, gemeinsame Blöcke/Items, Flüssigkeiten | ~28.000 | 27f | Opus 5.5, mittel | ✅ erledigt |
 | 27g2 | Tinkers 3 G2: Client der Tische (Bildschirme im echten Client prüfen, Block-Modelle `material_block`/`gui`, Item-Tönung Tüftlerkiste, Soul-Glass-Overlay) | ~1.500 | 27g | Opus 5.5, mittel | ✅ erledigt |
 | 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | ✅ erledigt (Server) |
-| 27h2 | Tinkers 3 H2: Client der Werkzeuge (Rüstungsmodelle, Wurf-/Pfeil-/Angel-Renderer, Werkzeug-Bildschirm, Tasten, Partikel, Modifikator-Modelle, Helm-Ladebalken), im echten Client prüfen | ~4.000 | 27h | Opus 5.5, hoch | offen |
+| 27h2 | Tinkers 3 H2: Client der Werkzeuge (Rüstungsmodelle, Wurf-/Pfeil-/Angel-Renderer, Werkzeug-Bildschirm, Tasten, Partikel, Modifikator-Modelle, Helm-Ladebalken), im echten Client prüfen | ~4.000 | 27h | Opus 5.5, hoch | ✅ erledigt |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | offen |
 | 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | offen |
 | 27k | Tinkers 3 K: JEI, Handbücher, Umschalten (1.4.3 nur Legacy, 3.12.1 nur Integrated), Kompat, Gesamtprüfung | ~7.000 | 27h–27j | Opus 5.5, mittel | offen |
@@ -2773,6 +2773,26 @@ Shuriken, Pfeile, Angelhaken, Flüssigkeitsstrahl, Kristallschuss; `ToolContaine
 `ClientInteractionHandler` (Links-/Luftklick-Pakete), Angriffs-Partikel, Modifikator-Modelle `trim`/`banner`/`overslime`/
 `slimeskull`/`smashing_fluid`, Helm-Ladebalken (`HelmetChargingEffect`), Item-Eigenschaften der Werkzeuge. Im echten
 Client (Skill `headless-client`) Werkzeuge bauen, benutzen, werfen, schießen, Rüstung tragen.
+
+#### Teil 27h2 – Stand (✅ erledigt)
+- **Umfang:** `tools/client/**`, `tools/ToolClientEvents`, `library/client/{armor,item,particle}` (ohne `SlimeParticle`,
+  27j), Trim-/Banner-Modifikator-Modelle aus `todo`, echte `ShieldBannerModifierSpriteSource`, Netzwerk-Pakete der
+  Werkzeuge (`SyncProjectileModifiersPacket`, `TinkerControlPacket`, `InteractWithAirPacket`,
+  `ToolContainerFluidUpdatePacket` – fehlten seit 27h, jedes Geschoss brach mit Spieler in der Nähe ab).
+- **26.3-Wege:** Rüstung über eigene Render-Ebene `TinkerArmorLayer` (an jeden Renderer mit `HumanoidArmorLayer`, dessen
+  Modelle per Reflection), Texturschichten über `ArmorRenderContext.submit`; Rüstungsteile haben das Ausrüstungs-Asset
+  `tconstruct3:tinker_armor` mit nur einer Schweinesattel-Schicht (sonst landet der Helm als Item am Kopf und die
+  Stapel fehlen im Render-State). Trims über `PalettedTextureManager`, Item-Trims nach Paletten-Suffix. Dispatcher je
+  Item in `ArmorModelManager.registerDispatcher` statt `IClientItemExtensions`. Anzeigeart `tconstruct3:thrown` als
+  NeoForge-Enum-Erweiterung (`META-INF/enumextensions.json`, Rückfall = Enum-Name `FIXED`; Build-Template trägt
+  `enumExtensions` ein). Bereichsabbau: `ExtractBlockOutlineRenderStateEvent` + `blockBreakingRenderStates`.
+  Item-Benutzungstempo teilt durch `UseEffects.speedMultiplier`. Hand-/Slot-Zeichner per AT.
+- **Geprüft:** `CI=true ./gradlew pack` grün; Integrated-Server 0 ERROR; im Client Kobalt-Plattenhelm und Reiseweste am
+  Spieler, Kristallschuss, Material-Pfeil, geworfene Spitzhacke und Shuriken sichtbar.
+- **Offen:** Tank im Werkzeug-Inventar (`GuiTankModule`, 27i); Tinkers-Köpfe für den Schleimschädel (27j); Fehler
+  `trims/color_palettes/trim_palette` der importierten Atlanten (Palettenschlüssel heißt in 26.3 anders, 116 Meldungen,
+  Item-Trim-Sprites der Tinkers-Materialien fehlen vermutlich); nicht im Client angesehen: Angelhaken, Flüssigkeitsstrahl,
+  Werkzeug-Inventar, Tasten, Helm-Ladebalken, Schnellleisten-Anzeigen, Abbau-Umrisse.
 
 ### Teil 27i – Schmelzerei und Gießerei
 `smeltery`: Schmelzerei, Gießerei, Brennkammer, Tanks, Abfluss, Hahn, Gussbecken/-tisch, Multiblock-Prüfung,

@@ -39,11 +39,11 @@ Stand nach 27g (Tische, gemeinsame Inhalte, Flüssigkeiten). Ausführlich: Skill
   Schleimblöcken (27j, als `recipe/brewing`-Daten wie die Flaschen), `GuiUtil.renderFluidTank` (27i), Gießrezepte bauen
   beim Laden `ItemStack`s (`ItemCastingRecipe`, 27i: encyclopedia/mighty_smelting ausgeschlossen), Effekte der
   Modifikatoren (`TinkerEffects.bleeding` usw., Platzhalter bis 27h), `FluidDataSerializer` (27h).
-- **27h erledigt (Server), offen für 27h2 (Client):** `tools/client/**`, `tools/ToolClientEvents` (jetzt nur unsichtbare
-  Entity-Renderer), `library/client/{armor,item,particle}` aus dem Original; `HelmetChargingEffect`-Balken; Item-
-  Eigenschaften der Werkzeuge; `todo/java/.../library/client/modifiers` (Trim/Banner-Modelle). Ferner offen: `mob_equipment`
-  (baut beim Laden `ItemStack`s), Befehle `shared/command` (27k), Knockback von Punch an Vanilla-Pfeilen,
-  `Config.toolTweaks`, `verifyTagAfterLoad` (27k), Kampf/Abbau/Bögen mit Spieler prüfen.
+- **27h2 erledigt (Client):** offen: Tank im Werkzeug-Inventar (27i), Tinkers-Köpfe des Schleimschädels (27j),
+  Palette `trims/color_palettes/trim_palette` der importierten Atlanten auf 26.3 (`trim_base`?), Client-Sichtprüfung
+  von Angelhaken, Flüssigkeitsstrahl, Werkzeug-Inventar, Tasten, Ladebalken, Abbau-Umrissen. Aus 27h weiter offen:
+  `mob_equipment`, Befehle `shared/command` (27k), Punch-Knockback an Vanilla-Pfeilen, `Config.toolTweaks`,
+  `verifyTagAfterLoad` (27k).
 - **27i:** Gussformen `PartCastItem`, `CastItemObject`, `ItemDeferredRegisterExtension.registerCast` (todo),
   `smeltery`-Pakete im `TinkerNetwork`, Platten-Attrappen im Teile-Tab. Komponente `tconstruct3:tank` (Konverter
   vorläufig) festlegen.
