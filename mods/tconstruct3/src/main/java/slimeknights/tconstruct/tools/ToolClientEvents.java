@@ -52,7 +52,6 @@ import slimeknights.tconstruct.common.network.TinkerNetwork;
 import slimeknights.tconstruct.library.client.armor.ArmorModelManager;
 import slimeknights.tconstruct.library.client.armor.TinkerArmorLayer;
 import slimeknights.tconstruct.library.client.armor.texture.TrimArmorTextureSupplier;
-import slimeknights.tconstruct.library.client.materials.MaterialTooltipCache;
 import slimeknights.tconstruct.library.client.particle.AttackParticle;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
@@ -117,7 +116,6 @@ public final class ToolClientEvents {
   }
 
   private static void addResourceListener(AddClientReloadListenersEvent event) {
-    MaterialTooltipCache.init(event);
     event.addListener(getResource("modifier_client_cache"), MODIFIER_RELOAD_LISTENER);
     event.addListener(getResource("slimeskull_models"), slimeknights.tconstruct.tools.client.SlimeskullArmorModel.RELOAD_LISTENER);
     event.addListener(getResource("harvest_tiers"), HarvestTiers.RELOAD_LISTENER);
