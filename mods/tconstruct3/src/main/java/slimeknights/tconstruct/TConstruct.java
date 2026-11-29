@@ -68,6 +68,7 @@ public final class TConstruct {
         slimeknights.tconstruct.shared.CommonsEvents.init();
         new slimeknights.tconstruct.fluids.TinkerFluids(modBus);
         new TinkerToolParts();
+        new slimeknights.tconstruct.tools.TinkerTools(modBus);
         new slimeknights.tconstruct.tools.TinkerModifiers(modBus);
         // Teil 27f: recipe serializers of the tables and the smeltery (placeholders until 27g/27i)
         new slimeknights.tconstruct.tables.TinkerTables(modBus);
@@ -83,7 +84,6 @@ public final class TConstruct {
         slimeknights.tconstruct.library.tools.capability.ToolCapabilityProvider.registerCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.ITEM);
         slimeknights.tconstruct.library.tools.capability.ToolCapabilityProvider.registerCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
         modBus.register(new TinkerAttributes(modBus));
-        modBus.addListener(net.neoforged.neoforge.registries.RegisterEvent.class, slimeknights.tconstruct.tools.TinkerTools::registerSerializers);
         modBus.addListener(net.neoforged.neoforge.registries.RegisterEvent.class, TinkerCommons::registerSerializers);
         slimeknights.tconstruct.library.materials.RandomMaterial.init();
         modBus.addListener(FMLCommonSetupEvent.class, event -> {

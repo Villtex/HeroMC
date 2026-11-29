@@ -14,6 +14,17 @@ from pathlib import Path
 
 # (regex, replacement) applied in order to the whole file text
 RULES = [
+    # Teil 27h: renamed mob effects
+    (r'\bMobEffects\.DAMAGE_RESISTANCE\b', 'MobEffects.RESISTANCE'),
+    (r'\bMobEffects\.DAMAGE_BOOST\b', 'MobEffects.STRENGTH'),
+    (r'\bMobEffects\.MOVEMENT_SLOWDOWN\b', 'MobEffects.SLOWNESS'),
+    (r'\bMobEffects\.MOVEMENT_SPEED\b', 'MobEffects.SPEED'),
+    (r'\bMobEffects\.DIG_SPEED\b', 'MobEffects.HASTE'),
+    (r'\bMobEffects\.DIG_SLOWDOWN\b', 'MobEffects.MINING_FATIGUE'),
+    (r'\bMobEffects\.CONFUSION\b', 'MobEffects.NAUSEA'),
+    (r'\bMobEffects\.HEAL\b', 'MobEffects.INSTANT_HEALTH'),
+    (r'\bMobEffects\.HARM\b', 'MobEffects.INSTANT_DAMAGE'),
+    (r'\bMobEffects\.JUMP\b', 'MobEffects.JUMP_BOOST'),
     # Teil 27h: loot context parameters
     (r'\.getParamOrNull\(', '.getOptional('),
     (r'\.getParam\(LootContextParams', '.getOptional(LootContextParams'),
