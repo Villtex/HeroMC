@@ -7,19 +7,15 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": {
-    "ingredient": [
-      {
-        "item": "minecraft:anvil"
-      },
-      {
-        "item": "minecraft:chipped_anvil"
-      },
-      {
-        "item": "minecraft:damaged_anvil"
-      }
-    ]
-  },
+  "inputs": [
+    {
+      "ingredient": [
+        "minecraft:anvil",
+        "minecraft:chipped_anvil",
+        "minecraft:damaged_anvil"
+      ]
+    }
+  ],
   "level": 1,
   "result": "tconstruct3:knockback_resistance",
   "slots": {

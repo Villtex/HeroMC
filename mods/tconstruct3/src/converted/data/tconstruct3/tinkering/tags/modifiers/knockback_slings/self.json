@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:flinging",
-    "tconstruct3:springing"
+    {
+      "id": "tconstruct3:flinging",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:springing",
+      "required": false
+    }
   ]
 }

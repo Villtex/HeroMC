@@ -119,8 +119,9 @@ public class TooltipUtil {
   /** Gets the display name from the given tool */
   public static String getDisplayName(ItemStack tool) {
     // only a name set on this stack, not the default item name
-    Component name = tool.getComponentsPatch().getPatch(DataComponents.ITEM_NAME);
-    return name != null ? name.getString() : "";
+    // Port 26.3: DataComponentPatch#getPatch throws for unpatched components, compare with the prototype instead
+    Component name = tool.get(DataComponents.ITEM_NAME);
+    return name != null && !name.equals(tool.getPrototype().get(DataComponents.ITEM_NAME)) ? name.getString() : "";
   }
 
   /**

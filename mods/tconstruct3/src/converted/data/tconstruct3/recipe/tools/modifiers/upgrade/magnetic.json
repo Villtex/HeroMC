@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "minecraft:compass",
+  "inputs": [
+    "minecraft:compass"
+  ],
   "level": {
     "max": 5
   },

@@ -6,11 +6,29 @@
     }
   ],
   "values": [
-    "tconstruct3:fiery",
-    "tconstruct3:freezing",
-    "tconstruct3:thorns",
-    "tconstruct3:ricochet",
-    "tconstruct3:springy",
-    "tconstruct3:blockade"
+    {
+      "id": "tconstruct3:fiery",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:freezing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:thorns",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ricochet",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:springy",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blockade",
+      "required": false
+    }
   ]
 }

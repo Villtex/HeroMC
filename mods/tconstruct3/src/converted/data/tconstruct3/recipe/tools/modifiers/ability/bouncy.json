@@ -10,24 +10,24 @@
   "check_trait_level": true,
   "inputs": [
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:sky_congealed_slime"
+      "ingredient": "tconstruct3:sky_congealed_slime",
+      "amount_needed": 4
     },
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:ichor_congealed_slime"
+      "ingredient": "tconstruct3:ichor_congealed_slime",
+      "amount_needed": 4
     },
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:sky_congealed_slime"
+      "ingredient": "tconstruct3:sky_congealed_slime",
+      "amount_needed": 4
     },
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:earth_congealed_slime"
+      "ingredient": "tconstruct3:earth_congealed_slime",
+      "amount_needed": 4
     },
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:earth_congealed_slime"
+      "ingredient": "tconstruct3:earth_congealed_slime",
+      "amount_needed": 4
     }
   ],
   "level": 1,

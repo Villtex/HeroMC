@@ -12,15 +12,9 @@
     "minecraft:blaze_rod",
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:seared_melter"
-        },
-        {
-          "item": "tconstruct3:smeltery_controller"
-        },
-        {
-          "item": "tconstruct3:foundry_controller"
-        }
+        "tconstruct3:seared_melter",
+        "tconstruct3:smeltery_controller",
+        "tconstruct3:foundry_controller"
       ]
     },
     "minecraft:blaze_rod",

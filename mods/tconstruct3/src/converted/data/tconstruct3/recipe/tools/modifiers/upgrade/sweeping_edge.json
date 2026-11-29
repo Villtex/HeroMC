@@ -8,7 +8,7 @@
   "type": "tconstruct3:incremental_modifier",
   "allow_crystal": true,
   "amount_per_item": 1,
-  "input": "minecraft:chain",
+  "input": "minecraft:iron_chain",
   "level": {
     "max": 3
   },

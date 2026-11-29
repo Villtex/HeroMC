@@ -31,7 +31,11 @@
   ],
   "post_conditions": [
     {
-      "type": "mantle:inverted"
+      "type": "mantle:inverted",
+      "condition": {
+        "type": "mantle:contains_item",
+        "ingredient": "#tconstruct3:chrysophilite_ores"
+      }
     }
   ],
   "condition": {

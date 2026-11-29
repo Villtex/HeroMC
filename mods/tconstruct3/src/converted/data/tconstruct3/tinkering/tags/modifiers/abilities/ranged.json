@@ -6,15 +6,45 @@
     }
   ],
   "values": [
-    "tconstruct3:bulk_quiver",
-    "tconstruct3:trick_quiver",
-    "tconstruct3:crystalshot",
-    "tconstruct3:multishot",
-    "tconstruct3:ballista",
-    "tconstruct3:grapple",
-    "tconstruct3:channeling",
-    "tconstruct3:returning",
-    "tconstruct3:slimeball",
-    "tconstruct3:sliver"
+    {
+      "id": "tconstruct3:bulk_quiver",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:trick_quiver",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:crystalshot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:multishot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ballista",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:grapple",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:channeling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:returning",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slimeball",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sliver",
+      "required": false
+    }
   ]
 }

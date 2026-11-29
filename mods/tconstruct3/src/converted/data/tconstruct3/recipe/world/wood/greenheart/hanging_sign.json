@@ -10,7 +10,7 @@
   "group": "hanging_sign",
   "key": {
     "#": "tconstruct3:stripped_greenheart_log",
-    "X": "minecraft:chain"
+    "X": "minecraft:iron_chain"
   },
   "pattern": [
     "X X",

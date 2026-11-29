@@ -85,7 +85,12 @@ public class ToolDefinitionLoader extends JsonReloadListener {
       // first, need to have a json for the given name
       JsonElement element = splashList.get(key);
       if (element == null) {
-        log.error("Missing tool definition for tool {}", key);
+        // Port: in Hexxit Legacy all 3.12.1 data is switched off by the world type condition, so nothing is missing there
+        if (splashList.isEmpty()) {
+          log.debug("Missing tool definition for tool {} (no tool definitions loaded, Hexxit Legacy)", key);
+        } else {
+          log.error("Missing tool definition for tool {}", key);
+        }
         definition.clearData();
         continue;
       }

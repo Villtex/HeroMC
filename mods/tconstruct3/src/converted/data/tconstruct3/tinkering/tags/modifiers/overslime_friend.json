@@ -6,14 +6,41 @@
     }
   ],
   "values": [
-    "tconstruct3:overgrowth",
-    "tconstruct3:overcast",
-    "tconstruct3:overburn",
-    "tconstruct3:overlord",
-    "tconstruct3:overshield",
-    "tconstruct3:overwield",
-    "tconstruct3:overforced",
-    "tconstruct3:overslime_friend",
-    "tconstruct3:overworked"
+    {
+      "id": "tconstruct3:overgrowth",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overcast",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overburn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overlord",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overshield",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overwield",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overforced",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overslime_friend",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overworked",
+      "required": false
+    }
   ]
 }

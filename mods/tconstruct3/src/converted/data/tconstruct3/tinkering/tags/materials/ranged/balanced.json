@@ -6,22 +6,70 @@
     }
   ],
   "values": [
-    "tconstruct3:wood",
-    "tconstruct3:chorus",
-    "tconstruct3:string",
-    "tconstruct3:vine",
-    "tconstruct3:leather",
-    "tconstruct3:slimewood",
-    "tconstruct3:necrotic_bone",
-    "tconstruct3:skyslime_vine",
-    "tconstruct3:cheese",
-    "tconstruct3:slimesteel",
-    "tconstruct3:darkthread",
-    "tconstruct3:cobalt",
-    "tconstruct3:pig_iron",
-    "tconstruct3:blazing_bone",
-    "tconstruct3:jeweled_hide",
-    "tconstruct3:enderslime_vine",
+    {
+      "id": "tconstruct3:wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:chorus",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:string",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:leather",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slimewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:necrotic_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:skyslime_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cheese",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slimesteel",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:darkthread",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cobalt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pig_iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazing_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:jeweled_hide",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderslime_vine",
+      "required": false
+    },
     {
       "id": "tconstruct3:treated_wood",
       "required": false

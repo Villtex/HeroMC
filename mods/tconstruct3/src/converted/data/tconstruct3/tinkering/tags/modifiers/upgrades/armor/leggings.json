@@ -6,10 +6,25 @@
     }
   ],
   "values": [
-    "tconstruct3:leaping",
-    "tconstruct3:shield_strap",
-    "tconstruct3:speedy",
-    "tconstruct3:swift_sneak",
-    "tconstruct3:step_up"
+    {
+      "id": "tconstruct3:leaping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shield_strap",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:speedy",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:swift_sneak",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:step_up",
+      "required": false
+    }
   ]
 }

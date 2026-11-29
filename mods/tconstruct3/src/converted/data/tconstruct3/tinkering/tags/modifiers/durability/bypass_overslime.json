@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "#tconstruct3:durability/bypass_extra_bar",
-    "tconstruct3:glowing"
+    {
+      "id": "#tconstruct3:durability/bypass_extra_bar",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:glowing",
+      "required": false
+    }
   ]
 }

@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:creative_slot",
-    "tconstruct3:stat_override"
+    {
+      "id": "tconstruct3:creative_slot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stat_override",
+      "required": false
+    }
   ]
 }

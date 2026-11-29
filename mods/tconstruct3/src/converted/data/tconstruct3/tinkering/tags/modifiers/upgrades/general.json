@@ -6,19 +6,58 @@
     }
   ],
   "values": [
-    "tconstruct3:diamond",
-    "tconstruct3:emerald",
-    "tconstruct3:netherite",
-    "tconstruct3:reinforced",
-    "tconstruct3:overforced",
-    "tconstruct3:soulbound",
-    "tconstruct3:experienced",
-    "tconstruct3:magnetic",
-    "tconstruct3:scope",
-    "tconstruct3:zoom",
-    "tconstruct3:tank",
-    "tconstruct3:smelting",
-    "tconstruct3:fireprimer",
+    {
+      "id": "tconstruct3:diamond",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:emerald",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:netherite",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:reinforced",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overforced",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:soulbound",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:experienced",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:magnetic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scope",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:zoom",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fireprimer",
+      "required": false
+    },
     {
       "id": "tconstruct3:the_one_probe",
       "required": false

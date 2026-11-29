@@ -6,26 +6,27 @@
     }
   ],
   "type": "tconstruct3:remove_modifier",
-  "inputs": {
-    "ingredient": [
-      {
-        "type": "mantle:fluid_container",
-        "amount": 1000,
-        "display": {
-          "item": "tconstruct3:venom_bucket"
-        },
-        "tag": "tconstruct3:venom"
-      },
-      {
-        "type": "mantle:fluid_container",
-        "amount": 250,
-        "display": {
-          "item": "tconstruct3:venom_bottle"
-        },
-        "tag": "tconstruct3:venom"
+  "inputs": [
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "neoforge:compound",
+        "children": [
+          {
+            "neoforge:ingredient_type": "mantle:fluid_container",
+            "amount": 1000,
+            "display": "tconstruct3:venom_bucket",
+            "tag": "tconstruct3:venom"
+          },
+          {
+            "neoforge:ingredient_type": "mantle:fluid_container",
+            "amount": 250,
+            "display": "tconstruct3:venom_bottle",
+            "tag": "tconstruct3:venom"
+          }
+        ]
       }
-    ]
-  },
+    }
+  ],
   "modifier_predicate": {
     "type": "mantle:inverted",
     "inverted_type": "tconstruct3:tag",

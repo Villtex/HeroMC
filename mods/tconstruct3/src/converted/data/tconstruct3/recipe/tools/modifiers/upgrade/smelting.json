@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "minecraft:campfire",
+  "inputs": [
+    "minecraft:campfire"
+  ],
   "level": {
     "max": 4
   },

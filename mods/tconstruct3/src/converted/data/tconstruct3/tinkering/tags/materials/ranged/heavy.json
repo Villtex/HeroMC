@@ -6,15 +6,42 @@
     }
   ],
   "values": [
-    "tconstruct3:copper",
-    "tconstruct3:cactus",
-    "tconstruct3:iron",
-    "tconstruct3:weeping_vine",
-    "tconstruct3:amethyst_bronze",
-    "tconstruct3:steel",
-    "tconstruct3:manyullyn",
-    "tconstruct3:cinderslime",
-    "tconstruct3:knightmetal",
+    {
+      "id": "tconstruct3:copper",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cactus",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:weeping_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:amethyst_bronze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cinderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knightmetal",
+      "required": false
+    },
     {
       "id": "tconstruct3:lead",
       "required": false

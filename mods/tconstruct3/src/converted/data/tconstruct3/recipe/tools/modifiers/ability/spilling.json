@@ -10,12 +10,8 @@
   "inputs": [
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:seared_channel"
-        },
-        {
-          "item": "tconstruct3:scorched_channel"
-        }
+        "tconstruct3:seared_channel",
+        "tconstruct3:scorched_channel"
       ]
     },
     {
@@ -24,12 +20,8 @@
     },
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:seared_channel"
-        },
-        {
-          "item": "tconstruct3:scorched_channel"
-        }
+        "tconstruct3:seared_channel",
+        "tconstruct3:scorched_channel"
       ]
     },
     "#c:ingots/copper",

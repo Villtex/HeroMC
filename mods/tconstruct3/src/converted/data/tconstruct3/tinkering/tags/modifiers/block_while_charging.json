@@ -6,14 +6,41 @@
     }
   ],
   "values": [
-    "tconstruct3:flinging",
-    "tconstruct3:springing",
-    "tconstruct3:bonking",
-    "tconstruct3:warping",
-    "tconstruct3:spitting",
-    "tconstruct3:scope",
-    "tconstruct3:zoom",
-    "tconstruct3:brushing",
-    "tconstruct3:throwing"
+    {
+      "id": "tconstruct3:flinging",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:springing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bonking",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:warping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:spitting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scope",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:zoom",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:brushing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:throwing",
+      "required": false
+    }
   ]
 }

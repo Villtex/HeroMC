@@ -6,13 +6,37 @@
     }
   ],
   "values": [
-    "tconstruct3:embellishment",
-    "tconstruct3:dyed",
-    "tconstruct3:trim",
-    "tconstruct3:banner",
-    "tconstruct3:creative_slot",
-    "tconstruct3:stat_override",
-    "tconstruct3:shiny",
-    "tconstruct3:golden"
+    {
+      "id": "tconstruct3:embellishment",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dyed",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:trim",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:banner",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:creative_slot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stat_override",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shiny",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:golden",
+      "required": false
+    }
   ]
 }

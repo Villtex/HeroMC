@@ -6,6 +6,8 @@
     }
   ],
   "type": "tconstruct3:toggle_interaction",
-  "inputs": "minecraft:lever",
+  "inputs": [
+    "minecraft:lever"
+  ],
   "tools": "#tconstruct3:modifiable/interactable/dual"
 }

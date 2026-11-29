@@ -6,12 +6,33 @@
     }
   ],
   "values": [
-    "tconstruct3:overslime",
-    "tconstruct3:worldbound",
-    "tconstruct3:offhanded",
-    "tconstruct3:blunted",
-    "tconstruct3:workbench",
-    "tconstruct3:blindshot",
-    "tconstruct3:barebow"
+    {
+      "id": "tconstruct3:overslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:worldbound",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:offhanded",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blunted",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:workbench",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blindshot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:barebow",
+      "required": false
+    }
   ]
 }

@@ -45,7 +45,7 @@ public class ModifierRemovalRecipe extends AbstractWorktableRecipe {
 
   protected static final LoadableField<String,ModifierRemovalRecipe> NAME_FIELD = StringLoadable.DEFAULT.defaultField("name", "modifiers", true, r -> r.name);
   protected static final LoadableField<SizedIngredient,ModifierRemovalRecipe> TOOLS_FIELD = SizedIngredient.LOADABLE.defaultField("tools", DEFAULT_TOOLS, true, r -> r.sizedTool);
-  protected static final LoadableField<List<ItemStack>,ModifierRemovalRecipe> LEFTOVERS_FIELD = ItemStackLoadable.REQUIRED_STACK_NBT.list(0).defaultField("leftovers", List.of(), r -> r.leftovers);
+  protected static final LoadableField<List<slimeknights.mantle.recipe.helper.ItemOutput>,ModifierRemovalRecipe> LEFTOVERS_FIELD = slimeknights.mantle.recipe.helper.ItemOutput.Loadable.REQUIRED_STACK.list(0).defaultField("leftovers", List.of(), r -> r.leftovers);
   protected static final LoadableField<IJsonPredicate<ModifierId>,ModifierRemovalRecipe> MODIFIER_PREDICATE_FIELD = ModifierPredicate.LOADER.defaultField("modifier_predicate", false, r -> r.modifierPredicate);
 
   /** Recipe loadable */
@@ -55,13 +55,14 @@ public class ModifierRemovalRecipe extends AbstractWorktableRecipe {
   @Getter
   private final Component title;
   private final SizedIngredient sizedTool;
-  private final List<ItemStack> leftovers;
+  /** Port 26.3: built on first use, no item stacks while loading */
+  private final List<slimeknights.mantle.recipe.helper.ItemOutput> leftovers;
   private final IJsonPredicate<ModifierId> modifierPredicate;
 
   protected final Predicate<ModifierEntry> entryPredicate;
   private List<ModifierEntry> displayModifiers;
 
-  public ModifierRemovalRecipe(Identifier id, String name, SizedIngredient toolRequirement, List<SizedIngredient> inputs, List<ItemStack> leftovers, IJsonPredicate<ModifierId> modifierPredicate) {
+  public ModifierRemovalRecipe(Identifier id, String name, SizedIngredient toolRequirement, List<SizedIngredient> inputs, List<slimeknights.mantle.recipe.helper.ItemOutput> leftovers, IJsonPredicate<ModifierId> modifierPredicate) {
     super(id, toolRequirement.getIngredient(), inputs);
     this.name = name;
     this.title = Component.translatable(getBaseKey() + "." + name);
@@ -153,7 +154,7 @@ public class ModifierRemovalRecipe extends AbstractWorktableRecipe {
   public void updateInputs(LazyToolStack result, ITinkerableContainer.Mutable inv, ModifierEntry selected, boolean isServer) {
     super.updateInputs(result, inv, selected, isServer);
     if (isServer) {
-      for (ItemStack stack : leftovers) {
+      for (ItemStack stack : leftovers.stream().map(slimeknights.mantle.recipe.helper.ItemOutput::get).toList()) {
         inv.giveItem(stack.copy());
       }
     }

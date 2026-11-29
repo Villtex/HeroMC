@@ -6,11 +6,29 @@
     }
   ],
   "values": [
-    "tconstruct3:pathing",
-    "tconstruct3:stripping",
-    "tconstruct3:tilling",
-    "tconstruct3:brushing",
-    "tconstruct3:splashing",
-    "tconstruct3:harvest"
+    {
+      "id": "tconstruct3:pathing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stripping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tilling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:brushing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:splashing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:harvest",
+      "required": false
+    }
   ]
 }

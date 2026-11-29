@@ -6,8 +6,17 @@
     }
   ],
   "values": [
-    "#tconstruct3:slotless/general",
-    "#tconstruct3:slotless/bonus",
-    "#tconstruct3:slotless/cosmetic"
+    {
+      "id": "#tconstruct3:slotless/general",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slotless/bonus",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:slotless/cosmetic",
+      "required": false
+    }
   ]
 }

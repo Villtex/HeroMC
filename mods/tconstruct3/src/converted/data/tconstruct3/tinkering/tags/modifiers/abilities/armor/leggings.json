@@ -6,9 +6,21 @@
     }
   ],
   "values": [
-    "tconstruct3:pockets",
-    "tconstruct3:soul_belt",
-    "tconstruct3:tool_belt",
-    "tconstruct3:crafting_table"
+    {
+      "id": "tconstruct3:pockets",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:soul_belt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tool_belt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:crafting_table",
+      "required": false
+    }
   ]
 }

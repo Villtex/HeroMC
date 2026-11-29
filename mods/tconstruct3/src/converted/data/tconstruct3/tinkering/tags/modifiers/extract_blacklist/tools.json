@@ -6,12 +6,33 @@
     }
   ],
   "values": [
-    "tconstruct3:embellishment",
-    "tconstruct3:dyed",
-    "tconstruct3:trim",
-    "tconstruct3:banner",
-    "tconstruct3:rebalanced",
-    "tconstruct3:overslime",
-    "#tconstruct3:remove_blacklist"
+    {
+      "id": "tconstruct3:embellishment",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dyed",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:trim",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:banner",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:rebalanced",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overslime",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:remove_blacklist",
+      "required": false
+    }
   ]
 }

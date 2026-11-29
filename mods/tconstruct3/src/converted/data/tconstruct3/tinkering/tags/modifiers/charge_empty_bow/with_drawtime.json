@@ -6,10 +6,25 @@
     }
   ],
   "values": [
-    "tconstruct3:flinging",
-    "tconstruct3:springing",
-    "tconstruct3:bonking",
-    "tconstruct3:warping",
-    "tconstruct3:throwing"
+    {
+      "id": "tconstruct3:flinging",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:springing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bonking",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:warping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:throwing",
+      "required": false
+    }
   ]
 }

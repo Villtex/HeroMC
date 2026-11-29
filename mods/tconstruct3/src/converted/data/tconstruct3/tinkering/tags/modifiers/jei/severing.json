@@ -6,6 +6,9 @@
     }
   ],
   "values": [
-    "tconstruct3:severing"
+    {
+      "id": "tconstruct3:severing",
+      "required": false
+    }
   ]
 }

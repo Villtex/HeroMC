@@ -6,13 +6,37 @@
     }
   ],
   "values": [
-    "tconstruct3:bouncy",
-    "tconstruct3:double_jump",
-    "tconstruct3:flamewake",
-    "tconstruct3:snowdrift",
-    "tconstruct3:tilling",
-    "tconstruct3:pathing",
-    "tconstruct3:frost_walker",
-    "tconstruct3:glowing"
+    {
+      "id": "tconstruct3:bouncy",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:double_jump",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flamewake",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:snowdrift",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tilling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pathing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:frost_walker",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:glowing",
+      "required": false
+    }
   ]
 }

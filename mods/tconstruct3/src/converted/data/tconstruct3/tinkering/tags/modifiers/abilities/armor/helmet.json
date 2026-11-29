@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:aqua_affinity",
-    "tconstruct3:slurping"
+    {
+      "id": "tconstruct3:aqua_affinity",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slurping",
+      "required": false
+    }
   ]
 }

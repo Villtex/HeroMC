@@ -6,11 +6,29 @@
     }
   ],
   "values": [
-    "#tconstruct3:abilities/general",
-    "#tconstruct3:abilities/interaction",
-    "#tconstruct3:abilities/melee",
-    "#tconstruct3:abilities/harvest",
-    "#tconstruct3:abilities/armor",
-    "#tconstruct3:abilities/ranged"
+    {
+      "id": "#tconstruct3:abilities/general",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/interaction",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/melee",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/harvest",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/armor",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/ranged",
+      "required": false
+    }
   ]
 }

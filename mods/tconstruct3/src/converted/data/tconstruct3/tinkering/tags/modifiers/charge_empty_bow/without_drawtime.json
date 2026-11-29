@@ -6,12 +6,33 @@
     }
   ],
   "values": [
-    "tconstruct3:blocking",
-    "tconstruct3:scope",
-    "tconstruct3:zoom",
-    "tconstruct3:slurping",
-    "tconstruct3:tasty",
-    "tconstruct3:savory",
-    "tconstruct3:scrumptious"
+    {
+      "id": "tconstruct3:blocking",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scope",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:zoom",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slurping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tasty",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:savory",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scrumptious",
+      "required": false
+    }
   ]
 }

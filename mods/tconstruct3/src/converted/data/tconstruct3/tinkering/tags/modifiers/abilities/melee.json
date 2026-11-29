@@ -6,9 +6,21 @@
     }
   ],
   "values": [
-    "tconstruct3:blocking",
-    "tconstruct3:parrying",
-    "tconstruct3:dual_wielding",
-    "tconstruct3:spilling"
+    {
+      "id": "tconstruct3:blocking",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:parrying",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dual_wielding",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:spilling",
+      "required": false
+    }
   ]
 }

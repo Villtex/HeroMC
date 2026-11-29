@@ -6,7 +6,10 @@
     }
   ],
   "values": [
-    "tconstruct3:ancient_hide",
+    {
+      "id": "tconstruct3:ancient_hide",
+      "required": false
+    },
     {
       "id": "tconstruct3:fiery",
       "required": false

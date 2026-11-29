@@ -6,9 +6,21 @@
     }
   ],
   "values": [
-    "tconstruct3:ambidextrous",
-    "tconstruct3:reach",
-    "tconstruct3:strength",
-    "tconstruct3:wings"
+    {
+      "id": "tconstruct3:ambidextrous",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:reach",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:strength",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wings",
+      "required": false
+    }
   ]
 }

@@ -290,3 +290,23 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   `tools/client/ShieldBannerModifierSpriteSource`.
 - **Block-Overlay im Kopf:** `ExtractBlockScreenEffectEvent` (Typ `BLOCK`) + `setCustomRenderer` (Vorbild
   `shared/CommonsClientEvents`).
+
+## 26.3-Muster aus 27h (Werkzeuge, Rüstung, Fernkampf)
+
+- **Item-API:** kein `TieredItem`/`ArmorItem`. Werkzeuge auf `TooltipItem`, Attribute über `getDefaultAttributeModifiers`
+  (`ItemAttributeModifiers`, Slot-Gruppen), Verzauberungen `getEnchantmentLevel(ItemInstance, Holder)`/`getAllEnchantments`,
+  `use` → `InteractionResult`, `releaseUsing` → boolean, `inventoryTick(stack, ServerLevel, entity, EquipmentSlot)`,
+  `damageItem(…, Consumer<ItemStack>)`. Seltenheit/Gleiter setzt `ToolStack.setVolatileModData` als Komponente.
+  Rüstung: `equippable`-Komponente im Konstruktor → **eigene `new Item.Properties()` je Teil**, nie geteilte Properties.
+- **Entities:** `defineSynchedData(Builder)`, `add/readAdditionalSaveData(ValueOutput/ValueInput)`, Pfeile mit
+  `(type, owner, level, pickupStack, weapon)` und `getDefaultPickupItem()` (läuft im Feld-Initialisierer!),
+  `hurt` ist void → `ToolAttackUtil.hurt`. Skript-Hilfen für solche Massenumbauten lagen im Scratchpad (Muster stehen
+  jetzt in `tools/forge_to_neo.py`: Paket-Umzüge, `MobEffects`-Namen, Loot-Parameter).
+- **Access Transformer:** Felder ja, aber **keine geschützten Methoden, die Vanilla-Unterklassen überschreiben**
+  (Rekompilieren bricht, z. B. `AbstractArrow.doPostHurtEffects`) → Reflection.
+- **Rezept-Daten:** Mantle `SizedIngredient` (Modifikator-/Entfern-/Recycling-Rezepte) liest String/Liste/Objekt; der
+  Konverter lässt `inputs` als Liste und schreibt Mengen-Zutaten als `{"ingredient", "amount_needed"}`. Fehlerliste aus
+  dem Log: `Errors in element …` + erste `Caused by` je Element, nach Ursache gruppieren, fehlende Items späterer Teile
+  per `!` ausschließen.
+- **Legacy-Welt:** Lader, die Daten erwarten, melden fehlende Einträge nur, wenn überhaupt Daten geladen wurden
+  (`ToolDefinitionLoader`).

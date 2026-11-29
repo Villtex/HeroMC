@@ -6,24 +6,78 @@
     }
   ],
   "values": [
-    "tconstruct3:twisting_vine",
-    "tconstruct3:weeping_vine",
-    "tconstruct3:scorched_stone",
-    "tconstruct3:necrotic_bone",
-    "tconstruct3:cobalt",
-    "tconstruct3:manyullyn",
-    "tconstruct3:hepatizon",
-    "tconstruct3:cinderslime",
-    "tconstruct3:queens_slime",
-    "tconstruct3:blazing_bone",
-    "tconstruct3:blazewood",
-    "tconstruct3:jeweled_hide",
-    "tconstruct3:jadeite",
-    "tconstruct3:glowstone",
-    "tconstruct3:ichor",
-    "tconstruct3:quartz",
-    "tconstruct3:blaze",
-    "tconstruct3:magma",
+    {
+      "id": "tconstruct3:twisting_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:weeping_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:scorched_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:necrotic_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cobalt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hepatizon",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cinderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:queens_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazing_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:jeweled_hide",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:jadeite",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:glowstone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:quartz",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blaze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:magma",
+      "required": false
+    },
     {
       "id": "tconstruct3:necronium",
       "required": false

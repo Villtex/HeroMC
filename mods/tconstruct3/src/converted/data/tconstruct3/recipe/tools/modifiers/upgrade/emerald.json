@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "#c:gems/emerald",
+  "inputs": [
+    "#c:gems/emerald"
+  ],
   "level": 1,
   "result": "tconstruct3:emerald",
   "slots": {

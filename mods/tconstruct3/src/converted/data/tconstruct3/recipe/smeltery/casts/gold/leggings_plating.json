@@ -6,13 +6,16 @@
     }
   ],
   "type": "tconstruct3:casting_table",
-  "cast": [
-    {
-      "neoforge:ingredient_type": "tconstruct3:material",
-      "item": "tconstruct3:leggings_plating"
-    },
-    "tconstruct3:leggings_plating_dummy"
-  ],
+  "cast": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "tconstruct3:material",
+        "item": "tconstruct3:leggings_plating"
+      },
+      "tconstruct3:leggings_plating_dummy"
+    ]
+  },
   "cast_consumed": true,
   "cooling_time": 57,
   "fluid": {

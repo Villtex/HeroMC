@@ -9,12 +9,14 @@
   "add_to_set": true,
   "allow_traits": false,
   "data_key": "tconstruct3:invisible_modifiers",
-  "inputs": {
-    "neoforge:ingredient_type": "mantle:fluid_container",
-    "amount": 250,
-    "display": "tconstruct3:sky_slime_bottle",
-    "tag": "tconstruct3:sky_slime"
-  },
+  "inputs": [
+    {
+      "neoforge:ingredient_type": "mantle:fluid_container",
+      "amount": 250,
+      "display": "tconstruct3:sky_slime_bottle",
+      "tag": "tconstruct3:sky_slime"
+    }
+  ],
   "modifier_predicate": {
     "type": "mantle:inverted",
     "inverted_type": "tconstruct3:tag",

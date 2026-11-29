@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "minecraft:powder_snow_bucket",
+  "inputs": [
+    "minecraft:powder_snow_bucket"
+  ],
   "level": {
     "max": 3
   },

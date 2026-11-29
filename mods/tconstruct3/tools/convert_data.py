@@ -94,7 +94,7 @@ def forge_tag(path):
 
 C_TAGS_USED = collections.Counter()
 # vanilla ids renamed between 1.20.1 and 26.3 (whole strings only)
-VANILLA_RENAME = {'minecraft:scute': 'minecraft:turtle_scute', 'minecraft:grass': 'minecraft:short_grass'}
+VANILLA_RENAME = {'minecraft:scute': 'minecraft:turtle_scute', 'minecraft:grass': 'minecraft:short_grass', 'minecraft:chain': 'minecraft:iron_chain'}
 
 
 def fix_str(s, where=''):
@@ -267,7 +267,12 @@ def ingredient(o, where):
     """1.20 ingredient JSON -> 26.3 (string id, "#tag", list, or neoforge custom ingredient)."""
     if isinstance(o, list):
         flat = [ingredient(v, where) for v in o]
-        return flat[0] if len(flat) == 1 else flat
+        if len(flat) == 1:
+            return flat[0]
+        if any(isinstance(v, dict) for v in flat):
+            # Teil 27h: 26.3 ingredient lists hold only item ids/tags, mixed lists become a compound ingredient
+            return {'neoforge:ingredient_type': 'neoforge:compound', 'children': flat}
+        return flat
     if not isinstance(o, dict):
         return o
     keys = set(o)
@@ -295,8 +300,17 @@ def ingredient(o, where):
         return {'neoforge:ingredient_type': t, **rest}
     if keys <= {'item', 'tag', 'amount_needed', 'amount', 'count', 'nbt', 'display', 'ingredient'}:
         # sized ingredients of Tinkers (amount_needed) or Mantle: keep the shape, ingredient part in 26.3 form
+        # Teil 27h: the ingredient part is converted too; item/tag next to the amount become {"ingredient": ...},
+        # since a 26.3 item ingredient is no object Mantle's SizedIngredient could read directly
         note('sized/mixed ingredient objects kept in Tinkers form', ','.join(sorted(keys)))
-        return o
+        if 'ingredient' not in o and 'amount_needed' not in o and 'item' not in o:
+            return o  # {"tag", "amount"} is a fluid ingredient of Mantle
+        out = {k: v for k, v in o.items() if k not in ('item', 'tag', 'ingredient')}
+        if 'ingredient' in o:
+            out = {'ingredient': ingredient(o['ingredient'], where), **out}
+        elif 'item' in o or 'tag' in o:
+            out = {'ingredient': ingredient({k: o[k] for k in ('item', 'tag') if k in o}, where), **out}
+        return out
     note('unknown ingredient objects', ','.join(sorted(keys)), where)
     return o
 
@@ -328,6 +342,9 @@ def recipe_like(o, where, key=None, predicates=frozenset()):
                 out[k] = recipe_like(v, where, k, predicates) if not isinstance(v, dict) or 'type' not in v and 'tag' not in v and 'item' not in v else v
             elif k == 'key' and isinstance(v, dict):
                 out[k] = {s: ingredient(i, where) for s, i in v.items()}
+            elif k in ('inputs', 'extra_requirements') and isinstance(v, list):
+                # Teil 27h: "inputs" is a list of (sized) ingredients in Tinkers recipes, never collapse it to one ingredient
+                out[k] = [ingredient(e, where) for e in v]
             elif k in ING_KEYS and isinstance(v, (dict, list)) and not (isinstance(v, list) and v and isinstance(v[0], str)):
                 out[k] = ingredient(v, where)
             elif k in ('result', 'leftover', 'adult_result', 'output', 'icon'):
@@ -640,7 +657,8 @@ def loot_modifier(o, where):
             o['condition'] = conditions_to_one(conds, where)
     for k in ('post_conditions',):
         if k in o:
-            o[k] = [loot_condition(c, where) for c in o[k]]
+            # Teil 27h: Mantle loot modifier conditions (type + nested "condition"), not vanilla loot conditions
+            o[k] = [recipe_like(c, where) for c in o[k]]
     if 'functions' in o:
         o['functions'] = [loot_function(f, where) for f in o['functions']]
     for k in ('entry', 'entries'):
@@ -782,6 +800,9 @@ def convert(o, cat, rest, where):
         o = loot_modifier(o, where)
     elif cat in ('tinkering', 'mantle'):
         o = attributes_263(recipe_like(o, where, predicates=TINKERING_PREDICATE_KEYS if cat == 'tinkering' else frozenset()))
+        if rest.startswith('tinkering/tags/') and isinstance(o, dict) and isinstance(o.get('values'), list):
+            # Teil 27h: modifier and material tags, entries of later parts are optional (see the tags below)
+            o['values'] = [{'id': e, 'required': False} if isinstance(e, str) else e for e in o['values']]
         if rest.startswith('mantle/loot_injectors') or rest.startswith('mantle/loot'):
             for pool in o.get('pools', []) if isinstance(o, dict) else []:
                 pool['entries'] = [loot_entry(e, where) for e in pool.get('entries', [])]

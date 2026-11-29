@@ -118,6 +118,7 @@ public final class TConstruct {
             slimeknights.tconstruct.fluids.FluidClientEvents.init();
             slimeknights.tconstruct.shared.CommonsClientEvents.init(modBus);
             slimeknights.tconstruct.tables.TableClientEvents.init(modBus);
+            slimeknights.tconstruct.tools.ToolClientEvents.init(modBus);
         }
     }
 

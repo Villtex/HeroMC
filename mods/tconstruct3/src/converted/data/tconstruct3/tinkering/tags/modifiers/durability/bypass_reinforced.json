@@ -6,6 +6,9 @@
     }
   ],
   "values": [
-    "tconstruct3:glowing"
+    {
+      "id": "tconstruct3:glowing",
+      "required": false
+    }
   ]
 }

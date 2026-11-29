@@ -11,12 +11,8 @@
     "#c:ingots/copper",
     {
       "ingredient": [
-        {
-          "item": "minecraft:cornflower"
-        },
-        {
-          "item": "minecraft:blue_orchid"
-        }
+        "minecraft:cornflower",
+        "minecraft:blue_orchid"
       ]
     },
     "#c:ingots/copper",

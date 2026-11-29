@@ -532,7 +532,14 @@ public class ModifierEvents {
             EnchantmentHelper.doPostAttackEffects((net.minecraft.server.level.ServerLevel) level, target, damageSource);
           }
 
-          arrow.doPostHurtEffects(target);
+          // Port 26.3: doPostHurtEffects is protected (an access transformer would break the vanilla overrides)
+          try {
+            java.lang.reflect.Method postHurt = AbstractArrow.class.getDeclaredMethod("doPostHurtEffects", LivingEntity.class);
+            postHurt.setAccessible(true);
+            postHurt.invoke(arrow, target);
+          } catch (ReflectiveOperationException e) {
+            TConstruct.LOG.error("Failed to run post hurt effects of arrow", e);
+          }
 
           if (!target.isAlive() && arrow.piercedAndKilledEntities != null) {
             arrow.piercedAndKilledEntities.add(target);

@@ -6,13 +6,34 @@
     }
   ],
   "values": [
-    "tconstruct3:manyullyn",
-    "tconstruct3:hepatizon",
-    "tconstruct3:queens_slime",
-    "tconstruct3:cinderslime",
-    "tconstruct3:blazing_bone",
-    "tconstruct3:blazewood",
-    "tconstruct3:jeweled_hide",
+    {
+      "id": "tconstruct3:manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hepatizon",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:queens_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cinderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazing_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:jeweled_hide",
+      "required": false
+    },
     {
       "id": "tconstruct3:nicrosil",
       "required": false

@@ -7,10 +7,12 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": {
-    "neoforge:ingredient_type": "tconstruct3:no_container",
-    "tag": "tconstruct3:tanks"
-  },
+  "inputs": [
+    {
+      "neoforge:ingredient_type": "tconstruct3:no_container",
+      "tag": "tconstruct3:tanks"
+    }
+  ],
   "result": "tconstruct3:tank",
   "slots": {
     "upgrades": 1

@@ -195,7 +195,13 @@ public class PotionCastingRecipe implements ICastingRecipe, IMultiRecipe<IDispla
   /** Port: potion ID of a potion fluid (1.20.1 NBT {@code Potion}), null if none */
   @Nullable
   public static String potionId(DataComponentPatch components) {
-    PotionContents contents = components.getPatch(DataComponents.POTION_CONTENTS);
+    // Port 26.3: getPatch throws for components the patch does not touch
+    PotionContents contents;
+    try {
+      contents = components.getPatch(DataComponents.POTION_CONTENTS);
+    } catch (IllegalStateException e) {
+      contents = null;
+    }
     if (contents == null) {
       return null;
     }

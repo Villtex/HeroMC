@@ -8,7 +8,9 @@
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
   "check_trait_level": true,
-  "inputs": "minecraft:elytra",
+  "inputs": [
+    "minecraft:elytra"
+  ],
   "level": 1,
   "result": "tconstruct3:wings",
   "slots": {

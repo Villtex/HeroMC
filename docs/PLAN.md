@@ -88,7 +88,8 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27f2 | Tinkers 3 F2: Client der Bibliothek (Material-/Werkzeugmodelle als 26.3-Item-Modelle, `items/*.json`, Modifikator-Modelle, Render-Infos) | ~10.000 | 27f, 27c | Fable 5.2, hoch | ✅ erledigt |
 | 27g | Tinkers 3 G: Tische und Menüs, gemeinsame Blöcke/Items, Flüssigkeiten | ~28.000 | 27f | Opus 5.5, mittel | ✅ erledigt |
 | 27g2 | Tinkers 3 G2: Client der Tische (Bildschirme im echten Client prüfen, Block-Modelle `material_block`/`gui`, Item-Tönung Tüftlerkiste, Soul-Glass-Overlay) | ~1.500 | 27g | Opus 5.5, mittel | ✅ erledigt |
-| 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | offen |
+| 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | ✅ erledigt (Server) |
+| 27h2 | Tinkers 3 H2: Client der Werkzeuge (Rüstungsmodelle, Wurf-/Pfeil-/Angel-Renderer, Werkzeug-Bildschirm, Tasten, Partikel, Modifikator-Modelle, Helm-Ladebalken), im echten Client prüfen | ~4.000 | 27h | Opus 5.5, hoch | offen |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | offen |
 | 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | offen |
 | 27k | Tinkers 3 K: JEI, Handbücher, Umschalten (1.4.3 nur Legacy, 3.12.1 nur Integrated), Kompat, Gesamtprüfung | ~7.000 | 27h–27j | Opus 5.5, mittel | offen |
@@ -2731,6 +2732,47 @@ Bildschirme der Tische im echten Client (Skill `headless-client`), `MaterialBloc
 Werkzeuge und Waffen, Bogen/Armbrust/Schleuder, Wurfgeschosse, Rüstung (Reise-, Platten-, Schleimanzug). Mit dem
 Nahkampf aus `combat152` abstimmen (in Integrated gilt der 1.5.2-Kampf ebenfalls; Angriffsgeschwindigkeit von
 3.12.1 bleibt sichtbar, wirkt aber nicht).
+
+#### Teil 27h – Stand (✅ erledigt, Client → 27h2)
+- **Umfang:** ganz `tools` ohne Datagen und Client (Items, `modules`, `modifiers`, `logic`, `entity`, `recipe`, `menu`,
+  `network`, `TinkerTools`/`TinkerModifiers`/`ToolDefinitions`/`ArmorDefinitions` aus dem Original statt der
+  Platzhalter), dazu `library/tools/item/**`, `IndestructibleItemEntity`, `ArmorUtil`, `ModifiableArmorMaterial`. Gebaut
+  stufenweise mit `-Pwip`; `build.gradle`: eine Datei in `wip/java` ersetzt die gleichnamige in `src/main/java`.
+- **26.3-Wege:** `ModifiableItem` ohne `TieredItem` auf Mantle `TooltipItem`; Attribute über
+  `getDefaultAttributeModifiers` (Haupt-/Nebenhand), Verzauberungen über `Holder` (`EnchantmentModifierHook.toEnchantments`),
+  Seltenheit und Gleiter (Elytra) als Komponenten aus den flüchtigen Daten (`ToolStack.setVolatileModData`),
+  `inventoryTick` mit `EquipmentSlot`; Rüstung ohne `ArmorItem`: Komponente `equippable` ohne Asset (eigene Properties je
+  Teil!), Schaden beim Gleiten `onGlideDamage`; `DummyArmorMaterial` nur noch Name + Sound. Pfeile/Wurfgeschosse auf
+  `AbstractArrow(…, pickup, weapon)`, `defineSynchedData(Builder)`, `ValueInput/Output`; Shuriken-Bewegung wie
+  `ThrowableProjectile` von 26.3. Beute: `ModifierBonusLootFunction`/`Chrysophilite*` als Codecs mit eigener
+  `BonusFormula` (Vanilla-Formeln privat). Ereignisse: `LivingIncomingDamageEvent` (Angriff + Schutz),
+  `LivingDamageEvent.Pre`, `LivingShieldBlockEvent`, `BlockDropsEvent` (Erfahrung), `TriState`. Rüstungs-Trims: Muster
+  aus den Schmiede-Rezepten (`SmithingTrimRecipe.pattern`), Material aus `provides_trim_material`; Banner als
+  `banner_patterns` mit Muster-IDs. Access Transformer für Pfeil-/Dreizack-/Angel-Felder (`accesstransformer.cfg`);
+  AT auf geschützte, von Vanilla überschriebene Methoden bricht das Rekompilieren (`doPostHurtEffects` per Reflection).
+- **Konverter/Mantle:** `inputs`/`extra_requirements` bleiben Listen, Mengen-Zutaten `{"ingredient", "amount_needed"}`,
+  gemischte Zutaten-Listen → `neoforge:compound`, `minecraft:chain` → `iron_chain`, `post_conditions` der Beute-Modifier
+  bleiben Mantle-Bedingungen, Modifikator-/Material-Tags mit optionalen Einträgen. Mantle `SizedIngredient` liest auch
+  einfache Zutaten (String/Liste).
+- **Daten an:** alle Station-Layouts, `damage_type`, `loot_modifiers`, `tinkering/tags/modifiers`,
+  `recipe/tools/{armor,building,modifiers,recycling,severing}`; die 27h-Ausschlüsse von 27e sind weg. 116 Dateien mit
+  Items späterer Teile per `!` aus (Welt/Köpfe/Kristalle 27j, Schmelzerei 27i, Gießen 27i, Gadgets 27j).
+- **Geprüft:** `CI=true ./gradlew pack` grün; Testserver Integrated bis `Done`, 0 ERROR (293 Modifikatoren, 59
+  Modifikator-Tags, 45 Werkzeug-Definitionen); per RCON Werkzeug/Rüstung in eine Kiste („Cobalt Pickaxe“, „Traveler's
+  Vest“). Legacy: bis `Done`, 0 ERROR, keine 3.12.1-Daten („Missing tool definition“ dort nur noch Debug).
+- **Offen:** Client (27h2, Platzhalter `tools/ToolClientEvents` mit unsichtbaren Geschossen); Kampf/Abbau/Bogen mit
+  einem Spieler prüfen (27h2 im Client); Befehle `shared/command` (todo, 27k); `mob_equipment` (baut beim Laden Stapel);
+  Knockback von „Punch“ an Vanilla-Pfeilen (26.3: nur Verzauberungseffekt); Tüftlertisch sagt Trim-Ergebnisse am Client
+  nicht voraus (Schmiede-Rezepte werden nicht geschickt); Werkzeug-Optionen `Config.toolTweaks`; `verifyTagAfterLoad`
+  (Material-Weiterleitungen beim Laden, 27k).
+
+### Teil 27h2 – Client der Werkzeuge
+`tools/client` und `library/client/{armor,item,particle}` aus dem Original: Rüstungsmodelle (`ArmorModelManager`,
+`MultilayerArmorModel`, Schleimschädel, Trims) auf 26.3-Ausrüstungs-Rendering, Renderer für geworfene Werkzeuge,
+Shuriken, Pfeile, Angelhaken, Flüssigkeitsstrahl, Kristallschuss; `ToolContainerScreen`, Tastenbelegungen (Helm/Hose),
+`ClientInteractionHandler` (Links-/Luftklick-Pakete), Angriffs-Partikel, Modifikator-Modelle `trim`/`banner`/`overslime`/
+`slimeskull`/`smashing_fluid`, Helm-Ladebalken (`HelmetChargingEffect`), Item-Eigenschaften der Werkzeuge. Im echten
+Client (Skill `headless-client`) Werkzeuge bauen, benutzen, werfen, schießen, Rüstung tragen.
 
 ### Teil 27i – Schmelzerei und Gießerei
 `smeltery`: Schmelzerei, Gießerei, Brennkammer, Tanks, Abfluss, Hahn, Gussbecken/-tisch, Multiblock-Prüfung,

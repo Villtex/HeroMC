@@ -6,8 +6,17 @@
     }
   ],
   "values": [
-    "tconstruct3:protection",
-    "tconstruct3:bursting",
-    "tconstruct3:wetting"
+    {
+      "id": "tconstruct3:protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bursting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wetting",
+      "required": false
+    }
   ]
 }

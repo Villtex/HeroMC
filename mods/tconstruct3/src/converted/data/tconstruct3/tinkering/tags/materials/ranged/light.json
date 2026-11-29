@@ -6,15 +6,42 @@
     }
   ],
   "values": [
-    "tconstruct3:bamboo",
-    "tconstruct3:bone",
-    "tconstruct3:venombone",
-    "tconstruct3:twisting_vine",
-    "tconstruct3:nahuatl",
-    "tconstruct3:rose_gold",
-    "tconstruct3:hepatizon",
-    "tconstruct3:queens_slime",
-    "tconstruct3:knightslime",
+    {
+      "id": "tconstruct3:bamboo",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:venombone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:twisting_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nahuatl",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:rose_gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hepatizon",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:queens_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knightslime",
+      "required": false
+    },
     {
       "id": "tconstruct3:aluminum",
       "required": false

@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "minecraft:sculk_vein",
+  "inputs": [
+    "minecraft:sculk_vein"
+  ],
   "level": 1,
   "result": "tconstruct3:soulbound",
   "tools": "#tconstruct3:modifiable/single_use"

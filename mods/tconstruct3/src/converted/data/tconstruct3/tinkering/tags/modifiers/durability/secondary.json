@@ -6,17 +6,53 @@
     }
   ],
   "values": [
-    "tconstruct3:protection",
-    "tconstruct3:thorns",
-    "tconstruct3:fiery",
-    "tconstruct3:freezing",
-    "tconstruct3:springy",
-    "tconstruct3:pierce",
-    "tconstruct3:venom",
-    "tconstruct3:conductive",
-    "tconstruct3:shock",
-    "tconstruct3:necrotic",
-    "tconstruct3:restore",
-    "tconstruct3:enderporting"
+    {
+      "id": "tconstruct3:protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:thorns",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fiery",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:freezing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:springy",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pierce",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:venom",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:conductive",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:necrotic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:restore",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderporting",
+      "required": false
+    }
   ]
 }

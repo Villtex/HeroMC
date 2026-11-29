@@ -6,19 +6,61 @@
     }
   ],
   "values": [
-    "tconstruct3:wood",
-    "tconstruct3:flint",
-    "tconstruct3:rock",
-    "tconstruct3:bone",
-    "tconstruct3:leather",
-    "tconstruct3:string",
-    "tconstruct3:gold",
-    "tconstruct3:slimewood",
-    "tconstruct3:nahuatl",
-    "tconstruct3:obsidian",
-    "tconstruct3:darkthread",
-    "tconstruct3:steel",
-    "tconstruct3:ancient",
-    "#tconstruct3:nether/gated"
+    {
+      "id": "tconstruct3:wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flint",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:rock",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:leather",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:string",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slimewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nahuatl",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:obsidian",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:darkthread",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ancient",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:nether/gated",
+      "required": false
+    }
   ]
 }

@@ -6,11 +6,29 @@
     }
   ],
   "values": [
-    "tconstruct3:shiny",
-    "tconstruct3:dyed",
-    "tconstruct3:embellishment",
-    "tconstruct3:banner",
-    "tconstruct3:farsighted",
-    "tconstruct3:nearsighted"
+    {
+      "id": "tconstruct3:shiny",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dyed",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:embellishment",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:banner",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:farsighted",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nearsighted",
+      "required": false
+    }
   ]
 }

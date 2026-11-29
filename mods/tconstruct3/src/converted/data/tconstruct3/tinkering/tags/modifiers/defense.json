@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "#tconstruct3:defense/protection",
-    "#tconstruct3:defense/special"
+    {
+      "id": "#tconstruct3:defense/protection",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:defense/special",
+      "required": false
+    }
   ]
 }

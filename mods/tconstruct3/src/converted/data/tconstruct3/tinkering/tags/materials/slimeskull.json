@@ -6,21 +6,69 @@
     }
   ],
   "values": [
-    "tconstruct3:gunpowder",
-    "tconstruct3:leather",
-    "tconstruct3:iron",
-    "tconstruct3:copper",
-    "tconstruct3:string",
-    "tconstruct3:darkthread",
-    "tconstruct3:bone",
-    "tconstruct3:ice",
-    "tconstruct3:necrotic_bone",
-    "tconstruct3:gold",
-    "tconstruct3:rose_gold",
-    "tconstruct3:pig_iron",
-    "tconstruct3:blaze",
-    "tconstruct3:ender_pearl",
-    "tconstruct3:dragon_scale",
-    "tconstruct3:knightmetal"
+    {
+      "id": "tconstruct3:gunpowder",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:leather",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:copper",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:string",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:darkthread",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ice",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:necrotic_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:rose_gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pig_iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blaze",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_pearl",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dragon_scale",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knightmetal",
+      "required": false
+    }
   ]
 }

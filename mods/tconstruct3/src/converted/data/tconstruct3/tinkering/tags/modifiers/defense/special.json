@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:knockback_resistance",
-    "tconstruct3:revitalizing"
+    {
+      "id": "tconstruct3:knockback_resistance",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:revitalizing",
+      "required": false
+    }
   ]
 }

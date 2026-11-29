@@ -35,7 +35,7 @@ public record BlockItemProviderModule(slimeknights.mantle.recipe.helper.ItemOutp
 
     private static final List<ModuleHook<?>> DEFAULT_HOOKS = List.of(ModifierHooks.BLOCK_ITEM_PROVIDER);
     public static final RecordLoadable<BlockItemProviderModule> LOADER = RecordLoadable.create(
-      slimeknights.mantle.recipe.helper.ItemOutput.Loadable.REQUIRED_ITEM.requiredField("item()", BlockItemProviderModule::itemOutput),
+      slimeknights.mantle.recipe.helper.ItemOutput.Loadable.REQUIRED_ITEM.requiredField("item", BlockItemProviderModule::itemOutput),
       IntLoadable.FROM_ZERO.defaultField("tool_damage", 1, BlockItemProviderModule::damage),
       ModifierCondition.TOOL_FIELD,
       BlockItemProviderModule::new);

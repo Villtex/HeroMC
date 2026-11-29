@@ -9,12 +9,14 @@
   "add_to_set": false,
   "allow_traits": false,
   "data_key": "tconstruct3:invisible_modifiers",
-  "inputs": {
-    "neoforge:ingredient_type": "mantle:fluid_container",
-    "amount": 1000,
-    "display": "minecraft:milk_bucket",
-    "tag": "c:milk"
-  },
+  "inputs": [
+    {
+      "neoforge:ingredient_type": "mantle:fluid_container",
+      "amount": 1000,
+      "display": "minecraft:milk_bucket",
+      "tag": "c:milk"
+    }
+  ],
   "modifier_predicate": {
     "type": "mantle:inverted",
     "inverted_type": "tconstruct3:tag",

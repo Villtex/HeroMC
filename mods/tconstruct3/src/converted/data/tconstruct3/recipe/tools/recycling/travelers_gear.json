@@ -13,18 +13,10 @@
   "pattern": "tconstruct3:venom_bottle",
   "tools": {
     "ingredient": [
-      {
-        "item": "tconstruct3:travelers_helmet"
-      },
-      {
-        "item": "tconstruct3:travelers_chestplate"
-      },
-      {
-        "item": "tconstruct3:travelers_leggings"
-      },
-      {
-        "item": "tconstruct3:travelers_boots"
-      }
+      "tconstruct3:travelers_helmet",
+      "tconstruct3:travelers_chestplate",
+      "tconstruct3:travelers_leggings",
+      "tconstruct3:travelers_boots"
     ]
   }
 }

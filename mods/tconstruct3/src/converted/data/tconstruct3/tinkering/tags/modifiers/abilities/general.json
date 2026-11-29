@@ -6,10 +6,25 @@
     }
   ],
   "values": [
-    "tconstruct3:expanded",
-    "tconstruct3:gilded",
-    "tconstruct3:unbreakable",
-    "tconstruct3:luck",
-    "tconstruct3:melting"
+    {
+      "id": "tconstruct3:expanded",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:gilded",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:unbreakable",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:luck",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:melting",
+      "required": false
+    }
   ]
 }

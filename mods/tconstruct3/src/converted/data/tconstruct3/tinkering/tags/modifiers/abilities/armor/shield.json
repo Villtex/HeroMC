@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:boundless",
-    "tconstruct3:reflecting"
+    {
+      "id": "tconstruct3:boundless",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:reflecting",
+      "required": false
+    }
   ]
 }

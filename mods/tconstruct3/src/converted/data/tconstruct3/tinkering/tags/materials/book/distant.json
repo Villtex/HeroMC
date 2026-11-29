@@ -6,17 +6,50 @@
     }
   ],
   "values": [
-    "tconstruct3:chorus",
-    "tconstruct3:whitestone",
-    "tconstruct3:knightmetal",
-    "tconstruct3:knightly",
-    "tconstruct3:knightslime",
-    "tconstruct3:enderslime_vine",
-    "tconstruct3:ancient",
-    "tconstruct3:shulker",
-    "tconstruct3:dragon_scale",
-    "tconstruct3:enderslime",
-    "tconstruct3:end_rod",
+    {
+      "id": "tconstruct3:chorus",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:whitestone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knightmetal",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knightly",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knightslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderslime_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ancient",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shulker",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dragon_scale",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:enderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:end_rod",
+      "required": false
+    },
     {
       "id": "tconstruct3:ironwood",
       "required": false

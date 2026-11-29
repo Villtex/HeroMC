@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:workbench",
-    "tconstruct3:crafting_table"
+    {
+      "id": "tconstruct3:workbench",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:crafting_table",
+      "required": false
+    }
   ]
 }

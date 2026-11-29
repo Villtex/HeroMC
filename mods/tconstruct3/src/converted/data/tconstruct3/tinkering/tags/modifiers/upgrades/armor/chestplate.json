@@ -6,8 +6,17 @@
     }
   ],
   "values": [
-    "tconstruct3:haste",
-    "tconstruct3:knockback",
-    "tconstruct3:sleeves"
+    {
+      "id": "tconstruct3:haste",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:knockback",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sleeves",
+      "required": false
+    }
   ]
 }

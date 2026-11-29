@@ -6,7 +6,9 @@
     }
   ],
   "type": "tconstruct3:enchantment_converting",
-  "inputs": "minecraft:amethyst_shard",
+  "inputs": [
+    "minecraft:amethyst_shard"
+  ],
   "match_book": false,
   "modifier_predicate": {
     "type": "mantle:and",

@@ -6,19 +6,61 @@
     }
   ],
   "values": [
-    "tconstruct3:pierce",
-    "tconstruct3:power",
-    "tconstruct3:punch",
-    "tconstruct3:quick_charge",
-    "tconstruct3:sinistral",
-    "tconstruct3:trueshot",
-    "tconstruct3:fiery",
-    "tconstruct3:freezing",
-    "tconstruct3:impaling",
-    "tconstruct3:bounce",
-    "tconstruct3:necrotic",
-    "tconstruct3:lure",
-    "tconstruct3:collecting",
-    "tconstruct3:fins"
+    {
+      "id": "tconstruct3:pierce",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:power",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:punch",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:quick_charge",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sinistral",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:trueshot",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fiery",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:freezing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:impaling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bounce",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:necrotic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:lure",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:collecting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fins",
+      "required": false
+    }
   ]
 }

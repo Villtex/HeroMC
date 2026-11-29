@@ -6,10 +6,25 @@
     }
   ],
   "values": [
-    "tconstruct3:melee_protection",
-    "tconstruct3:projectile_protection",
-    "tconstruct3:fire_protection",
-    "tconstruct3:magic_protection",
-    "tconstruct3:blast_protection"
+    {
+      "id": "tconstruct3:melee_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:projectile_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fire_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:magic_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blast_protection",
+      "required": false
+    }
   ]
 }

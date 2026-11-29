@@ -6,14 +6,38 @@
     }
   ],
   "values": [
-    "tconstruct3:draconic",
-    "tconstruct3:rebalanced",
-    "tconstruct3:redirected",
-    "tconstruct3:trim",
-    "tconstruct3:harmonious",
-    "tconstruct3:recapitated",
-    "tconstruct3:forecast",
-    "tconstruct3:writable",
+    {
+      "id": "tconstruct3:draconic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:rebalanced",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:redirected",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:trim",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:harmonious",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:recapitated",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:forecast",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:writable",
+      "required": false
+    },
     {
       "id": "tconstruct3:embossed",
       "required": false

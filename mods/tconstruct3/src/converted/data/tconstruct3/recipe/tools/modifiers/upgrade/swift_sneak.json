@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "minecraft:sculk_sensor",
+  "inputs": [
+    "minecraft:sculk_sensor"
+  ],
   "level": {
     "max": 5
   },

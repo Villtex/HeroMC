@@ -9,16 +9,19 @@
   "material": {
     "tag": "tconstruct3:casts/red_sand"
   },
-  "pattern": [
-    {
-      "neoforge:ingredient_type": "neoforge:difference",
-      "base": "#c:ingots",
-      "subtracted": "tconstruct3:fake_ingot"
-    },
-    {
-      "neoforge:ingredient_type": "tconstruct3:material",
-      "item": "tconstruct3:fake_ingot"
-    }
-  ],
+  "pattern": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "neoforge:difference",
+        "base": "#c:ingots",
+        "subtracted": "tconstruct3:fake_ingot"
+      },
+      {
+        "neoforge:ingredient_type": "tconstruct3:material",
+        "item": "tconstruct3:fake_ingot"
+      }
+    ]
+  },
   "result": "tconstruct3:ingot_red_sand_cast"
 }

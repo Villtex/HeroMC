@@ -6,19 +6,58 @@
     }
   ],
   "values": [
-    "tconstruct3:nahuatl",
-    "tconstruct3:obsidian",
-    "tconstruct3:darkthread",
-    "tconstruct3:cobalt",
-    "tconstruct3:steel",
-    "tconstruct3:manyullyn",
-    "tconstruct3:hepatizon",
-    "tconstruct3:cinderslime",
-    "tconstruct3:queens_slime",
-    "tconstruct3:blazing_bone",
-    "tconstruct3:blazewood",
-    "tconstruct3:jeweled_hide",
-    "tconstruct3:ancient",
+    {
+      "id": "tconstruct3:nahuatl",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:obsidian",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:darkthread",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cobalt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hepatizon",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cinderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:queens_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazing_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blazewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:jeweled_hide",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ancient",
+      "required": false
+    },
     {
       "id": "tconstruct3:necronium",
       "required": false

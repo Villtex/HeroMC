@@ -9,8 +9,8 @@
   "allow_crystal": true,
   "check_trait_level": true,
   "inputs": [
-    "minecraft:chain",
-    "minecraft:chain",
+    "minecraft:iron_chain",
+    "minecraft:iron_chain",
     "#c:ingots/slimesteel"
   ],
   "level": 1,

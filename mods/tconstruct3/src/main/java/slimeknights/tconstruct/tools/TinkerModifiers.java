@@ -685,19 +685,19 @@ public final class TinkerModifiers extends TinkerModule {
    */
   /** @deprecated use {@link TinkerEffects#bleeding} */
   @Deprecated(forRemoval = true)
-  public static final RegistryObject<net.minecraft.world.effect.MobEffect> bleeding = TinkerEffects.bleeding;
+  public static final RegistryObject<BleedingEffect> bleeding = TinkerEffects.bleeding;
   /** @deprecated use {@link TinkerEffects#magnetic} */
   @Deprecated(forRemoval = true)
-  public static final RegistryObject<net.minecraft.world.effect.MobEffect> magneticEffect = TinkerEffects.magnetic;
+  public static final RegistryObject<MagneticEffect> magneticEffect = TinkerEffects.magnetic;
   /** @deprecated use {@link TinkerEffects#repulsive} */
   @Deprecated(forRemoval = true)
-  public static final RegistryObject<net.minecraft.world.effect.MobEffect> repulsiveEffect = TinkerEffects.repulsive;
+  public static final RegistryObject<RepulsiveEffect> repulsiveEffect = TinkerEffects.repulsive;
   /** @deprecated use {@link TinkerEffects#enderference} */
   @Deprecated(forRemoval = true)
   public static final RegistryObject<TinkerEffect> enderferenceEffect = TinkerEffects.enderference;
   /** @deprecated use {@link TinkerEffects#selfDestructing} */
   @Deprecated(forRemoval = true)
-  public static final RegistryObject<net.minecraft.world.effect.MobEffect> selfDestructiveEffect = TinkerEffects.selfDestructing;
+  public static final RegistryObject<TinkerEffect> selfDestructiveEffect = TinkerEffects.selfDestructing;
   /** @deprecated use {@link TinkerEffects#pierce} */
   @Deprecated(forRemoval = true)
   public static final RegistryObject<TinkerEffect> pierceEffect = TinkerEffects.pierce;

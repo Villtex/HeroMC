@@ -6,11 +6,29 @@
     }
   ],
   "values": [
-    "#tconstruct3:upgrades/general",
-    "#tconstruct3:upgrades/melee",
-    "#tconstruct3:upgrades/damage",
-    "#tconstruct3:upgrades/harvest",
-    "#tconstruct3:upgrades/armor",
-    "#tconstruct3:upgrades/ranged"
+    {
+      "id": "#tconstruct3:upgrades/general",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:upgrades/melee",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:upgrades/damage",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:upgrades/harvest",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:upgrades/armor",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:upgrades/ranged",
+      "required": false
+    }
   ]
 }

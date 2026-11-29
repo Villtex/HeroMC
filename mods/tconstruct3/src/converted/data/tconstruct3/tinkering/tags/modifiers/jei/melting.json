@@ -6,6 +6,9 @@
     }
   ],
   "values": [
-    "tconstruct3:melting"
+    {
+      "id": "tconstruct3:melting",
+      "required": false
+    }
   ]
 }

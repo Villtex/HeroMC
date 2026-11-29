@@ -6,8 +6,17 @@
     }
   ],
   "values": [
-    "tconstruct3:luck",
-    "tconstruct3:tool_belt",
-    "tconstruct3:feather_fall"
+    {
+      "id": "tconstruct3:luck",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tool_belt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:feather_fall",
+      "required": false
+    }
   ]
 }

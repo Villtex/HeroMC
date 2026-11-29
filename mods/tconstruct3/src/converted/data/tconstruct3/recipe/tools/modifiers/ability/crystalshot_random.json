@@ -10,32 +10,20 @@
   "inputs": [
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:earth_slime_crystal_cluster"
-        },
-        {
-          "item": "tconstruct3:sky_slime_crystal_cluster"
-        }
+        "tconstruct3:earth_slime_crystal_cluster",
+        "tconstruct3:sky_slime_crystal_cluster"
       ]
     },
     {
       "ingredient": [
-        {
-          "item": "minecraft:amethyst_cluster"
-        },
-        {
-          "item": "minecraft:nether_quartz_ore"
-        }
+        "minecraft:amethyst_cluster",
+        "minecraft:nether_quartz_ore"
       ]
     },
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:ichor_slime_crystal_cluster"
-        },
-        {
-          "item": "tconstruct3:ender_slime_crystal_cluster"
-        }
+        "tconstruct3:ichor_slime_crystal_cluster",
+        "tconstruct3:ender_slime_crystal_cluster"
       ]
     },
     "#c:ingots/manyullyn",

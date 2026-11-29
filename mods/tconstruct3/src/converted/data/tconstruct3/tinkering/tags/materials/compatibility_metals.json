@@ -34,6 +34,9 @@
       "id": "tconstruct3:fiery",
       "required": false
     },
-    "#tconstruct3:compatibility_metals/blocks"
+    {
+      "id": "#tconstruct3:compatibility_metals/blocks",
+      "required": false
+    }
   ]
 }

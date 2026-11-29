@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:diamond",
-    "tconstruct3:emerald"
+    {
+      "id": "tconstruct3:diamond",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:emerald",
+      "required": false
+    }
   ]
 }

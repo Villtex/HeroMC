@@ -6,8 +6,17 @@
     }
   ],
   "values": [
-    "tconstruct3:autosmelt",
-    "tconstruct3:exchanging",
-    "tconstruct3:silky"
+    {
+      "id": "tconstruct3:autosmelt",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:exchanging",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:silky",
+      "required": false
+    }
   ]
 }

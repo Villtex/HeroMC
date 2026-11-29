@@ -9,12 +9,15 @@
   "material": {
     "tag": "tconstruct3:casts/sand"
   },
-  "pattern": [
-    {
-      "neoforge:ingredient_type": "tconstruct3:material",
-      "item": "tconstruct3:helmet_plating"
-    },
-    "tconstruct3:helmet_plating_dummy"
-  ],
+  "pattern": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "tconstruct3:material",
+        "item": "tconstruct3:helmet_plating"
+      },
+      "tconstruct3:helmet_plating_dummy"
+    ]
+  },
   "result": "tconstruct3:helmet_plating_sand_cast"
 }

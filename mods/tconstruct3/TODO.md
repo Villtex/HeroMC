@@ -39,13 +39,11 @@ Stand nach 27g (Tische, gemeinsame Inhalte, Flüssigkeiten). Ausführlich: Skill
   Schleimblöcken (27j, als `recipe/brewing`-Daten wie die Flaschen), `GuiUtil.renderFluidTank` (27i), Gießrezepte bauen
   beim Laden `ItemStack`s (`ItemCastingRecipe`, 27i: encyclopedia/mighty_smelting ausgeschlossen), Effekte der
   Modifikatoren (`TinkerEffects.bleeding` usw., Platzhalter bis 27h), `FluidDataSerializer` (27h).
-- **27h (Werkzeuge):** `ModifiableItem` (todo; Item-API von 26.3: `use` → `InteractionResult`, Attribut-Komponente,
-  Enchantments, Haltbarkeit über `minecraft:max_damage`, das `ToolStack.setStats` schon setzt), Rüstung/Fernkampf
-  (`library/tools/item/{armor,ranged}`), `IndestructibleItemEntity`, `ArmorUtil`, Material-Blöcke
-  (`library/tools/part/block`), `TinkerTools`/`TinkerModifiers` an Stelle der Platzhalter (Registrierungen der
-  Definitionsmodule stehen schon in `TinkerTools.registerSerializers`). In Legacy-Welten fehlen alle Definitionen:
-  „Missing tool definition“ dann nicht als ERROR loggen (oder Prüfung über `HexxitWorldType`).
-  `MobEquipment` baut beim Laden `ItemStack`s → vor dem Einschalten von `mob_equipment` auf ersten Gebrauch umstellen.
+- **27h erledigt (Server), offen für 27h2 (Client):** `tools/client/**`, `tools/ToolClientEvents` (jetzt nur unsichtbare
+  Entity-Renderer), `library/client/{armor,item,particle}` aus dem Original; `HelmetChargingEffect`-Balken; Item-
+  Eigenschaften der Werkzeuge; `todo/java/.../library/client/modifiers` (Trim/Banner-Modelle). Ferner offen: `mob_equipment`
+  (baut beim Laden `ItemStack`s), Befehle `shared/command` (27k), Knockback von Punch an Vanilla-Pfeilen,
+  `Config.toolTweaks`, `verifyTagAfterLoad` (27k), Kampf/Abbau/Bögen mit Spieler prüfen.
 - **27i:** Gussformen `PartCastItem`, `CastItemObject`, `ItemDeferredRegisterExtension.registerCast` (todo),
   `smeltery`-Pakete im `TinkerNetwork`, Platten-Attrappen im Teile-Tab. Komponente `tconstruct3:tank` (Konverter
   vorläufig) festlegen.

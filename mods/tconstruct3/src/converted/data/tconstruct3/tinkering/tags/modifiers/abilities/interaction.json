@@ -6,21 +6,69 @@
     }
   ],
   "values": [
-    "tconstruct3:bucketing",
-    "tconstruct3:firestarter",
-    "tconstruct3:glowing",
-    "tconstruct3:pathing",
-    "tconstruct3:stripping",
-    "tconstruct3:tilling",
-    "tconstruct3:brushing",
-    "tconstruct3:spitting",
-    "tconstruct3:splashing",
-    "tconstruct3:slurping",
-    "tconstruct3:bonking",
-    "tconstruct3:flinging",
-    "tconstruct3:springing",
-    "tconstruct3:warping",
-    "tconstruct3:throwing",
-    "tconstruct3:drill_attack"
+    {
+      "id": "tconstruct3:bucketing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:firestarter",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:glowing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:pathing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:stripping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:tilling",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:brushing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:spitting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:splashing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:slurping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bonking",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:flinging",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:springing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:warping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:throwing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:drill_attack",
+      "required": false
+    }
   ]
 }

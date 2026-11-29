@@ -10,7 +10,7 @@
   "check_trait_level": true,
   "inputs": [
     "#c:ingots/hepatizon",
-    "minecraft:chain",
+    "minecraft:iron_chain",
     "#c:ingots/hepatizon"
   ],
   "level": 1,

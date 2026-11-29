@@ -6,6 +6,9 @@
     }
   ],
   "values": [
-    "#tconstruct3:compatibility_metals/alloys"
+    {
+      "id": "#tconstruct3:compatibility_metals/alloys",
+      "required": false
+    }
   ]
 }

@@ -9,21 +9,21 @@
   "allow_crystal": true,
   "inputs": [
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:obsidian_pane"
+      "ingredient": "tconstruct3:obsidian_pane",
+      "amount_needed": 4
     },
     "minecraft:writable_book",
     {
-      "amount_needed": 4,
-      "item": "tconstruct3:obsidian_pane"
+      "ingredient": "tconstruct3:obsidian_pane",
+      "amount_needed": 4
     },
     {
-      "amount_needed": 2,
-      "item": "tconstruct3:ichor_slime_crystal"
+      "ingredient": "tconstruct3:ichor_slime_crystal",
+      "amount_needed": 2
     },
     {
-      "amount_needed": 2,
-      "item": "tconstruct3:ichor_slime_crystal"
+      "ingredient": "tconstruct3:ichor_slime_crystal",
+      "amount_needed": 2
     }
   ],
   "level": 1,

@@ -6,7 +6,9 @@
     }
   ],
   "type": "tconstruct3:remove_modifier",
-  "inputs": "minecraft:wet_sponge",
+  "inputs": [
+    "minecraft:wet_sponge"
+  ],
   "leftovers": [
     "minecraft:sponge"
   ],

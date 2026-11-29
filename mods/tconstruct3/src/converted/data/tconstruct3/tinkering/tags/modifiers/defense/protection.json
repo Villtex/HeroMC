@@ -6,13 +6,37 @@
     }
   ],
   "values": [
-    "tconstruct3:blast_protection",
-    "tconstruct3:fire_protection",
-    "tconstruct3:magic_protection",
-    "tconstruct3:melee_protection",
-    "tconstruct3:projectile_protection",
-    "tconstruct3:dragonborn",
-    "tconstruct3:shulking",
-    "tconstruct3:turtle_shell"
+    {
+      "id": "tconstruct3:blast_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fire_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:magic_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:melee_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:projectile_protection",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:dragonborn",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:shulking",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:turtle_shell",
+      "required": false
+    }
   ]
 }

@@ -6,7 +6,7 @@
     }
   ],
   "type": "tconstruct3:melting",
-  "ingredient": "minecraft:chain",
+  "ingredient": "minecraft:iron_chain",
   "result": {
     "amount": 110,
     "tag": "c:molten_iron"

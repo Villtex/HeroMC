@@ -6,14 +6,17 @@
     }
   ],
   "type": "minecraft:stonecutting",
-  "ingredient": [
-    {
-      "neoforge:ingredient_type": "neoforge:difference",
-      "base": "#tconstruct3:seared_bricks",
-      "subtracted": "tconstruct3:seared_triangle_bricks"
-    },
-    "tconstruct3:seared_stone"
-  ],
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "neoforge:difference",
+        "base": "#tconstruct3:seared_bricks",
+        "subtracted": "tconstruct3:seared_triangle_bricks"
+      },
+      "tconstruct3:seared_stone"
+    ]
+  },
   "result": {
     "id": "tconstruct3:seared_triangle_bricks",
     "count": 1

@@ -7,16 +7,14 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": {
-    "ingredient": [
-      {
-        "item": "minecraft:enchanted_golden_apple"
-      },
-      {
-        "item": "minecraft:nether_star"
-      }
-    ]
-  },
+  "inputs": [
+    {
+      "ingredient": [
+        "minecraft:enchanted_golden_apple",
+        "minecraft:nether_star"
+      ]
+    }
+  ],
   "level": 1,
   "result": "tconstruct3:shiny",
   "tools": "#tconstruct3:modifiable"

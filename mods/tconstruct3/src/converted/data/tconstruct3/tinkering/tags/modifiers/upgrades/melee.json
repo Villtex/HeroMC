@@ -6,12 +6,33 @@
     }
   ],
   "values": [
-    "tconstruct3:knockback",
-    "tconstruct3:padded",
-    "tconstruct3:severing",
-    "tconstruct3:necrotic",
-    "tconstruct3:sweeping_edge",
-    "tconstruct3:fiery",
-    "tconstruct3:freezing"
+    {
+      "id": "tconstruct3:knockback",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:padded",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:severing",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:necrotic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sweeping_edge",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:fiery",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:freezing",
+      "required": false
+    }
   ]
 }

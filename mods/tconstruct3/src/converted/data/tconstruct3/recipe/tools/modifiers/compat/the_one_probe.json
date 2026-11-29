@@ -12,7 +12,9 @@
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
   "check_trait_level": true,
-  "inputs": "theoneprobe:probe",
+  "inputs": [
+    "theoneprobe:probe"
+  ],
   "level": 1,
   "result": "tconstruct3:the_one_probe",
   "slots": {

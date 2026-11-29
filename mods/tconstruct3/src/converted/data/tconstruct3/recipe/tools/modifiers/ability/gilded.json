@@ -7,7 +7,9 @@
   ],
   "type": "tconstruct3:modifier",
   "allow_crystal": true,
-  "inputs": "minecraft:gilded_blackstone",
+  "inputs": [
+    "minecraft:gilded_blackstone"
+  ],
   "result": "tconstruct3:gilded",
   "slots": {
     "abilities": 1

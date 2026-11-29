@@ -6,6 +6,9 @@
     }
   ],
   "values": [
-    "tconstruct3:bonking"
+    {
+      "id": "tconstruct3:bonking",
+      "required": false
+    }
   ]
 }

@@ -84,13 +84,13 @@ umsetzen können oder nur vorläufig umgesetzt; die Teile 27b–27k arbeiten die
 - `c:coins/electrum`
 - … und 402 weitere
 
-## custom ingredient types (port in 27b-27f) (133)
+## custom ingredient types (port in 27b-27f) (135)
 
 - 87× `tconstruct3:material`
 - 20× `tconstruct3:no_container`
 - 10× `tconstruct3:material_value`
 - 9× `tconstruct3:instrument`
-- 2× `mantle:fluid_container`
+- 4× `mantle:fluid_container`
 - 2× `mantle:potion_display`
 - 2× `tconstruct3:tool_hook`
 - `tconstruct3:block_tag`

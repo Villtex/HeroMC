@@ -6,14 +6,41 @@
     }
   ],
   "values": [
-    "tconstruct3:flint",
-    "tconstruct3:wool",
-    "tconstruct3:glass",
-    "tconstruct3:wood",
-    "tconstruct3:bamboo",
-    "tconstruct3:cactus",
-    "tconstruct3:feather",
-    "tconstruct3:paper",
-    "tconstruct3:leaves"
+    {
+      "id": "tconstruct3:flint",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wool",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:bamboo",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cactus",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:feather",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:paper",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:leaves",
+      "required": false
+    }
   ]
 }

@@ -6,8 +6,17 @@
     }
   ],
   "values": [
-    "tconstruct3:leaping",
-    "tconstruct3:reflecting",
-    "tconstruct3:returning"
+    {
+      "id": "tconstruct3:leaping",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:reflecting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:returning",
+      "required": false
+    }
   ]
 }

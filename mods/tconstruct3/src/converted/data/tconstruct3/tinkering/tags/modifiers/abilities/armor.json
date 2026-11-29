@@ -6,11 +6,29 @@
     }
   ],
   "values": [
-    "#tconstruct3:abilities/armor/general",
-    "#tconstruct3:abilities/armor/helmet",
-    "#tconstruct3:abilities/armor/chestplate",
-    "#tconstruct3:abilities/armor/leggings",
-    "#tconstruct3:abilities/armor/boots",
-    "#tconstruct3:abilities/armor/shield"
+    {
+      "id": "#tconstruct3:abilities/armor/general",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/armor/helmet",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/armor/chestplate",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/armor/leggings",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/armor/boots",
+      "required": false
+    },
+    {
+      "id": "#tconstruct3:abilities/armor/shield",
+      "required": false
+    }
   ]
 }

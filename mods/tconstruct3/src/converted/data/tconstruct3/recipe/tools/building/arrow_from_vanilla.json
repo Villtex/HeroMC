@@ -11,7 +11,9 @@
     "tconstruct3:wood",
     "tconstruct3:feather"
   ],
-  "extra_requirements": "minecraft:arrow",
+  "extra_requirements": [
+    "minecraft:arrow"
+  ],
   "parts_override": [],
   "result": "tconstruct3:arrow",
   "result_count": 1,

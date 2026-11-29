@@ -6,7 +6,13 @@
     }
   ],
   "values": [
-    "tconstruct3:smelting",
-    "tconstruct3:autosmelt"
+    {
+      "id": "tconstruct3:smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:autosmelt",
+      "required": false
+    }
   ]
 }

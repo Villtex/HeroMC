@@ -9,8 +9,8 @@
   "inputs": [
     "tconstruct3:ender_slime_crystal",
     {
-      "amount_needed": 5,
-      "item": "minecraft:dragon_breath"
+      "ingredient": "minecraft:dragon_breath",
+      "amount_needed": 5
     }
   ],
   "match_book": true,

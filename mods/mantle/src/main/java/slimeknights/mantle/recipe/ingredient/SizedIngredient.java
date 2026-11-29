@@ -27,10 +27,45 @@ public class SizedIngredient implements Predicate<ItemStack> {
   /** Empty sized ingredient wrapper. Matches only the empty stack of size 0 */
   public static final SizedIngredient EMPTY = of(slimeknights.mantle.data.loadable.common.IngredientLoadable.empty(), 0);
 
-  public static final RecordLoadable<SizedIngredient> LOADABLE = RecordLoadable.create(
+  /** Object form: {@code {"ingredient": ..., "amount_needed": n}} or the ingredient object itself next to the amount */
+  private static final RecordLoadable<SizedIngredient> OBJECT_LOADABLE = RecordLoadable.create(
     IngredientLoadable.DISALLOW_EMPTY.tryDirectField("ingredient", SizedIngredient::getIngredient, "amount_needed"),
     IntLoadable.FROM_ONE.defaultField("amount_needed", 1, SizedIngredient::getAmountNeeded),
     SizedIngredient::new);
+
+  /**
+   * Port 26.3: item and tag ingredients are strings ({@code "minecraft:stick"}, {@code "#c:rods"}) or lists in 26.3,
+   * no objects; a sized ingredient that is no object is that ingredient with amount 1.
+   */
+  public static final RecordLoadable<SizedIngredient> LOADABLE = new RecordLoadable<>() {
+    @Override
+    public SizedIngredient convert(com.google.gson.JsonElement element, String key, slimeknights.mantle.util.typed.TypedMap context) {
+      if (element.isJsonObject()) {
+        return OBJECT_LOADABLE.convert(element, key, context);
+      }
+      return new SizedIngredient(IngredientLoadable.DISALLOW_EMPTY.convert(element, key, context), 1);
+    }
+
+    @Override
+    public SizedIngredient deserialize(com.google.gson.JsonObject json, slimeknights.mantle.util.typed.TypedMap context) {
+      return OBJECT_LOADABLE.deserialize(json, context);
+    }
+
+    @Override
+    public void serialize(SizedIngredient object, com.google.gson.JsonObject json) {
+      OBJECT_LOADABLE.serialize(object, json);
+    }
+
+    @Override
+    public SizedIngredient decode(net.minecraft.network.FriendlyByteBuf buffer, slimeknights.mantle.util.typed.TypedMap context) {
+      return OBJECT_LOADABLE.decode(buffer, context);
+    }
+
+    @Override
+    public void encode(net.minecraft.network.FriendlyByteBuf buffer, SizedIngredient value) {
+      OBJECT_LOADABLE.encode(buffer, value);
+    }
+  };
 
   /** Ingredient to use in recipe match */
   @Getter

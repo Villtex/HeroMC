@@ -6,9 +6,21 @@
     }
   ],
   "values": [
-    "tconstruct3:haste",
-    "tconstruct3:blasting",
-    "tconstruct3:hydraulic",
-    "tconstruct3:lightspeed"
+    {
+      "id": "tconstruct3:haste",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:blasting",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:hydraulic",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:lightspeed",
+      "required": false
+    }
   ]
 }

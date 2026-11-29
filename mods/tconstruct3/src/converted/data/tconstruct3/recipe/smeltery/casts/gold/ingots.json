@@ -6,17 +6,20 @@
     }
   ],
   "type": "tconstruct3:casting_table",
-  "cast": [
-    {
-      "neoforge:ingredient_type": "neoforge:difference",
-      "base": "#c:ingots",
-      "subtracted": "tconstruct3:fake_ingot"
-    },
-    {
-      "neoforge:ingredient_type": "tconstruct3:material",
-      "item": "tconstruct3:fake_ingot"
-    }
-  ],
+  "cast": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "neoforge:difference",
+        "base": "#c:ingots",
+        "subtracted": "tconstruct3:fake_ingot"
+      },
+      {
+        "neoforge:ingredient_type": "tconstruct3:material",
+        "item": "tconstruct3:fake_ingot"
+      }
+    ]
+  },
   "cast_consumed": true,
   "cooling_time": 57,
   "fluid": {

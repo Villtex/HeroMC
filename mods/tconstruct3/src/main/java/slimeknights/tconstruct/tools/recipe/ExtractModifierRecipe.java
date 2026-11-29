@@ -30,7 +30,7 @@ public class ExtractModifierRecipe extends ModifierRemovalRecipe {
   /** Recipe loadable */
   public static final RecordLoadable<ExtractModifierRecipe> LOADER = RecordLoadable.create(ContextKey.ID.requiredField(), NAME_FIELD, TOOLS_FIELD, INPUTS_FIELD, LEFTOVERS_FIELD, MODIFIER_PREDICATE_FIELD, ExtractModifierRecipe::new);
 
-  public ExtractModifierRecipe(Identifier id, String name, SizedIngredient toolRequirements, List<SizedIngredient> inputs, List<ItemStack> leftovers, IJsonPredicate<ModifierId> modifierPredicate) {
+  public ExtractModifierRecipe(Identifier id, String name, SizedIngredient toolRequirements, List<SizedIngredient> inputs, List<slimeknights.mantle.recipe.helper.ItemOutput> leftovers, IJsonPredicate<ModifierId> modifierPredicate) {
     super(id, name, toolRequirements, inputs, leftovers, modifierPredicate);
   }
 

@@ -6,10 +6,25 @@
     }
   ],
   "values": [
-    "tconstruct3:depth_strider",
-    "tconstruct3:feather_fall",
-    "tconstruct3:long_fall",
-    "tconstruct3:lightspeed",
-    "tconstruct3:soulspeed"
+    {
+      "id": "tconstruct3:depth_strider",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:feather_fall",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:long_fall",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:lightspeed",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:soulspeed",
+      "required": false
+    }
   ]
 }

@@ -10,23 +10,15 @@
   "inputs": [
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:seared_faucet"
-        },
-        {
-          "item": "tconstruct3:scorched_faucet"
-        }
+        "tconstruct3:seared_faucet",
+        "tconstruct3:scorched_faucet"
       ]
     },
     "minecraft:bucket",
     {
       "ingredient": [
-        {
-          "item": "tconstruct3:seared_faucet"
-        },
-        {
-          "item": "tconstruct3:scorched_faucet"
-        }
+        "tconstruct3:seared_faucet",
+        "tconstruct3:scorched_faucet"
       ]
     },
     "#c:ingots/steel",

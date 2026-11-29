@@ -30,8 +30,7 @@ import java.util.UUID;
 
 /**
  * Handles registration for all status effects and potions in the mod.
- * Teil 27g: the effects of the modifiers (bleeding, magnetic, self destructing, repulsive) come with the tools in Teil
- * 27h and are references until then; brewing needs the congealed slime of Teil 27j (TODO 27j).
+ * Teil 27h: the effects of the modifiers (bleeding, magnetic, self destructing, repulsive) are registered here again; brewing needs the congealed slime of Teil 27j (TODO 27j).
  */
 public final class TinkerEffects extends TinkerModule {
   private static final PotionDeferredRegister POTIONS = new PotionDeferredRegister(TConstruct.MOD_ID);
@@ -57,11 +56,11 @@ public final class TinkerEffects extends TinkerModule {
   public static final RegistryObject<AntigravityEffect> antigravity = MOB_EFFECTS.register("antigravity", AntigravityEffect::new);
   public static final RegistryObject<ReturningEffect> returning = MOB_EFFECTS.register("returning", ReturningEffect::new);
 
-  // modifier effects (Teil 27h registers them with the tools)
-  public static final RegistryObject<MobEffect> bleeding = RegistryObject.create(TConstruct.getResource("bleeding"), Registries.MOB_EFFECT);
-  public static final RegistryObject<MobEffect> magnetic = RegistryObject.create(TConstruct.getResource("magnetic"), Registries.MOB_EFFECT);
-  public static final RegistryObject<MobEffect> selfDestructing = RegistryObject.create(TConstruct.getResource("self_destructing"), Registries.MOB_EFFECT);
-  public static final RegistryObject<MobEffect> repulsive = RegistryObject.create(TConstruct.getResource("repulsive"), Registries.MOB_EFFECT);
+  // modifier effects (Teil 27h)
+  public static final RegistryObject<slimeknights.tconstruct.tools.modifiers.effect.BleedingEffect> bleeding = MOB_EFFECTS.register("bleeding", slimeknights.tconstruct.tools.modifiers.effect.BleedingEffect::new);
+  public static final RegistryObject<slimeknights.tconstruct.tools.modifiers.effect.MagneticEffect> magnetic = MOB_EFFECTS.register("magnetic", slimeknights.tconstruct.tools.modifiers.effect.MagneticEffect::new);
+  public static final RegistryObject<TinkerEffect> selfDestructing = MOB_EFFECTS.register("self_destructing", slimeknights.tconstruct.tools.modifiers.traits.skull.SelfDestructiveModifier.SelfDestructiveEffect::new);
+  public static final RegistryObject<slimeknights.tconstruct.tools.modifiers.effect.RepulsiveEffect> repulsive = MOB_EFFECTS.register("repulsive", slimeknights.tconstruct.tools.modifiers.effect.RepulsiveEffect::new);
   public static final RegistryObject<TinkerEffect> pierce = MOB_EFFECTS.register("pierce", () -> new TinkerEffect(MobEffectCategory.HARMFUL, 0xD1D37A, true).addAttributeModifier(Attributes.ARMOR, id("cd45be7c-c86f-4a7e-813b-42a44a054f44"), -1, Operation.ADD_VALUE));
   // damage boost
   public static final RegistryObject<TinkerEffect> conductive = MOB_EFFECTS.register("conductive", () -> new TinkerEffect(MobEffectCategory.HARMFUL, 0xF2D500, true));

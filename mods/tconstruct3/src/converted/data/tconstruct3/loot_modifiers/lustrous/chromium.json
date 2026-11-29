@@ -32,7 +32,11 @@
   ],
   "post_conditions": [
     {
-      "type": "mantle:inverted"
+      "type": "mantle:inverted",
+      "condition": {
+        "type": "mantle:contains_item",
+        "ingredient": "#c:ores/chromium"
+      }
     }
   ],
   "condition": {

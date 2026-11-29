@@ -20,7 +20,7 @@
   },
   "name": "modifiers",
   "tools": {
-    "amount_needed": 2,
-    "item": "tconstruct3:dagger"
+    "ingredient": "tconstruct3:dagger",
+    "amount_needed": 2
   }
 }
