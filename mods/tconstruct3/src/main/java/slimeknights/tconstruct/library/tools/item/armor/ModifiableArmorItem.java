@@ -70,7 +70,7 @@ import java.util.function.Consumer;
  * Modifiable armor piece.
  * <p>Port 26.3: there is no {@code ArmorItem}; the item is equippable through the {@link Equippable} component, which
  * the constructor adds to the properties (so the properties must not be shared with other items). The component uses the
- * empty equipment asset {@link #EQUIPMENT_ASSET} (no layers): vanilla then treats the item as armor (no head item, the
+ * equipment asset {@link #EQUIPMENT_ASSET} without humanoid layers (26.3 needs one layer, a pig saddle that is never drawn): vanilla then treats the item as armor (no head item, the
  * stack reaches the render state) and draws nothing, Tinkers draws its own armor model (client, {@code TinkerArmorLayer}). Attributes, enchantments,
  * durability and tooltips work as in {@link slimeknights.tconstruct.library.tools.item.ModifiableItem}. Elytra flight:
  * the vanilla glider component, set with the volatile data ({@code ToolStack#setVolatileModData}).
