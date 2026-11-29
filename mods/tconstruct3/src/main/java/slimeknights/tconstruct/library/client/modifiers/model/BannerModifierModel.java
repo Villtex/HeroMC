@@ -44,18 +44,7 @@ public record BannerModifierModel(@Nullable Identifier smallPrefix, @Nullable Id
 
   @Override
   public void validate(Function<Material, TextureAtlasSprite> spriteGetter) {
-    // since these are dynamically loaded, condition based on the config option
-    if (Config.CLIENT.logMissingModifierTextures.get()) {
-      for (ResourceKey<BannerPattern> key : Sheets.SHIELD_MATERIALS.keySet()) {
-        String suffix = MaterialRenderInfo.getSuffix(key.location());
-        if (smallPrefix != null) {
-          spriteGetter.apply(ModifierModel.blockAtlas(smallPrefix.withSuffix(suffix)));
-        }
-        if (largePrefix != null) {
-          spriteGetter.apply(ModifierModel.blockAtlas(largePrefix.withSuffix(suffix)));
-        }
-      }
-    }
+    // Port 26.3: the banner patterns are a registry the client does not have here, missing pattern textures are skipped when drawing
   }
 
   @Override
@@ -76,19 +65,16 @@ public record BannerModifierModel(@Nullable Identifier smallPrefix, @Nullable Id
         for (int i = 0; i < list.size(); i++) {
           // patterns are stored as short strings for some reason, for consistency we also store as hashes
           // map that back to the pattern
-          CompoundTag tag = list.getCompound(i);
-          Holder<BannerPattern> pattern = BannerPattern.byHash(tag.getString(BannerModule.KEY_PATTERN));
-          int color = tag.getInt(BannerModule.KEY_COLOR);
-          if (pattern != null) {
-            // why must holders be such a pain?
-            // TODO 1.21: will need to switch from using the ID to using the asset root for the texture
-            pattern.unwrapKey().ifPresent(id -> {
-              TextureAtlasSprite sprite = spriteGetter.apply(ModifierModel.blockAtlas(prefix.withSuffix(MaterialRenderInfo.getSuffix(id.location()))));
-              // skip if sprite is missing - deals with modded patterns that we haven't made textures for
-              if (!MissingTextureAtlasSprite.getLocation().equals(sprite.contents().name())) {
-                quads.add(MantleItemLayerModel.getQuadForGui(color, -1, sprite, transforms, 0));
-              }
-            });
+          // Port 26.3: patterns are stored by their registry ID (BannerModule)
+          CompoundTag tag = list.getCompoundOrEmpty(i);
+          Identifier id = Identifier.tryParse(tag.getStringOr(BannerModule.KEY_PATTERN, ""));
+          int color = tag.getIntOr(BannerModule.KEY_COLOR, 0);
+          if (id != null) {
+            TextureAtlasSprite sprite = spriteGetter.apply(ModifierModel.blockAtlas(prefix.withSuffix(MaterialRenderInfo.getSuffix(id))));
+            // skip if sprite is missing - deals with modded patterns that we haven't made textures for
+            if (!MissingTextureAtlasSprite.getLocation().equals(sprite.contents().name())) {
+              quads.add(MantleItemLayerModel.getQuadForGui(color, -1, sprite, transforms, 0));
+            }
           }
         }
         if (!quads.isEmpty()) {

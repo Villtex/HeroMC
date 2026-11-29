@@ -13,8 +13,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.armortrim.TrimMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import slimeknights.mantle.client.model.util.MantleItemLayerModel;
@@ -55,6 +55,16 @@ public interface TrimModifierModel extends ModifierModel {
     return key;
   }
 
+  /**
+   * Port 26.3: trim materials have no asset name, the item trim sprites are palette permutations named after the
+   * palette ({@code minecraft:trim/quartz} gives {@code trims/items/helmet_trim_quartz}).
+   */
+  static String trimSuffix(TrimMaterial material) {
+    String path = material.paletteId().getPath();
+    int slash = path.lastIndexOf('/');
+    return slash >= 0 ? path.substring(slash + 1) : path;
+  }
+
   /** Gets the cache for the given tool */
   @Nullable
   Map<String, TrimTexture> getCache(boolean isLarge);
@@ -80,12 +90,12 @@ public interface TrimModifierModel extends ModifierModel {
           Level level = Minecraft.getInstance().level;
           if (level != null) {
             // find the material, if missing we use the base texture
-            TrimMaterial material = level.registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL).get(Identifier.tryParse(materialId));
+            TrimMaterial material = level.registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL).getValue(Identifier.tryParse(materialId));
             if (material != null) {
               // base location is based on the armor type
               Identifier root = getRoot(isLarge);
               // specific location based on the material
-              Identifier path = root.withSuffix("_" + material.assetName());
+              Identifier path = root.withSuffix("_" + TrimModifierModel.trimSuffix(material));
 
               // ensure the material sprite exists, if not we will tint the base sprite
               TextureAtlasSprite sprite = spriteGetter.apply(ModifierModel.blockAtlas(path));
@@ -98,8 +108,11 @@ public interface TrimModifierModel extends ModifierModel {
                 if (textColor != null) {
                   color = textColor.getValue() | 0xFF000000;
                 }
-                TConstruct.LOG.log(warnOnMissingTexture() ? org.apache.logging.log4j.Level.WARN : org.apache.logging.log4j.Level.DEBUG,
-                  "Missing material specific texture {}, defaulting to tinting base texture #{}", path, ColorLoadable.NO_ALPHA.getString(color));
+                if (warnOnMissingTexture()) {
+                  TConstruct.LOG.warn("Missing material specific texture {}, defaulting to tinting base texture #{}", path, ColorLoadable.NO_ALPHA.getString(color));
+                } else {
+                  TConstruct.LOG.debug("Missing material specific texture {}, defaulting to tinting base texture #{}", path, ColorLoadable.NO_ALPHA.getString(color));
+                }
               }
               texture = new TrimTexture(sprite, color);
             }

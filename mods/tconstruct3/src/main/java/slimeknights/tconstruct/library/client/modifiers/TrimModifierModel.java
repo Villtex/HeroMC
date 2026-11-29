@@ -5,7 +5,7 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.equipment.ArmorType;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
 import slimeknights.mantle.data.loadable.record.SingletonLoader;
 import slimeknights.mantle.util.ItemLayerPixels;
@@ -56,7 +56,7 @@ public enum TrimModifierModel implements IBakedModifierModel {
 
   @Override
   public void addQuads(IToolStackView tool, ModifierEntry modifier, Function<Material,TextureAtlasSprite> spriteGetter, Transformation transforms, boolean isLarge, int startTintIndex, Consumer<Collection<BakedQuad>> quadConsumer, @Nullable ItemLayerPixels pixels) {
-    if (!isLarge && tool.getItem() instanceof ArmorItem armor) {
+    if (!isLarge && tool.getItem() instanceof slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem armor) {
       int ordinal = armor.getType().ordinal();
       if (ordinal < 4) {
         Armor model = Armor.values()[ordinal];

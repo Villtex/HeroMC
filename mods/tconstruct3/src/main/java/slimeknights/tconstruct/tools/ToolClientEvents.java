@@ -24,6 +24,17 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import slimeknights.tconstruct.library.client.item.ModifiableCrossbowClientExtension;
+import slimeknights.tconstruct.library.client.item.ModifiableItemClientExtension;
+import slimeknights.tconstruct.library.tools.item.ModifiableItem;
+import slimeknights.tconstruct.library.tools.item.ranged.ModifiableCrossbowItem;
+import slimeknights.tconstruct.library.tools.item.ranged.ModifiableLauncherItem;
+import slimeknights.tconstruct.tools.client.HelmetChargingClientExtension;
+import java.util.ArrayList;
+import java.util.List;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -100,6 +111,7 @@ public final class ToolClientEvents {
     modBus.addListener(RegisterMenuScreensEvent.class, ToolClientEvents::registerScreens);
     modBus.addListener(RegisterColorHandlersEvent.ItemTintSources.class, event -> event.register(getResource("modifier_crystal"), ModifierCrystalTint.MAP_CODEC));
     modBus.addListener(FMLClientSetupEvent.class, ToolClientEvents::clientSetupEvent);
+    modBus.addListener(RegisterClientExtensionsEvent.class, ToolClientEvents::registerClientExtensions);
     NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Pre.class, ToolClientEvents::handleKeyBindings);
     NeoForge.EVENT_BUS.addListener(MovementInputUpdateEvent.class, ToolClientEvents::handleInput);
   }
@@ -129,6 +141,22 @@ public final class ToolClientEvents {
     event.registerCategory(CATEGORY);
     event.register(HELMET_INTERACT);
     event.register(LEGGINGS_INTERACT);
+  }
+
+  /** 1.20.1 {@code initializeClient} of the modifiable items and the helmet charging effect */
+  private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+    List<Item> held = new ArrayList<>();
+    List<Item> crossbows = new ArrayList<>();
+    for (Item item : BuiltInRegistries.ITEM) {
+      if (item instanceof ModifiableCrossbowItem) {
+        crossbows.add(item);
+      } else if (item instanceof ModifiableItem || item instanceof ModifiableLauncherItem) {
+        held.add(item);
+      }
+    }
+    event.registerItem(ModifiableItemClientExtension.INSTANCE, held.toArray(Item[]::new));
+    event.registerItem(ModifiableCrossbowClientExtension.INSTANCE, crossbows.toArray(Item[]::new));
+    event.registerMobEffect(new HelmetChargingClientExtension(), TinkerModifiers.helmetCharging.get());
   }
 
   private static void registerScreens(RegisterMenuScreensEvent event) {

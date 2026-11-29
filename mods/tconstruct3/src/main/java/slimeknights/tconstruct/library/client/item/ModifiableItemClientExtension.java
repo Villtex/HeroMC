@@ -2,7 +2,9 @@ package slimeknights.tconstruct.library.client.item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -12,7 +14,10 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 
-/** Client extensions for modifiable items. Used in non-armor items to adjust animations. */
+/**
+ * Client extensions for modifiable items. Used in non-armor items to adjust animations.
+ * <p>Port 26.3: registered for all modifiable held items in {@code ToolClientEvents} ({@code RegisterClientExtensionsEvent}).
+ */
 public class ModifiableItemClientExtension implements IClientItemExtensions {
   private static final float PI = (float)Math.PI;
 
@@ -26,7 +31,12 @@ public class ModifiableItemClientExtension implements IClientItemExtensions {
   }
 
   @Override
-  public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm, ItemStack stack, float partialTicks, float equipProgress, float swingProgress) {
+  public boolean applyForgeHandTransform(PoseStack poseStack, PlayerRenderState playerState, HumanoidArm arm, ItemStack stack, float partialTicks, float equipProgress, float swingProgress) {
+    // Port 26.3: the hook gets the render state, first person is always the local player
+    LocalPlayer player = Minecraft.getInstance().player;
+    if (player == null) {
+      return false;
+    }
     // forge: why don't you give me the arm that is used on the next line???
     InteractionHand hand = arm == player.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
     // this code is copied from ItemInHandRenderer#renderArmWithItem with changes made for Tinker tools
@@ -44,7 +54,7 @@ public class ModifiableItemClientExtension implements IClientItemExtensions {
         case DRINK:
           // start: applyEatTransform
           float timeLeft = player.getUseItemRemainingTicks() - partialTicks + 1;
-          float percentage = timeLeft / stack.getUseDuration();
+          float percentage = timeLeft / stack.getUseDuration(player);
           if (percentage < 0.8f) {
             poseStack.translate(0, Mth.abs(Mth.cos(timeLeft / 4f * PI) * 0.1f), 0);
           }
@@ -76,7 +86,7 @@ public class ModifiableItemClientExtension implements IClientItemExtensions {
           }
           poseStack.rotateDegrees(Axis.ZP, (sideOffset * -9.785f));
 
-          float remainingTime = (float) stack.getUseDuration() - ((float) player.getUseItemRemainingTicks() - partialTicks + 1);
+          float remainingTime = (float) stack.getUseDuration(player) - ((float) player.getUseItemRemainingTicks() - partialTicks + 1);
           // change: scale charge by drawtime instead of a flat 20f or the crossbow enchantment
           float charge = remainingTime / ModifierUtil.getPersistentInt(stack, GeneralInteractionModifierHook.KEY_DRAWTIME, 20);
           // only bows do this weird charge formula
@@ -98,14 +108,14 @@ public class ModifiableItemClientExtension implements IClientItemExtensions {
           break;
         }
 
-        case SPEAR:
+        case TRIDENT, SPEAR:
           applyItemArmTransform(poseStack, equipProgress, sideOffset);
           poseStack.translate(sideOffset * -0.5f, 0.7f, 0.1f);
           // change: added 45 degrees to take into account tools being diagonal
           poseStack.rotateDegrees(Axis.XP, (-90));
           poseStack.rotateDegrees(Axis.YP, (sideOffset * 35.3f));
           poseStack.rotateDegrees(Axis.ZP, (sideOffset * -9.785f));
-          float sRemainingTime = stack.getUseDuration() - (player.getUseItemRemainingTicks() - partialTicks + 1);
+          float sRemainingTime = stack.getUseDuration(player) - (player.getUseItemRemainingTicks() - partialTicks + 1);
           // change: scale charge by drawtime instead of a flat 10f, tridents have 2.0 drawspeed I decided
           float sCharge = sRemainingTime / ModifierUtil.getPersistentInt(stack, GeneralInteractionModifierHook.KEY_DRAWTIME, 20);
           if (sCharge > 1) {

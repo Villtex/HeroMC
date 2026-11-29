@@ -6,6 +6,13 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
 import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import slimeknights.tconstruct.TConstruct;
+import slimeknights.tconstruct.library.client.armor.texture.ArmorTextureSupplier;
+import slimeknights.tconstruct.library.client.armor.texture.DyedArmorTextureSupplier;
+import slimeknights.tconstruct.library.client.armor.texture.FirstArmorTextureSupplier;
+import slimeknights.tconstruct.library.client.armor.texture.FixedArmorTextureSupplier;
+import slimeknights.tconstruct.library.client.armor.texture.MaterialArmorTextureSupplier;
+import slimeknights.tconstruct.library.client.armor.texture.MaterialHasFallbackTextureSupplier;
+import slimeknights.tconstruct.library.client.armor.texture.TrimArmorTextureSupplier;
 import slimeknights.tconstruct.library.client.materials.MaterialRenderInfoLoader;
 import slimeknights.tconstruct.library.client.model.FluidContainerModel;
 import slimeknights.tconstruct.library.client.model.TinkerItemProperties;
@@ -28,8 +35,8 @@ import static slimeknights.tconstruct.TConstruct.getResource;
 
 /**
  * Port (Teil 27f2): client registrations of the Tinkers library, from 1.20.1 {@code TinkerClient.onConstruct} and the
- * library parts of {@code ToolClientEvents}. Models and loaders of tools, armor and smeltery (overslime, slimeskull,
- * trim, banner, smashing fluid, tank) are registered with their parts (27h, 27i).
+ * library parts of {@code ToolClientEvents}. Since Teil 27h2 also the tool modifier models (overslime, slimeskull, trim,
+ * banner, smashing fluid) and the armor texture suppliers (1.20.1 {@code TinkerClient}).
  */
 public final class LibraryClientEvents {
   private LibraryClientEvents() {}
@@ -51,6 +58,18 @@ public final class LibraryClientEvents {
     ModifierModel.LOADER.register(getResource("fluid"), slimeknights.tconstruct.library.client.modifiers.model.FluidModifierModel.LOADER);
     ModifierModel.LOADER.register(getResource("tank"), slimeknights.tconstruct.library.client.modifiers.model.TankModifierModel.LOADER);
     ModifierModel.LOADER.register(getResource("material_has_fallback"), MaterialHasFallbackModifierModel.LOADER);
+    // Teil 27h2: trims, banners and the slimeskull, and the armor texture suppliers of the armor models
+    ModifierModel.LOADER.register(getResource("armor_trim"), slimeknights.tconstruct.library.client.modifiers.model.TrimModifierModel.Armor.LOADER);
+    ModifierModel.LOADER.register(getResource("custom_trim"), slimeknights.tconstruct.library.client.modifiers.model.TrimModifierModel.Custom.LOADER);
+    ModifierModel.LOADER.register(getResource("banner"), slimeknights.tconstruct.library.client.modifiers.model.BannerModifierModel.LOADER);
+    ModifierModel.LOADER.register(getResource("slimeskull"), slimeknights.tconstruct.tools.client.SlimeskullModifierModel.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("fixed"), FixedArmorTextureSupplier.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("dyed"), DyedArmorTextureSupplier.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("first_present"), FirstArmorTextureSupplier.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("material"), MaterialArmorTextureSupplier.Material.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("persistent_data"), MaterialArmorTextureSupplier.PersistentData.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("trim"), TrimArmorTextureSupplier.LOADER);
+    ArmorTextureSupplier.LOADER.register(getResource("material_has_fallback"), MaterialHasFallbackTextureSupplier.LOADER);
 
     modBus.addListener(ModelEvent.RegisterLoaders.class, LibraryClientEvents::registerModelLoaders);
     modBus.addListener(RegisterItemModelsEvent.class, LibraryClientEvents::registerItemModels);
@@ -100,6 +119,12 @@ public final class LibraryClientEvents {
     event.registerModel(getResource("material"), slimeknights.tconstruct.library.client.modifiers.MaterialModifierModel.UNBAKED_INSTANCE);
     event.registerModel(getResource("dyed"), DyedModifierModel.UNBAKED_INSTANCE);
     event.registerModel(getResource("potion"), PotionModifierModel.UNBAKED_INSTANCE);
+    // Teil 27h2: tool modifiers
+    event.registerModel(getResource("overslime"), slimeknights.tconstruct.tools.client.OverslimeModifierModel.UNBAKED_INSTANCE);
+    // trim shows up as valid on every tool, skip to reduce memory overhead on tools using the new system - add it using the new system if you want it
+    event.registerModel(getResource("trim"), slimeknights.tconstruct.library.client.modifiers.TrimModifierModel.UNBAKED_INSTANCE);
+    ModifierModelMapManager.legacyBlacklist(slimeknights.tconstruct.library.client.modifiers.TrimModifierModel.UNBAKED_INSTANCE);
+    event.registerModel(getResource("smashing_fluid"), new slimeknights.tconstruct.library.client.modifiers.FluidModifierModel.Unbaked(slimeknights.tconstruct.tools.modules.ranged.ammo.SmashingModule.TANK_HELPER));
     TConstruct.LOG.debug("Registered library modifier models");
   }
 }
