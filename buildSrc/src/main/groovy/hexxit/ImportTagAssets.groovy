@@ -210,7 +210,7 @@ abstract class ImportTagAssets extends DefaultTask {
      * Items whose definition is written by hand in the mod's resources (tints of 1.20.1 item colors), skipped here so the
      * file is not twice in the jar: Tinkers' chest ({@code minecraft:dye}, Teil 27g2)
      */
-    private static final Set<String> HANDWRITTEN_ITEMS = ['tconstruct3:tinkers_chest'] as Set
+    private static final Set<String> HANDWRITTEN_ITEMS = ['tconstruct3:tinkers_chest', 'tconstruct3:modifier_crystal'] as Set
 
     /**
      * 26.3 draws an item only with an item model definition {@code assets/<ns>/items/<id>.json}; the 1.20.1 assets have

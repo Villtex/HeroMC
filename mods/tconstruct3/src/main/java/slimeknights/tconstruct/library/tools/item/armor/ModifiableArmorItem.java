@@ -69,8 +69,9 @@ import java.util.function.Consumer;
 /**
  * Modifiable armor piece.
  * <p>Port 26.3: there is no {@code ArmorItem}; the item is equippable through the {@link Equippable} component, which
- * the constructor adds to the properties (so the properties must not be shared with other items). The component has no
- * equipment asset, Tinkers draws its own armor model (client, {@code ArmorModelManager}). Attributes, enchantments,
+ * the constructor adds to the properties (so the properties must not be shared with other items). The component uses the
+ * empty equipment asset {@link #EQUIPMENT_ASSET} (no layers): vanilla then treats the item as armor (no head item, the
+ * stack reaches the render state) and draws nothing, Tinkers draws its own armor model (client, {@code TinkerArmorLayer}). Attributes, enchantments,
  * durability and tooltips work as in {@link slimeknights.tconstruct.library.tools.item.ModifiableItem}. Elytra flight:
  * the vanilla glider component, set with the volatile data ({@code ToolStack#setVolatileModData}).
  */
@@ -83,6 +84,9 @@ public class ModifiableArmorItem extends TooltipItem implements IModifiableDispl
   public static final Identifier SNOW_BOOTS = TConstruct.getResource("snow_boots");
   /** Volatile flag for an item to act as an enderman mask, stopping them from getting angry. */
   public static final Identifier ENDERMASK = TConstruct.getResource("endermask");
+  /** Port 26.3: empty equipment asset of all Tinkers armor, {@code assets/tconstruct3/equipment/tinker_armor.json} */
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> EQUIPMENT_ASSET =
+    net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, TConstruct.getResource("tinker_armor"));
 
   @Getter
   private final ToolDefinition toolDefinition;
@@ -96,7 +100,7 @@ public class ModifiableArmorItem extends TooltipItem implements IModifiableDispl
   private ItemStack toolForRendering = null;
 
   public ModifiableArmorItem(DummyArmorMaterial material, ArmorType type, Properties properties, ToolDefinition toolDefinition) {
-    super(properties.stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot()).setEquipSound(material.getEquipSound()).build()));
+    super(properties.stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot()).setEquipSound(material.getEquipSound()).setAsset(EQUIPMENT_ASSET).build()));
     this.material = material;
     this.type = type;
     this.toolDefinition = toolDefinition;

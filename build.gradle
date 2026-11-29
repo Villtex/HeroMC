@@ -171,6 +171,8 @@ side="BOTH"
         neoForge.accessTransformers.from(atFiles)
     }
     def ownAt = file('src/main/resources/META-INF/accesstransformer.cfg').exists()
+    // NeoForge enum extensions of the mod (src/main/resources/META-INF/enumextensions.json, Teil 27h2: Tinkers display contexts)
+    def ownEnums = file('src/main/resources/META-INF/enumextensions.json').exists()
 
     // neoforge.mods.toml is generated from one shared template + the mod's gradle.properties.
     def metadata = [
@@ -186,6 +188,7 @@ side="BOTH"
             // "mod_mixins=a.mixins.json,b.mixins.json" in gradle.properties: mixin configs of the mod
             mod_mixins       : (findProperty('mod_mixins') ?: '').tokenize(',')*.trim().collect { "\n[[mixins]]\nconfig=\"${it}\"\n" }.join(''),
             mod_ats          : ownAt ? '\n[[accessTransformers]]\nfile="META-INF/accesstransformer.cfg"\n' : '',
+            mod_enums        : ownEnums ? '\nenumExtensions="META-INF/enumextensions.json"' : '',
     ]
     tasks.named('processResources') {
         inputs.properties(metadata)

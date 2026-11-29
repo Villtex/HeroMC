@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "TCONSTRUCT3_THROWN",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [-1, "tconstruct3:thrown", "fixed"]
+    }
+  ]
+}
