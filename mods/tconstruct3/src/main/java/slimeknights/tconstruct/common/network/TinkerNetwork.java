@@ -80,12 +80,12 @@ public class TinkerNetwork extends NetworkWrapper {
     instance.registerPacket(UpdateMaterialStatsPacket.class, UpdateMaterialStatsPacket::new, NetworkDirection.PLAY_TO_CLIENT);
     instance.registerPacket(UpdateMaterialTraitsPacket.class, UpdateMaterialTraitsPacket::new, NetworkDirection.PLAY_TO_CLIENT);
     instance.registerPacket(UpdateToolDefinitionDataPacket.class, UpdateToolDefinitionDataPacket::new, NetworkDirection.PLAY_TO_CLIENT);
-    // TODO 27g/27h/27i: instance.registerPacket(ToolContainerFluidUpdatePacket.class, ToolContainerFluidUpdatePacket::new, NetworkDirection.PLAY_TO_CLIENT);
-    // TODO 27g/27h/27i: instance.registerPacket(SyncProjectileModifiersPacket.class, SyncProjectileModifiersPacket::new, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(slimeknights.tconstruct.tools.network.ToolContainerFluidUpdatePacket.class, slimeknights.tconstruct.tools.network.ToolContainerFluidUpdatePacket::new, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(slimeknights.tconstruct.tools.network.SyncProjectileModifiersPacket.class, slimeknights.tconstruct.tools.network.SyncProjectileModifiersPacket::new, NetworkDirection.PLAY_TO_CLIENT);
 
     // modifiers
-    // TODO 27g/27h/27i: instance.registerPacket(TinkerControlPacket.class, TinkerControlPacket::read, NetworkDirection.PLAY_TO_SERVER);
-    // TODO 27g/27h/27i: instance.registerPacket(InteractWithAirPacket.class, InteractWithAirPacket::read, NetworkDirection.PLAY_TO_SERVER);
+    instance.registerPacket(slimeknights.tconstruct.tools.network.TinkerControlPacket.class, slimeknights.tconstruct.tools.network.TinkerControlPacket::read, NetworkDirection.PLAY_TO_SERVER);
+    instance.registerPacket(slimeknights.tconstruct.tools.network.InteractWithAirPacket.class, slimeknights.tconstruct.tools.network.InteractWithAirPacket::read, NetworkDirection.PLAY_TO_SERVER);
     instance.registerPacket(UpdateModifiersPacket.class, UpdateModifiersPacket::new, NetworkDirection.PLAY_TO_CLIENT);
     instance.registerPacket(slimeknights.tconstruct.library.modifiers.fluid.UpdateFluidEffectsPacket.class, slimeknights.tconstruct.library.modifiers.fluid.UpdateFluidEffectsPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     instance.registerPacket(slimeknights.tconstruct.tools.network.PushBlockRowPacket.class, slimeknights.tconstruct.tools.network.PushBlockRowPacket::new, NetworkDirection.PLAY_TO_CLIENT);
