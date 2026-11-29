@@ -130,7 +130,7 @@ def fix_line(line, col, msg, extra):
         if sym.startswith('method setSecondsOnFire('):
             return line.replace('.setSecondsOnFire(', '.igniteForSeconds(')
         if sym == 'method isFluidEqual(FluidStack)':
-            return re.sub(r'([\w.()]+?)\.isFluidEqual\(', r'net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(\1, ', line, count=1)
+            return re.sub(r'(?<![\w.)])([A-Za-z_][\w.]*(?:\(\))?)\.isFluidEqual\(', r'net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(\1, ', line, count=1)
         if sym.startswith('method getHolder(') and 'Registry' in loc:
             return line.replace('.getHolder(', '.get(', 1)
         if sym.startswith('method getHolderOrThrow(') :

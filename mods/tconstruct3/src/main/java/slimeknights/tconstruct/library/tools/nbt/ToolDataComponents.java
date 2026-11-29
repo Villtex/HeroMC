@@ -51,6 +51,9 @@ public final class ToolDataComponents {
   public static final DeferredHolder<DataComponentType<?>, DataComponentType<MaterialVariantId>> MATERIAL = REGISTER.registerComponentType("material", builder -> builder.persistent(MaterialVariantId.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(MaterialVariantId.CODEC)));
 
   /** Registers the components */
+  /** Teil 27i: fluid in a tank item, lantern or copper can (1.20.1 NBT {@code tank} / {@code fluid}), {@code {"id", "amount"}} */
+  public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.neoforged.neoforge.fluids.SimpleFluidContent>> TANK = REGISTER.registerComponentType("tank", builder -> builder.persistent(net.neoforged.neoforge.fluids.SimpleFluidContent.CODEC).networkSynchronized(net.neoforged.neoforge.fluids.SimpleFluidContent.STREAM_CODEC));
+
   public static void register(IEventBus modBus) {
     REGISTER.register(modBus);
   }

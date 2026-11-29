@@ -6,6 +6,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import javax.annotation.Nullable;
 
@@ -28,6 +30,17 @@ public final class TagUtil {
       return pos == null ? null : pos.offset(offset);
     }
     return null;
+  }
+
+  /** Port 26.3: {@link #readOptionalPos(CompoundTag, String, BlockPos)} from block entity data, same compound form */
+  @Nullable
+  public static BlockPos readOptionalPos(ValueInput input, String key, BlockPos offset) {
+    return input.read(key, CompoundTag.CODEC).map(slimeknights.mantle.util.TagHelper::readPos).map(pos -> pos.offset(offset)).orElse(null);
+  }
+
+  /** Port 26.3: writes a position in the 1.20.1 compound form ({@code X}, {@code Y}, {@code Z}) */
+  public static void writePos(ValueOutput output, String key, BlockPos pos) {
+    output.store(key, CompoundTag.CODEC, slimeknights.mantle.util.TagHelper.writePos(pos));
   }
 
   /**

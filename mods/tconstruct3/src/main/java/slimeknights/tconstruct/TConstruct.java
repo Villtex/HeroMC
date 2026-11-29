@@ -70,9 +70,9 @@ public final class TConstruct {
         new TinkerToolParts();
         new slimeknights.tconstruct.tools.TinkerTools(modBus);
         new slimeknights.tconstruct.tools.TinkerModifiers(modBus);
-        // Teil 27f: recipe serializers of the tables and the smeltery (placeholders until 27g/27i)
+        // Teil 27g/27i: tables and smeltery
         new slimeknights.tconstruct.tables.TinkerTables(modBus);
-        slimeknights.tconstruct.smeltery.TinkerSmeltery.init();
+        new slimeknights.tconstruct.smeltery.TinkerSmeltery(modBus);
         slimeknights.tconstruct.library.recipe.ingredient.TinkerIngredients.init(modBus);
         // Teil 27e: modifier library (1.20.1 TinkerModifiers constructor and TinkerTools#commonSetup)
         slimeknights.tconstruct.library.modifiers.util.DynamicModifier.init();

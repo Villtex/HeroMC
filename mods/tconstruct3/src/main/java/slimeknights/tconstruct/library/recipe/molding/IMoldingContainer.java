@@ -38,6 +38,12 @@ public interface IMoldingContainer extends IRecipeContainer {
     return 2;
   }
 
+  /** Port 26.3: {@code RecipeInput#size} */
+  @Override
+  default int size() {
+    return getContainerSize();
+  }
+
   @Override
   default boolean isEmpty() {
     return getPattern().isEmpty() && getMaterial().isEmpty();

@@ -133,6 +133,13 @@ public final class LazyOptional<T> {
     }
   }
 
+  /** Removes a listener added with {@link #addListener(Consumer)} */
+  public void removeListener(Consumer<LazyOptional<T>> listener) {
+    if (listeners != null) {
+      listeners.remove(listener);
+    }
+  }
+
   /** Invalidates this optional, notifying listeners */
   public void invalidate() {
     if (isValid) {
