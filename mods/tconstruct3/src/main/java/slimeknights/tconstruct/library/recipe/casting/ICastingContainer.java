@@ -24,4 +24,10 @@ public interface ICastingContainer extends ISingleStackContainer {
   default DataComponentPatch getFluidComponents() {
     return DataComponentPatch.EMPTY;
   }
+
+  /** Port 26.3: {@code RecipeMap#getRecipesFor} skips empty inputs, casting without a cast still has a fluid */
+  @Override
+  default boolean isEmpty() {
+    return getStack().isEmpty() && getFluid() == net.minecraft.world.level.material.Fluids.EMPTY;
+  }
 }

@@ -342,7 +342,8 @@ def recipe_like(o, where, key=None, predicates=frozenset()):
                 out[k] = recipe_like(v, where, k, predicates) if not isinstance(v, dict) or 'type' not in v and 'tag' not in v and 'item' not in v else v
             elif k == 'key' and isinstance(v, dict):
                 out[k] = {s: ingredient(i, where) for s, i in v.items()}
-            elif k in ('inputs', 'extra_requirements') and isinstance(v, list):
+            elif k in ('inputs', 'extra_requirements', 'ingredients') and isinstance(v, list):
+                # Teil 27i: "ingredients" of shapeless recipes is one ingredient per slot as well
                 # Teil 27h: "inputs" is a list of (sized) ingredients in Tinkers recipes, never collapse it to one ingredient
                 out[k] = [ingredient(e, where) for e in v]
             elif k in ING_KEYS and isinstance(v, (dict, list)) and not (isinstance(v, list) and v and isinstance(v[0], str)):

@@ -35,9 +35,10 @@ public final class EmptyIngredient implements ICustomIngredient {
     return ingredient.isCustom() && ingredient.getCustomIngredient() == INSTANCE;
   }
 
+  /** Like 1.20.1 {@code Ingredient.EMPTY}: matches an empty slot (casting without a cast), never an item */
   @Override
   public boolean test(ItemStack stack) {
-    return false;
+    return stack.isEmpty();
   }
 
   @Override

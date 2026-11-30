@@ -19,6 +19,8 @@ import java.util.function.Function;
  */
 public class CastingRecipeLookup {
   /** Set of all castable items */
+  /** Port 26.3: castable outputs whose item is only known once their stack is built */
+  private static final List<ItemOutput> PENDING = java.util.Collections.synchronizedList(new ArrayList<>());
   private static final Map<Item,Boolean> CASTABLE_ITEMS = new ConcurrentHashMap<>();
   /** List of tags that represent castable items */
   private static final List<TagKey<Item>> CASTABLE_TAGS = new ArrayList<>();
@@ -35,6 +37,7 @@ public class CastingRecipeLookup {
   private static final DuelSidedListener INVALIDATOR = RecipeCacheInvalidator.addDuelSidedListener(() -> {
     CASTABLE_ITEMS.clear();
     CASTABLE_TAGS.clear();
+    PENDING.clear();
   });
 
   private CastingRecipeLookup() {}
@@ -57,12 +60,25 @@ public class CastingRecipeLookup {
     if (tag != null) {
       registerCastable(tag);
     } else if (!output.isEmpty()) {
-      registerCastable(output.get().getItem());
+      // Port 26.3: no item stacks while recipes load, lazy outputs resolve on the first lookup
+      Item item = output.getItem();
+      if (item != null) {
+        registerCastable(item);
+      } else {
+        INVALIDATOR.checkClear();
+        PENDING.add(output);
+      }
     }
   }
 
   /** Checks if the given item is castable */
   public static boolean isCastable(ItemLike item) {
+    if (!PENDING.isEmpty()) {
+      for (ItemOutput output : PENDING) {
+        CASTABLE_ITEMS.put(output.get().getItem(), true);
+      }
+      PENDING.clear();
+    }
     return CASTABLE_ITEMS.computeIfAbsent(item.asItem(), COMPUTE_CASTABLE);
   }
 }

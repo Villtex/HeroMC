@@ -28,7 +28,7 @@ public class Config {
   public static final BooleanValue FLUID_USE_TEXT_SHADER;
 
 	/** List of preferences for tag outputs */
-	private static final List<String> DEFAULT_TAG_PREFERENCES = Arrays.asList("minecraft", "tconstruct", "tmechworks", "metalborn", "embers", "create", "immersiveengineering", "mekanism", "thermal");
+	private static final List<String> DEFAULT_TAG_PREFERENCES = Arrays.asList("minecraft", "tconstruct3", "tconstruct", "tmechworks", "metalborn", "embers", "create", "immersiveengineering", "mekanism", "thermal");
 	public static final ConfigValue<List<? extends String>> TAG_PREFERENCES;
 
 	public static final ModConfigSpec CLIENT_SPEC, SERVER_SPEC;

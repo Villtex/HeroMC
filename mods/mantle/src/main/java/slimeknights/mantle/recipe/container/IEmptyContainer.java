@@ -15,10 +15,13 @@ public interface IEmptyContainer extends IRecipeContainer {
     return ItemStack.EMPTY;
   }
 
-  @Deprecated
+  /**
+   * Port 26.3: false, since {@code RecipeMap#getRecipesFor} skips empty inputs; these recipes match on fluids or
+   * entities, not items.
+   */
   @Override
   default boolean isEmpty() {
-    return true;
+    return false;
   }
 
   @Deprecated

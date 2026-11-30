@@ -62,6 +62,15 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
     return getCount() <= 0;
   }
 
+  /**
+   * Port 26.3: the item of this output without building a stack (item stacks cannot be made while data loads).
+   * {@code null} for tag outputs and lazy stacks.
+   */
+  @Nullable
+  public Item getItem() {
+    return null;
+  }
+
   /** Gets the tag for this output. Will be {@code null} if this is not a tag output. */
   @Nullable
   public TagKey<Item> getTag() {
@@ -156,6 +165,11 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
   /** Class for an output that is just an item, simplifies NBT for serializing as vanilla forces NBT to be set for tools and forge goes through extra steps when NBT is set */
   @RequiredArgsConstructor
   private static class OfItem extends ItemOutput {
+    @Override
+    public Item getItem() {
+      return item;
+    }
+
     private final Item item;
     @Getter
     private final int count;
@@ -216,6 +230,11 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
   /** Class for an output that is just a stack */
   @RequiredArgsConstructor
   private static class OfStack extends ItemOutput {
+    @Override
+    public Item getItem() {
+      return stack.getItem();
+    }
+
     private final ItemStack stack;
 
     @Override
