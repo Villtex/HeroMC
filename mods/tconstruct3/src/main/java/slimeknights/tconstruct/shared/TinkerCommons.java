@@ -162,7 +162,7 @@ public final class TinkerCommons extends TinkerModule {
   public TinkerCommons(IEventBus modBus) {
     CONDITIONS.register(modBus);
     TRIGGERS.register(modBus);
-    // TODO 27h: TConstructCommand.init() (the commands work on tools)
+    slimeknights.tconstruct.shared.command.TConstructCommand.init(modBus);
   }
 
   /** Loaders of the predicates the library data uses (1.20.1 TinkerCommons and TinkerMaterials #registerSerializers) */

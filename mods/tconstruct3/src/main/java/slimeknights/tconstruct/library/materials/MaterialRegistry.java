@@ -195,7 +195,10 @@ public final class MaterialRegistry {
     return INSTANCE.registry.getVisibleMaterials();
   }
 
-  // TODO 27g: getTagSource() for the material commands (shared.command.argument.MaterialTagSource)
+  /** Tag source for the material commands (Teil 27k) */
+  public static slimeknights.mantle.command.argument.TagSource<IMaterial> getTagSource() {
+    return new slimeknights.tconstruct.shared.command.argument.MaterialTagSource(INSTANCE.materialManager);
+  }
 
 
   /* Stats */
