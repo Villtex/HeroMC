@@ -12,6 +12,14 @@ import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
@@ -116,6 +124,24 @@ public final class CategoryUtil {
       return ingredient.items().map(ItemStack::new).toArray(ItemStack[]::new);
     }
     return ingredient.display().resolveForStacks(SlotDisplayContext.fromLevel(level)).toArray(ItemStack[]::new);
+  }
+
+  /**
+   * 26.3: JEI's crafting category takes {@link RecipeHolder}s. Wraps display recipes (not in the recipe map) in holders,
+   * IDs made unique with a suffix if several recipes share one.
+   */
+  public static <T extends CraftingRecipe> List<RecipeHolder<CraftingRecipe>> toHolders(List<T> recipes, Function<T, Identifier> idGetter) {
+    Set<Identifier> used = new HashSet<>();
+    List<RecipeHolder<CraftingRecipe>> holders = new ArrayList<>(recipes.size());
+    for (T recipe : recipes) {
+      Identifier base = idGetter.apply(recipe);
+      Identifier id = base;
+      for (int i = 1; !used.add(id); i++) {
+        id = base.withSuffix("_" + i);
+      }
+      holders.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
+    }
+    return holders;
   }
 
   /** Gets the width and height of the grid for a shapeless recipe in a {@link mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension} */
