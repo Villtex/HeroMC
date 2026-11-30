@@ -13,7 +13,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
@@ -27,13 +27,15 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 
 import static net.minecraft.world.level.block.MangrovePropaguleBlock.AGE;
-import static net.minecraft.world.level.block.MangrovePropaguleBlock.SHAPE_PER_AGE;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HANGING;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
 
 /** Recreation of {@link net.minecraft.world.level.block.MangrovePropaguleBlock} to swap out the tree grower. */
 public class SlimePropaguleBlock extends SlimeSaplingBlock {
-  public SlimePropaguleBlock(AbstractTreeGrower treeIn, FoliageType foliageType, Properties properties) {
+  /** Copy of the private shapes of {@link net.minecraft.world.level.block.MangrovePropaguleBlock} (26.3: per age, column from y 13/10/7/3/0 to 16) */
+  private static final VoxelShape[] SHAPE_PER_AGE = java.util.stream.IntStream.of(13, 10, 7, 3, 0).mapToObj(y -> Block.box(7, y, 7, 9, 16, 9)).toArray(VoxelShape[]::new);
+
+  public SlimePropaguleBlock(TreeGrower treeIn, FoliageType foliageType, Properties properties) {
     super(treeIn, foliageType, properties);
     this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, 0).setValue(AGE, 0).setValue(WATERLOGGED, false).setValue(HANGING, false));
   }

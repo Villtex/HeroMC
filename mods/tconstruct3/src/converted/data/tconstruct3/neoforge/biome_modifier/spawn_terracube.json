@@ -23,8 +23,11 @@
   },
   "spawners": {
     "type": "tconstruct3:terracube",
-    "maxCount": 4,
-    "minCount": 2,
-    "weight": 10
+    "weight": 10,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    }
   }
 }

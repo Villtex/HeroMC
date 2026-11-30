@@ -21,7 +21,7 @@ import slimeknights.tconstruct.world.TinkerStructures;
 @SuppressWarnings("deprecation")
 @RequiredArgsConstructor
 public class LeaveVineDecorator extends TreeDecorator {
-  public static final Codec<LeaveVineDecorator> CODEC = RecordCodecBuilder.create(inst ->
+  public static final com.mojang.serialization.MapCodec<LeaveVineDecorator> CODEC = RecordCodecBuilder.mapCodec(inst ->
     inst.group(
       BuiltInRegistries.BLOCK.byNameCodec().fieldOf("vines").forGetter(d -> d.vines),
       Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(d -> d.probability)

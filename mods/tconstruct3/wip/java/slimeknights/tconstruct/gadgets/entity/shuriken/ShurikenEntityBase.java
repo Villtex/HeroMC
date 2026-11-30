@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.gadgets.entity.shuriken;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -13,8 +14,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityAdditionalSpawnData;
-import net.neoforged.neoforge.network.NetworkHooks;
+import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import slimeknights.tconstruct.tools.entity.ThrownShuriken;
 import slimeknights.tconstruct.tools.entity.ToolProjectile;
 
@@ -22,18 +22,18 @@ import javax.annotation.Nonnull;
 
 /** @deprecated use {@link ThrownShuriken} */
 @Deprecated
-public abstract class ShurikenEntityBase extends ThrowableItemProjectile implements IEntityAdditionalSpawnData, ToolProjectile {
+public abstract class ShurikenEntityBase extends ThrowableItemProjectile implements ToolProjectile {
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, Level worldIn) {
     super(type, worldIn);
   }
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, double x, double y, double z, Level worldIn) {
-    super(type, x, y, z, worldIn);
+    super(type, x, y, z, worldIn, net.minecraft.world.item.ItemStack.EMPTY);
   }
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, LivingEntity livingEntityIn, Level worldIn) {
-    super(type, livingEntityIn, worldIn);
+    super(type, livingEntityIn, worldIn, net.minecraft.world.item.ItemStack.EMPTY);
   }
 
     /**
@@ -66,17 +66,20 @@ public abstract class ShurikenEntityBase extends ThrowableItemProjectile impleme
   protected void onHitBlock(BlockHitResult result) {
     super.onHitBlock(result);
 
-    this.spawnAtLocation(getDefaultItem());
+    if (level() instanceof net.minecraft.server.level.ServerLevel server) {
+      this.spawnAtLocation(server, getDefaultItem());
+    }
   }
 
   @Override
   protected void onHitEntity(EntityHitResult result) {
     Entity entity = result.getEntity();
-    entity.hurt(damageSources().thrown(this, this.getOwner()), this.getDamage());
+    DamageSource source = damageSources().thrown(this, this.getOwner());
+    slimeknights.tconstruct.library.tools.helper.ToolAttackUtil.hurt(entity, source, this.getDamage());
 
     if (!level().isClientSide() && entity instanceof LivingEntity) {
       Vec3 motion = this.getDeltaMovement().normalize();
-      ((LivingEntity) entity).knockback(this.getKnockback(), -motion.x, -motion.z);
+      ((LivingEntity) entity).knockback(this.getKnockback(), -motion.x, -motion.z, source, this.getDamage());
     }
   }
 
@@ -85,19 +88,6 @@ public abstract class ShurikenEntityBase extends ThrowableItemProjectile impleme
     return getItem();
   }
 
-  @Override
-  public void writeSpawnData(FriendlyByteBuf buffer) {
-    ItemStack.OPTIONAL_STREAM_CODEC.encode((net.minecraft.network.RegistryFriendlyByteBuf) buffer, this.getItemRaw());
-  }
+  // 26.3: the item is synced through the entity data of ThrowableItemProjectile, no extra spawn data
 
-  @Override
-  public void readSpawnData(FriendlyByteBuf additionalData) {
-    this.setItem(ItemStack.OPTIONAL_STREAM_CODEC.decode((net.minecraft.network.RegistryFriendlyByteBuf) additionalData));
-  }
-
-  @Nonnull
-  @Override
-  public Packet<ClientGamePacketListener> getAddEntityPacket() {
-    return NetworkHooks.getEntitySpawningPacket(this);
-  }
 }

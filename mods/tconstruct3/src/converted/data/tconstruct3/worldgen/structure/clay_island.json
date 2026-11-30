@@ -18,9 +18,12 @@
       "spawns": [
         {
           "type": "tconstruct3:terracube",
-          "maxCount": 4,
-          "minCount": 2,
-          "weight": 1
+          "weight": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 2,
+            "max_inclusive": 4
+          }
         }
       ]
     }

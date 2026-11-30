@@ -1,32 +1,37 @@
 package slimeknights.tconstruct.world;
 
+import hexxit.worldgen152.HexxitWorldType;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.SkullBlock;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent;
-import net.neoforged.neoforge.event.village.WandererTradesEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.common.config.Config;
-import slimeknights.tconstruct.world.logic.AncientToolItemListing;
 
-import java.util.Collections;
-
-@SuppressWarnings("unused")
-@Mod.EventBusSubscriber(modid = TConstruct.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+/**
+ * Game events of the world module. Hexxit: head drops only in Hexxit Integrated (Teil 27 world type rule).
+ * The ancient tool trade of the wandering trader (1.20.1 WandererTradesEvent) is data in 26.3 (trade sets), see TODO.md.
+ */
 public class WorldEvents {
+  private WorldEvents() {}
+
+  public static void register() {
+    NeoForge.EVENT_BUS.addListener(LivingVisibilityEvent.class, WorldEvents::livingVisibility);
+    NeoForge.EVENT_BUS.addListener(LivingDropsEvent.class, WorldEvents::creeperKill);
+  }
+
   /* Heads */
 
-  @SubscribeEvent
   static void livingVisibility(LivingVisibilityEvent event) {
     Entity lookingEntity = event.getLookingEntity();
     if (lookingEntity == null) {
@@ -41,30 +46,23 @@ public class WorldEvents {
     }
   }
 
-  @SubscribeEvent
   static void creeperKill(LivingDropsEvent event) {
     DamageSource source = event.getSource();
-    if (source != null) {
+    LivingEntity dying = event.getEntity();
+    if (source != null && dying.level() instanceof ServerLevel level && !HexxitWorldType.isLegacy(level)) {
       Entity entity = source.getEntity();
       if (entity instanceof Creeper creeper) {
         if (creeper.canDropMobsSkull()) {
-          LivingEntity dying = event.getEntity();
           TinkerHeadType headType = TinkerHeadType.fromEntityType(dying.getType());
           if (headType != null && Config.COMMON.headDrops.get(headType).get()) {
             creeper.increaseDroppedSkulls();
-            event.getDrops().add(dying.spawnAtLocation(TinkerWorld.heads.get(headType)));
+            ItemEntity drop = dying.spawnAtLocation(level, TinkerWorld.heads.get(headType));
+            if (drop != null) {
+              event.getDrops().add(drop);
+            }
           }
         }
       }
-    }
-  }
-
-  @SubscribeEvent
-  static void wanderingTrades(WandererTradesEvent event) {
-    // add ancient tools to the wandering trader table
-    int weight = Config.COMMON.wandererAncientToolWeight.get();
-    if (weight > 0) {
-      event.getRareTrades().addAll(Collections.nCopies(weight, AncientToolItemListing.INSTANCE));
     }
   }
 }

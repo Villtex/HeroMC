@@ -10,25 +10,24 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Explosion.BlockInteraction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.entity.IEntityAdditionalSpawnData;
-import net.neoforged.neoforge.network.NetworkHooks;
+import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import slimeknights.tconstruct.gadgets.TinkerGadgets;
 
 import javax.annotation.Nonnull;
 
 /** @deprecated use {@link slimeknights.tconstruct.tools.entity.ThrownShuriken} */
 @Deprecated
-public class EFLNEntity extends ThrowableItemProjectile implements IEntityAdditionalSpawnData {
+public class EFLNEntity extends ThrowableItemProjectile {
   public EFLNEntity(EntityType<? extends EFLNEntity> type, Level level) {
     super(type, level);
   }
 
   public EFLNEntity(Level level, LivingEntity thrower) {
-    super(TinkerGadgets.eflnEntity.get(), thrower, level);
+    super(TinkerGadgets.eflnEntity.get(), thrower, level, net.minecraft.world.item.ItemStack.EMPTY);
   }
 
   public EFLNEntity(Level worldIn, double x, double y, double z) {
-    super(TinkerGadgets.eflnEntity.get(), x, y, z, worldIn);
+    super(TinkerGadgets.eflnEntity.get(), x, y, z, worldIn, net.minecraft.world.item.ItemStack.EMPTY);
   }
 
   @Override
@@ -45,19 +44,6 @@ public class EFLNEntity extends ThrowableItemProjectile implements IEntityAdditi
     }
   }
 
-  @Override
-  public void writeSpawnData(FriendlyByteBuf buffer) {
-    ItemStack.OPTIONAL_STREAM_CODEC.encode((net.minecraft.network.RegistryFriendlyByteBuf) buffer, this.getItemRaw());
-  }
+  // 26.3: the item is synced through the entity data of ThrowableItemProjectile, no extra spawn data
 
-  @Override
-  public void readSpawnData(FriendlyByteBuf additionalData) {
-    this.setItem(ItemStack.OPTIONAL_STREAM_CODEC.decode((net.minecraft.network.RegistryFriendlyByteBuf) additionalData));
-  }
-
-  @Nonnull
-  @Override
-  public Packet<ClientGamePacketListener> getAddEntityPacket() {
-    return NetworkHooks.getEntitySpawningPacket(this);
-  }
 }

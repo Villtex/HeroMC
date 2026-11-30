@@ -18,9 +18,8 @@
       "spawns": [
         {
           "type": "tconstruct3:ender_slime",
-          "maxCount": 4,
-          "minCount": 4,
-          "weight": 1
+          "weight": 1,
+          "count": 4
         }
       ]
     }

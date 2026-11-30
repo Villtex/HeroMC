@@ -27,7 +27,7 @@ public class InvertedCakeBlock extends FoodCakeBlock {
     Block.box(13, 8, 1, 15, 16, 15)
   };
 
-  public InvertedCakeBlock(Properties properties, FoodProperties food, EffectCombination combination) {
+  public InvertedCakeBlock(Properties properties, slimeknights.tconstruct.shared.TinkerFood.Food food, EffectCombination combination) {
     super(properties, food, combination);
   }
 

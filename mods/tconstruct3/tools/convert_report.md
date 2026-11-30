@@ -143,9 +143,3 @@ umsetzen können oder nur vorläufig umgesetzt; die Teile 27b–27k arbeiten die
 - `trim_material/skyslime.json`
 - `trim_material/slimesteel.json`
 - `trim_material/steel.json`
-
-## vanilla worldgen types (check the format against 26.3 in Teil 27j) (8)
-
-- 4× `configured_feature: minecraft:geode`
-- 2× `configured_feature: minecraft:ore`
-- 2× `configured_feature: minecraft:tree`

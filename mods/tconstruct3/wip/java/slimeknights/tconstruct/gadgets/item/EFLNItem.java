@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.gadgets.item;
 
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -40,12 +42,14 @@ public class EFLNItem extends SnowballItem {
     }
 
     playerIn.awardStat(Stats.ITEM_USED.get(this));
-    return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    return InteractionResult.SUCCESS;
   }
 
   @Override
-  public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-    TranslationHelper.addOptionalTooltip(stack, tooltip);
-    super.appendHoverText(stack, level, tooltip, flag);
+  public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+    List<Component> lines = new java.util.ArrayList<>();
+    TranslationHelper.addOptionalTooltip(stack, lines);
+    lines.forEach(tooltip);
+    super.appendHoverText(stack, context, display, tooltip, flag);
   }
 }

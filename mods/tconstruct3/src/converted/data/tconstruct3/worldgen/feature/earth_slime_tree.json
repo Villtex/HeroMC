@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct3:slime_tree",
+  "base_height": 4,
+  "can_double_height": false,
+  "has_vines": false,
+  "leaves_provider": {
+    "id": "tconstruct3:earth_slime_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "planted": true,
+  "random_height": 3,
+  "trunk_provider": {
+    "id": "tconstruct3:greenheart_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "vines_provider": "minecraft:air"
+}

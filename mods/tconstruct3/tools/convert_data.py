@@ -768,6 +768,8 @@ def map_path(ns, rest):
         p[0] = FOLDERS[p[0]]
     if p[0] == 'tags' and len(p) > 1:
         p[1] = TAG_FOLDERS.get(p[1], p[1])
+    if p[0] == 'worldgen' and len(p) > 1 and p[1] == 'configured_feature':
+        p[1] = 'feature'  # Teil 27j: 26.3 has no configured features, the feature holds its configuration
     return ns, '/'.join(p)
 
 
@@ -819,10 +821,57 @@ def convert(o, cat, rest, where):
         note('trim materials (26.3: no ingredient/item_model_index; the item gets a provides_trim_material component)',
              rest)
     elif cat == 'worldgen':
-        t = o.get('type') if isinstance(o, dict) else None
-        if t and t.startswith('minecraft:'):
-            note('vanilla worldgen types (check the format against 26.3 in Teil 27j)', f'{rest.split("/")[1]}: {t}')
+        if rest.startswith(('worldgen/configured_feature/', 'worldgen/feature/')):
+            o = worldgen_feature(o)
+        o = spawners_263(o)
+    elif cat == 'biome_modifier':
+        o = spawners_263(o)
     return o
+
+
+def spawners_263(o):
+    """Teil 27j: spawner data {"type", "minCount", "maxCount", "weight"} -> {"type", "count": int provider, "weight"}."""
+    if isinstance(o, list):
+        return [spawners_263(x) for x in o]
+    if not isinstance(o, dict):
+        return o
+    if 'minCount' in o and 'maxCount' in o:
+        lo, hi = o['minCount'], o['maxCount']
+        count = lo if lo == hi else {'type': 'minecraft:uniform', 'min_inclusive': lo, 'max_inclusive': hi}
+        return {k: v for k, v in o.items() if k not in ('minCount', 'maxCount')} | {'count': count}
+    return {k: spawners_263(v) for k, v in o.items()}
+
+
+def worldgen_263(o):
+    """Teil 27j: 26.3 worldgen values: block states {"id","properties"} (or just the id), simple state providers
+    are the state itself, uniform int providers without "value\"."""
+    if isinstance(o, list):
+        return [worldgen_263(x) for x in o]
+    if not isinstance(o, dict):
+        return o
+    if set(o) <= {'Name', 'Properties'} and 'Name' in o:
+        return {'id': o['Name'], 'properties': o['Properties']} if o.get('Properties') else o['Name']
+    if o.get('type') == 'minecraft:simple_state_provider':
+        return worldgen_263(o['state'])
+    if o.get('type') == 'minecraft:randomized_int_state_provider':
+        o = {**o, 'type': 'minecraft:randomized_int'}
+    if o.get('type') in ('minecraft:uniform', 'minecraft:biased_to_bottom', 'minecraft:clamped') and isinstance(o.get('value'), dict):
+        o = {'type': o['type'], **o['value']}
+    return {k: worldgen_263(v) for k, v in o.items()}
+
+
+def worldgen_feature(o):
+    """configured feature of 1.20.1 -> feature of 26.3 (configuration flattened into the feature)."""
+    out = {'type': o['type'], **worldgen_263(o.get('config', {}))}
+    if out['type'] == 'minecraft:tree':
+        # dirt_provider/force_dirt -> below_trunk_provider (vanilla soil rule: dirt unless cannot_replace_below_tree_trunk)
+        dirt = out.pop('dirt_provider', None)
+        out.pop('force_dirt', None)
+        out['below_trunk_provider'] = 'minecraft:soil_beneath_tree' if dirt in (None, 'minecraft:dirt') else dirt
+        ms = out.get('minimum_size')
+        if isinstance(ms, dict) and ms.get('lower_size') == 0:
+            ms.pop('lower_size')
+    return out
 
 
 def write_json(path, obj):

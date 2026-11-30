@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.gadgets.item;
 
+import net.minecraft.world.InteractionResult;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -32,7 +34,7 @@ public class ShurikenItem extends SnowballItem {
   public InteractionResult use(Level level, Player player, InteractionHand hand) {
     ItemStack stack = player.getItemInHand(hand);
     level.playSound(null, player.getX(), player.getY(), player.getZ(), Sounds.SHURIKEN_THROW.getSound(), SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
-    player.getCooldowns().addCooldown(stack.getItem(), 4);
+    player.getCooldowns().addCooldown(stack, 4);
     if(!level.isClientSide()) {
       ShurikenEntityBase entity = this.entity.apply(level, player);
       entity.setItem(stack);
@@ -44,12 +46,14 @@ public class ShurikenItem extends SnowballItem {
       stack.shrink(1);
     }
 
-    return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    return InteractionResult.SUCCESS;
   }
 
   @Override
-  public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-    TranslationHelper.addOptionalTooltip(stack, tooltip);
-    super.appendHoverText(stack, level, tooltip, flag);
+  public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+    List<Component> lines = new java.util.ArrayList<>();
+    TranslationHelper.addOptionalTooltip(stack, lines);
+    lines.forEach(tooltip);
+    super.appendHoverText(stack, context, display, tooltip, flag);
   }
 }

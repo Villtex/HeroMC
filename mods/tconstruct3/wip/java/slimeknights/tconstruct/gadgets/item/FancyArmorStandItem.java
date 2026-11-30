@@ -14,7 +14,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -42,8 +42,8 @@ public class FancyArmorStandItem extends Item {
   }
 
   @Override
-  public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> tooltip, TooltipFlag pIsAdvanced) {
-    tooltip.add(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
+  public void appendHoverText(ItemStack pStack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag pIsAdvanced) {
+    tooltip.accept(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
   }
 
   /** Based on {@link net.minecraft.world.item.ArmorStandItem#useOn(UseOnContext)} */
@@ -65,8 +65,8 @@ public class FancyArmorStandItem extends Item {
     ItemStack stack = context.getItemInHand();
     if (level instanceof ServerLevel server) {
       Player player = context.getPlayer();
-      Consumer<FancyArmorStandEntity> consumer = EntityType.createDefaultStackConfig(server, stack, player);
-      FancyArmorStandEntity stand = TinkerGadgets.armorStandEntity.get().create(server, stack.getTag(), consumer, pos, MobSpawnType.SPAWN_EGG, true, true);
+      net.minecraft.world.entity.PostSpawnProcessor<FancyArmorStandEntity> consumer = EntityType.createDefaultStackConfig(server, stack, player);
+      FancyArmorStandEntity stand = TinkerGadgets.armorStandEntity.get().create(server, consumer, pos, EntitySpawnReason.SPAWN_ITEM_USE, true, true);
       if (stand == null) {
         return InteractionResult.FAIL;
       }
@@ -77,7 +77,7 @@ public class FancyArmorStandItem extends Item {
       }
 
       float rot = Mth.floor((Mth.wrapDegrees(context.getRotation() - 180f) + 22.5f) / 45f) * 45f;
-      stand.moveTo(stand.getX(), stand.getY(), stand.getZ(), rot, 0.0F);
+      stand.snapTo(stand.getX(), stand.getY(), stand.getZ(), rot, 0.0F);
       server.addFreshEntityWithPassengers(stand);
       level.playSound(null, stand.getX(), stand.getY(), stand.getZ(), SoundEvents.ARMOR_STAND_PLACE, SoundSource.BLOCKS, 0.75F, 0.8F);
       stand.gameEvent(GameEvent.ENTITY_PLACE, context.getPlayer());

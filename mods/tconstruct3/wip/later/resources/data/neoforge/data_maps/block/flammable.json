@@ -1,0 +1,198 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "worldgen152:world_type",
+      "legacy": false
+    }
+  ],
+  "values": {
+    "tconstruct3:greenheart_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:greenheart_planks_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:greenheart_planks_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:greenheart_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:greenheart_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:greenheart_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_greenheart_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:greenheart_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_greenheart_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:skyroot_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:skyroot_planks_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:skyroot_planks_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:skyroot_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:skyroot_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:skyroot_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_skyroot_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:skyroot_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_skyroot_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:bloodshroom_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:bloodshroom_planks_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:bloodshroom_planks_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:bloodshroom_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:bloodshroom_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:bloodshroom_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_bloodshroom_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:bloodshroom_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_bloodshroom_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:enderbark_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:enderbark_planks_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:enderbark_planks_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:enderbark_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:enderbark_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "tconstruct3:enderbark_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_enderbark_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:enderbark_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:stripped_enderbark_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "tconstruct3:earth_slime_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:earth_slime_tall_grass": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:earth_slime_fern": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:sky_slime_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:sky_slime_tall_grass": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:sky_slime_fern": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:ender_slime_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:ender_slime_tall_grass": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:ender_slime_fern": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "tconstruct3:sky_slime_vine": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    },
+    "tconstruct3:ender_slime_vine": {
+      "ignite_odds": 15,
+      "burn_odds": 100
+    }
+  }
+}

@@ -1,18 +1,15 @@
 package slimeknights.tconstruct.gadgets.block;
 
+import slimeknights.mantle.inventory.compat.IItemHandler;
+import slimeknights.mantle.inventory.compat.ItemHandlerHelper;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RailBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.Hopper;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.capabilities.ForgeCapabilities;
-import slimeknights.mantle.inventory.compat.IItemHandler;
-import slimeknights.mantle.inventory.compat.ItemHandlerHelper;
-import slimeknights.mantle.inventory.EmptyItemHandler;
 
 public class DropperRailBlock extends RailBlock {
 
@@ -22,17 +19,15 @@ public class DropperRailBlock extends RailBlock {
 
   @Override
   public void onMinecartPass(BlockState state, Level world, BlockPos pos, AbstractMinecart cart) {
-    if (!cart.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.DOWN).isPresent() || !(cart instanceof Hopper)) {
+    // 26.3: hopper minecarts are containers; the block below through Mantle's item handler lookup
+    if (!(cart instanceof Hopper) || !(cart instanceof net.minecraft.world.Container container)) {
       return;
     }
-    BlockEntity tileEntity = world.getBlockEntity(pos.below());
-    if (tileEntity == null || !tileEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.DOWN).isPresent()) {
+    IItemHandler itemHandlerTE = slimeknights.mantle.inventory.compat.ItemHandlers.getBlockHandler(world, pos.below(), Direction.UP).orElse(null);
+    if (itemHandlerTE == null) {
       return;
     }
-
-    // todo: fix this optional usage
-    IItemHandler itemHandlerCart = cart.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElse(EmptyItemHandler.INSTANCE);
-    IItemHandler itemHandlerTE = tileEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElse(EmptyItemHandler.INSTANCE);
+    IItemHandler itemHandlerCart = new slimeknights.mantle.inventory.compat.InvWrapper(container);
 
     for (int i = 0; i < itemHandlerCart.getSlots(); i++) {
       ItemStack itemStack = itemHandlerCart.extractItem(i, 1, true);

@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape;
@@ -29,22 +28,29 @@ import slimeknights.tconstruct.world.worldgen.trees.config.SlimeTreeConfig;
 import java.util.List;
 import java.util.Set;
 
-public class SlimeTreeFeature extends Feature<SlimeTreeConfig> {
+/** 26.3: features are configured objects, the configuration of 1.20.1 is a field */
+public class SlimeTreeFeature implements Feature {
+  public static final com.mojang.serialization.MapCodec<SlimeTreeFeature> CODEC = SlimeTreeConfig.CODEC.xmap(SlimeTreeFeature::new, f -> f.config);
 
-  public SlimeTreeFeature(Codec<SlimeTreeConfig> codec) {
-    super(codec);
+  private final SlimeTreeConfig config;
+
+  public SlimeTreeFeature(SlimeTreeConfig config) {
+    this.config = config;
   }
 
   @Override
-  public boolean place(FeaturePlaceContext<SlimeTreeConfig> context) {
+  public com.mojang.serialization.MapCodec<SlimeTreeFeature> codec() {
+    return CODEC;
+  }
+
+  @Override
+  public boolean place(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, RandomSource random, BlockPos origin) {
     Set<BlockPos> trunkPos = Sets.newHashSet();
     Set<BlockPos> foliagePos = Sets.newHashSet();
     Set<BlockPos> leavesPos = Sets.newHashSet();
 
     BoundingBox boundingBox = BoundingBox.infinite();
-    WorldGenLevel level = context.level();
-
-    boolean placed = this.place(level, context.random(), context.origin(), trunkPos, foliagePos, boundingBox, context.config());
+    boolean placed = this.place(level, random, origin, trunkPos, foliagePos, boundingBox, config);
     if (boundingBox.minX() <= boundingBox.maxX() && placed && !trunkPos.isEmpty()) {
       DiscreteVoxelShape voxelshapepart = this.updateLeaves(level, boundingBox, trunkPos, leavesPos);
       StructureTemplate.updateShapeAtEdge(level, 3, voxelshapepart, boundingBox.minX(), boundingBox.minY(), boundingBox.minZ());
@@ -70,7 +76,7 @@ public class SlimeTreeFeature extends Feature<SlimeTreeConfig> {
 //      blockpos = positionIn;
 //    }
 
-    if (positionIn.getY() >= level.getMinBuildHeight() + 1 && positionIn.getY() + height + 1 <= level.getMaxBuildHeight() && isSlimySoilAt(level, positionIn.below())) {
+    if (positionIn.getY() >= level.getMinY() + 1 && positionIn.getY() + height + 1 <= level.getMaxY() && isSlimySoilAt(level, positionIn.below())) {
       this.setDirtAt(level, positionIn.below(), positionIn);
       this.placeTrunk(level, rand, height, positionIn, trunkBlockPosSet, boundingBoxIn, configIn);
       this.placeCanopy(level, rand, height, positionIn, trunkBlockPosSet, boundingBoxIn, configIn);
@@ -186,7 +192,7 @@ public class SlimeTreeFeature extends Feature<SlimeTreeConfig> {
       return false;
     }
     else {
-      this.setBlock(worldIn, blockPos, treeFeatureConfigIn.trunkProvider.getState(randomIn, blockPos));
+      this.setBlock(worldIn, blockPos, treeFeatureConfigIn.trunkProvider.getState(worldIn instanceof net.minecraft.world.level.LevelAccessor a ? a : null, randomIn, blockPos));
       //TODO mutableBoundingBoxIn.expand(new BoundingBox(blockPos, blockPos));
       blockPosSet.add(blockPos.immutable());
       return true;
@@ -210,7 +216,7 @@ public class SlimeTreeFeature extends Feature<SlimeTreeConfig> {
       return false;
     }
     else {
-      this.setBlock(worldIn, blockPos, treeFeatureConfigIn.leavesProvider.getState(random, blockPos));
+      this.setBlock(worldIn, blockPos, treeFeatureConfigIn.leavesProvider.getState(worldIn instanceof net.minecraft.world.level.LevelAccessor a ? a : null, random, blockPos));
       //TODO mutableBoundingBoxIn.expand(new BoundingBox(blockPos, blockPos));
       blockPosSet.add(blockPos.immutable());
       return true;
@@ -230,7 +236,7 @@ public class SlimeTreeFeature extends Feature<SlimeTreeConfig> {
   }
 
   private BlockState getRandomizedVine(RandomSource random, BlockPos blockPos, SlimeTreeConfig config) {
-    BlockState state = config.vinesProvider.getState(random, blockPos);
+    BlockState state = config.vinesProvider.getState(worldIn instanceof net.minecraft.world.level.LevelAccessor a ? a : null, random, blockPos);
 
     BooleanProperty[] sides = new BooleanProperty[] { VineBlock.NORTH, VineBlock.EAST, VineBlock.SOUTH, VineBlock.WEST };
 

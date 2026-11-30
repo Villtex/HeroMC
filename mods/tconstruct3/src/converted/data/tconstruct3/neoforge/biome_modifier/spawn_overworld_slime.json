@@ -9,8 +9,11 @@
   "biomes": "#minecraft:is_overworld",
   "spawners": {
     "type": "tconstruct3:sky_slime",
-    "maxCount": 4,
-    "minCount": 2,
-    "weight": 100
+    "weight": 100,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    }
   }
 }
