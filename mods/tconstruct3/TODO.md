@@ -100,3 +100,7 @@ Client (world, gadgets) auf 26.3, vereinfacht oder offen:
 - **Schicker Rahmen:** Rahmenmodelle als Standalone-Modelle, Karten folgen der 26.3-Drehung; unsichtbarer Rahmen rückt den
   Inhalt nicht nach hinten (wie 1.20.1-Tinkers, anders als Vanilla). `RenderItemInFrameEvent` wird nicht gefeuert.
 - **`RenderShuriken`** (veraltet) gestrichen, Shuriken nutzen `ThrownShurikenRenderer`.
+- Im Client geprüft (Testserver, Teil 27j): Himmels-/Enderschleim, Terracube (mit Eisenhelm, Lohenkopf, Kürbis,
+  Reisebrille), alle Tinkers-Köpfe als Block, Schleimgras/-blätter/-farn/-gras getönt, Rahmen (Gold, Diamant,
+  Manyullyn hell, Klar leer/gefüllt, Netherit), Bambus-/Knochen-Ständer, Glowball, Schleim-/Lehm-Partikel ohne Fehler.
+  Nicht im Bild geprüft: Schleimschädel mit Tinkers-Köpfen am Spieler, Karten im Rahmen, Klarer Rüstungsständer.
