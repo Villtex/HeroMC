@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.plugin.jei.melting;
 
+import slimeknights.tconstruct.plugin.jei.util.CategoryUtil;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
@@ -38,7 +39,7 @@ public class MeltingFuelHandler {
   /** Ingredient showing examples of fuels */
   private static final Ingredient FUEL_EXAMPLES = slimeknights.mantle.util.LazyTagHolderSet.ingredient(TinkerTags.Items.FUEL_EXAMPLES);
   /** List of solid fuels for solid melting examples */
-  public static final Lazy<List<ItemStack>> SOLID_FUELS = Lazy.of(() -> List.of(FUEL_EXAMPLES.getItems()));
+  public static final Lazy<List<ItemStack>> SOLID_FUELS = Lazy.of(() -> List.of(CategoryUtil.getItems(FUEL_EXAMPLES)));
   /** Item stack helper for grabbing cache keys */
   private static IIngredientHelper<ItemStack> itemHelper = null;
 
@@ -85,10 +86,10 @@ public class MeltingFuelHandler {
     List<ItemStack> fuels = new ArrayList<>(allStacks.size());
     Object2IntMap<Object> newFuels = new Object2IntOpenHashMap<>(allStacks.size());
     itemHelper = ingredientManager.getIngredientHelper(VanillaTypes.ITEM_STACK);
-    RecipeType<?> fuel = TinkerRecipeTypes.FUEL.get();
+    net.minecraft.world.level.Level level = net.minecraft.client.Minecraft.getInstance().level;
     for (ItemStack stack : allStacks) {
       try {
-        int burnTime = CommonHooks.getBurnTime(stack, fuel);
+        int burnTime = slimeknights.tconstruct.library.utils.FuelHelper.getBurnTime(stack, level, null);
         if (burnTime > 0) {
           fuels.add(stack);
           newFuels.put(itemHelper.getUid(stack, UidContext.Ingredient), burnTime);

@@ -1,8 +1,9 @@
 package slimeknights.tconstruct.plugin.jei;
 
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.util.ARGB;
 import org.joml.Matrix3x2fStack;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -76,7 +77,7 @@ public class ToolBuildingCategory extends AbstractRecipeCategory<ToolBuildingRec
     List<List<ItemStack>> toolParts = recipe.getAllToolParts();
     List<List<ItemStack>> partsAndExtras = Stream.concat(
       toolParts.stream(),
-      recipe.getExtraRequirements().stream().map(ingredient -> Arrays.asList(ingredient.getItems()))
+      recipe.getExtraRequirements().stream().map(ingredient -> Arrays.asList(CategoryUtil.getItems(ingredient)))
     ).collect(Collectors.toList()); // using collectors.toList to ensure we can mutate the list
 
     // if we have parts, and there is a focus, use that to override the materials on the parts
@@ -165,31 +166,25 @@ public class ToolBuildingCategory extends AbstractRecipeCategory<ToolBuildingRec
     ItemStack outputStack = recipe.getOutput() instanceof IModifiableDisplay modifiable ? modifiable.getRenderTool() : recipe.getOutput().asItem().getDefaultInstance();
     Matrix3x2fStack renderPose = graphics.pose();
     renderPose.pushMatrix();
-    renderPose.translate(5, 6.5);
+    renderPose.translate(5f, 6.5f);
     renderPose.scale(3.7f, 3.7f);
     graphics.item(outputStack, 0, 0);
     renderPose.popMatrix();
 
     // next, overlay the item with transparent grey, makes it appear transparent
-    RenderSystem.enableBlend();
-    RenderSystem.disableDepthTest();
-    RenderSystem.setShaderColor(1, 1, 1, 0.82f);
-    itemCover.draw(graphics, 5, 6);
+    // 26.3: no shader color, the alpha goes into the blit color
+    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_LOC, 5, 6, 122, 77, 70, 60, 256, 256, ARGB.white(0.82f));
 
     // next, draw slot backgrounds very transparent
-    RenderSystem.setShaderColor(1, 1, 1, 0.28f);
     for (LayoutSlot layoutSlot : recipe.getLayoutSlots()) {
       // need to offset by 1 because the inventory slot icons are 18x18
-      this.slotBg.draw(graphics, layoutSlot.getX() + X_OFFSET - 1, layoutSlot.getY() + Y_OFFSET - 1);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_LOC, layoutSlot.getX() + X_OFFSET - 1, layoutSlot.getY() + Y_OFFSET - 1, 144, 59, SLOT_SIZE, SLOT_SIZE, 256, 256, ARGB.white(0.28f));
     }
     // finally, draw slot borders opaque
-    RenderSystem.setShaderColor(1, 1, 1, 1);
     for (LayoutSlot layoutSlot : recipe.getLayoutSlots()) {
       // need to offset by 1 because the inventory slot icons are 18x18
       this.slotBorder.draw(graphics, layoutSlot.getX() + X_OFFSET - 1, layoutSlot.getY() + Y_OFFSET - 1);
     }
-    RenderSystem.disableBlend();
-    RenderSystem.enableDepthTest();
   }
 
   @Override

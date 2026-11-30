@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.plugin.jei.material;
 
+import slimeknights.tconstruct.plugin.jei.util.CraftingExtension;
+import slimeknights.tconstruct.plugin.jei.util.CategoryUtil;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
@@ -31,7 +33,7 @@ import java.util.List;
 import static slimeknights.tconstruct.library.recipe.modifiers.adding.IDisplayModifierRecipe.withModifiers;
 
 /** Logic for showing the overslime recipe in the crafting table tab */
-public class OverslimeRecipeExtension implements ICraftingCategoryExtension {
+public class OverslimeRecipeExtension implements CraftingExtension.Display {
   private static final String KEY_AMOUNT = TConstruct.makeTranslationKey("recipe", "modifier.amount");
   private static final String KEY_TOOLTIP = TConstruct.makeTranslationKey("recipe", "overslime.tooltip");
 
@@ -49,22 +51,17 @@ public class OverslimeRecipeExtension implements ICraftingCategoryExtension {
     this.recipe = recipe;
     Ingredient ingredient = recipe.getTools();
     // this recipe requires inputs to have overslime
-    List<ItemStack> toolsWithoutOverslime = Arrays.stream(ingredient.getItems()).map(IDisplayModifierRecipe.MAP_TOOL_STACK_FOR_RENDERING)
+    List<ItemStack> toolsWithoutOverslime = Arrays.stream(CategoryUtil.getItems(ingredient)).map(IDisplayModifierRecipe.MAP_TOOL_STACK_FOR_RENDERING)
       .map(stack -> withModifiers(stack, 1, result))
       .toList();
     // result is the same but with overslime
     int restoreAmount = recipe.getRestoreAmount();
-    List<ItemStack> toolsWithOverslime = Arrays.stream(ingredient.getItems()).map(IDisplayModifierRecipe.MAP_TOOL_STACK_FOR_RENDERING)
+    List<ItemStack> toolsWithOverslime = Arrays.stream(CategoryUtil.getItems(ingredient)).map(IDisplayModifierRecipe.MAP_TOOL_STACK_FOR_RENDERING)
       .map(stack -> withModifiers(stack, 1, result, data -> OverslimeModule.INSTANCE.setAmountRaw(data, restoreAmount)))
       .toList();
-    this.ingredient = List.of(recipe.getIngredient().getItems());
+    this.ingredient = List.of(CategoryUtil.getItems(recipe.getIngredient()));
     this.inputs = List.of(toolsWithoutOverslime, this.ingredient);
     this.result = toolsWithOverslime;
-  }
-
-  @Override
-  public Identifier getRegistryName() {
-    return recipe.getId();
   }
 
   @Override
@@ -92,7 +89,7 @@ public class OverslimeRecipeExtension implements ICraftingCategoryExtension {
     List<IRecipeSlotBuilder> inputs = craftingGridHelper.createAndSetInputs(builder, inputStacks, 2, 2);
     IRecipeSlotBuilder output = builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 95, 19).setOutputSlotBackground().addItemStacks(resultStacks);
     if (inputs.size() < 9) {
-      TConstruct.LOG.error("Failed to create focus link for {} as the layout {} is not 3x3", recipe.getId(), builder.getClass().getName());
+      TConstruct.LOG.error("Failed to create focus link for {} as the layout {} is not 3x3", recipe, builder.getClass().getName());
     } else {
       builder.createFocusLink(inputs.get(MantleJEIConstants.getCraftingIndex(0, 2, 2)), output);
     }

@@ -210,7 +210,7 @@ public abstract class AbstractTinkerStationCategory<T extends IDisplayTinkerStat
 
     // hack: if a single part tool is in the recipe, add variants of it as invisible ingredients
     boolean isCatalyst = isToolCatalyst(recipe);
-    RecipeIngredientRole withoutModifierRole = isCatalyst ? RecipeIngredientRole.CATALYST : RecipeIngredientRole.INPUT;
+    RecipeIngredientRole withoutModifierRole = isCatalyst ? RecipeIngredientRole.CRAFTING_STATION : RecipeIngredientRole.INPUT;
     layout.handleSinglepart(builder, withoutModifierRole);
 
     // add tool slots

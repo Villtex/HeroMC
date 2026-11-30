@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.plugin.jei.material;
 
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import slimeknights.tconstruct.library.recipe.material.ShapelessMaterialsRecipe;
 
@@ -11,10 +12,20 @@ public class ShapelessMaterialsExtension extends MaterialsCraftingExtension<Shap
     super(recipe);
   }
 
+  @Override
+  protected ItemStack getPlainResult() {
+    return recipe.result().create();
+  }
+
+  @Override
+  protected List<Ingredient> getInputIngredients() {
+    return recipe.getParts();
+  }
+
   /** Gets the material slots for the given recipe */
   @Override
   protected int[] getMaterialSlots(ShapelessMaterialsRecipe recipe, Ingredient part) {
-    List<Ingredient> ingredients = recipe.getIngredients();
+    List<Ingredient> ingredients = recipe.getParts();
     // map the given part to the index it will show in the real grid
     return new int[] { ingredients.indexOf(part) };
   }

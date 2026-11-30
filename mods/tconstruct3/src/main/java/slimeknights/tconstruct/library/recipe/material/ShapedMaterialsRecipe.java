@@ -120,6 +120,11 @@ public class ShapedMaterialsRecipe extends ShapedRecipe implements MaterialsCraf
     this.extraMaterials = extraMaterials;
   }
 
+  /** Result without materials (recipe viewers) */
+  public ItemStackTemplate result() {
+    return result;
+  }
+
   @Override
   public int getPartCount() {
     return parts.size();

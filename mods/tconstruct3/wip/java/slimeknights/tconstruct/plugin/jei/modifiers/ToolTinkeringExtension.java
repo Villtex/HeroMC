@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.plugin.jei.modifiers;
 
+import slimeknights.tconstruct.plugin.jei.util.CraftingExtension;
 import lombok.RequiredArgsConstructor;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -34,7 +35,7 @@ import static slimeknights.tconstruct.plugin.jei.modifiers.AbstractTinkerStation
 
 /** Crafting extension to display tinkers anvil recipes in the crafting table. Used for some recipes that work in both the tinker station and crafting table. */
 @RequiredArgsConstructor
-public class ToolTinkeringExtension implements ICraftingCategoryExtension {
+public class ToolTinkeringExtension implements CraftingExtension.Display {
   @Nullable
   private static IDrawable information, errorArrow;
 
@@ -46,12 +47,6 @@ public class ToolTinkeringExtension implements ICraftingCategoryExtension {
   }
 
   private final IDisplayCraftingTinkering recipe;
-
-  @Nullable
-  @Override
-  public Identifier getRegistryName() {
-    return recipe.getId();
-  }
 
   @Override
   public void setRecipe(IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {

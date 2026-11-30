@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.plugin.jei.material;
 
+import slimeknights.tconstruct.plugin.jei.util.CraftingExtension;
 import com.google.common.collect.Streams;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -32,7 +33,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /** Common logic for {@link ShapedMaterialsExtension} and {@link ShapelessMaterialsRecipe} */
-public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraftingTableRecipe> implements ICraftingCategoryExtension {
+public abstract class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraftingTableRecipe> implements CraftingExtension.Display {
   private static final String RESULT_SLOT = "result";
 
   protected final T recipe;
@@ -46,12 +47,12 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
 
   public MaterialsCraftingExtension(T recipe) {
     this.recipe = recipe;
-    this.plainResult = recipe.getResultItem(Objects.requireNonNull(SafeClientAccess.getRegistryAccess()));
+    this.plainResult = getPlainResult();
 
     // if we have just the one part, set the output to match its material
     if (recipe.getPartCount() == 1) {
       Ingredient firstPart = recipe.getParts().get(0);
-      this.result = Arrays.stream(firstPart.getItems()).map(variant -> {
+      this.result = Arrays.stream(CategoryUtil.getItems(firstPart)).map(variant -> {
         ItemStack stack = plainResult.copy();
         recipe.setMaterial(stack, MaterialRecipeCache.getMaterial(variant));
         return stack;
@@ -71,13 +72,24 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
   @Nullable
   public static MaterialsCraftingExtension<ShapelessMaterialsRecipe> shapeless(ShapelessMaterialsRecipe recipe) {
     // TODO 1.21: move this to ShapelessMaterialsExtension
-    List<Ingredient> parts = recipe.getIngredients();
+    List<Ingredient> parts = recipe.getParts();
     for (int i = 0; i < recipe.getPartCount(); i++) {
-      if (parts.get(i).getItems().length == 0) {
+      if (CategoryUtil.getItems(parts.get(i)).length == 0) {
         return null;
       }
     }
     return new ShapelessMaterialsExtension(recipe);
+  }
+
+  /** 26.3: result of the recipe without materials */
+  protected abstract ItemStack getPlainResult();
+
+  /** 26.3: grid inputs of the recipe, replaces {@code CraftingRecipe#getIngredients()} (empty ingredient for blank slots) */
+  protected abstract List<Ingredient> getInputIngredients();
+
+  @Override
+  public List<Ingredient> getInputs() {
+    return getInputIngredients();
   }
 
   /** Gets the material slots for the given recipe from {@link CraftingRecipe#getIngredients()} */
@@ -85,25 +97,14 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
     return new int[] {0};
   }
 
-  @Override
-  public Identifier getRegistryName() {
-    return recipe.getId();
-  }
-
   /** Gets a modifiable list of inputs to the given recipe */
-  private static List<List<ItemStack>> getInputs(CraftingRecipe recipe) {
+  private List<List<ItemStack>> getInputStacks() {
     // using Collectors.toList to ensure we can mutate the list
-    return recipe.getIngredients().stream().map(ingredient -> List.of(ingredient.getItems())).collect(Collectors.toList());
+    return getInputIngredients().stream().map(ingredient -> List.of(CategoryUtil.getItems(ingredient))).collect(Collectors.toList());
   }
 
   /** Sets the recipe in the builder */
-  @Deprecated
-  public static void setRecipe(ICraftingCategoryExtension self, IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, CraftingRecipe recipe, List<ItemStack> result, ItemStack plainResult, @Nullable int[] materialSlots) {
-    setRecipe(self, builder, craftingGridHelper, recipe.getId(), getInputs(recipe), result, plainResult, materialSlots);
-  }
-
-  /** Sets the recipe in the builder */
-  public static void setRecipe(ICraftingCategoryExtension self, IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, Identifier id, List<List<ItemStack>> inputStacks, List<ItemStack> result, ItemStack plainResult, @Nullable int[] materialSlots) {
+  public static void setRecipe(CraftingExtension.Display self, IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, Object id, List<List<ItemStack>> inputStacks, List<ItemStack> result, ItemStack plainResult, @Nullable int[] materialSlots) {
     builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(plainResult);
 
     // shapeless needs its width and height set, but we also want to recover those sizes, so calculate it locally
@@ -130,7 +131,7 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
 
   @Override
   public void setRecipe(IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {
-    List<List<ItemStack>> inputs = getInputs(recipe);
+    List<List<ItemStack>> inputs = getInputStacks();
 
     // if we have a focused tool, use it to filter the inputs to match
     // we just assume the first 9 slots are inputs to avoid needing to make a new list
@@ -143,7 +144,7 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
       for (int i = 0; i < partCount; i++) {
         // find all inputs matching the material
         MaterialVariantId material = materials.getMaterial(i);
-        List<ItemStack> matchingStacks = Arrays.stream(recipe.getParts().get(i).getItems())
+        List<ItemStack> matchingStacks = Arrays.stream(CategoryUtil.getItems(recipe.getParts().get(i)))
           .filter(stack -> material.matchesVariant(MaterialRecipeCache.getMaterial(stack)))
           .toList();
         // if filtered to empty, just display the original stacks
@@ -155,7 +156,7 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
         }
       }
     }
-    setRecipe(this, builder, craftingGridHelper, recipe.getId(), inputs, result, plainResult, outputLink);
+    setRecipe(this, builder, craftingGridHelper, plainResult.getItem(), inputs, result, plainResult, outputLink);
   }
 
   @Override
@@ -167,7 +168,7 @@ public class MaterialsCraftingExtension<T extends CraftingRecipe & MaterialsCraf
         int width = getWidth();
         int height = getHeight();
         if (width <= 0 || height <= 0) {
-          width = height = CategoryUtil.getShapelessSize(recipe.getIngredients().size());
+          width = height = CategoryUtil.getShapelessSize(getInputIngredients().size());
         }
         // find input materials and use to set the output
         List<MaterialVariantId> variants = new ArrayList<>(partSlots.size());

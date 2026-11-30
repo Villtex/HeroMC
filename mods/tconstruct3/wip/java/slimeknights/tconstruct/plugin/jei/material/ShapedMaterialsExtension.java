@@ -1,5 +1,8 @@
 package slimeknights.tconstruct.plugin.jei.material;
 
+import net.minecraft.world.item.ItemStack;
+import slimeknights.mantle.data.loadable.common.IngredientLoadable;
+import slimeknights.tconstruct.plugin.jei.util.CategoryUtil;
 import net.minecraft.world.item.crafting.Ingredient;
 import slimeknights.tconstruct.library.recipe.material.ShapedMaterialsRecipe;
 
@@ -17,7 +20,7 @@ public class ShapedMaterialsExtension extends MaterialsCraftingExtension<ShapedM
   @Nullable
   public static ShapedMaterialsExtension create(ShapedMaterialsRecipe recipe) {
     for (Ingredient ingredient : recipe.getParts()) {
-      if (ingredient.getItems().length == 0) {
+      if (CategoryUtil.getItems(ingredient).length == 0) {
         return null;
       }
     }
@@ -25,9 +28,19 @@ public class ShapedMaterialsExtension extends MaterialsCraftingExtension<ShapedM
   }
 
   @Override
+  protected ItemStack getPlainResult() {
+    return recipe.result().create();
+  }
+
+  @Override
+  protected List<Ingredient> getInputIngredients() {
+    return recipe.getIngredients().stream().map(ingredient -> ingredient.orElseGet(IngredientLoadable::empty)).toList();
+  }
+
+  @Override
   protected int[] getMaterialSlots(ShapedMaterialsRecipe recipe, Ingredient part) {
-    List<Ingredient> inputs = recipe.getIngredients();
-    return IntStream.range(0, inputs.size()).filter(i -> inputs.get(i) == part).toArray();
+    List<Ingredient> inputs = getInputIngredients();
+    return IntStream.range(0, inputs.size()).filter(i -> inputs.get(i) == part || inputs.get(i).equals(part)).toArray();
   }
 
   @Override

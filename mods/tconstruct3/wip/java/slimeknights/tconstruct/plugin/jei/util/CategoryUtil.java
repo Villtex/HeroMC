@@ -11,7 +11,11 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
@@ -100,6 +104,18 @@ public final class CategoryUtil {
       return focus.getTypedValue().getIngredient();
     }
     return ItemStack.EMPTY;
+  }
+
+  /**
+   * 26.3 replacement for {@code Ingredient#getItems()}: the stacks of the ingredient display, so custom ingredients
+   * (materials, tools) show their components.
+   */
+  public static ItemStack[] getItems(Ingredient ingredient) {
+    Level level = Minecraft.getInstance().level;
+    if (level == null) {
+      return ingredient.items().map(ItemStack::new).toArray(ItemStack[]::new);
+    }
+    return ingredient.display().resolveForStacks(SlotDisplayContext.fromLevel(level)).toArray(ItemStack[]::new);
   }
 
   /** Gets the width and height of the grid for a shapeless recipe in a {@link mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension} */

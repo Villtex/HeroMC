@@ -116,7 +116,7 @@ public abstract class AbstractCastingCategory extends AbstractRecipeCategory<IDi
     // items
     List<ItemStack> casts = recipe.getCastItems(focusStack, focusOutput);
     if (!casts.isEmpty()) {
-      IRecipeSlotBuilder cast = builder.addSlot(recipe.isConsumed() ? RecipeIngredientRole.INPUT : RecipeIngredientRole.CATALYST, 38, 19).addItemStacks(casts).setSlotName(CAST_SLOT);
+      IRecipeSlotBuilder cast = builder.addSlot(recipe.isConsumed() ? RecipeIngredientRole.INPUT : RecipeIngredientRole.CRAFTING_STATION, 38, 19).addItemStacks(casts).setSlotName(CAST_SLOT);
       // if the same size, tie a focus link to the output and cast; means we have material variants on both
       if (recipe.linkCastToOutput() && !linked.isEmpty() && casts.size() == outputSize) {
         linked.add(cast);

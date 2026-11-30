@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.plugin.jei.material;
 
+import slimeknights.tconstruct.plugin.jei.util.CategoryUtil;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.subtypes.UidContext;
@@ -55,7 +56,7 @@ public class MaterialIngredientHelper implements IIngredientHelper<MaterialVaria
     MaterialVariantId variant = material.getVariant();
     MaterialRecipe recipe = MaterialRecipeCache.getRecipes(variant).stream().min(COMPARATOR).orElse(null);
     if (recipe != null) {
-      ItemStack[] items = recipe.getIngredient().getItems();
+      ItemStack[] items = CategoryUtil.getItems(recipe.getIngredient());
       if (items.length > 0) {
         return items[0].copy();
       }
@@ -73,14 +74,6 @@ public class MaterialIngredientHelper implements IIngredientHelper<MaterialVaria
   /* IDs */
 
   @Override
-  public String getUniqueId(MaterialVariant material, UidContext context) {
-    if (context == UidContext.Recipe) {
-      return material.getId().toString();
-    }
-    return material.getVariant().toString();
-  }
-
-  @Override
   public Object getUid(MaterialVariant material, UidContext context) {
     if (context == UidContext.Recipe) {
       return material.getId();
@@ -89,13 +82,13 @@ public class MaterialIngredientHelper implements IIngredientHelper<MaterialVaria
   }
 
   @Override
-  public String getWildcardId(MaterialVariant material) {
-    return material.getId().toString();
+  public Object getGroupingUid(MaterialVariant material) {
+    return material.getId();
   }
 
   @Override
-  public Identifier getResourceLocation(MaterialVariant material) {
-    return material.getId();
+  public Identifier getIdentifier(MaterialVariant material) {
+    return material.getId().location();
   }
 
   @Override
