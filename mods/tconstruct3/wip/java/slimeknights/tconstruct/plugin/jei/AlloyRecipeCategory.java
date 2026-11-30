@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.plugin.jei;
 
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
@@ -79,28 +79,6 @@ public class AlloyRecipeCategory extends AbstractRecipeCategory<AlloyRecipe> {
     background.draw(graphics);
   }
 
-  /**
-   * Draws a variable number of fluids
-   * @param builder      Builder
-   * @param role         Role of the fluids in the recipe
-   * @param x            X start
-   * @param y            Y start
-   * @param totalWidth   Total width
-   * @param height       Tank height
-   * @param fluids       List of fluids to draw
-   * @param minAmount    Minimum tank size
-   * @param mapper       Logic to get a fluid list from the object
-   * @param tooltip      Tooltip callback
-   * @param <T> Object type
-   * @return Max amount based on fluids
-   */
-  @SuppressWarnings("removal")
-  @Deprecated(forRemoval = true)
-  public static <T> int drawVariableFluids(IRecipeLayoutBuilder builder, RecipeIngredientRole role, int x, int y, int totalWidth, int height, List<T> fluids, int minAmount, Function<T,List<FluidStack>> mapper, Function<T,mezz.jei.api.gui.ingredient.IRecipeSlotTooltipCallback> tooltip) {
-    Function<T,IRecipeSlotRichTooltipCallback> richTooltip = (ingredient) -> tooltip.apply(ingredient)::onRichTooltip;
-    return CategoryUtil.drawMultipleFluids(builder, i -> role, x, y, totalWidth, height, fluids, minAmount, mapper, richTooltip);
-  }
-
   @Override
   public void setRecipe(IRecipeLayoutBuilder builder, AlloyRecipe recipe, IFocusGroup focuses) {
     // inputs
@@ -113,14 +91,14 @@ public class AlloyRecipeCategory extends AbstractRecipeCategory<AlloyRecipe> {
     builder.addOutputSlot(137, 11)
            .addRichTooltipCallback(FluidTooltipCallback.UNITS)
            .setFluidRenderer(maxAmount, false, 16, 32)
-           .addIngredient(ForgeTypes.FLUID_STACK, recipe.getOutput());
+           .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutput());
 
     // fuel
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 94, 43)
            .addRichTooltipCallback(FUEL_TOOLTIP)
            .setFluidRenderer(1, false, 16, 16)
            .setOverlay(tank, 0, 0)
-           .addIngredients(ForgeTypes.FLUID_STACK, MeltingFuelHandler.getUsableFuels(recipe.getTemperature()));
+           .addIngredients(NeoForgeTypes.FLUID_STACK, MeltingFuelHandler.getUsableFuels(recipe.getTemperature()));
   }
 
   @Override

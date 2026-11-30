@@ -28,12 +28,12 @@ public enum MaterialIconIngredientRenderer implements IIngredientRenderer<Materi
   private final Function<MaterialVariantId, ItemStack> stackGetter = id -> TinkerToolParts.repairKit.get().withMaterialForDisplay(id);
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor guiGraphics, MaterialVariant material) {
+  public void render(GuiGraphicsExtractor guiGraphics, MaterialVariant material) {
     render(guiGraphics, material, 0, 0);
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
+  public void render(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
     RenderSystem.enableDepthTest();
     graphics.fakeItem(stackCache.computeIfAbsent(material.getVariant(), stackGetter), posX, posY);
     RenderSystem.disableBlend();

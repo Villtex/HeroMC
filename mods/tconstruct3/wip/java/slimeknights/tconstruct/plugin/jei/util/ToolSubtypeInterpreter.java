@@ -1,7 +1,8 @@
 package slimeknights.tconstruct.plugin.jei.util;
 
-import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
+import javax.annotation.Nullable;
 import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
@@ -12,7 +13,7 @@ import java.util.List;
 /**
  * Subtype interpreter for tools, treats the tool as unique in ingredient list, generic in recipes
  */
-public enum ToolSubtypeInterpreter implements IIngredientSubtypeInterpreter<ItemStack> {
+public enum ToolSubtypeInterpreter implements ISubtypeInterpreter<ItemStack> {
   /** Materials are always considered */
   ALWAYS,
   /** Materials are only considered in the ingredients view */
@@ -21,7 +22,7 @@ public enum ToolSubtypeInterpreter implements IIngredientSubtypeInterpreter<Item
   FIRST;
 
   @Override
-  public String apply(ItemStack itemStack, UidContext context) {
+  @Nullable public Object getSubtypeData(ItemStack itemStack, UidContext context) {
     boolean isIngredient = context == UidContext.Ingredient;
     if (isIngredient || this != INGREDIENT) {
       List<MaterialVariantId> materialList = MaterialIdNBT.from(itemStack).getMaterials();
@@ -41,6 +42,6 @@ public enum ToolSubtypeInterpreter implements IIngredientSubtypeInterpreter<Item
         return builder.toString();
       }
     }
-    return NONE;
+    return null;
   }
 }

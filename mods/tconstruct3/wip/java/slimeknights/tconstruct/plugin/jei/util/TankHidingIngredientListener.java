@@ -1,14 +1,14 @@
 package slimeknights.tconstruct.plugin.jei.util;
 
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IIngredientManager.IIngredientListener;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.capabilities.ForgeCapabilities;
+import slimeknights.mantle.fluid.compat.FluidHandlers;
 import net.neoforged.neoforge.fluids.FluidStack;
 import slimeknights.mantle.fluid.compat.IFluidHandler.FluidAction;
 import slimeknights.mantle.fluid.compat.IFluidHandlerItem;
@@ -24,12 +24,12 @@ public record TankHidingIngredientListener(IIngredientManager manager, List<Item
   private List<ItemStack> getTanks(Collection<? extends ITypedIngredient<?>> ingredients) {
     List<ItemStack> list = new ArrayList<>();
     for (ITypedIngredient<?> ingredient : ingredients) {
-      FluidStack fluid = ingredient.getIngredient(ForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
+      FluidStack fluid = ingredient.getIngredient(NeoForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
       if (!fluid.isEmpty()) {
         for (Item item : tanks) {
           ItemStack tank = new ItemStack(item);
-          IFluidHandlerItem handler = tank.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).orElse(EmptyFluidHandlerItem.INSTANCE);
-          if (handler.getTanks() > 0 && handler.fill(fluid, FluidAction.EXECUTE) > 0) {
+          IFluidHandlerItem handler = FluidHandlers.getItemHandler(tank).orElse(null);
+          if (handler != null && handler.getTanks() > 0 && handler.fill(fluid, FluidAction.EXECUTE) > 0) {
             list.add(handler.getContainer());
           }
         }

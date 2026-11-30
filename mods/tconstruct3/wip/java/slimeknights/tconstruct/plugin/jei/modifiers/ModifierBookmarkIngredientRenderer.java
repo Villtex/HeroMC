@@ -20,12 +20,12 @@ public enum ModifierBookmarkIngredientRenderer implements IIngredientRenderer<Mo
   private static final String WRAPPER_KEY = "jei.tconstruct.modifier_ingredient";
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry) {
+  public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry) {
     render(graphics, entry, 0, 0);
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
+  public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
     if (entry != null) {
       ModifierIconManager.renderIcon(graphics, entry.getModifier(), posX, posY, 100, 16);
     }

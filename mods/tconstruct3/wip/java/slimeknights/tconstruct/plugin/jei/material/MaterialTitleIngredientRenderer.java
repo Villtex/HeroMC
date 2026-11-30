@@ -26,12 +26,12 @@ public record MaterialTitleIngredientRenderer(int width, int height) implements 
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, MaterialVariant ingredient) {
+  public void render(GuiGraphicsExtractor graphics, MaterialVariant ingredient) {
     render(graphics, ingredient, 0, 0);
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
+  public void render(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
     Component name = MaterialTooltipCache.getColoredDisplayName(material.getVariant());
     Font font = getFontRenderer(Minecraft.getInstance(), material);
     graphics.text(font, name, posX, posY + 1, -1, true);

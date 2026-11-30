@@ -5,22 +5,16 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.client.resources.model.ModelManager;
+import slimeknights.tconstruct.library.client.TinkerSprites;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.TooltipFlag;
-import slimeknights.mantle.client.model.NBTKeyModel;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.tools.SlotType;
 import slimeknights.tconstruct.library.tools.SlotType.SlotCount;
-import slimeknights.tconstruct.tools.TinkerModifiers;
 
 import javax.annotation.Nullable;
-import java.awt.Color;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -79,20 +73,18 @@ public enum SlotIngredientRenderer implements IIngredientRenderer<SlotCount> {
 
   /** Cache of sprite for each slot type */
   private static final Map<SlotType,TextureAtlasSprite> SLOT_SPRITES = new HashMap<>();
-  /** Lookup for sprite for a slot type */
-  private static final Function<SlotType,TextureAtlasSprite> SLOT_LOOKUP = slotType -> {
-    Minecraft minecraft = Minecraft.getInstance();
-    ModelManager modelManager = minecraft.getModelManager();
-    // gets the model for the item, its a sepcial one that gives us texture info
-    BakedModel model = minecraft.getItemRenderer().getItemModelShaper().getItemModel(TinkerModifiers.creativeSlotItem.get());
-    if (model != null && model.getOverrides() instanceof NBTKeyModel.Overrides overrides) {
-      Material material = overrides.getTexture(slotType == null ? "slotless" : slotType.getName());
-      return modelManager.getAtlas(material.atlasLocation()).getSprite(material.texture());
-    } else {
-      // failed to use the model, use missing texture
-      return modelManager.getAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).getSprite(MissingTextureAtlasSprite.getLocation());
-    }
-  };
+  /**
+   * Lookup for sprite for a slot type. 26.3: the creative slot model ({@code mantle:nbt_key}) has no overrides to ask,
+   * the textures of {@code models/item/creative_slot.json} are listed here.
+   */
+  private static final Map<String,String> SLOT_TEXTURES = Map.of(
+    "slotless", "item/slot/slotless",
+    "upgrades", "item/slot/upgrade",
+    "abilities", "item/slot/ability",
+    "souls", "item/materials/hollow_gem",
+    "defense", "item/slot/defense");
+  private static final Function<SlotType,TextureAtlasSprite> SLOT_LOOKUP = slotType ->
+    TinkerSprites.get(TConstruct.getResource(SLOT_TEXTURES.getOrDefault(slotType == null ? "slotless" : slotType.getName(), "item/slot/default")));
 
   @Override
   public int getWidth() {
@@ -100,18 +92,18 @@ public enum SlotIngredientRenderer implements IIngredientRenderer<SlotCount> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, @Nullable SlotCount slots) {
+  public void render(GuiGraphicsExtractor graphics, @Nullable SlotCount slots) {
     render(graphics, slots, 0, 0);
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, @Nullable SlotCount slots, int posX, int posY) {
+  public void render(GuiGraphicsExtractor graphics, @Nullable SlotCount slots, int posX, int posY) {
     if (this != INGREDIENT && slots != null && slots.count() > 0) {
       String text = Integer.toString(slots.count());
       Font fontRenderer = Minecraft.getInstance().font;
-      graphics.text(fontRenderer, text, posX + 9 - fontRenderer.width(text), posY + 5, Color.GRAY.getRGB(), false);
+      graphics.text(fontRenderer, text, posX + 9 - fontRenderer.width(text), posY + 5, 0xFF808080, false);
     }
-    graphics/* TODO gui_to_extract: blit with 6 args */.blit(this == INGREDIENT ? posX : posX + 8, posY, 0, 16, 16, SLOT_SPRITES.computeIfAbsent(SlotCount.type(slots), SLOT_LOOKUP));
+    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITES.computeIfAbsent(SlotCount.type(slots), SLOT_LOOKUP), this == INGREDIENT ? posX : posX + 8, posY, 16, 16);
   }
 
   /** Appends the ID in advanced tooltip */

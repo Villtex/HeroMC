@@ -20,12 +20,12 @@ public class PatternIngredientRenderer implements IIngredientRenderer<Pattern> {
   public static final PatternIngredientRenderer INSTANCE = new PatternIngredientRenderer();
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, Pattern ingredient) {
+  public void render(GuiGraphicsExtractor graphics, Pattern ingredient) {
     render(graphics, ingredient, 0, 0);
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, @Nullable Pattern pattern, int posX, int posY) {
+  public void render(GuiGraphicsExtractor graphics, @Nullable Pattern pattern, int posX, int posY) {
     if (pattern != null) {
       GuiUtil.renderPattern(graphics, pattern, posX, posY);
     }

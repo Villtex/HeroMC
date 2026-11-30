@@ -27,12 +27,12 @@ public record ModifierIngredientRenderer(int width, int height) implements IIngr
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, ModifierEntry ingredient) {
+  public void render(GuiGraphicsExtractor graphics, ModifierEntry ingredient) {
     render(graphics, ingredient, 0, 0);
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
+  public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
     if (entry != null) {
       Component name = entry.getDisplayName();
       Font fontRenderer = getFontRenderer(Minecraft.getInstance(), entry);

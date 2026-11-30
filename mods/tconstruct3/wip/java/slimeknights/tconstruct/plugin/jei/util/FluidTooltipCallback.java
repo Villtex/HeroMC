@@ -2,7 +2,7 @@ package slimeknights.tconstruct.plugin.jei.util;
 
 import com.mojang.datafixers.util.Either;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import net.minecraft.network.chat.Component;
@@ -17,9 +17,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /** Helper for working with fluid tooltips */
-@SuppressWarnings("removal")
 @FunctionalInterface
-public interface FluidTooltipCallback extends mezz.jei.api.gui.ingredient.IRecipeSlotTooltipCallback, IRecipeSlotRichTooltipCallback {
+public interface FluidTooltipCallback extends IRecipeSlotRichTooltipCallback {
   String AMOUNT_KEY = "jei.tooltip.liquid.amount";
 
   /** Default instance, simply replaces mb units with our unit handler. */
@@ -29,38 +28,19 @@ public interface FluidTooltipCallback extends mezz.jei.api.gui.ingredient.IRecip
   FluidTooltipCallback NO_AMOUNT = (fluid, recipeSlotView, tooltip) -> {};
 
   @Override
-  default void onTooltip(IRecipeSlotView recipeSlotView, List<Component> tooltip) {
-    ListIterator<Component> listIterator = tooltip.listIterator();
-    while (listIterator.hasNext()) {
-      Component component = listIterator.next();
-      if (component.getContents() instanceof TranslatableContents translatable && AMOUNT_KEY.equals(translatable.getKey())) {
-        listIterator.remove();
-        FluidStack fluid = recipeSlotView.getDisplayedIngredient(ForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
-        List<Component> newTooltip = new ArrayList<>();
-        onFluidTooltip(fluid, recipeSlotView, newTooltip);
-        tooltip.addAll(listIterator.nextIndex(), newTooltip);
-        return;
-      }
-    }
-    // failed to find the tooltip to replace, so just append our stuff at the end
-    FluidStack fluid = recipeSlotView.getDisplayedIngredient(ForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
-    onFluidTooltip(fluid, recipeSlotView, tooltip);
-  }
-
-  @Override
   default void onRichTooltip(IRecipeSlotView recipeSlotView, ITooltipBuilder tooltip) {
     ListIterator<Either<FormattedText,TooltipComponent>> listIterator = tooltip.getLines().listIterator();
     while (listIterator.hasNext()) {
       FormattedText line = listIterator.next().left().orElse(null);
       if (line instanceof Component component && component.getContents() instanceof TranslatableContents translatable && AMOUNT_KEY.equals(translatable.getKey())) {
         listIterator.remove();
-        FluidStack fluid = recipeSlotView.getDisplayedIngredient(ForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
+        FluidStack fluid = recipeSlotView.getDisplayedIngredient(NeoForgeTypes.FLUID_STACK).orElse(FluidStack.EMPTY);
         onFluidTooltip(fluid, recipeSlotView, tooltip);
         return;
       }
     }
     // failed to find the tooltip to replace, so just append our stuff at the end
-    recipeSlotView.getDisplayedIngredient(ForgeTypes.FLUID_STACK)
+    recipeSlotView.getDisplayedIngredient(NeoForgeTypes.FLUID_STACK)
       .ifPresent(fluid -> onFluidTooltip(fluid, recipeSlotView, tooltip));
   }
 
