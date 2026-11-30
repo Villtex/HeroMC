@@ -25,7 +25,7 @@ Jeder Mod wird deshalb gegen das dekompilierte Original als Referenz **neu gesch
 - **Rezeptanzeige:** Not Enough Items wird nicht portiert. Stattdessen sind alle portierten Mods mit
   **JEI** kompatibel; eigene Rezepttypen bekommen ein JEI-Plugin.
 - **Twilight Forest** ist in die Teile 24a–24f aufgeteilt, **Tinkers' Construct** in die Teile 25a–25f.
-- **Tinkers' Construct 3.12.1 für Hexxit Integrated (Teil 27a–27j erledigt, 27k offen):** Beide Tinkers-Versionen sind
+- **Tinkers' Construct 3.12.1 für Hexxit Integrated (Teil 27 erledigt):** Beide Tinkers-Versionen sind
   installiert, der Welttyp entscheidet: Legacy hat das originale 1.4.3 (`tconstruct`), Integrated das heutige 3.12.1
   (`tconstruct3`, mit Mantle). Rezepte, Beute und Weltgenerierung der jeweils anderen Version laden nicht, JEI und
   Kreativ-Tabs blenden sie aus. Lösung und Aufteilung in `docs/PLAN.md`, Teil 27. Stand 27a: Gerüst `mantle` und
@@ -56,13 +56,18 @@ Jeder Mod wird deshalb gegen das dekompilierte Original als Referenz **neu gesch
   Tasten (Helm/Hose), Bereichsabbau-Umrisse, Trim-/Banner-/Overslime-Modelle; im echten Client geprüft.
   27i: Schmelzerei und Gießerei – Melter, Schmelzerei/Gießerei (Multiblock), Legierer, Tanks, Hahn, Kanal, Gussbecken/-tisch,
   Gussformen, Kupferkanne, Flüssigkeitskanonen; Gießen, Schmelzen und Legieren am Server geprüft, Renderer und Bildschirme im Client.
+  27j: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets.
+  27k: JEI-Plugin (15 Kategorien), Handbücher, Befehle `/tconstruct3`, Schleimbäume für TreeCapitator; 1.4.3 ist in
+  Integrated ganz aus (keine Erze/Inseln/Dorfhäuser, keine Code-Rezepte und Spielerereignisse), Kreativ-Tabs und JEI
+  zeigen je Welttyp nur die passende Version. Geprüft: `expect.sh` Legacy 0 Abweichungen, beide Welttypen ohne Fehler,
+  auch mit den fremden Testmods; Bücher, Tabs und JEI im Client.
 - **Welttypen (Teil 26 erledigt):** „Hexxit Integrated“ ist der Standard (`minecraft:normal`: 26.3-Generierung
   plus Hexxit-Inhalte, offen für fremde 26.3-Mods: deren Biome, Bauwerke, Rohre und Werkzeuge arbeiten mit der Welt).
   „Hexxit Legacy (1.5.2)“ (`hexxit:legacy`) ist die bitgenaue 1.5.2-Welt. Am Server: `level-type=hexxit\:legacy` in
   `server.properties` für Legacy, ohne Eintrag Integrated. Erze, Pflanzen, Bäume und Nether-Generatoren sind in Integrated
   eingehängt (Teil 26b). Bauwerke (Battle Towers, Better Dungeons, Project-Zulu-Pyramide/Labyrinth/Friedhof/Oase)
   sind echte 26.3-Strukturen mit Struktur-Sets (`/locate structure battletowers:tower`, Tag `#hexxit:structures`), kleine
-  Bauten (Ruinen, Risse) Features, die Tinkers-Werkstatt und -Schmelze Häuser der 26.3-Dörfer (Teil 26c). Die
+  Bauten (Ruinen, Risse) Features (Teil 26c; die Tinkers-1.4.3-Häuser in Dörfern seit 27k nur noch in alten Welten). Die
   ExtrabiomesXL-Biome kommen über eine **TerraBlender**-Region dazu (Bibliothek, liegt mit im Pack), mit eigenen
   Oberflächen, Biom-Tags (`c:`, `minecraft:has_structure/*`) und ihrer 1.5.2-Dekoration; die Mob-Spawns aller Mods
   gelten über Biom-Tags auch für Vanilla- und fremde Biome (Teil 26d). Erze, einzelne Generatoren und das Gewicht
@@ -298,7 +303,7 @@ Prüfen: `tools/expect.sh 1234 nether structures 60 > expect.txt`, dann `verify_
 | Project Zulu | `projectzulu` 1.0.3.8 | — | 42.845 | ✅ Teil 10 Kreaturen, Teil 11 Blöcke, Items, Tränke, Strukturen (Client-Prüfung offen) |
 | The Twilight Forest | `twilightforest` 1.18.1 | Benimatic | 50.329 | Teil 24a–24f erledigt (Dimension, Gelände, Portal, Blöcke, Bäume, Dekoration, Mobs, Strukturen A und B mit Turm-Geräten, Bosse, Ausrüstung, Karten, Entwerkbank, Fortschritte) |
 | Tinkers' Construct | `tconstruct` 1.4.3 | mDiyo | 59.808 | aufgeteilt in Teil 25a–25f; ✅ 25a (Werkzeug-Kern: Materialien, Teile, Muster, Tische, Zusammenbau, Modifikatoren anbringen; Client-Prüfung offen), ✅ 25b (Fähigkeiten, Modifikator-Effekte, Bogen/Pfeile, Dolch, Bratpfanne, Werkzeugmodelle in Schichten; Client-Prüfung offen), ✅ 25c (Schmelzerei, 24 Flüssigkeiten, Gießen, Legierungen, Trockengestell, Erze/Metallblöcke; Client-Prüfung offen), ✅ 25d (Erze, Erzbeeren, Schleiminseln, blauer Schleim, Werkzeugschmiede/Schmelzerei im Dorf, Tüftler; Client-Prüfung offen), ✅ 25e (Rüstungs-Inventar mit Tabs, Rucksack, Herzkanister, Handbücher, Essen, Essenzkristall, Schleim-Eier, Spieler-Regeln, Mob-Drops; Client-Prüfung offen), ✅ 25f (klares/gefärbtes Glas, Ziegel, Brownstone, Wollstufen, Steinfackel, Punji, Barrikaden, Landmine, Zugbrücke, Feueranzünder, Essenz-Extraktor, Natura-Saguaro, JEI-Meißel; Client-Prüfung offen) |
-| Tinkers' Construct 3 (nur Hexxit Integrated) + Mantle | `tconstruct3` 3.12.1.231, `mantle` 1.11.117 (1.20.1, MIT) | SlimeKnights | 244.000 | 27a erledigt (Gerüst, Konverter, Welttyp-Schalter), 27b erledigt (Mantle-Kern), 27c erledigt (Mantle-Client), 27d erledigt (Werkzeug-Datenmodell, Teile), 27e erledigt (Modifikator-System), 27f erledigt (Rezept-Typen), 27f2 erledigt (Client der Bibliothek), 27g erledigt (Tische, gemeinsame Inhalte, Flüssigkeiten), 27g2 erledigt (Client der Tische), 27h erledigt (Werkzeuge, Server), 27h2 erledigt (Client der Werkzeuge), 27i erledigt (Schmelzerei, Gießerei), 27j erledigt (Welt, Gadgets), 27k offen |
+| Tinkers' Construct 3 (nur Hexxit Integrated) + Mantle | `tconstruct3` 3.12.1.231, `mantle` 1.11.117 (1.20.1, MIT) | SlimeKnights | 244.000 | 27a erledigt (Gerüst, Konverter, Welttyp-Schalter), 27b erledigt (Mantle-Kern), 27c erledigt (Mantle-Client), 27d erledigt (Werkzeug-Datenmodell, Teile), 27e erledigt (Modifikator-System), 27f erledigt (Rezept-Typen), 27f2 erledigt (Client der Bibliothek), 27g erledigt (Tische, gemeinsame Inhalte, Flüssigkeiten), 27g2 erledigt (Client der Tische), 27h erledigt (Werkzeuge, Server), 27h2 erledigt (Client der Werkzeuge), 27i erledigt (Schmelzerei, Gießerei), 27j erledigt (Welt, Gadgets), 27k erledigt (JEI, Handbücher, Umschalten, Gesamtprüfung) |
 
 Weitere Archive des Packs, die kein eigener Mod sind:
 

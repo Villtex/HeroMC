@@ -32,7 +32,7 @@ public final class CommonsClientEvents {
     slimeknights.tconstruct.library.client.book.TinkerBook.initBook();
     slimeknights.tconstruct.shared.item.TinkerBookItem.books = slimeknights.tconstruct.library.client.book.TinkerBook::getBook;
     modBus.addListener(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class, event -> event.enqueueWork(() -> {
-      net.minecraft.client.gui.Font unicode = slimeknights.mantle.client.screen.book.BookScreen.getUniformFont();
+      net.minecraft.client.gui.Font unicode = slimeknights.mantle.client.screen.book.BookScreen.newUniformFont();
       for (slimeknights.mantle.client.book.data.BookData book : new slimeknights.mantle.client.book.data.BookData[] {
         slimeknights.tconstruct.library.client.book.TinkerBook.MATERIALS_AND_YOU, slimeknights.tconstruct.library.client.book.TinkerBook.TINKERS_GADGETRY,
         slimeknights.tconstruct.library.client.book.TinkerBook.PUNY_SMELTING, slimeknights.tconstruct.library.client.book.TinkerBook.MIGHTY_SMELTING,

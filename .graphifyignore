@@ -1,3 +1,10 @@
 # Nicht portierte Originalquellen und unfertige Zwischenstände (Teil 27): kein Projektcode, halten graph.json unter 100 MB
 mods/*/todo/
 mods/*/wip/
+# Teil 27k: graph.json wieder unter 100 MB – fertige, selten angefasste Client-Teile (JEI-Plugins, Handbücher, Client-Mods)
+mods/tconstruct3/src/main/java/slimeknights/tconstruct/plugin/
+mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/book/
+mods/mantle/src/main/java/slimeknights/mantle/client/book/
+mods/mapwriter/
+mods/inventorytweaks/
+mods/damageindicators/

@@ -17,7 +17,10 @@ Beide sind immer registriert. **Daten:** Ladebedingung `{"type":"worldgen152:wor
 erstes Element von `"neoforge:conditions"`. **Code:** `hexxit.worldgen152.HexxitWorldType`:
 - `isLegacy(MinecraftServer)`, `isLegacy(Level)` (Client-Level: was der Server geschickt hat)
 - `clientLegacy()` (Paket `worldgen152:world_type` beim Betreten; vorher und nach dem Verlassen `true`)
-- `onClientChange(Consumer<Boolean>)` für Client-Caches (Kreativ-Tabs, JEI), Teil 27k
+- `onClientChange(Consumer<Boolean>)` für Client-Caches
+- seit 27k: `exclusiveNamespace(ns, legacy)` + `hiddenOnClient(ns|stack)` – Kreativ-Tabs und JEI blenden einen
+  Namensraum in der anderen Welt aus (generisch in `worldgen152`, kein Code je Mod). 1.4.3-Code fragt
+  `tconstruct.TConstruct.active()` (Server-Welt, sonst Client-Wert).
 Ereignis-Handler, die ohne Daten wirken, prüfen zuerst den Welttyp und tun in der falschen Welt nichts.
 
 1.4.3-Seite: `mods/tconstruct/tools/legacy_condition.py` setzt `legacy:true` an Rezepte, Entity-Beute,
@@ -393,3 +396,11 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   leere `ItemOutput` im Netz, faule Tags (`LazyTagHolderSet`) in Verbund-Zutaten (`IngredientLoadable.forNetwork`).
 - **Welttyp:** JEI baut seine Liste aus den Kreativ-Tabs beim Start → Welttyp kommt schon in der Konfigurationsphase
   (`HexxitWorldType`), `WorldTypeJeiPlugin` blendet erst nach allen `onRuntimeAvailable` aus.
+
+## 26.3-Muster aus 27k (Bücher)
+- Buch-Code: `forge_to_neo.py` + `gui_to_extract.py`, Rezepte über `RecipeHelper.recipeMap(level)`; Werkbank-Rezepte
+  haben kein Ergebnis-Feld → `recipe.display()` (`ShapedCraftingRecipeDisplay`, `SlotDisplay.resolveForStacks(
+  SlotDisplayContext.fromLevel(level))`). Zutaten-Items: `ingredient.items().map(ItemStack::new)`.
+- Eigene Buch-Schrift nie die geteilte `BookScreen.getUniformFont()` (setzt `BookData.load` auf null → NPE beim
+  Blättern), sondern `BookScreen.newUniformFont()`. Buch-JSON nutzt noch `tconstruct3:tag_not_empty` (registriert).
+- Sprachschlüssel im Code: `"command.tconstruct."` → `"command.tconstruct3."` (der Asset-Import benennt nur die Dateien um).

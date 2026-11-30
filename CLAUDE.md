@@ -42,7 +42,7 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- GitHub nimmt keine Dateien über 100 MB an. `.graphifyignore` hält `graph.json` darunter (seit Teil 27i ~98 MB). Lehnt GitHub den Push mit GH001 wegen `graph.json` ab, weitere wenig genutzte Ordner in `.graphifyignore` eintragen und `graphify update .` neu laufen lassen.
+- GitHub nimmt keine Dateien über 100 MB an. `.graphifyignore` hält `graph.json` darunter (seit Teil 27k ~99 MB). Lehnt GitHub den Push mit GH001 wegen `graph.json` ab, weitere wenig genutzte Ordner in `.graphifyignore` eintragen und `graphify update .` neu laufen lassen.
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
 ## Zip mit allen Mods

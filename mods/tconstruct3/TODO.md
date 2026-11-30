@@ -56,7 +56,9 @@ Stand nach 27i (Schmelzerei und Gießerei). Ausführlich: Skill `tinkers3-263`, 
   `worldgen152/compat/WorldTypeJeiPlugin`), Handbücher (`library/client/book`), Befehle `/tconstruct3`, Schleimbäume für
   TreeCapitator. Offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer), Befehle
   `generate …` (Datagen-Werkzeuge, in `todo/java`), `Config.toolTweaks`, `verifyTagAfterLoad`, Händler-Werkzeuge (27j),
-  Extra-Herzen von Mantle (`mods/mantle/todo-27k`).
+  Extra-Herzen von Mantle (`mods/mantle/todo-27k`). Im Client gesehen: Abschnitts-Symbole „Tier 1 General/Ranged“ und
+  „Basic Ammo“ im Buch-Index sehen nach Platzhalter aus (prüfen); Trank-Flüssigkeiten (`tconstruct3:potion`) in JEI
+  magenta.
 
 ## In 27d gestrichen (in 3.12.1 veraltet oder doppelt)
 

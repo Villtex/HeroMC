@@ -140,6 +140,7 @@ public final class TinkerCommons extends TinkerModule {
   public static final RegistryObject<ParticleType<FluidParticleData>> fluidParticle = PARTICLE_TYPES.register("fluid", FluidParticleData.Type::new);
 
   /** Recipe and data condition {@code tconstruct3:config} */
+  public static final net.neoforged.neoforge.registries.DeferredHolder<MapCodec<? extends ICondition>, MapCodec<slimeknights.tconstruct.common.json.TagNotEmptyCondition>> tagNotEmptyCondition = CONDITIONS.register("tag_not_empty", () -> slimeknights.tconstruct.common.json.TagNotEmptyCondition.CODEC);
   public static final net.neoforged.neoforge.registries.DeferredHolder<MapCodec<? extends ICondition>, MapCodec<ConfigEnabledCondition>> configCondition = CONDITIONS.register("config", () -> ConfigEnabledCondition.CODEC);
 
   /* Loot conditions */

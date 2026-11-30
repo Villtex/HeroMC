@@ -80,6 +80,22 @@ public final class HexxitWorldType {
         return legacy != null && legacy != clientLegacy;
     }
 
+    /**
+     * Client side: whether this stack is hidden – an item of a hidden namespace, or a potion, tipped arrow etc. whose
+     * potion belongs to one (Tinkers 3.12.1 registers potions of its own effects).
+     */
+    public static boolean hiddenOnClient(net.minecraft.world.item.ItemStack stack) {
+        if (EXCLUSIVE.isEmpty()) {
+            return false;
+        }
+        if (hiddenOnClient(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace())) {
+            return true;
+        }
+        net.minecraft.world.item.alchemy.PotionContents potion = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+        return potion != null && potion.potion().flatMap(net.minecraft.core.Holder::unwrapKey)
+                .map(key -> hiddenOnClient(key.identifier().getNamespace())).orElse(false);
+    }
+
     /** Internal (payload handler, client logout): sets what the client knows. */
     public static void setClient(boolean legacy) {
         if (legacy != clientLegacy) {

@@ -2,7 +2,6 @@ package hexxit.worldgen152.client;
 
 import hexxit.worldgen152.HexxitWorldType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.EventPriority;
@@ -26,7 +25,7 @@ public final class WorldTypeVisibility {
 
     public static void register(IEventBus modBus) {
         modBus.addListener(EventPriority.LOWEST, BuildCreativeModeTabContentsEvent.class, event ->
-                event.removeIf(stack -> HexxitWorldType.hiddenOnClient(BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace()),
+                event.removeIf(HexxitWorldType::hiddenOnClient,
                         CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
         HexxitWorldType.onClientChange(legacy -> Minecraft.getInstance().execute(WorldTypeVisibility::invalidateTabs));
     }

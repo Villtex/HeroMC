@@ -77,7 +77,9 @@ public class TextDataRenderer {
       String modifiers = "";
 
       if (item.useOldColor) {
-        ChatFormatting colFormat = java.util.Arrays.stream(ChatFormatting.values()).filter(f -> f.name().equalsIgnoreCase(item.color)).findFirst().orElse(null);
+        // 1.20.1 ChatFormatting.getByName compared names without case and without anything but letters ("dark red")
+        String colorName = item.color == null ? "" : item.color.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]", "");
+        ChatFormatting colFormat = java.util.Arrays.stream(ChatFormatting.values()).filter(f -> f.name().toLowerCase(java.util.Locale.ROOT).replace("_", "").equals(colorName)).findFirst().orElse(null);
         if(colFormat != null) {
           modifiers += colFormat;
         } else {

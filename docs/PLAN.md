@@ -92,7 +92,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27h2 | Tinkers 3 H2: Client der Werkzeuge (Rüstungsmodelle, Wurf-/Pfeil-/Angel-Renderer, Werkzeug-Bildschirm, Tasten, Partikel, Modifikator-Modelle, Helm-Ladebalken), im echten Client prüfen | ~4.000 | 27h | Opus 5.5, hoch | ✅ erledigt |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | ✅ erledigt |
 | 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | ✅ erledigt |
-| 27k | Tinkers 3 K: JEI, Handbücher, Umschalten (1.4.3 nur Legacy, 3.12.1 nur Integrated), Kompat, Gesamtprüfung | ~7.000 | 27h–27j | Opus 5.5, mittel | offen |
+| 27k | Tinkers 3 K: JEI, Handbücher, Umschalten (1.4.3 nur Legacy, 3.12.1 nur Integrated), Kompat, Gesamtprüfung | ~7.000 | 27h–27j | Opus 5.5, mittel | ✅ erledigt |
 
 Entfallen ganz: Not Enough Items, NEI Plugins, CodeChickenCore (durch JEI ersetzt), Lumy Skin Patch,
 `basemods` (Forge 1.5.2 selbst).
@@ -2862,3 +2862,29 @@ Prüfen mit `/locate` und Chunk-Stichproben (Skill `integrated-263`); `expect.sh
 - Umschalten fertigstellen: 1.4.3-Integrated-Features und -Dorfteile aus, JEI/Kreativ ausblenden in beiden Richtungen.
 - Prüfung: Legacy-Welt (`expect.sh` 0 Abweichungen, 1.4.3 voll da, 3.12.1 unsichtbar) und Integrated-Welt (3.12.1 voll
   da, 1.4.3 unsichtbar und ohne Generierung), Testserver ohne Fehler, mit `tools/extra_mods.py --set all`.
+
+#### Teil 27k – Stand (✅ erledigt)
+- **Umschalten:** 1.4.3-Biom-Modifier (Erze, Erzbeeren, Kiesel-Erze, Inseln) gelöscht, Dorfhäuser mit Gewicht 0 (laden in
+  alten Welten weiter, `OldVillagePiece` überspringt sie), Config-Einträge `generateTin` usw. entfernt. Code-Rezepte von
+  1.4.3 (Schmelzen, Legieren, Gießen, Trocknen, Meißel, Teile, Werkzeugbau) und Spielerereignisse (Handbuch, Drops,
+  Fallschaden, Spinnen-Jockeys, Zusatzinventar) fragen `tconstruct.TConstruct.active()`. Neue Tüftler-Dorfbewohner
+  entstehen in Integrated nicht mehr (nur aus den Häusern); vorhandene handeln weiter.
+- **Ausblenden:** `HexxitWorldType.exclusiveNamespace(ns, legacy)` (1.4.3 `tconstruct` → Legacy, `tconstruct3` → sonst),
+  `hiddenOnClient(ns|stack)` (auch Tränke mit Tinkers-Trank). Kreativ-Tabs: `worldgen152/client/WorldTypeVisibility`
+  (entfernt Einträge, leert den Tab-Cache bei Welttyp-Wechsel), JEI: `worldgen152/compat/WorldTypeJeiPlugin` (Zutaten
+  und Kategorien, nach allen anderen Plugins). Welttyp-Paket jetzt auch in der Konfigurationsphase.
+- **JEI** (Subagent): `plugin/jei` komplett, Mantle-JEI-Plugin, Rezept-Sync der Schmelzerei-Typen; Details und Offenes in
+  `mods/tconstruct3/TODO.md` („Teil 27k – JEI“).
+- **Handbücher:** `library/client/book` (Seitentypen, Transformer), eigene Unicode-Schrift je Buch
+  (`BookScreen.newUniformFont`, die geteilte setzt `BookData.load` zurück), Bedingung `tconstruct3:tag_not_empty` (nur
+  noch die Bücher nutzen sie), Farbnamen wie „dark red“ im Mantle-Text-Renderer.
+- **Befehle** `/tconstruct3 modifiers|materials|tool_stats|slots|durability|report`; `generate …` (Datagen) bleibt in
+  `todo/java`. **TreeCapitator:** Greenheart, Skyroot, Enderbark, Bloodshroom. `c:`-Tags kamen schon über den Konverter.
+- **Geprüft:** `CI=true ./gradlew pack` grün. Integrated 0 ERROR, `/tconstruct3`, `/locate` Inseln. Legacy 0 ERROR, keine
+  3.12.1-Inseln, `expect.sh 1234 find 30` + `verify_blocks.py`: 71.919 Blöcke, 208 Biome, 22 Kisten/Spawner, 0
+  Abweichungen. Integrated mit `extra_mods.py --set all`: nur die bekannten C2ME-`DISTXFORM`-Meldungen, Inseln neben
+  Biomes O' Plenty. Client: Legacy zeigt keine 3.12.1-Tabs/-Items in JEI, Integrated keine 1.4.3-Items; „Materials and
+  You“ öffnet und blättert (Index, Material-Seiten, Werkzeug-Übersicht).
+- **Offen** (`mods/tconstruct3/TODO.md`): Bauwerk-Vorschau im Buch und Extra-Herzen (`mods/mantle/todo-27k`), Symbole der
+  Tier-Abschnitte im Buch, Trank-Flüssigkeiten ohne Textur in JEI, Tool-Casting-Anzeigen (slime_skull, slimelytra,
+  plate_shield), `generate`-Befehle, `Config.toolTweaks`, `verifyTagAfterLoad`, Händler-Werkzeuge (27j), Trim-Palette.

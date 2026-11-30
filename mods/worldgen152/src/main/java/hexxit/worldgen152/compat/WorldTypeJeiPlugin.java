@@ -93,7 +93,8 @@ public class WorldTypeJeiPlugin implements IModPlugin {
             } catch (RuntimeException e) {
                 continue;
             }
-            if (HexxitWorldType.hiddenOnClient(id.getNamespace())) {
+            if (HexxitWorldType.hiddenOnClient(id.getNamespace())
+                    || ingredient instanceof net.minecraft.world.item.ItemStack stack && HexxitWorldType.hiddenOnClient(stack)) {
                 hidden.add(ingredient);
             }
         }

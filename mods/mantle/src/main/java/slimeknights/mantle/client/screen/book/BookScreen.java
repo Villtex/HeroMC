@@ -140,6 +140,14 @@ public class BookScreen extends Screen {
     });
   }
 
+  /**
+   * A new instance of the uniform font, for books that set it as their own font (Tinkers): {@link BookData#load} clears
+   * the font of a book when it is the shared instance and the book does not ask for the uniform font itself.
+   */
+  public static Font newUniformFont() {
+    return fontWith(Identifier.withDefaultNamespace("uniform"));
+  }
+
   /** Gets the uniform version of the Minecraft font */
   public static Font getUniformFont() {
     if (uniformFont == null) {
