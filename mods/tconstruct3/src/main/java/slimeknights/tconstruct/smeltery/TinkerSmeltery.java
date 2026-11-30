@@ -464,6 +464,12 @@ public final class TinkerSmeltery extends TinkerModule {
   public TinkerSmeltery(IEventBus modBus) {
     modBus.addListener(FMLCommonSetupEvent.class, this::commonSetup);
     modBus.addListener(RegisterCapabilitiesEvent.class, TinkerSmeltery::registerCapabilities);
+    // Port 26.3 (Teil 27k): the client only knows the recipe types the server sends; JEI shows the smeltery recipes
+    // (and severing, which has no other client user) from the client recipe map
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.OnDatapackSyncEvent.class, event -> event.sendRecipes(
+      TinkerRecipeTypes.CASTING_BASIN.get(), TinkerRecipeTypes.CASTING_TABLE.get(), TinkerRecipeTypes.MOLDING_TABLE.get(),
+      TinkerRecipeTypes.MOLDING_BASIN.get(), TinkerRecipeTypes.MELTING.get(), TinkerRecipeTypes.ENTITY_MELTING.get(),
+      TinkerRecipeTypes.FUEL.get(), TinkerRecipeTypes.ALLOYING.get(), TinkerRecipeTypes.SEVERING.get()));
   }
 
   /** Loads the class from code that runs before the registers (27f placeholder name) */

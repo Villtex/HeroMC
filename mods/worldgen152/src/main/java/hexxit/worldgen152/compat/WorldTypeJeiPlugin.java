@@ -45,7 +45,10 @@ public class WorldTypeJeiPlugin implements IModPlugin {
         runtime = jeiRuntime;
         REMOVED.clear();
         HIDDEN.clear();
-        apply();
+        // only after every plugin's onRuntimeAvailable: Tinkers 3.12.1 removes modifier crystals and adds table variants,
+        // filled tanks and potion fluids at runtime; hiding before that would show the added ones and re-add the
+        // removed ones on the next world type change (Teil 27k)
+        Minecraft.getInstance().schedule(WorldTypeJeiPlugin::apply);
     }
 
     @Override

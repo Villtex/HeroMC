@@ -88,6 +88,27 @@ public final class HexxitWorldType {
         }
     }
 
+    /** Sends the world type in the configuration phase (Teil 27k). */
+    private record ConfigurationTask(net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener listener)
+            implements net.neoforged.neoforge.network.configuration.ICustomConfigurationTask {
+        private static final net.minecraft.server.network.ConfigurationTask.Type TYPE =
+                new net.minecraft.server.network.ConfigurationTask.Type(Identifier.fromNamespaceAndPath(WorldGen152.MOD_ID, "world_type"));
+
+        @Override
+        public void run(Consumer<CustomPacketPayload> sender) {
+            MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+            if (server != null && listener.hasChannel(Payload.TYPE)) {
+                sender.accept(new Payload(isLegacy(server)));
+            }
+            listener.finishCurrentTask(TYPE);
+        }
+
+        @Override
+        public net.minecraft.server.network.ConfigurationTask.Type type() {
+            return TYPE;
+        }
+    }
+
     /** Server to client on login: the world type of the server's world. */
     public record Payload(boolean legacy) implements CustomPacketPayload {
         public static final Type<Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(WorldGen152.MOD_ID, "world_type"));
@@ -102,7 +123,11 @@ public final class HexxitWorldType {
 
     static void register(IEventBus modBus) {
         modBus.addListener(RegisterPayloadHandlersEvent.class, event -> event.registrar("1").optional()
-                .playToClient(Payload.TYPE, Payload.CODEC, (payload, context) -> setClient(payload.legacy())));
+                .commonToClient(Payload.TYPE, Payload.CODEC, (payload, context) -> setClient(payload.legacy())));
+        // Teil 27k: also during the configuration phase, so the client knows the world type before JEI builds its
+        // ingredient list from the creative tabs (sent at login only, the Tinkers 3.12.1 items were missing in JEI)
+        modBus.addListener(net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent.class,
+                event -> event.register(new ConfigurationTask(event.getListener())));
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 PacketDistributor.sendToPlayer(player, new Payload(isLegacy(player.level().getServer())));

@@ -118,3 +118,25 @@ Client (world, gadgets) auf 26.3, vereinfacht oder offen:
   Reisebrille), alle Tinkers-Köpfe als Block, Schleimgras/-blätter/-farn/-gras getönt, Rahmen (Gold, Diamant,
   Manyullyn hell, Klar leer/gefüllt, Netherit), Bambus-/Knochen-Ständer, Glowball, Schleim-/Lehm-Partikel ohne Fehler.
   Nicht im Bild geprüft: Schleimschädel mit Tinkers-Köpfen am Spieler, Karten im Rahmen, Klarer Rüstungsständer.
+
+## Teil 27k – JEI
+
+Portiert: `plugin/jei` komplett (15 Kategorien, Zutaten-Typen Modifikator/Material/Muster/Slot mit Codec, Werkbank-
+Erweiterungen über `util/CraftingExtension`, Transfer, Tank-Handler, Subtypen, Laufzeit-Ausblenden mit `SmelteryCompat`),
+dazu Mantles JEI-Plugin (Entity-Zutaten, Modul-Bereiche). Im Client geprüft (Testserver, Integrated): JEI startet ohne
+Plugin-Fehler, Schmelzen, Gießtisch, Legieren, Materialien, Werkzeugbau, Werkzeug-Tinkering zeigen Rezepte.
+Nebenbei behoben: Rezept-Sync (`ItemOutput` leer, faule Tags in Verbund-Zutaten), `mantle:water`-Tags, Kreativ-Absturz
+durch doppelte Armbrust-Variante, Welttyp schon in der Konfigurationsphase (sonst fehlten die Tinkers-Items in JEI).
+
+Offen / vereinfacht:
+- **Weggelassen:** `ShapedMaterialExtension` (veraltetes `ShapedMaterialRecipe` erscheint als normales Formrezept),
+  Mantles `RetexturableRecipeExtension` (Fokus-Verknüpfung Textur ↔ Ergebnis fehlt), `ClickableIngredient`,
+  `IRecipeTooltipReplacement`, `PotionSubtypeInterpreter` (Trank-Subtypen über `POTION_CONTENTS`), `ImmersiveEngineering`,
+  `craftingtweaks`, `jsonthings`, `DietPlugin`.
+- **Log beim Start:** „Failed to create display recipes for Tool Casting … slime_skull/*, slimelytra, plate_shield: no
+  fluid casting matches conditions“ (Daten/MaterialCastingLookup prüfen).
+- Nicht im Bild geprüft: Modifikatoren, Abtrennen, Entity-Schmelzen, Gießerei, Brennstoff, Teilebauer, Arbeitstisch,
+  Werkbank-Erweiterungen (Materials/Overslime/Reparatur), Transfer-Knöpfe, Tank-Klick in Schmelzerei-Bildschirmen,
+  Hexxit Legacy (alles tconstruct3 ausgeblendet?).
+- `SlotIngredientRenderer`: Slot-Symbole fest aus `models/item/creative_slot.json` übernommen (keine Overrides mehr).
+- Entity-Darstellung (`EntityIngredientRenderer`) und das halbtransparente Werkzeug in „Werkzeugbau“ nur kurz gesehen.

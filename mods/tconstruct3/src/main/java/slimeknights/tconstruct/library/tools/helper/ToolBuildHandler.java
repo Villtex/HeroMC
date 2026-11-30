@@ -114,6 +114,15 @@ public final class ToolBuildHandler {
    * @param item   item being created
    */
   public static void addVariants(Consumer<ItemStack> tab, IModifiable item, String showOnlyMaterial) {
+    // Port 26.3 (Teil 27k): two materials can build the same stack (crossbow), NeoForge's tab refuses duplicates and
+    // drops the whole tab (empty Tinkers' Tools tab and JEI list)
+    java.util.Set<ItemStack> seen = net.minecraft.world.item.ItemStackLinkedSet.createTypeAndComponentsSet();
+    Consumer<ItemStack> output = tab;
+    tab = stack -> {
+      if (seen.add(stack)) {
+        output.accept(stack);
+      }
+    };
     ToolDefinition definition = item.getToolDefinition();
     boolean hasMaterials = definition.hasMaterials();
     if (!definition.isDataLoaded() || (hasMaterials && !MaterialRegistry.isFullyLoaded())) {

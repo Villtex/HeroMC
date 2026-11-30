@@ -30,6 +30,11 @@ public final class LazyTagHolderSet<T> implements HolderSet<T> {
     this.tag = tag;
   }
 
+  /** Tag this set looks up */
+  public TagKey<T> tag() {
+    return tag;
+  }
+
   /** Lazy item ingredient for the tag */
   public static Ingredient ingredient(TagKey<Item> tag) {
     return Ingredient.of(new LazyTagHolderSet<>(BuiltInRegistries.ITEM, tag));

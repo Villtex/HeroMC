@@ -128,6 +128,37 @@ public enum IngredientLoadable implements Loadable<Ingredient> {
 
   @Override
   public void encode(FriendlyByteBuf buffer, Ingredient object) {
+    object = forNetwork(object);
     Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.encode((RegistryFriendlyByteBuf) buffer, object.isEmpty() ? Optional.empty() : Optional.of(object));
+  }
+
+  /**
+   * Port (Teil 27k): NeoForge's compound/difference/intersection ingredients go over the network through their codec, and
+   * the holder set codec writes only {@link net.minecraft.core.HolderSet.Named} as a tag, a {@link slimeknights.mantle.util.LazyTagHolderSet}
+   * as its (possibly empty) item list, which the client refuses ("List must have contents"). Swap lazy tags for the
+   * bound tag before sending.
+   */
+  public static Ingredient forNetwork(Ingredient ingredient) {
+    if (ingredient.isCustom()) {
+      net.neoforged.neoforge.common.crafting.ICustomIngredient custom = ingredient.getCustomIngredient();
+      if (custom instanceof net.neoforged.neoforge.common.crafting.CompoundIngredient compound) {
+        java.util.List<Ingredient> children = compound.children().stream().map(IngredientLoadable::forNetwork).filter(child -> !child.isEmpty()).toList();
+        if (children.isEmpty()) {
+          return empty();
+        }
+        return children.size() == 1 ? children.get(0) : new net.neoforged.neoforge.common.crafting.CompoundIngredient(children).toVanilla();
+      }
+      if (custom instanceof net.neoforged.neoforge.common.crafting.DifferenceIngredient difference) {
+        return new net.neoforged.neoforge.common.crafting.DifferenceIngredient(forNetwork(difference.base()), forNetwork(difference.subtracted())).toVanilla();
+      }
+      if (custom instanceof net.neoforged.neoforge.common.crafting.IntersectionIngredient intersection) {
+        return new net.neoforged.neoforge.common.crafting.IntersectionIngredient(intersection.children().stream().map(IngredientLoadable::forNetwork).toList()).toVanilla();
+      }
+      return ingredient;
+    }
+    if (ingredient.getValues() instanceof slimeknights.mantle.util.LazyTagHolderSet<net.minecraft.world.item.Item> lazy) {
+      return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(lazy.tag()).map(Ingredient::of).orElseGet(IngredientLoadable::empty);
+    }
+    return ingredient;
   }
 }
