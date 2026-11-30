@@ -178,6 +178,9 @@ public final class OldVillagePiece extends StructurePoolElement {
                 it.unimi.dsi.fastutil.objects.ObjectArrayList<StructurePoolElement> list =
                         (it.unimi.dsi.fastutil.objects.ObjectArrayList<StructurePoolElement>) templates.get(pool);
                 for (Map.Entry<String, OldStructures.VillagePiece> piece : OldStructures.VILLAGE_PIECES.entrySet()) {
+                    if (piece.getValue().weightPercent() <= 0) {
+                        continue; // only kept so that pieces in existing worlds still load
+                    }
                     int weight = Math.max(1, total * piece.getValue().weightPercent() / 100);
                     OldVillagePiece element = new OldVillagePiece(piece.getKey(), StructureTemplatePool.Projection.RIGID);
                     entries.add(Pair.of(element, weight));

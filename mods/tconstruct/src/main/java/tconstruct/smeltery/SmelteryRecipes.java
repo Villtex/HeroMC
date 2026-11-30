@@ -149,7 +149,7 @@ public final class SmelteryRecipes {
 
     public static @Nullable Melting melting(ItemStack stack) {
         build();
-        if (stack.isEmpty() || stack.isDamaged()) {
+        if (!tconstruct.TConstruct.active() || stack.isEmpty() || stack.isDamaged()) {
             return null;
         }
         Melting melting = MELTING.get(stack.getItem());
@@ -168,6 +168,9 @@ public final class SmelteryRecipes {
     public static List<FluidStack> mixMetals(List<FluidStack> moltenMetal) {
         build();
         List<FluidStack> liquids = new ArrayList<>();
+        if (!tconstruct.TConstruct.active()) {
+            return liquids;
+        }
         for (Alloy alloy : ALLOYS) {
             FluidStack liquid = alloy.mix(moltenMetal);
             if (liquid != null) {
@@ -187,6 +190,9 @@ public final class SmelteryRecipes {
 
     private static @Nullable Casting find(List<Casting> list, FluidStack metal, ItemStack cast) {
         build();
+        if (!tconstruct.TConstruct.active()) {
+            return null;
+        }
         for (Casting recipe : list) {
             if (recipe.matches(metal, cast)) {
                 return recipe;
@@ -198,6 +204,9 @@ public final class SmelteryRecipes {
     /** DryingRackRecipes.getDryingTime / getDryingResult. */
     public static @Nullable Drying drying(ItemStack stack) {
         build();
+        if (!tconstruct.TConstruct.active()) {
+            return null;
+        }
         for (Drying recipe : DRYING) {
             if (stack.is(recipe.input())) {
                 return recipe;

@@ -55,6 +55,9 @@ public final class Detailing {
 
     /** The step for a stack in the crafting grid: an item step, else the block of a block item. */
     public static @Nullable BlockState output(ItemStack stack) {
+        if (!tconstruct.TConstruct.active()) {
+            return null;
+        }
         for (ItemDetail detail : ITEM_DETAILS) {
             if (stack.is(detail.input().get())) {
                 return detail.output().get();
@@ -73,6 +76,9 @@ public final class Detailing {
 
     /** getDetailing: the first step for this block, or null. */
     public static @Nullable Detail get(BlockState state) {
+        if (!tconstruct.TConstruct.active()) {
+            return null;
+        }
         for (Detail detail : DETAILS) {
             if (state.is(detail.input().get())) {
                 return detail;

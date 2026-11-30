@@ -69,6 +69,9 @@ public final class ToolBuilder {
      */
     public static @Nullable ItemStack buildTool(ItemStack headStack, ItemStack handleStack, ItemStack accessoryStack, ItemStack extraStack,
             @Nullable String name, HolderLookup.@Nullable Provider registries) {
+        if (!tconstruct.TConstruct.active()) {
+            return null; // Teil 27k: 1.4.3 only in Hexxit Legacy
+        }
         if (headStack.getItem() instanceof ToolCoreItem) {
             return modifyTool(headStack, handleStack, accessoryStack, extraStack, registries);
         }
@@ -238,7 +241,7 @@ public final class ToolBuilder {
      */
     public static @Nullable ItemStack modifyTool(ItemStack input, ItemStack topSlot, ItemStack bottomSlot, ItemStack extraStack,
             HolderLookup.@Nullable Provider registries) {
-        if (!extraStack.isEmpty() || !(input.getItem() instanceof ToolCoreItem item)) {
+        if (!tconstruct.TConstruct.active() || !extraStack.isEmpty() || !(input.getItem() instanceof ToolCoreItem item)) {
             return null;
         }
         ItemStack tool = input.copy();

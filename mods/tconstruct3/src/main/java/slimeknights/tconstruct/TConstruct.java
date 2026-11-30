@@ -59,6 +59,8 @@ public final class TConstruct {
 
     public TConstruct(IEventBus modBus, ModContainer container) {
         Config.init(container);
+        // Teil 27k: 3.12.1 only outside Hexxit Legacy (creative tabs and JEI hide it in Legacy)
+        hexxit.worldgen152.HexxitWorldType.exclusiveNamespace(MOD_ID, false);
         MaterialRegistry.init();
 
         // modules (Teil 27d: only the tool parts; 1.20.1 registered all Tinker* modules here)

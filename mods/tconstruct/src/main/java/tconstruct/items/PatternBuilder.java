@@ -144,7 +144,7 @@ public final class PatternBuilder {
      * their custom materials. Parts exist for the non-metals only ("Craft metals with Wood Patterns" = false).
      */
     public static ItemStack @Nullable [] toolPart(ItemStack material, ItemStack pattern) {
-        if (material.isEmpty() || pattern.isEmpty() || !(pattern.getItem() instanceof PatternItem p) || p.cast) {
+        if (!tconstruct.TConstruct.active() || material.isEmpty() || pattern.isEmpty() || !(pattern.getItem() instanceof PatternItem p) || p.cast) {
             return null;
         }
         if (p.meta == 23) {

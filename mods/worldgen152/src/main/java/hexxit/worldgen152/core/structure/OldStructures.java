@@ -76,7 +76,7 @@ public final class OldStructures {
     /**
      * A village component as a piece of the villages of today: its size in the 1.5.2 orientation 0 (door side at
      * z = 0, door in the middle of x), {@code floor} = how many blocks below its y 0 the street lies, and how much of a
-     * house pool's weight it gets (percent).
+     * house pool's weight it gets (percent; 0 = not added to new villages, the piece only loads in existing worlds).
      */
     public record VillagePiece(int width, int height, int depth, int floor, int weightPercent, VillagePieceFactory factory) {
     }

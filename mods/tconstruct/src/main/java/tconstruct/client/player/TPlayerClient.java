@@ -36,13 +36,13 @@ public final class TPlayerClient {
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
             Minecraft mc = Minecraft.getInstance();
             while (ARMOR_KEY.consumeClick()) {
-                if (mc.level != null && mc.gui.screen() == null) {
+                if (mc.level != null && mc.gui.screen() == null && hexxit.worldgen152.HexxitWorldType.clientLegacy()) {
                     send(1);
                 }
             }
         });
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, event -> {
-            if (event.getScreen().getClass() == InventoryScreen.class) {
+            if (event.getScreen().getClass() == InventoryScreen.class && hexxit.worldgen152.HexxitWorldType.clientLegacy()) {
                 InventoryScreen screen = (InventoryScreen) event.getScreen();
                 addTabs(screen, event::addListener, 2);
                 if (TPlayer.clientKnapsack) {

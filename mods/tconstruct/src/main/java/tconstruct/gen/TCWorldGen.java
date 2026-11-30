@@ -107,11 +107,12 @@ public final class TCWorldGen {
         // TConstruct.preInit: registerVillageCreationHandler (tool workshop, then smeltery)
         OldStructures.VILLAGE_HANDLERS.add(new ComponentToolWorkshop.Handler());
         OldStructures.VILLAGE_HANDLERS.add(new ComponentSmeltery.Handler());
-        // Hexxit Integrated: the same pieces in the villages of today (worldgen152 OldVillagePiece); weight ~ how
-        // often 1.5.2 villages had them (workshop up to 3 per village, smeltery in about one village of ten)
-        OldStructures.VILLAGE_PIECES.put("tconstruct:tool_workshop", new OldStructures.VillagePiece(7, 6, 7, 0, 10,
+        // Hexxit Integrated (26c): the same pieces in the villages of today (worldgen152 OldVillagePiece). Since Teil 27k
+        // Tinkers 3.12.1 owns Integrated: weight 0, new villages leave them out, pieces of existing worlds still load
+        // (26c weights: workshop 10, smeltery 1)
+        OldStructures.VILLAGE_PIECES.put("tconstruct:tool_workshop", new OldStructures.VillagePiece(7, 6, 7, 0, 0,
                 (start, box, mode) -> new ComponentToolWorkshop(start, 0, new java.util.Random(0L), box, mode).grounded()));
-        OldStructures.VILLAGE_PIECES.put("tconstruct:smeltery", new OldStructures.VillagePiece(9, 3, 7, 1, 1,
+        OldStructures.VILLAGE_PIECES.put("tconstruct:smeltery", new OldStructures.VillagePiece(9, 3, 7, 1, 0,
                 (start, box, mode) -> new ComponentSmeltery(start, 0, new java.util.Random(0L), box, mode).grounded()));
         addLoot();
     }

@@ -58,7 +58,7 @@ public final class PlayerEvents {
         NeoForge.EVENT_BUS.addListener(PlayerEvent.Clone.class, PlayerEvents::clone);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.ItemCraftedEvent.class, PlayerEvents::crafted);
         NeoForge.EVENT_BUS.addListener(LivingFallEvent.class, e -> {
-            if (e.getEntity() instanceof Player) {
+            if (e.getEntity() instanceof Player && TConstruct.active()) {
                 e.setDistance(e.getDistance() - 1);
             }
         });
@@ -71,7 +71,7 @@ public final class PlayerEvents {
 
     private static void login(ServerPlayer player) {
         PlayerData data = TPlayer.data(player);
-        if (!data.beginnerManual) {
+        if (!data.beginnerManual && TConstruct.active()) {
             data.beginnerManual = true;
             give(player, new ItemStack(TPlayer.MANUALS.get(0).get()));
         }
@@ -202,6 +202,13 @@ public final class PlayerEvents {
         if (!(entity.level() instanceof ServerLevel level)) {
             return;
         }
+        if (!hexxit.worldgen152.HexxitWorldType.isLegacy(level)) {
+            // Teil 27k: 1.4.3 drops and keepLevels only in Hexxit Legacy; extra slots of older worlds still empty on death
+            if (entity instanceof ServerPlayer player) {
+                dropExtraSlots(player, level);
+            }
+            return;
+        }
         RandomSource random = entity.getRandom();
         Collection<ItemEntity> drops = event.getDrops();
         DamageSource source = event.getSource();
@@ -252,15 +259,20 @@ public final class PlayerEvents {
             // playerDrops: the level and hunger to restore
             data.level = player.experienceLevel / 2;
             data.hunger = Math.max(6, player.getFoodData().getFoodLevel());
-            if (!level.getGameRules().get(GameRules.KEEP_INVENTORY)) {
-                for (int i = 0; i < 4; i++) {
-                    dropFromPlayer(player, data.armor.removeItemNoUpdate(i));
-                }
-                for (int i = 0; i < data.knapsack.getContainerSize(); i++) {
-                    dropFromPlayer(player, data.knapsack.removeItemNoUpdate(i));
-                }
-                data.armor.setChanged();
+            dropExtraSlots(player, level);
+        }
+    }
+
+    private static void dropExtraSlots(ServerPlayer player, ServerLevel level) {
+        PlayerData data = TPlayer.data(player);
+        if (!level.getGameRules().get(GameRules.KEEP_INVENTORY)) {
+            for (int i = 0; i < 4; i++) {
+                dropFromPlayer(player, data.armor.removeItemNoUpdate(i));
             }
+            for (int i = 0; i < data.knapsack.getContainerSize(); i++) {
+                dropFromPlayer(player, data.knapsack.removeItemNoUpdate(i));
+            }
+            data.armor.setChanged();
         }
     }
 
@@ -276,7 +288,7 @@ public final class PlayerEvents {
     /** 1 in 100 spiders spawns with a creeper on its back. */
     private static void spawn(FinalizeSpawnEvent event) {
         Mob mob = event.getEntity();
-        if (mob.getType() != EntityTypes.SPIDER || mob.getRandom().nextInt(100) != 0) {
+        if (!TConstruct.active() || mob.getType() != EntityTypes.SPIDER || mob.getRandom().nextInt(100) != 0) {
             return;
         }
         ServerLevel level = event.getLevel().getLevel();

@@ -20,6 +20,8 @@ public final class TConstruct {
 
     public TConstruct(IEventBus modBus) {
         modBus.addListener(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent.class, ItemCapabilities::register);
+        // Teil 27k: 1.4.3 only in Hexxit Legacy (creative tabs and JEI hide it elsewhere)
+        hexxit.worldgen152.HexxitWorldType.exclusiveNamespace(MOD_ID, true);
         CompatCommand.init();
         TItems.register(modBus);
         TBlocks.register(modBus);
@@ -38,6 +40,16 @@ public final class TConstruct {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             tconstruct.client.TClient.register(modBus);
         }
+    }
+
+    /**
+     * Teil 27k: 1.4.3 only works in Hexxit Legacy, Tinkers 3.12.1 ({@code tconstruct3}) owns every other world type.
+     * The recipes this mod builds in code (melting, alloys, casting, drying, chisel, part builder, tool station) ask
+     * this; the server's world when there is one (also single player), else what the server sent the client.
+     */
+    public static boolean active() {
+        net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        return server != null ? hexxit.worldgen152.HexxitWorldType.isLegacy(server) : hexxit.worldgen152.HexxitWorldType.clientLegacy();
     }
 
     public static Identifier id(String path) {

@@ -28,11 +28,6 @@ public final class IntegratedConfig {
                         "gravel with the pack's amounts up to y 128 (diamonds in the stone below the surface too) instead of vanilla's ore features.",
                         "false = vanilla ores of today, no CoFH ores.")
                 .define("replaceVanillaOres", true);
-        ore(b, "tconstruct:tin_ore", "generateTin", "Tinkers' Construct tin ore");
-        ore(b, "tconstruct:aluminum_ore", "generateAluminum", "Tinkers' Construct aluminum ore");
-        ore(b, "tconstruct:cobalt_ore", "generateCobalt", "Tinkers' Construct cobalt ore (Nether)");
-        ore(b, "tconstruct:ardite_ore", "generateArdite", "Tinkers' Construct ardite ore (Nether)");
-        ore(b, "tconstruct:surface_ores", "generateSurfaceOres", "Tinkers' Construct ore gravel near the surface");
         ore(b, "cofhcore:custom_ores", "generateQuantumOre", "qCraft quantum ore (CoFH World custom generation)");
         ore(b, "meteors:meteors", "generateMeteorOre", "Falling Meteors underground meteor ore");
         b.pop();

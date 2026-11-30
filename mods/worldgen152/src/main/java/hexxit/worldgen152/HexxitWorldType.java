@@ -63,6 +63,23 @@ public final class HexxitWorldType {
         CLIENT_LISTENERS.add(listener);
     }
 
+    private static final java.util.Map<String, Boolean> EXCLUSIVE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Teil 27k: everything of this namespace belongs only to Hexxit Legacy ({@code legacy} true) or only to the other
+     * world types (false). The client hides its items, fluids and JEI categories in the other world type (creative
+     * tabs: {@code client.WorldTypeVisibility}, JEI: {@code compat.WorldTypeJeiPlugin}); {@code /give} still works.
+     */
+    public static void exclusiveNamespace(String namespace, boolean legacy) {
+        EXCLUSIVE.put(namespace, legacy);
+    }
+
+    /** Client side: whether content of this namespace is hidden in the world the player is in. */
+    public static boolean hiddenOnClient(String namespace) {
+        Boolean legacy = EXCLUSIVE.get(namespace);
+        return legacy != null && legacy != clientLegacy;
+    }
+
     /** Internal (payload handler, client logout): sets what the client knows. */
     public static void setClient(boolean legacy) {
         if (legacy != clientLegacy) {

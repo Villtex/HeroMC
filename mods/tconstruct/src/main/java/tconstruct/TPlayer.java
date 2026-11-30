@@ -171,6 +171,9 @@ public final class TPlayer {
             return;
         }
         PlayerData data = data(player);
+        if (payload.which() != 0 && !TConstruct.active()) {
+            return; // Teil 27k: the extended inventory belongs to 1.4.3, Hexxit Legacy only
+        }
         if (payload.which() == 1) {
             player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ArmorExtendedMenu(id, inv, data.armor), Component.empty()));
         } else if (payload.which() == 2 && data.armor.getItem(PlayerData.KNAPSACK_SLOT).is(KNAPSACK.get())) {
