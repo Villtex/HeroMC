@@ -1,0 +1,3 @@
+# Nicht portierte Originalquellen und unfertige Zwischenstände (Teil 27): kein Projektcode, halten graph.json unter 100 MB
+mods/*/todo/
+mods/*/wip/
