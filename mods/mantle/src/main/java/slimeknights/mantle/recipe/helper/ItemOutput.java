@@ -317,9 +317,15 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
     private final boolean nonEmpty;
     private final boolean readCount;
     private final RecordLoadable<ItemStack> stack;
+    /**
+     * Port 26.3 (Teil 27k): network form always allows empty. A tag output whose tag is empty in this pack (compat
+     * metals) gives an empty stack, and the required form threw while syncing the recipes to the client (JEI).
+     */
+    private final RecordLoadable<ItemStack> network;
     Loadable(boolean nonEmpty, boolean readCount) {
       this.nonEmpty = nonEmpty;
       this.readCount = readCount;
+      this.network = readCount ? ItemStackLoadable.OPTIONAL_STACK_NBT : ItemStackLoadable.OPTIONAL_ITEM_NBT;
       // figure out the stack serializer to use based on the two parameters
       // we always do NBT, just those that vary
       if (nonEmpty) {
@@ -402,12 +408,12 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
 
     @Override
     public ItemOutput decode(FriendlyByteBuf buffer, TypedMap context) {
-      return fromStack(stack.decode(buffer, context));
+      return fromStack(network.decode(buffer, context));
     }
 
     @Override
     public void encode(FriendlyByteBuf buffer, ItemOutput object) {
-      stack.encode(buffer, object.get());
+      network.encode(buffer, object.get());
     }
 
 
