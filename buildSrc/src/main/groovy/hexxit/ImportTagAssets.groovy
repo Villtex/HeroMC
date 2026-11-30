@@ -124,6 +124,10 @@ abstract class ImportTagAssets extends DefaultTask {
     private static String forgeToNeo(String text) {
         return text.replace('"forge:item/', '"neoforge:item/').replace('"forge:block/', '"neoforge:block/')
                    .replaceAll(/("loader"\s*:\s*")forge:/, '$1neoforge:')
+                   // Teil 27i: tank models bake like the GUI model (fluid drawn by the block entity renderer), fluid
+                   // textured drains and controllers like Mantle's retextured model (fluid face keeps its default texture)
+                   .replaceAll(/("loader"\s*:\s*")tconstruct3:tank"/, '$1tconstruct3:gui"')
+                   .replaceAll(/("loader"\s*:\s*")tconstruct3:fluid_texture"/, '$1mantle:retextured"')
     }
 
     /** Model loaders whose blocks need a world-aware block state model in 26.3 (Mantle, Teil 27c) */

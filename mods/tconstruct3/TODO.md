@@ -1,6 +1,6 @@
 # Tinkers' Construct 3.12.1 – offen (Teil 27)
 
-Stand nach 27g (Tische, gemeinsame Inhalte, Flüssigkeiten). Ausführlich: Skill `tinkers3-263`, Bericht des Konverters `tools/convert_report.md`.
+Stand nach 27i (Schmelzerei und Gießerei). Ausführlich: Skill `tinkers3-263`, Bericht des Konverters `tools/convert_report.md`.
 
 ## Wo der Code liegt
 
@@ -44,9 +44,11 @@ Stand nach 27g (Tische, gemeinsame Inhalte, Flüssigkeiten). Ausführlich: Skill
   von Angelhaken, Flüssigkeitsstrahl, Werkzeug-Inventar, Tasten, Ladebalken, Abbau-Umrissen. Aus 27h weiter offen:
   `mob_equipment`, Befehle `shared/command` (27k), Punch-Knockback an Vanilla-Pfeilen, `Config.toolTweaks`,
   `verifyTagAfterLoad` (27k).
-- **27i:** Gussformen `PartCastItem`, `CastItemObject`, `ItemDeferredRegisterExtension.registerCast` (todo),
-  `smeltery`-Pakete im `TinkerNetwork`, Platten-Attrappen im Teile-Tab. Komponente `tconstruct3:tank` (Konverter
-  vorläufig) festlegen.
+- **27i erledigt:** offen: Flüssigkeit im Tank-Item-Modell (eigenes Item-Modell mit `TinkerSprites.fluidQuads` statt
+  `tconstruct3:gui`), Flüssigkeitsfläche von Abfluss/Steuerung (1.20.1 `FluidTextureModel`, jetzt `mantle:retextured`),
+  Abkühl-Einblendung des Gussstücks (1.20.1 `CastingItemRenderTypeBuffer`), Fehlerblock durch Wände (`ERROR_BLOCK`),
+  `maxSmelteryItemQuads` zählt Items statt Quads; Client-Sicht: Schmelzerei-/Legierer-Bildschirm, Kanal, Kanonen,
+  Werkzeug-Tank. `mob_equipment`/Befehle weiter 27k.
 - **27j:** `trim_material` (16) auf das 26.3-Format; `EnderSlimeTeleportEvent` (todo, braucht `EnderSlimeEntity`);
   Geoden-Klänge (`Sounds` mit `GeodeItemObject.BudSize` sind da); `minecraft:geode`/`ore`/`tree`-Features prüfen.
 - **27k:** Integrated-Features von 1.4.3 abschalten; JEI/Kreativ-Tabs über `HexxitWorldType.onClientChange` neu

@@ -1,6 +1,6 @@
 ---
 name: tinkers3-263
-description: Beim Arbeiten an Tinkers' Construct 3.12.1 und Mantle (mods/tconstruct3, mods/mantle, Teile 27a–27k) benutzen – Mod-ID tconstruct3 neben 1.4.3 (tconstruct), Quellen vom Tag holen, Daten-Konverter convert_data.py und sein Bericht, Daten ordnerweise einschalten (data-enabled.txt), Welttyp-Regel (1.4.3 nur Hexxit Legacy, 3.12.1 nur Integrated) in Daten und Code über worldgen152:world_type und HexxitWorldType, Assets aus dem Tag mit umbenanntem Namensraum. Ab 27d: Werkzeugdaten als Datenkomponenten (ToolStack, ToolDataComponents), Tinkers-IDs als ResourceId mit .location(), Ersatz für LazyOptional/Tier/Capabilities, Platzhalter TinkerTools/TinkerCommons, große Ports stufenweise mit -Pwip und die Lombok-Falle bei Fehlern im Klassenkopf. Ab 27e: Modifikator-Module, Werkzeug-Capabilities über ItemAccess, keine ItemStacks beim Datenladen (ItemOutput, LazyTagHolderSet), Ausschlüsse in data-enabled.txt. Auch für Client-Code von Mantle/Tinkers auf 26.3: GUI-Umbau (tools/gui_to_extract.py), Bildschirme, Handbücher, Modell-Lader und Blockstate-Modelle, Flüssigkeits-Modelle, Block-Renderer mit Submit-Pipeline. Ab 27f: Rezept-Typen (Serializer mit Typ, eigene Zutaten als ICustomIngredient, Werkbank-Rezepte mit Codec, fehlende Tags/Items brechen das Laden ab). Ab 27f2: Item-Modelle der Tinkers-Items (items/*.json aus dem Asset-Import, tconstruct3:tool/material, TinkerSprites, Prüfen mit item_model-Stöcken). Ab 27g: Block-Entities mit Item-Komponenten (Textur, Material, Farbe, Inhalt), Item-Handler über Mantle ItemHandlers, Tags mit optionalen Einträgen, Nahrung als Consumable, Brauen/Kessel/Oxidieren/Brennwert als Daten, Flüssigkeits-Layer/-Tönung, umgekehrte Flüssigkeiten. Ab 27h2: Rüstung zeichnen (TinkerArmorLayer, Ausrüstungs-Asset), Entity-Renderer, eigene ItemDisplayContext als Enum-Erweiterung, fehlende Netzwerk-Pakete.
+description: Beim Arbeiten an Tinkers' Construct 3.12.1 und Mantle (mods/tconstruct3, mods/mantle, Teile 27a–27k) benutzen – Mod-ID tconstruct3 neben 1.4.3 (tconstruct), Quellen vom Tag holen, Daten-Konverter convert_data.py und sein Bericht, Daten ordnerweise einschalten (data-enabled.txt), Welttyp-Regel (1.4.3 nur Hexxit Legacy, 3.12.1 nur Integrated) in Daten und Code über worldgen152:world_type und HexxitWorldType, Assets aus dem Tag mit umbenanntem Namensraum. Ab 27d: Werkzeugdaten als Datenkomponenten (ToolStack, ToolDataComponents), Tinkers-IDs als ResourceId mit .location(), Ersatz für LazyOptional/Tier/Capabilities, Platzhalter TinkerTools/TinkerCommons, große Ports stufenweise mit -Pwip und die Lombok-Falle bei Fehlern im Klassenkopf. Ab 27e: Modifikator-Module, Werkzeug-Capabilities über ItemAccess, keine ItemStacks beim Datenladen (ItemOutput, LazyTagHolderSet), Ausschlüsse in data-enabled.txt. Auch für Client-Code von Mantle/Tinkers auf 26.3: GUI-Umbau (tools/gui_to_extract.py), Bildschirme, Handbücher, Modell-Lader und Blockstate-Modelle, Flüssigkeits-Modelle, Block-Renderer mit Submit-Pipeline. Ab 27f: Rezept-Typen (Serializer mit Typ, eigene Zutaten als ICustomIngredient, Werkbank-Rezepte mit Codec, fehlende Tags/Items brechen das Laden ab). Ab 27f2: Item-Modelle der Tinkers-Items (items/*.json aus dem Asset-Import, tconstruct3:tool/material, TinkerSprites, Prüfen mit item_model-Stöcken). Ab 27g: Block-Entities mit Item-Komponenten (Textur, Material, Farbe, Inhalt), Item-Handler über Mantle ItemHandlers, Tags mit optionalen Einträgen, Nahrung als Consumable, Brauen/Kessel/Oxidieren/Brennwert als Daten, Flüssigkeits-Layer/-Tönung, umgekehrte Flüssigkeiten. Ab 27h2: Rüstung zeichnen (TinkerArmorLayer, Ausrüstungs-Asset), Entity-Renderer, eigene ItemDisplayContext als Enum-Erweiterung, fehlende Netzwerk-Pakete. Ab 27i: Forge-Capabilities von Block-Entities (Brücke TinkerCapabilities), Item-Flüssigkeiten über ItemFluidHandlerAdapter, onRemove/neighborChanged-Ersatz, Block-Entity-Renderer mit Render-State, leere Rezept-Eingaben und RecipeMap, Ausschlüsse aus dem Log erzeugen.
 ---
 
 # Tinkers' Construct 3.12.1 + Mantle auf 26.3 (Teil 27)
@@ -330,3 +330,28 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   (`ShieldBannerModifierSpriteSource`). Item-Trims sind Paletten-Permutationen (Suffix aus `TrimMaterial.paletteId`).
   Private Vanilla-Zeichner (`Hud.extractSlot`, `renderPlayerArm`) per AT. Reload-Listener-IDs nur einmal vergeben
   (doppelte ID bricht den Client-Start ab).
+
+## 26.3-Muster aus 27i (Schmelzerei)
+
+- **Block-Capabilities:** `library/capability`: BE implementiert `ICapabilityBlockEntity` (1.20.1 `getCapability(cap, side)` mit
+  `LazyOptional`, `ForgeCapabilities.FLUID_HANDLER/ITEM_HANDLER`), Aufrufe `TinkerCapabilities.get(be|stack, cap[, side])`
+  (Skript-Muster: `x.getCapability(...)` → `TinkerCapabilities.get(x, ...)`, `super.getCapability` → `LazyOptional.empty()`),
+  für fremde Mods `TinkerCapabilities.registerFluid/registerItem` im `RegisterCapabilitiesEvent`. `invalidateCaps` →
+  `setRemoved` + `TinkerCapabilities.invalidate(this)`.
+- **Item-Flüssigkeiten:** alter `IFluidHandlerItem` bleibt, Item implementiert Mantle `IFluidContainerItem` und gibt
+  `new ItemFluidHandlerAdapter(access, copy -> new OldHandler(copy))` zurück; Inhalt als Komponente `tconstruct3:tank`.
+- **Blöcke:** `use` mit Hand → `useItemOn` (Rest `TRY_WITH_EMPTY_HAND`), `onRemove` → BE `preRemoveSideEffects`,
+  `neighborChanged(fromPos)` → `updateShape(direction, neighborPos)`, Block-Tooltip → `RetexturedBlockItem`/Item-Klasse,
+  `getLightBlock` → `getLightDampening`, Pfad-Typ `DAMAGE_FIRE` → `FIRE`. Brennwert: `FuelHelper.getBurnTime`, Rest-Item
+  `FuelHelper.remainder`.
+- **Rezepte finden:** `RecipeMap#getRecipesFor` überspringt Eingaben mit `isEmpty()` – Flüssigkeits-/Entity-Eingaben
+  müssen `false` liefern (`IEmptyContainer`, `ICastingContainer`). Tag-Ausgaben wählen nach Mantle `tagPreferences`
+  (`tconstruct3` vor `tconstruct`).
+- **Renderer:** eigener Render-State je Renderer, Flüssigkeiten/Itemstapel im Extract kopieren bzw. auflösen
+  (`RenderingHelper.resolveItem`), Vertex-Arbeit mit Weltbezug (Hahnstrahl, Kanal) in `submitCustomGeometry`;
+  `getRenderBoundingBox` gehört zum Renderer. Neue Modell-Lader lassen sich im Asset-Import auf vorhandene abbilden
+  (`ImportTagAssets.forgeToNeo`).
+- **Ausschlüsse neu erzeugen:** alle `!`-Zeilen weg, Server starten, `>> Errors in element` + letzte `Caused by` parsen,
+  Element → Datei, nur Fehler „Unknown registry key“ späterer Teile ausschließen, Rest beheben. Tinkers-eigene Lader
+  (Modifikatoren, Fluid-Effekte) melden sich nicht dort – deren Ausschlüsse von Hand prüfen.
+

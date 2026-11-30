@@ -90,7 +90,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27g2 | Tinkers 3 G2: Client der Tische (Bildschirme im echten Client prüfen, Block-Modelle `material_block`/`gui`, Item-Tönung Tüftlerkiste, Soul-Glass-Overlay) | ~1.500 | 27g | Opus 5.5, mittel | ✅ erledigt |
 | 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | ✅ erledigt (Server) |
 | 27h2 | Tinkers 3 H2: Client der Werkzeuge (Rüstungsmodelle, Wurf-/Pfeil-/Angel-Renderer, Werkzeug-Bildschirm, Tasten, Partikel, Modifikator-Modelle, Helm-Ladebalken), im echten Client prüfen | ~4.000 | 27h | Opus 5.5, hoch | ✅ erledigt |
-| 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | offen |
+| 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | ✅ erledigt |
 | 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | offen |
 | 27k | Tinkers 3 K: JEI, Handbücher, Umschalten (1.4.3 nur Legacy, 3.12.1 nur Integrated), Kompat, Gesamtprüfung | ~7.000 | 27h–27j | Opus 5.5, mittel | offen |
 
@@ -2797,6 +2797,35 @@ Client (Skill `headless-client`) Werkzeuge bauen, benutzen, werfen, schießen, R
 ### Teil 27i – Schmelzerei und Gießerei
 `smeltery`: Schmelzerei, Gießerei, Brennkammer, Tanks, Abfluss, Hahn, Gussbecken/-tisch, Multiblock-Prüfung,
 Flüssigkeits-Renderer, Capabilities (Skill `compat-263`).
+
+#### Teil 27i – Stand (✅ erledigt)
+- **Umfang:** ganz `smeltery` ohne Datagen (Blöcke, Block-Entities, Module, Multiblock, Tanks, Items, Menüs, Pakete),
+  `common/multiblock`, Gussformen (`registerCast`, `PartCastItem`, `CastItemObject`), Client: alle Block-Entity-Renderer,
+  Melter-/Schmelzerei-/Legierer-/Einzelslot-Bildschirme, Tank im Werkzeug-Inventar (offen aus 27h2), Tabs (Gussformen,
+  gefüllte Tanks/Kannen im Flüssigkeits-Tab, Platten-Attrappen im Teile-Tab).
+- **26.3-Wege:** Forge-Capabilities über die Brücke `library/capability` (`TinkerCapabilities.get`, `ICapabilityBlockEntity`,
+  `registerFluid/registerItem`): Tinkers-Block-Entities behalten ihre `LazyOptional`-Methoden samt Invalidierung, fremde
+  Blöcke über NeoForge. Item-Flüssigkeiten (Tank, Kupferkanne) über Mantle `ItemFluidHandlerAdapter` + Komponente
+  `tconstruct3:tank` (`SimpleFluidContent`, Menge je Item). Brennwert `FuelHelper` (Komponente `cooking_fuel`).
+  `onRemove` → `preRemoveSideEffects` der Block-Entities, Quellposition in `neighborChanged` → `updateShape`,
+  Block-Tooltips → Mantle `RetexturedBlockItem`, Speichern über `ValueInput/Output` (Module mit `child`/`childrenList`).
+  Renderer mit Render-State, Flüssigkeiten per `submitCustomGeometry`; Modell-Lader `tank` → `tconstruct3:gui` und
+  `fluid_texture` → `mantle:retextured` im Asset-Import (Flüssigkeit zeichnen die Renderer). Anzeigearten melter/table/
+  casting_table/casting_basin/fluid_cannon als Enum-Erweiterungen.
+- **Gefundene Bibliotheksfehler:** Mantle `EmptyIngredient` passt auf leere Slots (Gießen ohne Gussform),
+  `IEmptyContainer`/Gieß-Eingaben sind für `RecipeMap#getRecipesFor` nicht leer, Tag-Vorliebe `tconstruct3` vor
+  `tconstruct` (sonst geschmolzenes Eisen von 1.4.3), `DisplayContextLoadable` mit Namensraum, `ItemOutput.getItem()`
+  (kein Stapel beim Laden), Teilebauer-Ergebnis `id`, Konverter lässt `ingredients` als Liste.
+- **Daten:** `recipe/smeltery`, `recipe/tools/parts`, `mantle/fluid_transfer` an; Ausschlüsse komplett aus dem Server-Log neu
+  erzeugt (nur noch Items/Blöcke/Mobs von 27j).
+- **Geprüft:** `CI=true ./gradlew pack` grün; Integrated 0 ERROR (298 Modifikatoren); per RCON Tank → Hahn → Becken gießt
+  einen Eisenblock, Melter mit Lava-Tank schmilzt Eisen aus dem Trichter, kleine Schmelzerei bildet sich, schmilzt Kupfer/Gold
+  und legiert Rotgold. Legacy 0 ERROR, keine 3.12.1-Daten. Im Client: Tank-, Messgerät-, Hahn- und Becken-Flüssigkeiten
+  sichtbar, Melter-Bildschirm mit JEI.
+- **Offen:** Flüssigkeit im Tank-Item-Modell (Items zeigen den leeren Tank), Flüssigkeitsfläche an Abfluss/Steuerung
+  (Standardtextur statt aktueller Flüssigkeit), abkühlendes Gussstück nicht eingefärbt/eingeblendet, Fehlerblock-Rahmen
+  nicht mehr durch Wände sichtbar; im Client nicht angesehen: Schmelzerei-/Legierer-Bildschirm, Kanal, Kanonen, Werkzeug-
+  Tank; doppelter Tab-Eintrag „Wooden Crossbow“ (27h).
 
 ### Teil 27j – Welt und Gadgets
 `world`: Schleiminseln (Erde, Himmel, Ozean, Blut im Nether, Ender im End, Ton) als 26.3-Strukturen mit Struktur-

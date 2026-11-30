@@ -657,7 +657,10 @@ public final class TinkerSmeltery extends TinkerModule {
     // ranged
     accept(output, getter, bowLimbCast);
     accept(output, getter, bowGripCast);
-    output.accept(arrowCast);
+    // Port 26.3: the arrow cast has no sand variants, add it once (26.3 rejects duplicate tab entries)
+    if (getter.apply(ingotCast) == ingotCast.get()) {
+      output.accept(arrowCast);
+    }
     // no binding cast
     // armor
     accept(output, getter, helmetPlatingCast);

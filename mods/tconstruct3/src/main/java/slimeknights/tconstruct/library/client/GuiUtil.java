@@ -107,4 +107,52 @@ public final class GuiUtil {
     TextureAtlasSprite sprite = slimeknights.tconstruct.library.client.TinkerSprites.get(pattern.getTexture());
     graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
   }
+
+  /* Fluid tanks (Port 26.3, Teil 27i: drawn as tiled GUI sprites, the depth of 1.20.1 is unused) */
+
+  /**
+   * Renders a fluid tank with a partial fluid level
+   * @param graphics  Graphics context
+   * @param screen    Parent screen
+   * @param stack     Fluid stack
+   * @param capacity  Tank capacity, determines height
+   * @param x         Tank X position relative to the screen
+   * @param y         Tank Y position relative to the screen
+   */
+  public static void renderFluidTank(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, FluidStack stack, int capacity, int x, int y, int width, int height, int depth) {
+    renderFluidTank(graphics, screen, stack, stack.getAmount(), capacity, x, y, width, height, depth);
+  }
+
+  /** Renders a fluid tank with a partial fluid level and an amount override */
+  public static void renderFluidTank(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, FluidStack stack, int amount, int capacity, int x, int y, int width, int height, int depth) {
+    if (!stack.isEmpty() && capacity > 0) {
+      int maxY = y + height;
+      int fluidHeight = Math.min(height * amount / capacity, height);
+      renderTiledFluid(graphics, screen, stack, x, maxY - fluidHeight, width, fluidHeight, depth);
+    }
+  }
+
+  /** Colors and renders a fluid sprite tiled over the area, positions relative to the screen */
+  public static void renderTiledFluid(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, FluidStack stack, int x, int y, int width, int height, int depth) {
+    if (!stack.isEmpty() && width > 0 && height > 0) {
+      TextureAtlasSprite sprite = slimeknights.mantle.client.render.FluidRenderer.getStillSprite(stack);
+      int color = slimeknights.mantle.client.render.FluidRenderer.getColor(stack);
+      if ((color & 0xFF000000) == 0) {
+        color |= 0xFF000000;
+      }
+      renderTiledSprite(graphics, sprite, x + screen.leftPos, y + screen.topPos, width, height, color);
+    }
+  }
+
+  /** Renders a sprite tiled over the area in 16x16 tiles, absolute positions */
+  public static void renderTiledSprite(GuiGraphicsExtractor graphics, TextureAtlasSprite sprite, int x, int y, int width, int height, int color) {
+    graphics.enableScissor(x, y, x + width, y + height);
+    // tile from the bottom so partial tiles are at the top, like 1.20.1
+    for (int ty = y + height - 16; ty > y - 16; ty -= 16) {
+      for (int tx = x; tx < x + width; tx += 16) {
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, tx, ty, 16, 16, color);
+      }
+    }
+    graphics.disableScissor();
+  }
 }

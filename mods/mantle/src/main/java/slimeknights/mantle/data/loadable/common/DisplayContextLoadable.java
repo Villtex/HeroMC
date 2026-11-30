@@ -30,7 +30,8 @@ public enum DisplayContextLoadable implements ResourceLocationLoadable<ItemDispl
 
   @Override
   public Identifier getKey(ItemDisplayContext object) {
-    return Identifier.withDefaultNamespace(object.getSerializedName());
+    // modded contexts (NeoForge enum extensions) already carry their namespace, e.g. tconstruct3:casting_basin
+    return Identifier.parse(object.getSerializedName());
   }
 
   @Override

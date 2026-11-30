@@ -4,7 +4,61 @@
       "enum": "net/minecraft/world/item/ItemDisplayContext",
       "name": "TCONSTRUCT3_THROWN",
       "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
-      "parameters": [-1, "tconstruct3:thrown", "FIXED"]
+      "parameters": [
+        -1,
+        "tconstruct3:thrown",
+        "FIXED"
+      ]
+    },
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "TCONSTRUCT3_MELTER",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [
+        -1,
+        "tconstruct3:melter",
+        "NONE"
+      ]
+    },
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "TCONSTRUCT3_TABLE",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [
+        -1,
+        "tconstruct3:table",
+        "NONE"
+      ]
+    },
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "TCONSTRUCT3_CASTING_TABLE",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [
+        -1,
+        "tconstruct3:casting_table",
+        "FIXED"
+      ]
+    },
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "TCONSTRUCT3_CASTING_BASIN",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [
+        -1,
+        "tconstruct3:casting_basin",
+        "NONE"
+      ]
+    },
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "TCONSTRUCT3_FLUID_CANNON",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [
+        -1,
+        "tconstruct3:fluid_cannon",
+        "FIXED"
+      ]
     }
   ]
 }

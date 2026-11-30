@@ -230,6 +230,7 @@ public final class TinkerTables extends TinkerModule {
     RetexturedHelper.addTagVariants(variants, tinkerStation, ItemTags.PLANKS);
     // stone tables
     RetexturedHelper.addTagVariants(variants, modifierWorktable, TinkerTags.Items.WORKSTATION_ROCK);
-    // end with smeltery controller and drain variants: TODO 27i TinkerSmeltery.addTableVariants
+    // end with smeltery controller and drain variants
+    slimeknights.tconstruct.smeltery.TinkerSmeltery.addTableVariants(itemDisplayParameters, output);
   }
 }

@@ -1,17 +1,17 @@
-# Graph Report - HeroMC  (2026-11-29)
+# Graph Report - HeroMC  (2026-11-30)
 
 ## Corpus Check
-- 23583 files · ~2,407,513 words
+- 23736 files · ~2,468,804 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 154 file(s) not represented in the graph (top: .mcmeta 67, .properties 48, .nbt 25)
 
 ## Summary
-- 42836 nodes · 168470 edges · 1302 communities (416 shown, 886 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 8893 edges (avg confidence: 0.85)
+- 44606 nodes · 176837 edges · 1269 communities (418 shown, 851 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 9521 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `65bcb344`
+- Built from commit: `b291581f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,129 +19,130 @@
 - StructureTFStrongholdComponent
 - Layer
 - net.minecraft.client.gui.GuiGraphicsExtractor
-- HumanEntity
+- Override
 - Context
 - expect.sh
 - com.mojang.serialization.MapCodec
-- slimeknights.mantle.data.loadable.primitive.EnumLoadable
+- IntervalType
 - StructureComponent
-- ArmorTextureSupplier
+- IDisplayCraftingTinkering
 - HeroMC – Hinweise für Claude
 - .claude/CLAUDE.md
 - OldBiome
 - IPartBuilderContainer
 - TypedMap
-- DimDoors.java
+- net.minecraft.world.level.LevelAccessor
 - IJsonPredicate
 - net.minecraft.core.RegistryAccess
-- LayoutIcon
-- LazyResultContainer
-- MaterialId
+- Pattern
+- .getPersistentData
+- net.minecraft.tags.TagKey
 - RetexturedHelper
 - .setBlock
-- TFBlocks
+- net.neoforged.neoforge.fluids.FluidType
 - convert_data.py
 - minecraft-dev
 - InvTweaksContainerManager
-- net.minecraft.core.component.DataComponentType
-- StatlessMaterialStats
-- net.minecraft.world.inventory.Slot
+- WorkbenchBackpackMenu
+- ToolAttackContext
+- net.minecraft.world.entity.EquipmentSlot
 - .getBlockId
-- list
-- DrawbridgeBlock
+- arraylist
+- TDeco
 - BDProjectile
 - net.minecraft.world.item.ItemStack
-- net.minecraft.world.entity.monster.spider.Spider
+- HeatingControllerBlock.java
 - ShowInTooltips
-- net.minecraft.world.level.block.entity.BlockEntityType
+- net.minecraft.resources.ResourceKey
 - MobHead
-- com.google.gson.JsonElement
+- TypedMap
 - MultiModuleScreen
 - TFEntityRenderers.java
 - DimDoors.java
 - MageEntity
 - DamageIndicatorsMod
-- TreeAOEIterator.java
+- BoxAOEIterator
 - net.minecraft.world.entity.LivingEntity
 - State
 - argparse
-- com.google.gson.Gson
+- org.jetbrains.annotations.ApiStatus.Internal
 - artifice/tools/gen.py
-- RecordLoadable
+- SRBlocks.java
 - TableBlockEntity
-- SkullType
-- TagSource
-- net.minecraft.world.entity.Mob
-- AltarCategory.java
+- HeatingStructureBlockEntity
+- ResourceOrTagKeyArgument
+- .setBlock
+- AltarRecipe
 - original_server.sh
 - net.minecraft.world.item.crafting.CraftingInput
 - net.neoforged.neoforge.fluids.FluidStack
-- net.minecraft.client.Minecraft
-- ZuluPlants.java
+- InvTweaks
+- AloeVeraBlock
+- AppearanceData
 - SectionData
-- BookScreen
 - Redcap
 - Hydra
 - JEI-Plugin für einen portierten Mod
-- net.minecraft.client.input.MouseButtonEvent
+- TinkerStationScreen
 - slimeknights.mantle.data.loadable.record.RecordLoadable
 - ToolType
-- BuildingManager
+- .Piece
 - Material
 - TinyBird
 - Chicobo
 - GlassColor
 - QuestRam
-- slimeknights.tconstruct.library.materials.definition.MaterialId
-- INumericToolStat
+- MaterialVariantId
+- MaterialStatsId
 - net.minecraft.client.model.geom.ModelPart
-- EbxlTreeGens
-- CastingBlockEntity
+- Acuteness
+- CastingTankBlockEntity
 - PotionKind
 - ConnectedModel.orig.java
 - net.minecraft.client.renderer.texture.TextureAtlasSprite
 - Key
 - InventoryBlockEntity
-- TPlayer
+- PlayerEvents
 - Chocobo
 - entityrenderersevent
 - os
 - twilightforest/tools/gen.py
-- ToolModel.java
+- MaterialModel.java
 - net.minecraft.world.level.block.BonemealSource
 - HydraMortar
 - ShotEntity
 - BossRenderers
 - Override
-- net.minecraft.world.entity.Entity
-- BlockDeferredRegister
-- SmelteryBlockEntity
+- TFMaps.java
+- MetalItemObject
+- FaucetBlockEntity
 - net.minecraft.world.entity.EntityType
-- EnumObject
+- BlockDeferredRegister
 - FluidOutput
 - TrophyRenderer
-- OldStructures
+- Arbeitsplan: Hexxit 1.0.11 → NeoForge 26.3
 - natura/tools/gen.py
 - Naga
 - UncraftingMenu
 - Bäume und Äxte bei TreeCapitator anmelden
 - .generate
-- slimeknights.mantle.data.predicate.IJsonPredicate
+- IToolContext
 - Behaviors
-- net.minecraft.world.level.material.Fluid
+- ICastingContainer
 - ConnectableBlockEntity
 - .getItem
-- net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
+- slimeknights.mantle.util.html.HtmlSerializable
+- ImportTagAssets.groovy
 - MapGenTFMajorFeature.java
 - WeaponCaseBlock
 - net.minecraft.commands.CommandSourceStack
 - SpectralPet
 - InvTweaksHandlerSorting
-- ModifierId
-- FluidTransferHelper
+- ControllerBlock
+- FluidTransferHelper.java
 - IToolStat
 - Upgrade
-- OldChunkGenerator
+- SearedTankBlock
 - ToolModel
 - harkenscythe/tools/gen.py
 - BlockDeferredRegister.java
@@ -149,70 +150,70 @@
 - MobControlScreen
 - GuardSound
 - Tier
-- TinkerStationScreen
+- net.minecraft.client.gui.components.Button
 - net.minecraft.world.item.ItemDisplayContext
 - meteorsmod/tools/gen.py
 - Starting the test client without a screen
 - Override
-- WrapperSlot
-- ArrayLoadable
+- WritingDeskBlockEntity
+- MaterialSwappingRecipe
 - convert_tree.py
-- InfernalMobsCore
+- Override
 - PotionLauncherItem
-- net.neoforged.neoforge.common.ItemAbility
+- Override
 - Gen
 - ToolInventoryCapability
 - betterdungeons/tools/gen.py
 - FireJetBlock
-- RegistryObject
+- TFMaze
 - Override
 - net.minecraft.world.level.material.FluidState
-- TinkerControlPacket
+- ToolClientEvents
 - TowerDeviceBlock
-- CraftingContainerWrapper
+- TinkerSmeltery.java
 - CritterBlock
-- ModuleHook
+- IToolStackView
 - EnchantTableScreen
 - TinkerStationBlockEntity
-- com.mojang.brigadier.suggestion.Suggestions
+- com.mojang.brigadier.builder.LiteralArgumentBuilder
 - gen_plants.py
 - FilteredRecipe
 - Verhalten ohne Spieler prüfen (26.3)
 - Sounds
 - ChocopediaScreen
-- Block
+- ArmorDyeingRecipe.java
 - net.minecraft.world.level.biome.Biome
 - net.neoforged.neoforge.event.entity.EntityTeleportEvent
 - Food
-- Builder
+- .TConstruct
 - net.neoforged.bus.api.IEventBus
 - gen_humans.py
 - ToolContainerMenu
 - HarkenScythe
-- net.minecraft.world.level.block.entity.BlockEntity
+- SmelteryBlockEntity
 - ModifierWorktableBlockEntity
-- net.neoforged.neoforge.fluids.FluidStack
-- IntLoadable
+- FluidAction
+- OldBiped
 - net.minecraft.world.effect.MobEffect
 - MaterialBlockModel
 - AerialAnimal
-- AltarRecipe
+- CastingBlockEntity
 - SmelteryRecipes
-- BDItems
+- HumanEntity
 - net.minecraft.network.FriendlyByteBuf
-- .sound
+- GrindStarEntity
 - ArtificeJeiPlugin.java
 - xreliquary/tools/gen.py
-- ResourceLocationLoadable
-- CharmEffect
-- PotionFluidType
+- net.minecraft.resources.Identifier
+- TFEntities.java
+- net.minecraft.world.item.alchemy.Potion
 - net.minecraft.network.RegistryFriendlyByteBuf
 - ZuluMaze
 - .get
 - ToolStationScreen
-- MaterialStatsModule
+- RandomMaterial
 - legendgear/tools/gen.py
-- .getDefaultValue
+- TinkerStationDamagingRecipe
 - gen_gear.py
 - LGBlocks.java
 - SpiderBoss
@@ -222,797 +223,756 @@
 - OffhandCooldownTracker
 - CraftingStationBlockEntity
 - biomes.py
-- Builder
-- net.minecraft.world.Container
+- MantleItemLayerModel.java
+- net.minecraft.world.entity.player.Inventory
 - OldEnchanting
 - net.minecraft.client.multiplayer.ClientLevel
-- ToolFluidCapability.java
-- .shooter
-- MonkingBoss
+- net.minecraft.client.resources.model.ModelBaker
+- TurtleBoss
+- BDBoss
 - ScarecrowEntity
 - Hydra
 - ItemStackHandler
 - QuantumComputerBlockEntity
 - MeteorShieldBlockEntity
 - ManualScreen
-- TransportEvents
+- .get
 - .pitch
-- IDisplayCraftingTinkering
+- IDisplayTinkerStationRecipe
 - net.minecraft.client.renderer.block.BlockAndTintGetter
 - Mobs, Spawn-Eier und Boote auf 26.3
 - LifedrainScepterItem
-- MaterialTraits
+- MeltingModuleInventory
 - json
-- TinkerTags.java
+- net.minecraft.network.chat.Component
 - javax.annotation.Nonnull
 - Combat152
-- BackToolsClient
-- net.minecraft.client.renderer.block.dispatch.BlockStateModelPart
+- SpectralRenderers.java
+- BlockModel
 - EntityIngredient
-- LiquidState
+- .write
 - OldGeneratorFeature
 - SingleKeyMultimap
 - BaseContainerMenu
 - ChocoboColor
-- ResourceWrapper
+- AlloyerBlockEntity
 - ConditionalMiningSpeedModule
-- TItems
-- LimitedMobSpawnerBlockEntity
+- PatternBuilder
+- OldChunkWriter.java
 - net.minecraft.network.protocol.common.custom.CustomPacketPayload
 - CombatFishingHook
 - QBlockEntity
 - Modifiers
 - ReinforcedChestBlockEntity
 - ICommonRecipe
-- NaturaItems
+- InvTweaksConfig
 - State
 - tconstruct/tools/gen.py
 - TypedBuilder
-- ShieldBannerModifierSpriteSource
+- CommonsClientEvents.java
 - RuinTemplate
 - ElementScreen
-- ModifierManager
-- MaterialRepairModule
+- ArtificeBlocks
+- HydraHeadContainer
 - ArmorRenderContext
 - ContainerBlockEntity
-- VoidContents
+- MeleeAttack
 - .angle
-- AbstractChestBlockEntity.java
-- TinkerCommons.java
-- MaterialStatType
-- org.jetbrains.annotations.ApiStatus.Internal
-- FrostArrow
+- TinkerTables
+- ClearGlassPaneBlock
+- DisplayCastingRecipe
+- net.neoforged.neoforge.common.ModConfigSpec
+- NetworkWrapper
 - CratePileData
-- ThrownShuriken
+- javax.annotation.Nonnull
 - OldPainting
 - FluidEffectProjectile
-- LanCommands
+- net.minecraft.commands.CommandSourceStack
 - betterstorage/tools/gen.py
-- ProjectileType
-- EntityEventHandler
+- Grenade
+- CombatFishingHookRenderer
 - OldChunkGenerator.java
-- net.minecraft.world.level.chunk.ChunkGenerator
+- .build
 - Daten-Konverter Tinkers 3.12.1 / Mantle – Bericht
 - TFLayout
-- .getResource
-- Mw
+- MonkingBoss
+- MwGui
 - compare_original.py
-- FallingMeteor
-- Builder
+- MeteorType
+- WoodBlockObject
 - TODO.md
-- FluidTooltipHandler
-- HSEvents.java
+- ClientEvents.orig.java
+- SoulEntity
 - CratePlayerView
-- AmuletItem
-- BSMenu
+- KeeperItem
+- InvTweaksConfigSortingRule
 - PostFixOperator
 - InfernalMobsClient
 - HSSkullRenderer
 - TreeDefinition
-- Twilight Forest weiterbauen
-- lombok.Getter
+- IMasterLogic
+- BookData
 - EntityState
 - MagicLogSpecialBlock
 - ToolHarvestEvent
 - HydraHeadRenderer
-- IntRange
-- IToolPart
-- net.neoforged.neoforge.fluids.FluidType
+- net.minecraft.world.item.equipment.ArmorType
+- TableRenderer
 - CratePileMap
 - WildBoarModel
 - TileInventory
-- ArmorSet
+- TinkerTabsWidget
 - Waffen, Geschosse und Spezial-Items (1.5.2 → 26.3)
-- Type
-- CastingBlockEntity
-- ZuluGear
+- InvTweaksHandlerShortcuts
+- Builder
+- CampfireBlock
 - StructureBoundingBox
 - BackpackConfig
 - .fillMap
 - OldStructure.java
 - SpikesBlock
-- ServantTileEntity
-- OldChunk
-- KeeperItem
-- SoulShards
+- TinkerClient.java
+- CopperCanItem
+- .extractRenderState
 - ZuluMonster
-- net.minecraft.world.level.block.TintedParticleLeavesBlock
+- NaturaBlocks.java
 - FluidCuboid
 - PlatingMaterialStats
-- net.minecraft.world.entity.player.Player
+- net.minecraft.world.item.Item
 - LegendGear – offen und bewusste Abweichungen
-- BDCreatureRenderers.java
+- net.minecraft.client.renderer.entity.state.HumanoidRenderState
 - Falling Meteors – offen und bewusste Abweichungen
 - secretrooms/tools/gen.py
 - CellType
-- com.google.gson.JsonObject
-- .performRecipe
+- SizedIngredient
+- net.minecraft.world.item.crafting.RecipeType
 - InfiTool
 - Connection
 - TinkerModule.java
 - Infernal Mobs – offen
-- LongLoadable
-- FunctionalInterface
-- ClientGeneratePartTexturesCommand
+- AnimalMountedByEntity
+- SmelteryTank
+- .runMaterial
 - Xeno's Reliquary – offen und bewusste Abweichungen
-- LazyModifier
+- Ring
 - SecretRoomsMod – offen und bewusste Abweichungen
+- Mw
 - TinkerArrow
-- ArmadilloRenderer
+- ArmadilloEntity
 - FakeLevelData
 - .useOn
-- FireflyRenderer
+- BlockGoblin
 - damageindicators/TODO.md
 - mapwriter/TODO.md
 - BuilderHelper
-- FluidBuilder
+- ItemRegistryAdapter
 - TextComponentElement.java
-- TankBlockEntity
+- Builder
 - WorldGen152
 - SaguaroBlock
 - RegistryAdapter
-- StructureElement
-- EvilSpectralMiner
+- ArrowButton
+- MaterialBlockModel.java
 - BlockID
 - ResourceValidator
 - SmallCritter
-- ArmadilloEntity
+- BombEntity
 - Blueprint
 - Architect
 - ModifiableArrow
-- HandgunItem
-- GuardEvents
-- BloodSplashBlock
-- BDBlockProjectile
-- RightClickBlock
+- net.minecraft.world.entity.player.Player
+- HSBlocks
+- BDItemUtil
+- Override
 - Chase
 - net.neoforged.neoforge.transfer.fluid.FluidResource
 - CrateBlockEntity
-- .BetterDungeons
+- InvTweaksHandlerSorting
 - BattleTowerGolem
-- .setBlock
-- Craters
-- Structure
-- .getMobTarget
-- org.joml.Vector3f
-- OldNetherChunkGenerator
-- hexxit.worldgen152.core.layer.Layer
-- BooleanArrayLoadable
+- OldWorld
+- Baked
+- it.unimi.dsi.fastutil.floats.FloatStack
+- MM_Sprint
+- TombstoneBlockEntity
+- IModifierWorktableRecipe
+- AbstractCastingBlock
+- TableBlock
 - LandmineLogic
-- TinkerFluids
-- MeteorData
+- TinkerFluids.java
+- MultiAlloyingModule
 - list
-- FortuneCoinItem
+- HydraPart
 - UrGhast
 - AbstractChocobo
-- Kind
-- Pre
-- OldStructureBuild.java
-- MeteorEvents
+- .draw
+- SlimeBounceHandler
+- FireballModule
+- .keyPressed
 - KnightMetalBlock
-- Post
-- ImportOriginalAssets
-- SoulRenderer
-- Essence
-- Builder
-- CrystalshotEntity
+- net.neoforged.bus.api.SubscribeEvent
+- Override
+- net.minecraft.client.renderer.entity.state.EntityRenderState
+- .isSuitableTargetAlly
+- ArmorTextureSupplier
+- FrostArrow
 - TFSpawns
 - Lizenzen der portierten Mods
-- ThrownTool
+- MaterialRepairModule
 - HookShoot
 - .runForType
 - ArmorRules
 - TinkerHeadType
-- DryingRackBlock
+- TreeDefinition
 - BeanstalkBlock
-- HSEvents
-- BiomassPlantBlock
-- Orientation2D
-- FaucetBlock
+- TFBlocks
+- slimeknights.tconstruct.library.tools.context.EquipmentChangeContext
+- SkeletonDruid
+- StructurePieceBlockSelector
+- inputconstants
 - ItemOutput
-- LegacyLoadable.java
-- TankModule
-- BookWritingScreen
+- GuiCustomLanPermissions
+- ZuluBigAnimal
+- QuantumComputerItem
 - Direct
-- LootTableInjector
+- com.mojang.serialization.Codec
 - MoreBowItem
-- TinkerAPIMaterialException
+- RestrictedCompoundTag
 - net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 - ToolCoreItem
 - .registerMeta
-- Artifice.java
-- MeteorsConfig
-- ModifierCondition
+- Tinkers' Construct 3.12.1 + Mantle auf 26.3 (Teil 27)
+- ArmorStandBlock
+- MaterialArmorTextureSupplier
 - BookType
-- CustomFireball
-- ArmorBarHud
-- Tinkers' Construct im Port (Stand Teil 25f, Port vollständig)
-- LimboChunkGenerator
-- MM_Ender
-- BS
-- ListContainer
-- net.minecraft.client.gui.screens.Screen
+- net.minecraft.world.damagesource.DamageType
+- HydraHead
+- TMaterial
+- NetherTerrain
+- TinkerItemProperties
+- Builder
+- CapsuleStationBlockEntity
+- net.minecraft.server.MinecraftServer
 - tconstruct
-- Override
-- FluidContainerIngredient.java
-- InventorySlotSyncPacket
-- LazyTagHolderSet
-- CamoChestBlockEntity
-- BlockVariable
+- BackpackBlockEntity
+- NestedIngredient
+- RegionStore
+- BossSpawnerBlock
+- TFClient
+- net.neoforged.neoforge.common.conditions.ICondition
 - MobModifier
-- item/BackpackItem.java
+- CamoChestBlockEntity
 - .PrintPressMenu
-- com.mojang.datafixers.util.Function3
-- GeometryContextWrapper
+- TimeTint.java
+- AltarBlockEntity
 - net.minecraft.world.item.enchantment.Enchantment
 - FinchEntity
 - KeyItem
-- StatsCommand
+- convert_tree.py
 - MaxToolStat
-- TFEventListener
-- OldGameIds
-- Natura
-- DistortionCloakItem
+- .scan
+- Builder
+- GlowBlock
+- BlockID
 - BookCommand.java
-- net.minecraft.resources.Identifier
-- SlimeBoss
+- net.minecraft.core.RegistryAccess
+- projectzulu/tools/gen.py
 - net.minecraft.world.level.block.state.BlockState
 - Override
 - LimitedMobSpawnerRenderer.java
 - PartType
-- HSItems
+- ModifierModel
 - PelicanEntity
-- Frienderman
-- Monolith
+- ToolCapabilityProvider
+- ProxyTankBlock
 - ZuluBigAnimal
 - AntigravityEffect
-- ContainerWrapper
-- Dungeons
+- StalactiteBlock
+- Monolith
 - .onUpdate
 - ReversedListBuilder
-- BlockTagLootCondition
+- TFMapsClient
 - Detailing
-- DummyArmorMaterial
-- HandleMaterialStats
+- .generate
+- ChocoboSpawner
 - XRItems.java
 - BDSpawnerBlockEntity
 - .useWithoutItem
-- CrystalshotRenderer.java
+- Ore
 - CellIndexDirection
 - PartBuilderContainerMenu.java
-- DummyToolStack
-- Detailing.java
-- MM_Poisonous
-- AltarBlockEntity
+- ToolStack
+- ConnectedBlockStateModel
+- EssenceCrystal
+- AltarBlock
 - QCConfig
-- net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
+- LibraryClientEvents.java
 - Operation
-- MistWolfRenderer.java
+- TFPortalBlock
 - BDMagicArrow
-- .compareTo
-- StaticModifier
+- TFBird
+- .getDefaultValue
 - slimeknights.tconstruct.library.tools.nbt.IToolStackView
 - .potion
 - Kind
 - ArmorUtil
 - net.minecraft.world.level.block.Block
 - .run
-- CapacityStat
-- BookElement.java
-- TagCombinationCondition
-- SledgeParts.java
-- AltarMenu
+- ItemKey
+- TypesettingScreen
+- QuarterLogBlock
+- MapView
+- HydraHeadRenderer
 - ArgumentTypeDeferredRegister
 - AttributeDeferredRegister
-- RegistrationHelper
-- BloodwoodLogBlock
+- HeroMC – Hexxit 1:1 für Minecraft 26.3
+- .playSound
 - ProjectileWithKnockback
-- NBTTags
-- LevelingInt
-- HeatscarSpiderRenderer.java
-- SmelteryMenu
+- MagicMirrorItem
+- INumericToolStat
+- entityrendererprovider
+- BudSize
 - net.minecraft.core.BlockPos
-- TinkerItemModel
+- MaterialHasFallbackModifierModel
 - ModifierFormula
 - Tinkers' Construct – offen nach Teil 25f (Port abgeschlossen)
-- RiftSignatureItem
+- PostFixFormula
 - LGParticle
-- AlwaysPresentRecordField
-- VultureEntity
-- MonsterRenderer
-- TFItems
-- .use
+- InventoryMenuModule
+- WeatheringPlatformBlock
+- ThrownDagger
+- CustomExplosion
+- RenameScreen
 - CritterRenderer
-- HSSkullBlock
+- BDBlockProjectile
 - ReedPipesItem
-- ContainerFoodItem
-- OreRateType
+- ChocoboModel
+- DisplayContextLoadable
 - FluidParticle
-- PlayerData
-- MazeSlime
-- MoveBlocksFluidEffect.java
-- .inventoryTick
+- Entanglements
+- AltarBlockEntity
+- RiftBlockEntity
+- MM_1UP
 - ZuluLandAnimal
 - ConfigEnabledCondition
-- KeyItem
-- net.minecraft.nbt.CompoundTag
+- .get
+- javax.annotation.Nullable
 - SmelteryScreen
-- CoFHCommand
+- JasperBlock
 - MM_Gravity
 - Type
-- ColorLoadable
-- IdExtender
-- HornBillEntity
-- Empty
-- MergingField
-- UpdateMaterialsPacket
-- ToolHookIngredient
-- .checkSchedule
+- StateVariantStringBuilder
+- EnderSlimeTeleportEvent
+- HelmetModels
+- Override
+- MM_Lifesteal
+- MM_Storm
+- ExtraHeartRenderHandler
+- DetectorAngle.java
+- .generate
 - MM_Blastoff
 - MM_Cloaking
 - Builder
 - MM_Webber
-- net.neoforged.neoforge.registries.DeferredHolder
-- ColorData
-- ColormapTint
-- Teil 27 – Tinkers' Construct 3.12.1 für Hexxit Integrated (27a–27k)
-- ModifierRegistrationEvent
-- Material
-- Override
-- MaterialVariantIdImpl
+- NaturaEntities
+- PotionEvents
+- BooleanPredicate
+- SingleItemScreenFactory.java
+- TDecoClient
+- BighornModel
+- .register
+- MM_Quicksand
 - ItemLayerPixels
-- IdParser
+- MM_Regen
 - net.minecraft.server.level.ServerLevel
-- PartBuilderScreen
-- Empty
-- SlotType
-- .registerConnecting
-- Override
-- .from
+- ArmorTexture
+- MaterialHasFallbackTextureSupplier
+- SlotCount
+- ProjectilePredicate
+- Snbt
+- ToolDefinition
 - FireflyParticle
+- .get
 - QuantumComputerMenu
-- BlockProjectileRenderer
+- ComponentTFTowerOutbuilding
 - HookShotItem
-- TFEntities.java
-- AltarScreen
-- MM_Berserk
-- ItemIngredient
-- QuantumComputerScreen
-- SecretRooms
-- OffsetBlockFluidEffect
-- MaterialToolNameModule
-- HydraRenderer
-- Extrabiomes
+- net.minecraft.world.level.Level
+- RawHtml
+- ImpMeatItem
+- ChocoboNames
+- slimeknights.mantle.item.TooltipItem
+- Builder
+- MeteorsClient
 - BighornFurModel
-- .appendHoverText
-- EplusClient
 - NitroCreeperRenderer.java
-- MM_Exhaust
-- MM_Weakness
-- MM_Wither
-- PotionIngredient
 - CommonsEvents
-- CastPurpose
-- ModifierBuilder
-- HeartRenderer
-- CheeseItem
-- LogInvalidToolStack
-- ToolType
-- QCraftClient
+- QCraftClient.java
 - TinkerItemDisplays
-- PatternItem
 - BDCommandableMob.java
-- BackpackData
 - CandleFlameParticle
-- FieryPickItem
 - Holzsets und Pflanzen in 26.3
-- PurpleChocoboEgg
-- LayerData
-- .init
-- QComponents
-- .convert
 - ToolHarvestContext
-- BreakBlockFluidEffect
-- ToolData
-- FertileLilypadItem
-- BuffBarHud
 - FaceData
-- IntArrayWrapper
-- com.mojang.datafixers.util.Either
-- .addRepairMaterials
+- RegistryObject
 - Failure
-- StatTypesToolNameModule
-- PlaceBlockDispenserBehavior
 - TinkerTooltipFlags
-- ItemDeferredRegisterExtension.java
+- WeaponCaseRenderer
+- CastItemObject
 - IMultitankListChange
 - .getLocalizedInfo
-- .getLocalizedInfo
-- IntLevelModule
-- CaptureDiscard
-- SilkyShearsAbilityModifier
-- Expect.java
-- NaturaIds.java
-- WhichEntity
-- Operation
-- IFluidTankUpdater
+- ChannelBlockEntity
 
 ## God Nodes (most connected - your core abstractions)
 1. `OldWorld` - 786 edges
 2. `IToolStackView` - 608 edges
 3. `StructureBoundingBox` - 422 edges
 4. `ModifierEntry` - 419 edges
-5. `TypedMap` - 333 edges
-6. `TConstruct` - 258 edges
+5. `TypedMap` - 330 edges
+6. `TConstruct` - 284 edges
 7. `RecordLoadable` - 192 edges
 8. `Builder` - 191 edges
 9. `HumanEntity` - 185 edges
-10. `Loadable` - 165 edges
+10. `Loadable` - 163 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `26.3-Muster aus 27e (Modifikatoren)` --references--> `ItemOutput`  [INFERRED]
+  .claude/skills/tinkers3-263/SKILL.md → mods/mantle/src/main/java/slimeknights/mantle/recipe/helper/ItemOutput.java
+- `Weltgenerierung wie in 1.5.2` --references--> `OldGeneratorFeature`  [INFERRED]
+  README.md → mods/worldgen152/src/main/java/hexxit/worldgen152/OldGeneratorFeature.java
 - `Teil 18 – Stand` --references--> `MobModifier`  [INFERRED]
   docs/PLAN.md → mods/infernalmobs/src/main/java/atomicstryker/infernalmobs/common/MobModifier.java
-- `Teil 24b – Stand (✅ erledigt)` --references--> `TFDecorator`  [INFERRED]
-  docs/PLAN.md → mods/twilightforest/src/main/java/twilightforest/gen/TFDecorator.java
 - `Teil 24e – Stand (✅ erledigt)` --references--> `TFStrongholdPieces`  [INFERRED]
   docs/PLAN.md → mods/twilightforest/src/main/java/twilightforest/gen/structure/TFStrongholdPieces.java
-- `Teil 26e – Stand (✅ erledigt)` --references--> `WorldTypeCondition`  [INFERRED]
-  docs/PLAN.md → mods/worldgen152/src/main/java/hexxit/worldgen152/WorldTypeCondition.java
 - `ICraftingHandler (onCrafting) von 1.5.2` --references--> `SatchelRecipe`  [INFERRED]
   .claude/skills/api-263-lookup/SKILL.md → mods/xreliquary/src/main/java/xreliquary/recipe/SatchelRecipe.java
 
 ## Import Cycles
 - None detected.
 
-## Communities (1302 total, 886 thin omitted)
+## Communities (1269 total, 851 thin omitted)
 
 ### Community 0 - "StructureTFStrongholdComponent"
 Cohesion: 0.03
-Nodes (30): ComponentTFStrongholdAccessChamber, ComponentTFStrongholdBalconyRoom, ComponentTFStrongholdBossRoom, ComponentTFStrongholdCrossing, ComponentTFStrongholdDeadEnd, ComponentTFStrongholdEntrance, ComponentTFStrongholdFoundry, ComponentTFStrongholdLeftTurn (+22 more)
+Nodes (31): ComponentTFStrongholdAccessChamber, ComponentTFStrongholdAtrium, ComponentTFStrongholdBalconyRoom, ComponentTFStrongholdBossRoom, ComponentTFStrongholdCrossing, ComponentTFStrongholdDeadEnd, ComponentTFStrongholdEntrance, ComponentTFStrongholdFoundry (+23 more)
 
 ### Community 1 - "Layer"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (17): Layer, Layers, AddIsland, AddMushroomIsland, AddSnow, Biome, FuzzyZoom, Hills (+9 more)
 
 ### Community 2 - "net.minecraft.client.gui.GuiGraphicsExtractor"
 Cohesion: 0.02
-Nodes (25): BackpackScreen, WorkbenchBackpackScreen, BSScreen, Portrait, DrinkHud, InvTweaksGuiIconButton, InvTweaksGuiSortingButton, InvTweaksConst (+17 more)
+Nodes (30): GuardHud, BackpackScreen, WorkbenchBackpackScreen, BSScreen, Printing.ClientHooks, Portrait, AltarScreen, DrinkHud (+22 more)
 
-### Community 3 - "HumanEntity"
-Cohesion: 0.01
-Nodes (57): HumanGoals, AnimalMountedByEntity, ArrowAttack, AttackHeal, Buff, Caster, ChargeAttack, Controlled (+49 more)
+### Community 3 - "Override"
+Cohesion: 0.02
+Nodes (30): Bewaffnete Biped-Mobs mit eigener KI (Vorbild Better Dungeons, `betterdungeons.mob`), BDDungeonMob, HumanTargetGoals, Nearest, NearestAttackable, NearestMount, NearestRival, Target (+22 more)
 
 ### Community 4 - "Context"
 Cohesion: 0.04
-Nodes (17): Anim, Biped, Model, SpectralModels, Bat, Biped, Eyes, Overlay (+9 more)
+Nodes (25): Anim, Biped, Model, SpectralModels, Bat, Biped, Blaze, Eyes (+17 more)
 
 ### Community 6 - "com.mojang.serialization.MapCodec"
-Cohesion: 0.02
-Nodes (24): ShieldColorTint, MobLevelCondition, SimpleCodecRegistry, AndLootModifierCondition, ContainsItemModifierLootCondition, ContextLootModifierCondition, EmptyModifierLootCondition, ILootModifierCondition (+16 more)
+Cohesion: 0.03
+Nodes (28): MobLevelCondition, MantleCodecs, AddEntryLootModifier, AndLootModifierCondition, BlockTagLootCondition, ContainsItemModifierLootCondition, ContextLootModifierCondition, EmptyModifierLootCondition (+20 more)
 
-### Community 7 - "slimeknights.mantle.data.loadable.primitive.EnumLoadable"
-Cohesion: 0.05
-Nodes (21): ToolVariableRangePredicate, VariableRangePredicate, IntervalType, CLOSED, LEFT_OPEN, OPEN, RIGHT_OPEN, ModDataSource (+13 more)
+### Community 7 - "IntervalType"
+Cohesion: 0.21
+Nodes (5): IntervalType, CLOSED, LEFT_OPEN, OPEN, RIGHT_OPEN
 
 ### Community 8 - "StructureComponent"
 Cohesion: 0.01
-Nodes (77): Teil 2 – Vanilla-1.5.2-Strukturen und Abgleich, Teil 7b – Natura-Nether, ComponentTFMazeMound, ComponentTFMazeUpperEntrance, StructureTFMazeStones, StructureTFStrongholdStones, StructureTFTowerWoods, ComponentMineshaftCorridor (+69 more)
+Nodes (76): Teil 2 – Vanilla-1.5.2-Strukturen und Abgleich, Teil 7b – Natura-Nether, ComponentSmeltery, Handler, ComponentToolWorkshop, Handler, ComponentNetherBridgeCorridor2, ComponentNetherBridgeCorridor3 (+68 more)
 
-### Community 9 - "ArmorTextureSupplier"
-Cohesion: 0.03
-Nodes (22): TextureColorHelper, ArmorModelManager, ArmorModel, ArmorModelDispatcher, Named, ArmorTextureSupplier, ArmorTexture, TextureType (+14 more)
+### Community 9 - "IDisplayCraftingTinkering"
+Cohesion: 0.04
+Nodes (10): IDisplayCraftingTinkering, IModifierMaterialRepairRecipe, ModifierMaterialRepairKitRecipe, ModifierMaterialRepairRecipe, CraftingTableRepairKitRecipe, ToolRepair, Für die nächsten Teile, In 27d gestrichen (in 3.12.1 veraltet oder doppelt) (+2 more)
 
 ### Community 11 - "HeroMC – Hinweise für Claude"
 Cohesion: 0.25
 Nodes (7): Arbeitsweise beim Portieren, Branches, graphify, HeroMC – Hinweise für Claude, Skills anlegen, Tokens sparen, Zip mit allen Mods
 
 ### Community 17 - "OldBiome"
-Cohesion: 0.04
-Nodes (15): EbxlBiomes, BiomeLayout, NetherCaves, NetherTerrain, OctaveNoise, Decoration, GrassChooser, OldBiome (+7 more)
+Cohesion: 0.05
+Nodes (14): Nachtrag – Leistungs-Mods C2ME, Lithium, ScalableLux (✅ erledigt), EbxlBiomes, BiomeLayout, OctaveNoise, Decoration, GrassChooser, OldBiome, TreeChooser (+6 more)
 
 ### Community 18 - "IPartBuilderContainer"
-Cohesion: 0.01
-Nodes (22): MaterialValueIngredient, IDisplayMaterialRecipe, IMaterialValue, MaterialRecipe, DisplayPartRecipe, IDisplayPartBuilderRecipe, DisplayOnly, IPartBuilderContainer (+14 more)
+Cohesion: 0.02
+Nodes (20): IDisplayMaterialRecipe, IMaterialValue, MaterialRecipe, MaterialRecipeCache, MaterialValue, DisplayPartRecipe, Builder, IDisplayPartBuilderRecipe (+12 more)
 
 ### Community 19 - "TypedMap"
 Cohesion: 0.01
-Nodes (34): CodecLoadable, ContextField, ContextKey, Defaulting, Required, RecordField, RecordLoadable10, RecordLoadable11 (+26 more)
+Nodes (56): ModelHelper, FaucetFluid, Loader, DefaultingFaucetFluidLoader, RegistryDataMapLoader, JsonFile, Vector3fLoadable, INSTANCE (+48 more)
 
-### Community 20 - "DimDoors.java"
+### Community 20 - "net.minecraft.world.level.LevelAccessor"
 Cohesion: 0.04
-Nodes (16): DimDoorBlock, Kind, DIMENSIONAL, TRANSIENT, UNSTABLE, WARP, DimHatchBlock, EternalFabricBlock (+8 more)
+Nodes (13): DimDoorBlock, Kind, DIMENSIONAL, TRANSIENT, UNSTABLE, WARP, BlockEntityHelper, ChannelBlock (+5 more)
 
 ### Community 21 - "IJsonPredicate"
 Cohesion: 0.02
-Nodes (24): SingletonLoader, BlockPredicate, DamageSourcePredicate, SourceAttackerPredicate, BlockAtEntityPredicate, LivingEntityPredicate, MobTypePredicate, FallbackPredicateRegistry (+16 more)
+Nodes (37): LoadableMapCodec, JsonCodec, GsonCodec, DirectField, Record, LoadableCodec, ConditionalLoadable, ConditionalObject (+29 more)
 
 ### Community 22 - "net.minecraft.core.RegistryAccess"
+Cohesion: 0.02
+Nodes (23): ITinkerableContainer, Mutable, AbstractModifierRecipe, DisplayModifierRecipe, Builder, IDisplayModifierRecipe, IncrementalModifierRecipe, ModifierRecipe (+15 more)
+
+### Community 23 - "Pattern"
+Cohesion: 0.03
+Nodes (16): Pattern, LayoutIcon, ItemStackIcon, PatternIcon, Serializer, Type, EMPTY, ITEM (+8 more)
+
+### Community 24 - ".getPersistentData"
+Cohesion: 0.02
+Nodes (30): MarkHarvesting, InfinityModule, ModifierVariantColorModule, INSTANCE, ModifierVariantNameModule, VariantFormatter, ModifiableBowItem, PercentToolStat (+22 more)
+
+### Community 25 - "net.minecraft.tags.TagKey"
 Cohesion: 0.01
-Nodes (35): ITinkerableContainer, Mutable, AbstractModifierRecipe, DisplayModifierRecipe, Builder, IDisplayModifierRecipe, IncrementalModifierRecipe, ModifierRecipe (+27 more)
-
-### Community 23 - "LayoutIcon"
-Cohesion: 0.14
-Nodes (8): LayoutIcon, ItemStackIcon, PatternIcon, Serializer, Type, EMPTY, ITEM, PATTERN
-
-### Community 24 - "LazyResultContainer"
-Cohesion: 0.06
-Nodes (8): LazyResultContainer, PartBuilderBlockEntity, PartBuilderContainerMenu, MaterialSlot, PartBuilderSlot, PatternSlot, LazyResultSlot, PlayerSensitiveLazyResultSlot
-
-### Community 25 - "MaterialId"
-Cohesion: 0.05
-Nodes (10): Materials, IMaterial, MaterialId, MaterialManager, IMaterialRegistry, MaterialRegistryImpl, IMaterialStats, MaterialStatsId (+2 more)
+Nodes (57): RegistryTagSource, RegistryLoadable, BlockEntities, Blocks, Fluids, Items, MenuTypes, TagCombinationCondition (+49 more)
 
 ### Community 26 - "RetexturedHelper"
 Cohesion: 0.06
 Nodes (4): DefaultRetexturedBlockEntity, IRetexturedBlockEntity, RetexturedHelper, MaterialBlockEntity
 
 ### Community 27 - ".setBlock"
-Cohesion: 0.02
-Nodes (50): ArtificeWorldGen, Pos, XSRandom, ZuluUpdates, TFGen, TFPlants, FireJet, HangBerries (+42 more)
+Cohesion: 0.04
+Nodes (34): TFGen, TFPlants, FireJet, HangBerries, MyceliumBlob, Penguins, PlantRoots, TallPlant (+26 more)
 
-### Community 28 - "TFBlocks"
+### Community 28 - "net.neoforged.neoforge.fluids.FluidType"
 Cohesion: 0.02
-Nodes (41): BurningLiquidBlock, MobEffectLiquidBlock, FlowingFluidObject, WateredDirtBlock, BlockDeferredRegisterExtension, GeodeItemObject, BudSize, CLUSTER (+33 more)
+Nodes (38): BurningLiquidBlock, MobEffectLiquidBlock, FluidTypePredicate, InvertedFluidType, ClientTextureFluidType, FluidTextureManager, FluidTintSource, TextureFluidType (+30 more)
 
 ### Community 30 - "convert_data.py"
-Cohesion: 0.08
-Nodes (42): Daten: Konverter, raw(), advancement(), attributes_263(), block_predicate(), category(), conditions_to_one(), convert() (+34 more)
+Cohesion: 0.09
+Nodes (42): Daten: Konverter, Teil 27a – Grundlage, raw(), advancement(), attributes_263(), block_predicate(), category(), conditions_to_one() (+34 more)
 
 ### Community 31 - "minecraft-dev"
 Cohesion: 0.50
 Nodes (3): npx, minecraft-dev, @mcdxai/minecraft-dev-mcp
 
 ### Community 32 - "InvTweaksContainerManager"
-Cohesion: 0.04
-Nodes (34): ContainerSection, ARMOR, BREWING_BOTTLES, BREWING_INGREDIENT, CHEST, CRAFTING_IN, CRAFTING_IN_PERSISTENT, CRAFTING_OUT (+26 more)
+Cohesion: 0.07
+Nodes (18): ContainerSection, ARMOR, BREWING_BOTTLES, BREWING_INGREDIENT, CHEST, CRAFTING_IN, CRAFTING_IN_PERSISTENT, CRAFTING_OUT (+10 more)
 
-### Community 33 - "net.minecraft.core.component.DataComponentType"
-Cohesion: 0.05
-Nodes (15): Backpack, BackpackContainer, BackpackItem, Kind, ENDER, NORMAL, WORKBENCH, BackpackClient (+7 more)
+### Community 33 - "WorkbenchBackpackMenu"
+Cohesion: 0.11
+Nodes (4): BackpackContainer, WorkbenchBackpackMenu, CraftSlot, Grid
 
-### Community 35 - "StatlessMaterialStats"
-Cohesion: 0.15
-Nodes (10): StatlessMaterialStats, ARROW_HEAD, ARROW_SHAFT, BINDING, BOWSTRING, CUIRASS, FLETCHING, MAILLE (+2 more)
+### Community 35 - "ToolAttackContext"
+Cohesion: 0.02
+Nodes (24): EntityMeleeVariable, MeleeDamageModifierHook, AllMerger, MeleeHitModifierHook, AllMerger, MonsterMeleeHitModifierHook, AllMerger, RedirectAfter (+16 more)
 
-### Community 36 - "net.minecraft.world.inventory.Slot"
-Cohesion: 0.05
-Nodes (8): BackpackArmorSlot, OutSlot, RestrictedItemSlot, SlotStackModifierHook, FirstMerger, CreativeSlotItem, ModifierCrystalItem, ReadOnlySlot
+### Community 36 - "net.minecraft.world.entity.EquipmentSlot"
+Cohesion: 0.02
+Nodes (29): VanillaMaxLevel, DamageBlockModifierHook, AnyMerger, ModifyDamageModifierHook, AllMerger, OnAttackedModifierHook, AllMerger, ProtectionModifierHook (+21 more)
 
 ### Community 37 - ".getBlockId"
 Cohesion: 0.02
-Nodes (36): Einen Generator einhängen, Generator anmelden, Teil 5 – Hexxit Gear, More Bows, Enchanting Plus, offLawn, Wild Caves 3, RiftGen, Links, BaseCloudWorldgen, BaseTreeWorldgen, BerryBushGen (+28 more)
+Nodes (21): BigAutumn, BaseCloudWorldgen, BaseTreeWorldgen, BerryBushGen, BloodTreeLargeGen, BushTreeGen, CloudGen, DarkwoodGen (+13 more)
 
-### Community 38 - "list"
+### Community 38 - "arraylist"
 Cohesion: 0.01
-Nodes (67): ArmorBarMod, ASConfig, AsgardShield, HarkenScythe, BackTools, BSEnchantments, bspkrsCoreMod, BuffBarMod (+59 more)
+Nodes (35): ConditionDeserializer, HexStringDeserializer, ConditionSerializer, GenericRegisteredSerializer, IJsonSerializable, ResourceLocationSerializer, TagKeySerializer, ISafeManagerReloadListener (+27 more)
+
+### Community 39 - "TDeco"
+Cohesion: 0.03
+Nodes (18): Teil 25f – Deko, Fallen, Redstone, Kristall, Teil 25f – Stand (✅ erledigt), BarricadeBlock, MultiBrickBlock, PunjiBlock, Full, LandmineBlock, LandmineBlockEntity (+10 more)
 
 ### Community 40 - "BDProjectile"
-Cohesion: 0.07
-Nodes (5): BallRenderer, State, BDProjectile, Dummy, ProjectileBehavior
+Cohesion: 0.04
+Nodes (31): BallRenderer, State, BDProjectile, Dummy, ProjectileBehavior, ProjectileType, BUBBLE, BULLET_PISTOL (+23 more)
 
 ### Community 41 - "net.minecraft.world.item.ItemStack"
 Cohesion: 0.01
-Nodes (27): Lockable, BookScreenOpener, NbtStackFactory, EmptyHandler, SingleItemHandler, ICustomOutputRecipe, ItemNbt, TinkerItemProperties (+19 more)
+Nodes (24): Lockable, SlimeslingTeleportEvent, SlotStackModifierHook, FirstMerger, SimpleBlockItem, ToolNameHook, ComposeMerger, FromDefault (+16 more)
 
-### Community 42 - "net.minecraft.world.entity.monster.spider.Spider"
-Cohesion: 0.09
-Nodes (5): HedgeSpider, KingSpider, SwarmSpider, TFSpider, TowerBroodling
+### Community 42 - "HeatingControllerBlock.java"
+Cohesion: 0.02
+Nodes (21): NameableBlockEntity, RetexturedBlock, BlockEntityTypeRegistryAdapter, MaterialBlock, TableBlock, OrientableSmelteryBlock, RetexturedOrientableSmelteryBlock, SearedBlock (+13 more)
 
 ### Community 43 - "ShowInTooltips"
-Cohesion: 0.04
-Nodes (24): OptionallyNestedLoadable, BasicModifier, Builder, TooltipDisplay, ALWAYS, NEVER, TINKER_STATION, ComposableModifier (+16 more)
+Cohesion: 0.20
+Nodes (4): ShowInTooltips, TooltipsLoadable, INSTANCE, ModifierTooltipsField
 
-### Community 44 - "net.minecraft.world.level.block.entity.BlockEntityType"
+### Community 44 - "net.minecraft.resources.ResourceKey"
 Cohesion: 0.01
-Nodes (63): ArtificeBlocks, Bookcases, Decor, LightBlockItem, Displays, ArmorStand, WeaponCaseItem, Desks (+55 more)
+Nodes (101): ArtificeRecipes, AsgardShield, HarkenScythe, Backpack, BattleTowers, BDItems, OldId, BDSounds (+93 more)
 
 ### Community 45 - "MobHead"
 Cohesion: 0.03
 Nodes (48): MobHead, ALLIGATOR, ARMADILLO, BEAVER, BLACK_BEAR, BOAR, BROWN_BEAR, ELEPHANT (+40 more)
 
-### Community 46 - "com.google.gson.JsonElement"
-Cohesion: 0.02
-Nodes (32): ConditionDeserializer, HexStringDeserializer, Deserializer, BlockStateDataMapLoader, ConditionSerializer, GenericRegisteredSerializer, IJsonSerializable, ResourceLocationSerializer (+24 more)
+### Community 46 - "TypedMap"
+Cohesion: 0.01
+Nodes (75): ArrayLoadable, SizeRange, BooleanArrayLoadable, ByteArrayLoadable, CharArrayLoadable, DoubleArrayLoadable, FloatArrayLoadable, IntArrayLoadable (+67 more)
 
 ### Community 47 - "MultiModuleScreen"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (3): Client 26.3 (seit 27c, Mantle-Client; gilt für Tinkers 27f–27k), ModuleScreen, MultiModuleScreen
 
 ### Community 48 - "TFEntityRenderers.java"
 Cohesion: 0.02
-Nodes (43): BetterDungeons, BDHumanRenderers, EndermanArmorLayer, HumanModel, Anim, ENDERMAN, GREMLIN, HUMAN (+35 more)
+Nodes (41): BDHumanRenderers, Anim, ENDERMAN, GREMLIN, HUMAN, MONKEY, NAGA, ZOMBIE (+33 more)
 
 ### Community 49 - "DimDoors.java"
-Cohesion: 0.06
-Nodes (8): DDCommands, DDEvents, GeneratedRifts, RiftBladeItem, DDData, DimData, LinkData, DDWorld
+Cohesion: 0.05
+Nodes (10): DDCommands, DDEvents, GeneratedRifts, DDItems, DimDoorItem, RiftSignatureItem, DDData, DimData (+2 more)
 
 ### Community 50 - "MageEntity"
-Cohesion: 0.07
+Cohesion: 0.09
 Nodes (5): MageEntity, HumanTargetGoals.HurtBy, Liche, Necromancer, PigMage
 
 ### Community 51 - "DamageIndicatorsMod"
-Cohesion: 0.10
-Nodes (4): DIClient, Popoffs, Pop, DamageIndicatorsMod
+Cohesion: 0.13
+Nodes (3): DIClient, Popoffs, Pop
 
-### Community 52 - "TreeAOEIterator.java"
-Cohesion: 0.06
-Nodes (19): AreaOfEffectIterator, AOEMatchType, BREAKING, DISPLAY, TRANSFORM, Loadable, getLoader(), BoxAOEIterator (+11 more)
+### Community 52 - "BoxAOEIterator"
+Cohesion: 0.28
+Nodes (5): BoxAOEIterator, BoxSize, Builder, IBoxExpansion, ExpansionDirections
 
 ### Community 53 - "net.minecraft.world.entity.LivingEntity"
 Cohesion: 0.01
-Nodes (179): ConfigCondition, SlingModifierTeleportEvent, EntityVariableRangePredicate, EntityVariable, Constant, EquipmentCountEntityVariable, LoadConditionEntityVariable, PlayerStatVariable (+171 more)
+Nodes (97): EnderdodgingTeleportEvent, EnderportingTeleportEvent, ModifierTeleportEvent, SlingModifierTeleportEvent, WhichEntity, ATTACKER, TARGET, MeleeFormula (+89 more)
 
 ### Community 54 - "State"
 Cohesion: 0.03
-Nodes (20): AerialRenderer, AlligatorModel, BearModel, BigAnimalRenderer, State, BigModelParts, Transform, CentipedeRenderer (+12 more)
+Nodes (17): AlligatorModel, BearModel, BigAnimalRenderer, State, BigModelParts, Transform, CentipedeRenderer, ElephantModel (+9 more)
 
 ### Community 55 - "argparse"
 Cohesion: 0.10
 Nodes (22): main(), cmd(), main(), main(), samples(), main(), packet(), read() (+14 more)
 
-### Community 56 - "com.google.gson.Gson"
-Cohesion: 0.04
-Nodes (10): JsonReloadListener, GsonLoadable, ConditionalLoadable, ConditionalObject, FluidContainerTransferManager, CraftingHelper, Offen für spätere Teile (Folgen der 26.3-Änderungen), MobEquipmentManager (+2 more)
+### Community 56 - "org.jetbrains.annotations.ApiStatus.Internal"
+Cohesion: 0.10
+Nodes (4): JsonRedirect, MaterialJson, MeltingRecipeLookup, MeltingFluid
 
 ### Community 57 - "artifice/tools/gen.py"
-Cohesion: 0.11
-Nodes (21): bitag(), blockstate(), btag(), cube_all(), cube_element(), face(), generated_item(), handheld_item() (+13 more)
+Cohesion: 0.10
+Nodes (22): bitag(), blockstate(), btag(), cube_all(), cube_element(), face(), generated_item(), handheld_item() (+14 more)
 
-### Community 58 - "RecordLoadable"
-Cohesion: 0.03
-Nodes (16): ItemStackLoadable, DataStack, FIXED_COUNT, READ_COUNT, create(), ErrorFactory, DirectField, SimpleRecordLoadable (+8 more)
+### Community 58 - "SRBlocks.java"
+Cohesion: 0.02
+Nodes (23): CamoBlockEntity, CamoButtonBlock, CamoChestBlock, CamoDoorBlock, CamoDummyBlock, CamoFullBlock, CamoGateBlock, CamoLeverBlock (+15 more)
 
 ### Community 59 - "TableBlockEntity"
-Cohesion: 0.08
-Nodes (6): CraftingStationBlockEntity, PartBuilderBlockEntity, StencilTableBlockEntity, TableBlockEntity, ToolStationBlockEntity, CraftingStationMenu
+Cohesion: 0.07
+Nodes (10): Abbildung 1.5.2 → 26.3, CraftingStationBlockEntity, PartBuilderBlockEntity, StencilTableBlockEntity, TableBlockEntity, ToolStationBlockEntity, CustomMaterials, Bowstring (+2 more)
 
-### Community 60 - "SkullType"
-Cohesion: 0.09
-Nodes (18): SkullItem, SkullType, BAT, CAVE_SPIDER, CHICKEN, COW, ENDER_DRAGON, ENDERMAN (+10 more)
+### Community 60 - "HeatingStructureBlockEntity"
+Cohesion: 0.02
+Nodes (17): FoundryBlockEntity, HeatingStructureBlockEntity, SmelteryBlockEntity, FoundryMultiblock, HeatingStructureMultiblock, StructureData, MultiblockStructureData, SmelteryMultiblock (+9 more)
 
-### Community 61 - "TagSource"
-Cohesion: 0.06
-Nodes (10): RegistryTagSource, TagSource, TagSourceArgument, RegistryArgument, ModifyTagCommand, Action, ADD, REMOVE (+2 more)
+### Community 61 - "ResourceOrTagKeyArgument"
+Cohesion: 0.18
+Nodes (4): ResourceOrTagKeyArgument, Info, Template, Result
 
-### Community 62 - "net.minecraft.world.entity.Mob"
+### Community 62 - ".setBlock"
 Cohesion: 0.03
-Nodes (13): FollowOwnerGoal, TargetOwnerGoal, SummonedBait, SummonedMob, SummonedUndead, SoulCageBlockEntity, FireBreathGoal, ChargeAttack (+5 more)
+Nodes (48): Aufbau, Biome und Dekoratoren, Blöcke anmelden, Bäume im Spiel (Setzlinge), Generator anmelden, Nether, Prüfen, Regel 1: Kern-Klassen ohne Spielklassen (+40 more)
 
-### Community 63 - "AltarCategory.java"
-Cohesion: 0.12
-Nodes (6): EnchantingCategory, TableRecipe, LiquidCategory, Row, TinkerCategory, Row
+### Community 63 - "AltarRecipe"
+Cohesion: 0.05
+Nodes (20): EnchantingCategory, TableRecipe, Harken Scythe: die Altäre (Teil 9, Teilauftrag 2), Action, ATTUNE, AUGMENT, ENTHRALL, ENTWINE (+12 more)
 
 ### Community 65 - "net.minecraft.world.item.crafting.CraftingInput"
 Cohesion: 0.02
-Nodes (21): ArtificeRecipes, BoxItem, DispenseBox, BoxRecipe, UpgradeRecipe, GildShieldRecipe, EnhanceBackpackRecipe, RecolorBackpackRecipe (+13 more)
+Nodes (24): Teil 20 – Stand, Teil 20 – Xeno's Reliquary, Secret Rooms, BoxItem, DispenseBox, BoxRecipe, UpgradeRecipe, GildShieldRecipe, EnhanceBackpackRecipe (+16 more)
 
 ### Community 66 - "net.neoforged.neoforge.fluids.FluidStack"
-Cohesion: 0.03
-Nodes (35): BlockInteractFluidEffect, INSTANCE, MeltBlockFluidEffect, MobEffectCloudFluidEffect, PlaceBlockFluidEffect, PotionCloudFluidEffect, EffectLevel, AddBreathFluidEffect (+27 more)
+Cohesion: 0.02
+Nodes (56): BlockInteractFluidEffect, INSTANCE, BreakBlockFluidEffect, MeltBlockFluidEffect, MobEffectCloudFluidEffect, MoveBlocksFluidEffect, OffsetBlockFluidEffect, PlaceBlockFluidEffect (+48 more)
 
-### Community 67 - "net.minecraft.client.Minecraft"
-Cohesion: 0.04
-Nodes (14): InvTweaksGuiModNotWorking, InvTweaksGuiSettings, InvTweaksGuiSettingsAbstract, TextButton, InvTweaksGuiSettingsAdvanced, InvTweaksGuiSettingsButton, InvTweaksGuiShortcutsHelp, InvTweaks (+6 more)
+### Community 67 - "InvTweaks"
+Cohesion: 0.09
+Nodes (4): InvTweaks, Scheduled, InvTweaksClient, InvTweaksConfigManager
 
-### Community 68 - "ZuluPlants.java"
-Cohesion: 0.04
-Nodes (8): AloeVeraBlock, CoconutBlock, CreeperBlossomBlock, NightBloomBlock, UniversalFlowerPotBlockEntity, ZuluFlowerBlock, CreeperBlossomPrimed, ZuluPlants
+### Community 68 - "AloeVeraBlock"
+Cohesion: 0.09
+Nodes (4): AloeVeraBlock, CreeperBlossomBlock, NightBloomBlock, ZuluFlowerBlock
 
-### Community 69 - "SectionData"
-Cohesion: 0.07
-Nodes (4): LinkedSectionData, BookRepository, DummyRepository, FileRepository
-
-### Community 70 - "BookScreen"
-Cohesion: 0.06
-Nodes (4): BookScreen, AdvancementCache, Font.Provider, ILayerRenderFunction
+### Community 70 - "SectionData"
+Cohesion: 0.02
+Nodes (20): ContentIndex, Operation, ContentListing, ContentPageIconList, PageWithIcon, ContentSectionList, DataLocation, IDataElement (+12 more)
 
 ### Community 71 - "Redcap"
-Cohesion: 0.06
-Nodes (8): RedcapGoals, AvoidTnt, LightTnt, PlantTnt, Shy, Redcap, RedcapSapper, TFMobUtil
-
-### Community 73 - "Hydra"
-Cohesion: 0.03
-Nodes (4): Hydra, HydraHead, HydraHeadContainer, HydraPart
+Cohesion: 0.07
+Nodes (6): AvoidTnt, LightTnt, PlantTnt, Shy, Redcap, RedcapSapper
 
 ### Community 74 - "JEI-Plugin für einen portierten Mod"
 Cohesion: 0.40
 Nodes (4): Einbindung (schon erledigt, in `build.gradle`), JEI-Plugin für einen portierten Mod, Prüfen, Vorlage
 
-### Community 75 - "net.minecraft.client.input.MouseButtonEvent"
-Cohesion: 0.03
-Nodes (9): TypesettingScreen, TabsWidget, BaseTabbedScreen, ModifierWorktableScreen, TinkerChestScreen, ToolTableScreen, TinkerTabsWidget, UpdateStationScreenPacket (+1 more)
+### Community 75 - "TinkerStationScreen"
+Cohesion: 0.07
+Nodes (3): ModifierWorktableScreen, TinkerStationScreen, ToolTableScreen
 
 ### Community 76 - "slimeknights.mantle.data.loadable.record.RecordLoadable"
 Cohesion: 0.01
-Nodes (187): BlockAtFeetEntityPredicate, HasMobEffectPredicate, SlotTypeModifierPredicate, TinkerPredicate, StatePropertyVariable, AttributeEntityVariable, ModDataVariable, RedirectAfter (+179 more)
+Nodes (145): ItemPredicate, Instruments, BlockAtFeetEntityPredicate, HarvestTierPredicate, HasMobEffectPredicate, MaterialHasPartPredicate, TinkerPredicate, HasMaterialPredicate (+137 more)
 
 ### Community 77 - "ToolType"
 Cohesion: 0.05
-Nodes (28): TConstructJeiPlugin, ToolBuilder, ToolType, ARROW, BATTLEAXE, BATTLESIGN, BROADSWORD, CHISEL (+20 more)
+Nodes (27): ToolBuilder, ToolType, ARROW, BATTLEAXE, BATTLESIGN, BROADSWORD, CHISEL, CLEAVER (+19 more)
 
 ### Community 79 - "Material"
 Cohesion: 0.02
-Nodes (80): Teil 1 – Vanilla-1.5.2-Dekoration, CoFHWorldGen, Feature, OldTerrainGen.Listener, HGWorldGen, MeteorsWorldGen, NaturaWorldGen, ZuluWorldGen (+72 more)
+Nodes (76): Einen Generator einhängen, Teil 1 – Vanilla-1.5.2-Dekoration, ArtificeWorldGen, Pos, XSRandom, ChocoWorldGen, CoFHWorldGen, Feature (+68 more)
 
 ### Community 80 - "TinyBird"
-Cohesion: 0.05
-Nodes (7): MobileFirefly, Penguin, Raven, RavenLookControl, TFBird, TinyBird, BirdFlyGoal
+Cohesion: 0.07
+Nodes (5): MobileFirefly, Raven, RavenLookControl, TinyBird, BirdFlyGoal
 
 ### Community 81 - "Chicobo"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (4): Chicobo, FollowOwner, Swim, Wander
 
 ### Community 82 - "GlassColor"
 Cohesion: 0.07
-Nodes (17): GlassColor, BLACK, BLUE, BROWN, CYAN, GRAY, GREEN, LIGHT_BLUE (+9 more)
+Nodes (19): Entry, SledgeParts, GlassColor, BLACK, BLUE, BROWN, CYAN, GRAY (+11 more)
 
 ### Community 83 - "QuestRam"
 Cohesion: 0.11
 Nodes (3): QuestRam, EatLooseGoal, FindLooseGoal
 
-### Community 84 - "slimeknights.tconstruct.library.materials.definition.MaterialId"
+### Community 84 - "MaterialVariantId"
 Cohesion: 0.03
-Nodes (13): MaterialRepairModule, Builder, StatType, IModifierMaterialRepairRecipe, ISpecializedRepairRecipe, ModifierMaterialRepairRecipe, MaterialBlockItem, AnvilBlockItem (+5 more)
+Nodes (16): Teil 27f – Rezept-Typen und Client der Bibliothek, Teil 27f – Stand (Rezepte ✅ erledigt, Client offen → Teil 27f2), ModelProperties, MaterialIdPredicate, MaterialPredicateField, MaterialStatTypePredicate, MaterialVariantPredicate, MaterialVariantId (+8 more)
 
-### Community 85 - "INumericToolStat"
-Cohesion: 0.05
-Nodes (9): StatInRangePredicate, MultiplierNBT, Builder, FloatToolStat, FloatBuilder, INumericToolStat, ModifierStatsBuilder, LimbMaterialStats (+1 more)
+### Community 85 - "MaterialStatsId"
+Cohesion: 0.03
+Nodes (28): IMaterialRegistry, MaterialStatsId, MaterialStatType, MaterialToolNameModule, ALL, REPAIRABLE, ToolPartItem, FloatToolStat (+20 more)
 
 ### Community 86 - "net.minecraft.client.model.geom.ModelPart"
 Cohesion: 0.02
-Nodes (73): BullModel, SpiderBossModel, State, WyvernModel, State, BookcaseModels, DisplayModels, PrintingModels (+65 more)
+Nodes (64): HumanModel, GolemBossModel, MonkingModel, WyvernModel, State, BackpackArmorModel, DisplayModels, PrintingModels (+56 more)
 
-### Community 87 - "EbxlTreeGens"
-Cohesion: 0.08
-Nodes (17): Acacia, Acuteness, LOOSE, TIGHT, TIGHTER, Autumn, Bend, LEFT (+9 more)
+### Community 87 - "Acuteness"
+Cohesion: 0.50
+Nodes (4): Acuteness, LOOSE, TIGHT, TIGHTER
 
-### Community 88 - "CastingBlockEntity"
-Cohesion: 0.13
-Nodes (3): IItemHandlerModifiable, InvWrapper, SidedInvWrapper
+### Community 88 - "CastingTankBlockEntity"
+Cohesion: 0.06
+Nodes (5): SidedInvWrapper, NonnullBiConsumer, WeakConsumerWrapper, CastingTankBlockEntity, MelterFuelWrapper
 
 ### Community 89 - "PotionKind"
-Cohesion: 0.05
-Nodes (32): CondensedPotionItem, PotionKind, ACID, APHRODITE, BLINDING, BOUNDING, BREATHING, CELERITY (+24 more)
+Cohesion: 0.04
+Nodes (45): Kind, ACID, APHRODITE, BLINDING, CONFUSION, FERTILIZER, GLOWING_WATER, GRENADE (+37 more)
 
 ### Community 90 - "ConnectedModel.orig.java"
 Cohesion: 0.04
-Nodes (17): ConnectedModel, Baked, FallbackModelLoader, BlockModelWrapper, INSTANCE, NBTKeyModel, Overrides, RetexturedModel (+9 more)
+Nodes (16): ConnectedModel, FallbackModelLoader, BlockModelWrapper, INSTANCE, NBTKeyModel, Overrides, RetexturedModel, Baked (+8 more)
 
 ### Community 91 - "net.minecraft.client.renderer.texture.TextureAtlasSprite"
-Cohesion: 0.01
-Nodes (83): Item-Modelle der Tinkers-Items (seit 27f2, `library/client`), Teil 27f2 – Client der Bibliothek, Teil 27f2 – Stand (✅ erledigt), QuadSink, SpriteElement, MaterialRenderInfo, TintedSprite, MaterialRenderInfoLoader (+75 more)
+Cohesion: 0.02
+Nodes (62): TintedSprite, FirstModifier, DyedModifierModel, CacheKey, FluidModifierModel, FluidModifierCacheKey, Unbaked, IBakedModifierModel (+54 more)
 
 ### Community 92 - "Key"
-Cohesion: 0.06
-Nodes (13): LoadableMapCodec, JsonCodec, GsonCodec, LoadableCodec, BackedTypedMap, MutableTypedMap, ComputingKey, containsKey() (+5 more)
+Cohesion: 0.13
+Nodes (8): BackedTypedMap, MutableTypedMap, ComputingKey, containsKey(), getOrDefault(), isEmpty(), keySet(), Key
 
 ### Community 93 - "InventoryBlockEntity"
-Cohesion: 0.08
-Nodes (4): INameableMenuProvider, InventoryBlockEntity, MantleBlockEntity, NameableBlockEntity
+Cohesion: 0.09
+Nodes (3): INameableMenuProvider, InventoryBlockEntity, ItemStackList
 
-### Community 95 - "TPlayer"
-Cohesion: 0.07
-Nodes (8): MantleEvents, PlayerEvents, HeartCanister, Manual, TipItem, TPlayer, OpenPayload, DefaultDispenseItemBehavior
+### Community 95 - "PlayerEvents"
+Cohesion: 0.09
+Nodes (4): PlayerData, Inv, Saved, PlayerEvents
 
 ### Community 96 - "Chocobo"
 Cohesion: 0.13
@@ -1030,53 +990,53 @@ Nodes (25): shaped(), shapeless(), write(), frames(), main(), model_item(), writ
 Cohesion: 0.06
 Nodes (31): bitag(), block_name(), btag(), chance(), column_state(), cube(), flam(), generated_item() (+23 more)
 
-### Community 100 - "ToolModel.java"
-Cohesion: 0.04
-Nodes (14): NBTKeyModel, RetexturedModel, ColoredBlockModel, ColoredGeometry, MantleItemLayerModel, Geometry, StatedElement, FluidContainerModel (+6 more)
+### Community 100 - "MaterialModel.java"
+Cohesion: 0.06
+Nodes (11): FluidContainerModel, Unbaked, TinkerItemModel, Settings, Variant, Item, ItemVariant, UniqueGuiModel (+3 more)
 
 ### Community 101 - "net.minecraft.world.level.block.BonemealSource"
-Cohesion: 0.02
-Nodes (41): Blöcke (Java), GysahlStemBlock, EbxlSaplingBlock, BerryBushBlock, GlowshroomBlock, Growth, FLORA, NETHER (+33 more)
+Cohesion: 0.04
+Nodes (8): GysahlStemBlock, EbxlSaplingBlock, BerryBushBlock, LawnBlock, SunflowerBlock, CoconutBlock, PalmSaplingBlock, TFSaplingBlock
 
 ### Community 103 - "ShotEntity"
 Cohesion: 0.10
-Nodes (13): ShotEntity, AmmoItem, ShotType, BLAZE, BUSTER, CONCUSSIVE, EMPTY, ENDER (+5 more)
+Nodes (12): ShotEntity, ShotType, BLAZE, BUSTER, CONCUSSIVE, EMPTY, ENDER, EXORCISM (+4 more)
 
 ### Community 104 - "BossRenderers"
-Cohesion: 0.08
-Nodes (13): BossRenderers, BoxModel, LichModel, LichRenderer, LichState, MinionRenderer, MinionState, MinoshroomModel (+5 more)
+Cohesion: 0.05
+Nodes (16): UniversalFlowerPotBlockEntity, State, UniversalFlowerPotRenderer, BossRenderers, BoxModel, LichModel, LichRenderer, LichState (+8 more)
 
 ### Community 106 - "Override"
-Cohesion: 0.04
-Nodes (13): BulletPistol, EarthQuake, EarthQuakeArea, FireBall, FireShield, FireWall, HealBall, Ring (+5 more)
-
-### Community 107 - "net.minecraft.world.entity.Entity"
-Cohesion: 0.02
-Nodes (28): Lade-Angriffe (Speer, großes Schwert), Bewaffnete Biped-Mobs mit eigener KI (Vorbild Better Dungeons, `betterdungeons.mob`), BaseDungeonMonsters, BDDungeonMob, BDEntityIds, RegisterDungeonMobs, BasedOnDistance, ByName (+20 more)
-
-### Community 108 - "BlockDeferredRegister"
 Cohesion: 0.06
-Nodes (3): BlockDeferredRegister, MetalItemObject, TinkerMaterials
+Nodes (7): Bubble, FireShield, HealBall, SpiderWeb, SpiderWebVertical, ThunderBolt, VampiricBall
+
+### Community 107 - "TFMaps.java"
+Cohesion: 0.07
+Nodes (6): EmptyMagicMapItem, EmptyMazeMapItem, MagicMapItem, MazeMapItem, TFFilledMapItem, TFMaps
+
+### Community 109 - "FaucetBlockEntity"
+Cohesion: 0.04
+Nodes (10): FaucetBlockEntity, FaucetState, OFF, POURING, POWERED, FuelModule, FuelInfo, MultitankFuelModule (+2 more)
 
 ### Community 110 - "net.minecraft.world.entity.EntityType"
 Cohesion: 0.03
-Nodes (10): BDSummoner, BDEntities, HumanTargetGoals, ChocoConfig, EagleEntity, PelicanEntity, ZuluSounds, TFGoals (+2 more)
+Nodes (21): BDEntityClass, BDSummoner, HumanGoals, TalkClosest, RivalTargetGoal, BSUtil, ChocoConfig, AerialGoals (+13 more)
 
-### Community 111 - "EnumObject"
-Cohesion: 0.07
-Nodes (7): DeferredRegisterWrapper, EnumDeferredRegister, ItemDeferredRegister, EnumObject, Builder, ItemObject, EnumRegistryAdapter
+### Community 111 - "BlockDeferredRegister"
+Cohesion: 0.09
+Nodes (4): BlockDeferredRegister, DeferredRegisterWrapper, EntityTypeDeferredRegister, Builder
 
 ### Community 112 - "FluidOutput"
-Cohesion: 0.02
-Nodes (26): IFluidHandlerItem, IFluidContainerTransfer, TransferDirection, AUTO, EMPTY_ITEM, FILL_ITEM, REVERSE, TransferResult (+18 more)
+Cohesion: 0.03
+Nodes (20): FluidOutput, Loadable, OPTIONAL, REQUIRED, OfComponents, OfFluid, OfStack, DamageableMeltingRecipe (+12 more)
 
 ### Community 113 - "TrophyRenderer"
 Cohesion: 0.08
-Nodes (9): DimDoorBlockEntity, DDClient, DoorRenderer, DoorState, MonolithModel, MonolithRenderer, MonolithState, FallingStarRenderer (+1 more)
+Nodes (11): Teil 16 – BiblioCraft, Teil 16 – Stand, DimDoorBlockEntity, DDClient, DoorRenderer, DoorState, MonolithModel, MonolithRenderer (+3 more)
 
-### Community 114 - "OldStructures"
-Cohesion: 0.02
-Nodes (80): 1. Daten-Archive importieren, 2. Lesen ohne Spielklassen (für expect.sh), 3. In die Welt setzen (`OldWorld`), 4. Reichweite, 5. Prüfen, Vorlagen und Schematics von 1.5.2 übernehmen, Vorlagen zur Laufzeit in die Welt (Dimensional Doors, Teil 15), Eigene Dimension (Dimensional Doors, Teil 15) (+72 more)
+### Community 114 - "Arbeitsplan: Hexxit 1.0.11 → NeoForge 26.3"
+Cohesion: 0.04
+Nodes (36): Eigene Dimension (Dimensional Doors, Teil 15), Arbeitsplan: Hexxit 1.0.11 → NeoForge 26.3, Nachtrag – Schnellere Weltgenerierung in Hexxit Integrated (✅ erledigt), Regeln für jeden Teil, Teil 10 – Stand, Teil 10 und 11 – Project Zulu, Teil 11 – Stand, Teil 14 – Battle Towers, Ruins (+28 more)
 
 ### Community 115 - "natura/tools/gen.py"
 Cohesion: 0.09
@@ -1098,96 +1058,104 @@ Nodes (4): Bäume: Daten-Registry `treecapitator:tree`, Bäume und Äxte bei Tre
 Cohesion: 0.07
 Nodes (12): BTConfig, BTItems, BTTower, TowerType, CobbleStone, CobbleStoneMossy, Ice, Jungle (+4 more)
 
-### Community 120 - "slimeknights.mantle.data.predicate.IJsonPredicate"
-Cohesion: 0.02
-Nodes (31): ItemPredicate, AddToolDataFunction, Builder, MobEquipment, Builder, SlotBuilder, MaterialPredicateField, HasMaterialPredicate (+23 more)
+### Community 120 - "IToolContext"
+Cohesion: 0.03
+Nodes (17): IntRange, HasModifierPredicate, ModifierCheck, ALL, UPGRADES, HasStatTypePredicate, HasToolHookPredicate, PersistentDataPredicate (+9 more)
 
 ### Community 121 - "Behaviors"
-Cohesion: 0.08
-Nodes (11): Behaviors, Capsule, Grenade, GrenadeArcane, GrenadeElectric, GrenadeFire, GrenadeIce, GrenadeLife (+3 more)
+Cohesion: 0.05
+Nodes (14): Behaviors, Bullet, BulletPistol, Capsule, FireBall, Grenade, GrenadeArcane, GrenadeElectric (+6 more)
 
-### Community 122 - "net.minecraft.world.level.material.Fluid"
-Cohesion: 0.01
-Nodes (27): Fluids, FluidModifierCacheKey, FluidAmountVariable, TankCapacityVariable, CastDuplicationRecipe, ContainerFillingRecipe, DisplayCastingRecipe, Builder (+19 more)
+### Community 122 - "ICastingContainer"
+Cohesion: 0.03
+Nodes (21): AbstractCastingRecipe, ContainerFillingRecipe, ICastingContainer, ItemCastingRecipe, AbstractMaterialCastingRecipe, MaterialFluidRecipe, PartSwapCastingRecipe, CastingDisplayRecipe (+13 more)
 
 ### Community 124 - ".getItem"
 Cohesion: 0.02
-Nodes (16): BiblioBlockEntity, LightRenderer, State, ObjModel, TableRenderer, State, TableBlockEntity, BookFiles (+8 more)
+Nodes (12): Slot, BiblioBlockEntity, TableBlockEntity, WeaponCaseBlockEntity, PrintPressBlock, PrintPressBlockEntity, Slot, TypesettingBlockEntity (+4 more)
+
+### Community 125 - "slimeknights.mantle.util.html.HtmlSerializable"
+Cohesion: 0.06
+Nodes (6): TextComponentData, HTMLUtils, HtmlElement, HtmlGroup, HtmlSerializable, HtmlString
+
+### Community 127 - "ImportTagAssets.groovy"
+Cohesion: 0.06
+Nodes (10): ImportOriginalAssets, 26.3 nachschlagen statt raten, Datenformate, Eigene Flüssigkeiten (FluidType): Entities frieren ein, ICraftingHandler (onCrafting) von 1.5.2, Maustasten zählen ab 1, Ressourcenpfade nur klein, Umbenennungen (1.21 → 26.3), die schon vorkamen (+2 more)
 
 ### Community 128 - "MapGenTFMajorFeature.java"
-Cohesion: 0.06
-Nodes (17): ComponentSmeltery, Handler, ComponentToolWorkshop, Handler, PatternChest, MapGenTFMajorFeature, StructureTFMajorFeatureStart, Abweichungen (+9 more)
+Cohesion: 0.05
+Nodes (27): Mod-Dimension mit eigenem Gelände und Population (Twilight Forest, Teil 24a), Teil 24 – Twilight Forest (24a–24f), Teil 24a – Dimension, Gelände, Biome, Portal, Teil 24b – Blöcke, Pflanzen, Dekoration, Teil 24b – Stand (✅ erledigt), Teil 24c – Mobs, Teil 24c – Stand (✅ erledigt), Teil 24d – Stand (✅ erledigt) (+19 more)
 
 ### Community 129 - "WeaponCaseBlock"
-Cohesion: 0.06
-Nodes (5): DisplayLight, LabelBlock, LabelBlockEntity, WeaponCaseBlock, WeaponCaseBlockEntity
+Cohesion: 0.11
+Nodes (3): DisplayLight, LabelBlock, WeaponCaseBlock
 
 ### Community 130 - "net.minecraft.commands.CommandSourceStack"
-Cohesion: 0.05
-Nodes (16): DumpAllTagsCommand, DumpLootModifiers, DumpTagCommand, Action, LOG, SAVE, SOURCES, GeneratePackHelper (+8 more)
+Cohesion: 0.04
+Nodes (20): Teil 27b – Mantle-Kern, Teil 27b – Stand (✅ erledigt), TagSource, TagSourceArgument, DumpAllTagsCommand, DumpLootModifiers, DumpTagCommand, Action (+12 more)
 
 ### Community 131 - "SpectralPet"
-Cohesion: 0.01
-Nodes (34): Abweichungen (bewusst), Harken Scythe: Mobs (Teil 9, Teilauftrag 3) – Stand, Offen, Blaze, HSMobs, Kind, CHICKEN, COW (+26 more)
+Cohesion: 0.02
+Nodes (32): Abweichungen (bewusst), Harken Scythe: Mobs (Teil 9, Teilauftrag 3) – Stand, Offen, HSMobs, Kind, CHICKEN, COW, SILVERFISH (+24 more)
 
 ### Community 132 - "InvTweaksHandlerSorting"
+Cohesion: 0.07
+Nodes (4): InvTweaksItemTree, InvTweaksItemTreeCategory, InvTweaksItemTreeItem, InvTweaksItemTreeLoader
+
+### Community 133 - "ControllerBlock"
 Cohesion: 0.04
-Nodes (11): InvTweaksConfigInventoryRuleset, InvTweaksConfigSortingRule, Type, COLUMN, RECTANGLE, ROW, SLOT, InvTweaksItemTree (+3 more)
+Nodes (13): AlloyerBlock, ControllerBlock, FoundryControllerBlock, HeaterBlock, HeatingControllerBlock, SmelteryControllerBlock, TinyMultiblockControllerBlock, MultiblockCuboid (+5 more)
 
-### Community 133 - "ModifierId"
-Cohesion: 0.08
-Nodes (6): ModifierPredicate, SingleModifierPredicate, TagModifierPredicate, ModifierLevelVariable, ModifierId, ModifierDeferredRegister
-
-### Community 134 - "FluidTransferHelper"
-Cohesion: 0.14
-Nodes (6): FluidTransferHelper, FluidInteractionResult, CONTAINER, DRAINED_STACK, FILLED_STACK, MISSING
+### Community 134 - "FluidTransferHelper.java"
+Cohesion: 0.03
+Nodes (17): FluidTransferHelper, IFluidContainerTransfer, TransferDirection, AUTO, EMPTY_ITEM, FILL_ITEM, REVERSE, TransferResult (+9 more)
 
 ### Community 137 - "IToolStat"
-Cohesion: 0.06
-Nodes (4): StatInSetPredicate, StatsNBT, Builder, IToolStat
+Cohesion: 0.08
+Nodes (7): IToolStat, Operation, ADD, SET, Type, BONUS, MULTIPLY
 
 ### Community 138 - "Upgrade"
-Cohesion: 0.09
-Nodes (17): ArtificeItems, SledgeItem, Upgrade, ARMOR_SPIKES, COUNTERWEIGHT, DIVE_KIT, ELASTIC_LAYERING, ELASTIC_SOLES (+9 more)
+Cohesion: 0.07
+Nodes (16): ArtificeItems, Upgrade, ARMOR_SPIKES, COUNTERWEIGHT, DIVE_KIT, ELASTIC_LAYERING, ELASTIC_SOLES, FIREDAMP (+8 more)
 
-### Community 140 - "OldChunkGenerator"
-Cohesion: 0.16
-Nodes (5): Mit echten fremden Mods testen (Teil 26f), Biome, Oberflächen, Spawns (Teil 26d), Teil 26f – Stand (✅ erledigt), Teil 26f – Test mit fremden Mods, Gesamtprüfung, OldChunkGenerator
+### Community 140 - "SearedTankBlock"
+Cohesion: 0.04
+Nodes (8): GeodeItemObject, CastingTankBlock, SearedTankBlock, ITankBlock, LanternBlockEntity, FluidCannonBlock, SearedLanternBlock, BuddingCrystalBlock
 
 ### Community 141 - "ToolModel"
-Cohesion: 0.09
-Nodes (6): MaterialModel, Unbaked, ToolModel, AmmoLayers, ToolPart, Unbaked
+Cohesion: 0.10
+Nodes (6): MaterialModel, Item, Unbaked, ToolModel, ToolPart, Unbaked
 
 ### Community 142 - "harkenscythe/tools/gen.py"
 Cohesion: 0.14
 Nodes (20): altar_recipe(), block_item(), block_model(), blockstate(), book_rows(), damaged(), flat(), full() (+12 more)
 
 ### Community 143 - "BlockDeferredRegister.java"
-Cohesion: 0.06
-Nodes (16): MantleHangingSignBlockEntity, MantleSignBlockEntity, MantleCeilingHangingSignBlock, MantleStandingSignBlock, MantleWallHangingSignBlock, MantleWallSignBlock, StrippableLogBlock, BurnableBlockItem (+8 more)
+Cohesion: 0.09
+Nodes (13): MantleHangingSignBlockEntity, MantleSignBlockEntity, MantleCeilingHangingSignBlock, MantleStandingSignBlock, MantleWallHangingSignBlock, MantleWallSignBlock, StrippableLogBlock, BurnableHangingSignItem (+5 more)
 
 ### Community 144 - "com.mojang.blaze3d.vertex.PoseStack"
 Cohesion: 0.02
-Nodes (42): BackItemLayer, BetterStorage, BiblioCraft, BookcaseRenderer, Parts, State, BiblioRender, BCConfig (+34 more)
+Nodes (44): BetterStorage, BiblioCraft, BookcasesClient, BCClient, BiblioRender, BiblioScreen, BlockItemRenderers, ItemRenderer (+36 more)
 
 ### Community 145 - "MobControlScreen"
-Cohesion: 0.17
+Cohesion: 0.19
 Nodes (7): MobControlScreen, EnumAiState, FOLLOW, HOLD, PATH, SIT, WARD
 
 ### Community 148 - "GuardSound"
-Cohesion: 0.06
-Nodes (21): ASAddons, Material, AbstractGuardItem, ASItems, GuardSound, BONE, CRYSTAL, FLESH (+13 more)
+Cohesion: 0.04
+Nodes (27): ASAddons, Material, ASGiantSwordPerks, ASShieldPerks, Effects, GuardEvents, GuardState, AbstractGuardItem (+19 more)
 
 ### Community 149 - "Tier"
-Cohesion: 0.08
-Nodes (9): HarvestTierPredicate, MaxTierModule, ComposeMerger, ToolTierStat, TierBuilder, HarvestTiers, Tier, TierSortingRegistry (+1 more)
+Cohesion: 0.10
+Nodes (6): ComposeMerger, ToolTierStat, TierBuilder, HarvestTiers, Tier, TierSortingRegistry
 
-### Community 151 - "TinkerStationScreen"
-Cohesion: 0.03
-Nodes (11): Icons, LayoutSlot, StationSlotLayout, StationSlotLayoutLoader, TinkerStationScreen, SideButtonsWidget, SideButtonsWidgetPaged, Button.OnPress (+3 more)
+### Community 151 - "net.minecraft.client.gui.components.Button"
+Cohesion: 0.06
+Nodes (7): BookWritingScreen, NextPageButton, QuantumComputerScreen, SideButtonsWidget, SideButtonsWidgetPaged, Button.OnPress, Button.OnPress
 
 ### Community 152 - "net.minecraft.world.item.ItemDisplayContext"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (5): InventoryBlockEntityRenderer, State, RenderingHelper, RenderItem, Builder
 
 ### Community 153 - "meteorsmod/tools/gen.py"
@@ -1199,80 +1167,80 @@ Cohesion: 0.20
 Nodes (9): Dem Testserver beitreten (Teil 16), Einzelspielerwelt direkt laden (Teil 26e), Erfahrungen aus Teil 22, Erfahrungen aus Teil 27g2, In the game (tested: Twilight portal, Enchanting Plus table), Recipe, Sodium und Iris im Testclient, Starting the test client without a screen (+1 more)
 
 ### Community 156 - "Override"
-Cohesion: 0.09
-Nodes (10): AntiSpider, Attack, Blaze, ExtraModifier, Lapis, Piston, Redstone, Repair (+2 more)
+Cohesion: 0.13
+Nodes (6): AutoSmelt, BooleanMod, Buttertouch, ExtraModifier, Lapis, Repair
 
-### Community 159 - "ArrayLoadable"
-Cohesion: 0.03
-Nodes (11): ArrayLoadable, SizeRange, ByteArrayLoadable, CharArrayLoadable, DoubleArrayLoadable, FloatArrayLoadable, ObjectArrayLoadable, CharacterLoadable (+3 more)
+### Community 158 - "WritingDeskBlockEntity"
+Cohesion: 0.05
+Nodes (16): PrintingClient, DeskScreen, PrintPressRenderer, Models, State, PrintRender, Parts, TypesettingRenderer (+8 more)
+
+### Community 159 - "MaterialSwappingRecipe"
+Cohesion: 0.05
+Nodes (8): DisplayRecipe, MaterialSwappingRecipe, DisplayRecipe, LinkedDisplayRecipe, PartDisplayRecipe, ToolMaterialSwappingRecipe, DisplayRecipe, SacrificeDisplayRecipe
 
 ### Community 161 - "convert_tree.py"
-Cohesion: 0.06
-Nodes (32): camel(), convert(), emit_additions(), walk(), main(), Out, resolve_tags(), get() (+24 more)
-
-### Community 162 - "InfernalMobsCore"
 Cohesion: 0.07
-Nodes (7): EplusConfig, IMConfig, InfernalMobsCore, Drop, ModEntry, TCSettings, IntegratedConfig
+Nodes (24): conv(), expr_at(), fix_line(), fix_optional(), main(), match_paren(), add_imports(), convert() (+16 more)
 
-### Community 164 - "net.neoforged.neoforge.common.ItemAbility"
-Cohesion: 0.09
-Nodes (8): ToolActionPredicate, ToolActionWalkerTransformModule, Builder, ToolActionTransformModule, Builder, BlockingModule, INSTANCE, TinkerToolActions
+### Community 162 - "Override"
+Cohesion: 0.05
+Nodes (9): ArrowAttack, Buff, Caster, Controlled, Firefighter, FollowOwner, GunnerAttack, IdleSit (+1 more)
+
+### Community 164 - "Override"
+Cohesion: 0.05
+Nodes (8): HumanBosses, Boss, GoblinBoss, GremlinBoss, MinotaurBoss, PirateBoss, SpecterBoss, WalkerBoss
 
 ### Community 166 - "ToolInventoryCapability"
-Cohesion: 0.10
-Nodes (11): InventoryModifierHookIterator, ToolInventoryCapability, CraftingType, FULL, INVENTORY, NONE, InventoryModifierHook, InventoryModifierHookMerger (+3 more)
+Cohesion: 0.11
+Nodes (9): ToolInventoryCapability, CraftingType, FULL, INVENTORY, NONE, InventoryModifierHookMerger, MenuFactory, ReversedListIterator (+1 more)
 
 ### Community 167 - "betterdungeons/tools/gen.py"
 Cohesion: 0.23
 Nodes (12): item(), item_tex(), model(), n(), plain_def(), shaped(), shapeless(), simple() (+4 more)
 
 ### Community 168 - "FireJetBlock"
-Cohesion: 0.13
-Nodes (10): FireJetBlock, Kind, ENCASED_FIRE_JET, ENCASED_SMOKER, FIRE_JET, SMOKER, Phase, FLAME (+2 more)
+Cohesion: 0.10
+Nodes (11): FireJetBlock, Kind, ENCASED_FIRE_JET, ENCASED_SMOKER, FIRE_JET, SMOKER, Phase, FLAME (+3 more)
 
-### Community 169 - "RegistryObject"
+### Community 169 - "TFMaze"
 Cohesion: 0.05
-Nodes (11): ArgumentTypeDeferredRegister, AttributeDeferredRegister, BlockEntityTypeDeferredRegister, PotionDeferredRegister, Builder, PotionType, LONG, NORMAL (+3 more)
+Nodes (13): ComponentTFHillMaze, ComponentTFMazeCorridor, ComponentTFMazeCorridorIronFence, ComponentTFMazeCorridorRoots, ComponentTFMazeCorridorShrooms, ComponentTFMazeRoom, ComponentTFMazeRoomBoss, ComponentTFMazeRoomCollapse (+5 more)
 
 ### Community 170 - "Override"
-Cohesion: 0.04
-Nodes (21): BDCreatureRenderers, BaitRenderer, BaitState, BullRenderer, GolemBossRenderer, MonkingRenderer, SpiderBossRenderer, EyesLayer<> (+13 more)
+Cohesion: 0.05
+Nodes (18): BDCreatureRenderers, BaitRenderer, BaitState, BullRenderer, GolemBossRenderer, MonkingRenderer, SpiderBossRenderer, EyesLayer<> (+10 more)
 
 ### Community 171 - "net.minecraft.world.level.material.FluidState"
 Cohesion: 0.04
-Nodes (17): InvertedFluid, Flowing, Source, UnplaceableFluid, InvertedFluid, Flowing, Source, SlimeFluid (+9 more)
-
-### Community 172 - "TinkerControlPacket"
-Cohesion: 0.05
-Nodes (16): Teil 27h2 – Stand (✅ erledigt), MantleClient, TinkerControlPacket, ANTIGRAVITY_JUMP, DOUBLE_JUMP, START_HELMET_INTERACT, START_HELMET_INTERACT_ALT, START_HELMET_INTERACT_CONTROL (+8 more)
+Nodes (15): InvertedFluid, Flowing, Source, UnplaceableFluid, InvertedFluid, Flowing, Source, SlimeFluid (+7 more)
 
 ### Community 173 - "TowerDeviceBlock"
-Cohesion: 0.06
-Nodes (7): GhastTrapBlockEntity, ReactorBlockEntity, ReverterBlockEntity, TowerBuilderBlockEntity, TowerDeviceBlock, TowerTranslucentBlock, TFTower
+Cohesion: 0.07
+Nodes (5): ReactorBlockEntity, ReverterBlockEntity, TowerBuilderBlockEntity, TowerDeviceBlock, TowerTranslucentBlock
 
-### Community 174 - "CraftingContainerWrapper"
-Cohesion: 0.17
-Nodes (3): CustomResultSlot, IContainerCraftingCustom, CraftingResultSlot
+### Community 174 - "TinkerSmeltery.java"
+Cohesion: 0.05
+Nodes (11): TankType, FUEL_GAUGE, FUEL_TANK, INGOT_GAUGE, INGOT_TANK, DrainBlockEntity, ChuteBlockEntity, EntityMeltingModule (+3 more)
 
 ### Community 175 - "CritterBlock"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (6): CritterBlock, Kind, CICADA, FIREFLY, MOONWORM, CritterBlockEntity
 
-### Community 176 - "ModuleHook"
-Cohesion: 0.02
-Nodes (48): BookHelper, TinkerNetwork, HasToolHookPredicate, TinkerLoadables, EntityLightVariable, BlockLightVariable, MaterialRegistry, InteractionSource (+40 more)
+### Community 176 - "IToolStackView"
+Cohesion: 0.01
+Nodes (120): LevelingValue, ModifierPredicate, SingleModifierPredicate, TagModifierPredicate, StatInSetPredicate, ToolActionPredicate, ToolStackItemPredicate, ToolStackPredicate (+112 more)
 
 ### Community 177 - "EnchantTableScreen"
 Cohesion: 0.13
 Nodes (3): GuiContainer → `AbstractContainerScreen`, EnchantTableScreen, GuiItem
 
 ### Community 178 - "TinkerStationBlockEntity"
-Cohesion: 0.03
-Nodes (9): SoundUtils, TableBlockEntity, TinkerStationContainerWrapper, RetexturedTableBlockEntity, TinkerStationBlockEntity, TinkerStationSlot, TinkerStationContainerMenu, UpdateTinkerStationRecipePacket (+1 more)
+Cohesion: 0.02
+Nodes (29): InventorySlotSyncPacket, HandleClient, TableBlockEntity, LazyResultContainer, PartBuilderContainerWrapper, TinkerStationContainerWrapper, PartBuilderBlockEntity, RetexturedTableBlockEntity (+21 more)
 
-### Community 179 - "com.mojang.brigadier.suggestion.Suggestions"
-Cohesion: 0.08
-Nodes (5): ResourceOrTagKeyArgument, Info, Template, Result, TinkerSuggestionProvider
+### Community 179 - "com.mojang.brigadier.builder.LiteralArgumentBuilder"
+Cohesion: 0.04
+Nodes (22): TranslationHelper, MaterialArgument, MaterialStatsArgument, MaterialVariantArgument, ModifierArgument, ModifierHookArgument, TinkerSuggestionProvider, ToolStatArgument (+14 more)
 
 ### Community 180 - "gen_plants.py"
 Cohesion: 0.15
@@ -1290,121 +1258,121 @@ Nodes (31): Sounds, BONK, CASTING_CLICKS, CASTING_COOLS, CHARGED, CROSSBOW_RELOA
 Cohesion: 0.14
 Nodes (3): ChocopediaScreen, NameChocoboScreen, SelectOwnerScreen
 
-### Community 185 - "Block"
-Cohesion: 0.09
-Nodes (7): AlternativesFluidEffect, ConditionalFluidEffect, Block, Entity, FluidEffectListBuilder, LoadConditionFluidEffect, SequenceFluidEffect
+### Community 185 - "ArmorDyeingRecipe.java"
+Cohesion: 0.05
+Nodes (7): ArmorDyeingRecipe, DisplayRecipe, ArmorTrimRecipe, DisplayRecipe, TrimItems, BannerModifierRecipe, DisplayRecipe
 
 ### Community 186 - "net.minecraft.world.level.biome.Biome"
-Cohesion: 0.06
-Nodes (6): EbxlRegion, TFBiomeSource, OldBiomeSource, OldBiomeTags, Rule, ReplaceVanillaOresModifier
+Cohesion: 0.04
+Nodes (9): EbxlRegion, LazyTagHolderSet, TFBiomeSource, OldBiomeSource, OldBiomeTags, Rule, OldWorld.TerrainSource, ChunkBiomes (+1 more)
 
 ### Community 187 - "net.neoforged.neoforge.event.entity.EntityTeleportEvent"
-Cohesion: 0.05
-Nodes (11): EnderclearanceTeleportEvent, EnderdodgingTeleportEvent, EnderportingTeleportEvent, FluidEffectTeleportEvent, ModifierTeleportEvent, ReturningTeleportEvent, SlimeslingTeleportEvent, TeleportHelper (+3 more)
-
-### Community 189 - "Builder"
-Cohesion: 0.07
-Nodes (5): EntityTypeDeferredRegister, FluidDeferredRegister, Builder, SynchronizedDeferredRegister, FluidDeferredRegisterExtension
+Cohesion: 0.11
+Nodes (6): EnderclearanceTeleportEvent, FluidEffectTeleportEvent, ReturningTeleportEvent, TeleportHelper, ITeleportEventFactory, ReturningEffect
 
 ### Community 190 - "net.neoforged.bus.api.IEventBus"
-Cohesion: 0.01
-Nodes (40): ArtificeClient, ASClient, BDClient, BSNetwork, BookcasesClient, BCClient, BiblioScreen, BlockItemRenderers (+32 more)
+Cohesion: 0.02
+Nodes (24): ArmorBarMod, Artifice, ArtificeIds, ASClient, BackTools, BDClient, Displays, BuffBarMod (+16 more)
 
 ### Community 191 - "gen_humans.py"
 Cohesion: 0.24
 Nodes (12): all_of(), boss_diamonds(), chance(), item(), lvl(), pool(), potion_entries(), potion_pools() (+4 more)
 
 ### Community 192 - "ToolContainerMenu"
-Cohesion: 0.09
-Nodes (4): ToolContainerScreen, ToolContainerMenu, ToolContainerSlot, ToolFluidHandler
+Cohesion: 0.10
+Nodes (3): ToolContainerMenu, ToolContainerSlot, ToolFluidHandler
 
 ### Community 193 - "HarkenScythe"
 Cohesion: 0.10
-Nodes (13): Block mit TileEntitySpecialRenderer und IItemRenderer (Vorlage `mods/bibliocraft`), Client-Darstellung in 26.3 (NeoForge 26.3.0.102), Etwas am Spielermodell zeichnen (Rücken, Schultern), Fremde Effekte, Leben und Bewegung auf dem Client, Halbdurchsichtige Blöcke (Alpha im Renderer), HUD (statt `ITickHandler` mit `TickType.RENDER`), Mob im HUD zeigen (Portrait, Vorschaukasten), Nur-Client-Mod sauber laden (+5 more)
+Nodes (14): Block mit TileEntitySpecialRenderer und IItemRenderer (Vorlage `mods/bibliocraft`), Client-Darstellung in 26.3 (NeoForge 26.3.0.102), Etwas am Spielermodell zeichnen (Rücken, Schultern), Fremde Effekte, Leben und Bewegung auf dem Client, Halbdurchsichtige Blöcke (Alpha im Renderer), HUD (statt `ITickHandler` mit `TickType.RENDER`), Mob im HUD zeigen (Portrait, Vorschaukasten), Nur-Client-Mod sauber laden (+6 more)
 
-### Community 194 - "net.minecraft.world.level.block.entity.BlockEntity"
-Cohesion: 0.01
-Nodes (28): CapsuleStationBlock, CapsuleStationBlockEntity, ArmorStandBlockEntity, LightBlockEntity, HSSkullBlockEntity, RetexturedBlock, BlockEntityPacket, BlockEntityHelper (+20 more)
+### Community 194 - "SmelteryBlockEntity"
+Cohesion: 0.02
+Nodes (16): MantleBlockEntity, HeatSandBlock, ChannelBlockEntity, DrainBlockEntity, DryingRackBlock, DryingRackBlockEntity, FaucetBlockEntity, SearedBrickBlock (+8 more)
 
 ### Community 195 - "ModifierWorktableBlockEntity"
-Cohesion: 0.08
-Nodes (6): ModifierWorktableBlockEntity, ModifierWorktableContainerMenu, WorktableSlot, TabbedContainerMenu, ClientOnly, TinkerBlockComp
+Cohesion: 0.05
+Nodes (9): ModifierWorktableContainerWrapper, ModifierWorktableBlockEntity, BaseTabbedScreen, ModifierWorktableContainerMenu, WorktableSlot, TabbedContainerMenu, ClientOnly, TinkerBlockComp (+1 more)
 
-### Community 196 - "net.neoforged.neoforge.fluids.FluidStack"
-Cohesion: 0.03
-Nodes (18): EmptyFluidHandler, FluidTank, FluidAction, EXECUTE, SIMULATE, IFluidTank, SetFluidLootFunction, SimpleFluidTank (+10 more)
+### Community 196 - "FluidAction"
+Cohesion: 0.04
+Nodes (12): Teil 27g – Stand (✅ erledigt, Client-Prüfung → 27g2), Teil 27g – Tische, gemeinsame Inhalte, Flüssigkeiten, EmptyFluidHandler, FluidTank, FluidAction, EXECUTE, SIMULATE, IFluidTank (+4 more)
 
-### Community 197 - "IntLoadable"
-Cohesion: 0.07
-Nodes (8): IntArrayLoadable, IntLoadable, IntNetwork, BYTE, INT, SHORT, VAR_INT, StringIntLoadable
+### Community 197 - "OldBiped"
+Cohesion: 0.04
+Nodes (13): Aus Teil 24c (Twilight Forest, `mods/twilightforest/.../entity`, `client/entity`), BlockGoblinModel, GoblinKnightLowerModel, GoblinKnightRenderer, GoblinKnightUpperModel, KoboldModel, MinotaurModel, OldBiped (+5 more)
 
 ### Community 198 - "net.minecraft.world.effect.MobEffect"
-Cohesion: 0.06
-Nodes (8): ImpMeatItem, ZuluEffect, ZuluPotions, TinkerEffect, IClientMobEffectExtensions, EntityEffectLevelVariable, HelmetChargingClientExtension, HelmetChargingEffect
+Cohesion: 0.07
+Nodes (6): ContainerFoodItem, ZuluEffect, TinkerEffect, IClientMobEffectExtensions, HelmetChargingClientExtension, NoMilkEffect
 
 ### Community 199 - "MaterialBlockModel"
-Cohesion: 0.14
-Nodes (11): MaterialBlockModel, BlockModel, ItemUnbaked, ModelType, ANVIL, PART, TOOL, Retextured (+3 more)
+Cohesion: 0.13
+Nodes (10): MaterialBlockModel, BlockModel, ItemUnbaked, ModelType, ANVIL, PART, TOOL, Retextured (+2 more)
 
-### Community 201 - "AltarRecipe"
+### Community 201 - "CastingBlockEntity"
 Cohesion: 0.07
-Nodes (14): Harken Scythe: die Altäre (Teil 9, Teilauftrag 2), Action, ATTUNE, AUGMENT, ENTHRALL, ENTWINE, GERMINATE, IMBUE (+6 more)
+Nodes (3): CastingBlockEntity, CastingContainerWrapper, CastingFluidHandler
 
 ### Community 202 - "SmelteryRecipes"
-Cohesion: 0.11
-Nodes (8): SmelteryJei, SmelteryRecipes, Alloy, Casting, Drying, Melting, MeltingEntry, TagMelting
-
-### Community 203 - "BDItems"
-Cohesion: 0.06
-Nodes (10): BDItems, OldId, DaggerItem, Ninja, Trickster, MiscItems, CursedBone, GoldenFeather (+2 more)
+Cohesion: 0.07
+Nodes (9): SmelteryJei, CastingBlockEntity, SmelteryRecipes, Alloy, Casting, Drying, Melting, MeltingEntry (+1 more)
 
 ### Community 204 - "net.minecraft.network.FriendlyByteBuf"
-Cohesion: 0.02
-Nodes (37): ConstantField, NullableField, MaxLengthStringLoadable, Streamable, FluidContainerTransferPacket, ILecternBookItem, NetworkDirection, PLAY_TO_CLIENT (+29 more)
+Cohesion: 0.01
+Nodes (48): IntLoadable, IntNetwork, BYTE, INT, SHORT, VAR_INT, StringIntLoadable, MaxLengthStringLoadable (+40 more)
 
-### Community 205 - ".sound"
-Cohesion: 0.02
-Nodes (13): BombEntity, FallingStarEntity, GrindStarEntity, HookshotHookEntity, LGThrowable, MagicBoomerangEntity, WhirlwindEntity, HookshotItem (+5 more)
+### Community 205 - "GrindStarEntity"
+Cohesion: 0.03
+Nodes (23): EnderBombEntity, FallingStarEntity, FireblastEntity, GrindStarEntity, HookshotHookEntity, LGEffectEntity, LGThrowable, MagicBoomerangEntity (+15 more)
 
 ### Community 206 - "ArtificeJeiPlugin.java"
-Cohesion: 0.02
-Nodes (29): Port-Werkzeuge Forge 1.20.1 → NeoForge 26.3 (seit 27b, auch für Tinkers-Code), ArtificeJeiPlugin, AsgardShieldJeiPlugin, BackpackJeiPlugin, IRecipeTransferInfo<WorkbenchBackpackMenu, RecipeHolder<CraftingRecipe>>, BSJeiPlugin, ChestTransporterJeiPlugin, EbxlJeiPlugin (+21 more)
+Cohesion: 0.03
+Nodes (22): ArtificeJeiPlugin, AsgardShieldJeiPlugin, Kind, ENDER, NORMAL, WORKBENCH, BackpackJeiPlugin, IRecipeTransferInfo<WorkbenchBackpackMenu, RecipeHolder<CraftingRecipe>> (+14 more)
 
 ### Community 207 - "xreliquary/tools/gen.py"
 Cohesion: 0.20
 Nodes (15): block_model(), btex(), item_def(), itex(), model(), n(), name(), plain() (+7 more)
 
-### Community 208 - "ResourceLocationLoadable"
-Cohesion: 0.08
-Nodes (10): BaseRegistryLoadable, DisplayContextLoadable, INSTANCE, decode(), encode(), fromKey(), getKey(), ResourceLocationLoadable (+2 more)
+### Community 208 - "net.minecraft.resources.Identifier"
+Cohesion: 0.01
+Nodes (65): Item-Modelle der Tinkers-Items (seit 27f2, `library/client`), Tinkers-Bibliothek (seit 27d, `mods/tconstruct3/src/main/java/slimeknights/tconstruct/library`), Teil 27h2 – Client der Werkzeuge, Teil 27h2 – Stand (✅ erledigt), DummyRepository, FileRepository, TextureColorHelper, Textures (+57 more)
 
-### Community 210 - "PotionFluidType"
-Cohesion: 0.12
-Nodes (6): Teil 27g – Stand (✅ erledigt, Client-Prüfung → 27g2), Teil 27g – Tische, gemeinsame Inhalte, Flüssigkeiten, IInvertedFluidType, PotionFluidType, SlimeFluidType, Inverted
+### Community 209 - "TFEntities.java"
+Cohesion: 0.04
+Nodes (6): CreeperAccess, MagicPowderItem, LGParticlesHelper, CharmEffect, WildBoar, TFEntities
+
+### Community 210 - "net.minecraft.world.item.alchemy.Potion"
+Cohesion: 0.05
+Nodes (16): IInvertedFluidType, PotionDeferredRegister, Builder, PotionType, LONG, NORMAL, STRONG, PotionDeferredRegister (+8 more)
 
 ### Community 211 - "net.minecraft.network.RegistryFriendlyByteBuf"
-Cohesion: 0.08
-Nodes (10): DINetwork, Effect, Entry, Sync, LoadableStreamCodec, StreamCodec<>, TinkerIngredients, FluidParticleData (+2 more)
+Cohesion: 0.04
+Nodes (17): LockRecipe, DINetwork, Effect, Entry, Sync, LoadableStreamCodec, ShapedRetexturedRecipe, Raw (+9 more)
 
 ### Community 212 - "ZuluMaze"
-Cohesion: 0.15
-Nodes (8): ArchitectLabyrinth, ChestPiece, HauntedArmorPiece, MimicPiece, Piece, SpawnerPiece, TombstonePiece, ZuluMaze
+Cohesion: 0.18
+Nodes (6): ArchitectLabyrinth, ChestPiece, HauntedArmorPiece, Piece, SpawnerPiece, ZuluMaze
 
 ### Community 213 - ".get"
-Cohesion: 0.09
-Nodes (6): TooltipItem, BuildingBlockObject, FenceBuildingBlockObject, MultiObject, WallBuildingBlockObject, ItemRegistryAdapter
+Cohesion: 0.08
+Nodes (5): ItemDeferredRegister, BuildingBlockObject, FenceBuildingBlockObject, ItemObject, WallBuildingBlockObject
 
 ### Community 214 - "ToolStationScreen"
-Cohesion: 0.21
-Nodes (3): ToolGuiElement, ToolStationScreen, ToolButton
+Cohesion: 0.13
+Nodes (4): ToolGuiElement, ToolStationScreen, ToolButton, ToolTips
 
-### Community 215 - "MaterialStatsModule"
-Cohesion: 0.09
-Nodes (4): Builder, MaterialStatsModule, ArmorBuilder, Builder
+### Community 215 - "RandomMaterial"
+Cohesion: 0.05
+Nodes (12): AddToolDataFunction, Builder, MobEquipment, Builder, SlotBuilder, ToolPartLootEntry, RandomMaterial, First (+4 more)
 
 ### Community 216 - "legendgear/tools/gen.py"
 Cohesion: 0.19
 Nodes (18): block_item(), block_model(), block_tex(), flat_model(), handheld_model(), item(), item_def(), _lower() (+10 more)
+
+### Community 217 - "TinkerStationDamagingRecipe"
+Cohesion: 0.06
+Nodes (5): IModifierRepairRecipe, ModifierRepairTinkerStationRecipe, DisplayRecipe, Builder, TinkerStationDamagingRecipe
 
 ### Community 218 - "gen_gear.py"
 Cohesion: 0.14
@@ -1412,43 +1380,39 @@ Nodes (6): _zg_flat_item(), _zg_item_def(), _zg_plane_cross(), _zg_recipe(), _zg
 
 ### Community 219 - "LGBlocks.java"
 Cohesion: 0.03
-Nodes (15): BombFlowerBlock, ChainedBlock, ClayJarBlock, JarBlockEntity, PedestalBlockEntity, SkybeamBlock, SkybeamBlockEntity, StarbeamTorchBlock (+7 more)
+Nodes (15): ChainedBlock, ClayJarBlock, JarBlockEntity, MysticShrubBlock, PedestalBlockEntity, SkybeamBlock, SkybeamBlockEntity, StarbeamTorchBlock (+7 more)
 
 ### Community 222 - "SpiderBoss"
-Cohesion: 0.08
-Nodes (4): BDEntityClass, SpiderAttackGoal, SpiderWebLaunchGoal, SpiderBoss
+Cohesion: 0.09
+Nodes (3): SpiderAttackGoal, SpiderWebLaunchGoal, SpiderBoss
 
 ### Community 223 - "net.minecraft.world.level.block.state.properties.Property"
-Cohesion: 0.07
-Nodes (13): StateVariantStringBuilder, BlockStateLoadable, ALL, DIFFERENCE, BlockPropertiesPredicate, Builder, Matcher, RangeMatcher (+5 more)
+Cohesion: 0.11
+Nodes (9): BlockPropertiesPredicate, Builder, Matcher, RangeMatcher, RangeType, FULL, MAX, MIN (+1 more)
 
 ### Community 224 - "IItemHandler"
-Cohesion: 0.07
-Nodes (9): 26.3-Muster aus 27g (Tische, gemeinsame Inhalte, Flüssigkeiten), IItemHandler, ItemHandlerHelper, ItemHandlers, Change, HandlerWrapper, ResourceWrapper, SlotItemHandler (+1 more)
+Cohesion: 0.05
+Nodes (8): EmptyHandler, IItemHandler, IItemHandlerModifiable, ItemHandlerHelper, SlotItemHandler, EmptyItemHandler, SingleItemHandler, SmartItemHandlerSlot
 
 ### Community 225 - "chococraft/tools/gen.py"
 Cohesion: 0.28
 Nodes (13): cross_block(), egg(), item(), item_def(), leg_pool(), n(), self_drop(), shaped() (+5 more)
 
-### Community 226 - "OffhandCooldownTracker"
-Cohesion: 0.10
-Nodes (4): ArrowDamage, MantleHud, CombatHelper, OffhandCooldownTracker
-
 ### Community 227 - "CraftingStationBlockEntity"
-Cohesion: 0.08
-Nodes (4): CraftingContainerWrapper, CraftingStationBlockEntity, CraftingStationContainerMenu, UpdateCraftingRecipePacket
+Cohesion: 0.05
+Nodes (7): CustomResultSlot, IContainerCraftingCustom, CraftingContainerWrapper, CraftingStationBlockEntity, CraftingStationContainerMenu, CraftingResultSlot, UpdateCraftingRecipePacket
 
 ### Community 228 - "biomes.py"
 Cohesion: 0.14
 Nodes (10): ColorMaps, f32(), fixed(), hexcolor(), integrated_generation(), main(), multiply(), sky_color() (+2 more)
 
-### Community 229 - "Builder"
-Cohesion: 0.13
-Nodes (5): ExplosionFluidEffect, Builder, ScalingFluidEffect, Builder, EffectForLevel
+### Community 229 - "MantleItemLayerModel.java"
+Cohesion: 0.07
+Nodes (7): NBTKeyModel, ColoredBlockModel, ColoredGeometry, MantleItemLayerModel, Geometry, QuadSink, LogicHelper
 
-### Community 230 - "net.minecraft.world.Container"
-Cohesion: 0.02
-Nodes (41): BookcaseMenu, Slot, BiblioMenu, MenuConstructor, TableMenu, ArmorStandMenu, ArmorSlot, LabelMenu (+33 more)
+### Community 230 - "net.minecraft.world.entity.player.Inventory"
+Cohesion: 0.01
+Nodes (72): BackpackItem, BackpackMenu, BackpackSlot, Location, CrateScreen, BSMenu, CrateMenu, DataSlot (+64 more)
 
 ### Community 232 - "OldEnchanting"
 Cohesion: 0.16
@@ -1458,116 +1422,120 @@ Nodes (13): OldEnchanting, Data, Ench, Item, Type, ARMOR, BOW, DIGGER (+5 more)
 Cohesion: 0.09
 Nodes (10): Provider, MeteorDustParticle, Provider, AttackParticle, Factory, SlimeParticle, Factory, LargeFlameParticle (+2 more)
 
-### Community 234 - "ToolFluidCapability.java"
-Cohesion: 0.17
-Nodes (3): EnergyAsCapacityModule, INSTANCE, ToolEnergyCapability
+### Community 234 - "net.minecraft.client.resources.model.ModelBaker"
+Cohesion: 0.12
+Nodes (4): ConnectedFace, QuadRetexture, BakedFace, StatedElement
 
-### Community 236 - "MonkingBoss"
-Cohesion: 0.02
-Nodes (11): Bosse (aus Better Dungeons, `mods/betterdungeons/.../mob`), BossAttackGoal, FlyGoal, RivalTargetGoal, BDBoss, GolemBoss, IceBull, MonkingBoss (+3 more)
+### Community 236 - "BDBoss"
+Cohesion: 0.03
+Nodes (13): BossAttackGoal, FlyGoal, FollowOwnerGoal, TargetOwnerGoal, BDBoss, BDCreatures, GolemBoss, IceBull (+5 more)
 
 ### Community 238 - "Hydra"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (13): Abweichungen, Aufbau, Bewusste Abweichungen, Bewusste Abweichungen von 1.5.2, Client-Prüfung offen, Einzuhängen (Hauptsession), Geprüft (Server, FakePlayer-Testbefehl, nicht eingecheckt), Hydra (+5 more)
 
 ### Community 239 - "ItemStackHandler"
-Cohesion: 0.12
-Nodes (4): ItemStackHandler, CastChestIItemHandler, PartChestItemHandler, ScalingChestItemHandler
+Cohesion: 0.05
+Nodes (8): InvWrapper, ItemStackHandler, CastChestBlockEntity, CastChestIItemHandler, PartChestItemHandler, TinkersChestBlockEntity, TinkersChestItemHandler, ScalingChestItemHandler
 
 ### Community 240 - "QuantumComputerBlockEntity"
 Cohesion: 0.12
 Nodes (3): AreaData, Shape, QuantumComputerBlockEntity
 
 ### Community 241 - "MeteorShieldBlockEntity"
-Cohesion: 0.10
-Nodes (3): MeteorShieldBlock, MeteorShieldBlockEntity, Shield
+Cohesion: 0.07
+Nodes (5): MeteorShieldBlock, MeteorShieldBlockEntity, ShieldTorchBlock, ShieldWallTorchBlock, Shield
 
 ### Community 242 - "ManualScreen"
 Cohesion: 0.05
 Nodes (18): ManualPages, Blank, BlockCast, Contents, Crafting, Furnace, Material, Modifier (+10 more)
 
-### Community 244 - ".pitch"
-Cohesion: 0.08
-Nodes (13): SpearItem, Dwarf, StaffItem, Element, DARK, ELECTRIC, FIRE, ICE (+5 more)
+### Community 243 - ".get"
+Cohesion: 0.10
+Nodes (6): InvTweaksGuiModNotWorking, InvTweaksGuiSettings, InvTweaksGuiSettingsAbstract, TextButton, InvTweaksGuiSettingsAdvanced, InvTweaksGuiShortcutsHelp
 
-### Community 245 - "IDisplayCraftingTinkering"
-Cohesion: 0.05
-Nodes (6): RecipeSlot, RecipeSlots, IDisplayCraftingTinkering, IDisplayTinkerStationRecipe, IDisplayToolTinkering, DisplayRecipe
+### Community 244 - ".pitch"
+Cohesion: 0.10
+Nodes (12): BDFx, Dwarf, StaffItem, Element, DARK, ELECTRIC, FIRE, ICE (+4 more)
+
+### Community 245 - "IDisplayTinkerStationRecipe"
+Cohesion: 0.10
+Nodes (3): FilteredItemRecipe, IDisplayTinkerStationRecipe, IDisplayToolTinkering
 
 ### Community 246 - "net.minecraft.client.renderer.block.BlockAndTintGetter"
-Cohesion: 0.03
-Nodes (22): Block mit dem Modell eines anderen Blocks (Tarnblöcke, Vorlage `mods/secretrooms`), GeometryKey, CamoTrapDoorBlock, CamoModel, Kind, BOX, FULL, ONE_WAY (+14 more)
+Cohesion: 0.07
+Nodes (12): QBlockModel, CamoModel, Kind, BOX, FULL, ONE_WAY, Part, CamoModel (+4 more)
 
 ### Community 248 - "Mobs, Spawn-Eier und Boote auf 26.3"
-Cohesion: 0.09
-Nodes (20): Boote, Client, Drops, Mobs ohne KI und Reittiere mit Reiter-Bewegung (aus Teil 18, ChocoCraft `mods/chococraft`), Mobs, Spawn-Eier und Boote auf 26.3, Prüfen ohne Spieler, Registrieren, Spawn-Eier (+12 more)
+Cohesion: 0.13
+Nodes (13): Boote, Bosse (aus Better Dungeons, `mods/betterdungeons/.../mob`), Client, Drops, Mobs ohne KI und Reittiere mit Reiter-Bewegung (aus Teil 18, ChocoCraft `mods/chococraft`), Mobs, Spawn-Eier und Boote auf 26.3, Prüfen ohne Spieler, Registrieren (+5 more)
 
 ### Community 249 - "LifedrainScepterItem"
-Cohesion: 0.07
-Nodes (5): CrumbleHornItem, LifedrainScepterItem, OreMagnetItem, PeacockFanItem, TFItemUtil
-
-### Community 250 - "MaterialTraits"
-Cohesion: 0.07
-Nodes (5): MergingJsonDataLoader, MaterialTraitsJson, MaterialTraits, Builder, UpdateMaterialTraitsPacket
+Cohesion: 0.05
+Nodes (7): CrumbleHornItem, LifedrainScepterItem, MoonwormQueenItem, OreMagnetItem, TFItemUtil, TwilightScepterItem, ZombieScepterItem
 
 ### Community 251 - "json"
 Cohesion: 0.07
-Nodes (25): check_model(), van(), item(), shaped(), write(), shaped(), write(), check_model() (+17 more)
+Nodes (24): check_model(), item(), shaped(), write(), shaped(), write(), check_model(), check_model() (+16 more)
 
-### Community 253 - "TinkerTags.java"
+### Community 253 - "net.minecraft.network.chat.Component"
 Cohesion: 0.01
-Nodes (68): Teil 27h2 – Client der Werkzeuge, Teil 27h – Stand (✅ erledigt, Client → 27h2), ArtificeEvents, DamageTypePair, TinkerDamageTypes, TinkerTags, Biomes, Blocks (+60 more)
+Nodes (52): Teil 27d – Stand (✅ erledigt), RetexturedBlockItem, TinkerTags, ModifiableCrossbowClientExtension, MaterialTooltipCache, SlotTypeModifierPredicate, IRepairableMaterialStats, ScaledTooltip (+44 more)
 
 ### Community 254 - "javax.annotation.Nonnull"
 Cohesion: 0.07
-Nodes (3): EmptyItemHandler, TemplateChunkSource, TemplateLevel
+Nodes (3): FakeEntityGetter, TemplateChunkSource, TemplateLevel
 
 ### Community 255 - "Combat152"
-Cohesion: 0.08
-Nodes (10): Capabilities (NeoForge 26.3 Transfer-API), Nur in Hexxit Legacy, Prüfen am Server, Rezepte über Tags, Schnittstellen für fremde Mods (26.3), Tags, Combat152, Client (+2 more)
+Cohesion: 0.14
+Nodes (3): Combat152, Client, PendingAttack
 
-### Community 258 - "BackToolsClient"
-Cohesion: 0.36
-Nodes (3): BackToolsClient, Back, BackItem
+### Community 258 - "SpectralRenderers.java"
+Cohesion: 0.04
+Nodes (14): BackItemLayer, BackToolsClient, Back, BackItem, EndermanArmorLayer, HumanRenderer, ExtrasLayer, Options (+6 more)
 
-### Community 259 - "net.minecraft.client.renderer.block.dispatch.BlockStateModelPart"
-Cohesion: 0.05
-Nodes (13): ConnectedBlockStateModel, ConnectedFace, GeometryKey, Unbaked, ConnectedModel, BlockModel, Item, ItemQuadSet (+5 more)
+### Community 259 - "BlockModel"
+Cohesion: 0.09
+Nodes (5): BlockModel, GeometryKey, Item, ItemQuadSet, ItemUnbaked
 
 ### Community 260 - "EntityIngredient"
-Cohesion: 0.06
-Nodes (9): EntityIngredient, Compound, EntityInput, SetMatch, TagMatch, FluidIngredient, Compound, FluidMatch (+1 more)
+Cohesion: 0.04
+Nodes (10): EntityIngredient, Compound, EntityInput, SetMatch, TagMatch, FluidContainerIngredient, FluidIngredient, Compound (+2 more)
 
-### Community 261 - "LiquidState"
-Cohesion: 0.17
-Nodes (10): SmelteryRenderers, Base, Box, Casting, Channel, DryingRack, Faucet, LiquidState (+2 more)
+### Community 261 - ".write"
+Cohesion: 0.09
+Nodes (5): Teil 24a – Stand (✅ erledigt), OldDecoratedChunk, OldDecoration, ChunkPopulator, OldChunkWriter
 
 ### Community 262 - "OldGeneratorFeature"
-Cohesion: 0.07
-Nodes (21): 1.5.2-Dorfkomponente als Haus der 26.3-Dörfer, Die Brücke (`mods/worldgen152/.../OldGeneratorFeature.java`), Ein Bauwerk als 26.3-Struktur (Teil 26c), Leistung messen und Gleichheit prüfen, Prüfen am Server, Welttyp Hexxit Integrated (26.3-Gelände + Hexxit-Generatoren), Welttypen, OldGeneratorFeature (+13 more)
+Cohesion: 0.11
+Nodes (6): Die Brücke (`mods/worldgen152/.../OldGeneratorFeature.java`), OldGeneratorFeature, Before, Run, OldWorld.TerrainSource, OldWorld.Sections
 
 ### Community 263 - "SingleKeyMultimap"
 Cohesion: 0.08
 Nodes (10): MobType, ARTHROPOD, ILLAGER, UNDEAD, UNDEFINED, WATER, SingleKeyMultimap, SingleKeyEntries (+2 more)
 
+### Community 264 - "BaseContainerMenu"
+Cohesion: 0.06
+Nodes (3): BaseContainerMenu, MultiModuleContainerMenu, WrapperSlot
+
 ### Community 265 - "ChocoboColor"
 Cohesion: 0.11
 Nodes (11): ChocoboBreeding, ChocoboColor, BLACK, BLUE, GOLD, GREEN, PINK, PURPLE (+3 more)
 
-### Community 267 - "ResourceWrapper"
-Cohesion: 0.08
-Nodes (7): FluidHandlers, HandlerWrapper, ItemHandler, Pending, ResourceWrapper, IFluidHandler, FillOnlyFluidHandler
+### Community 267 - "AlloyerBlockEntity"
+Cohesion: 0.09
+Nodes (4): FillOnlyFluidHandler, AlloyerBlockEntity, MixerAlloyTank, AlloyerContainerMenu
 
-### Community 269 - "TItems"
-Cohesion: 0.10
-Nodes (6): ManualIcons, PatternBuilder, ItemKey, MaterialSet, TItems, OldId
+### Community 269 - "PatternBuilder"
+Cohesion: 0.17
+Nodes (4): TConstructJeiPlugin, PatternBuilder, ItemKey, MaterialSet
 
 ### Community 272 - "net.minecraft.network.protocol.common.custom.CustomPacketPayload"
-Cohesion: 0.04
-Nodes (25): BackpackNetwork, OpenBackpack, Rename, AIModePayload, BackpackState, TeleportPayload, PrintingNetwork, BookEdit (+17 more)
+Cohesion: 0.02
+Nodes (36): BackpackNetwork, OpenBackpack, Rename, AIModePayload, BackpackState, TeleportPayload, PrintingNetwork, BookEdit (+28 more)
 
 ### Community 273 - "CombatFishingHook"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (5): CombatFishingHook, GrappleType, DASH, DRILL, NONE
 
 ### Community 274 - "QBlockEntity"
@@ -1575,16 +1543,16 @@ Cohesion: 0.10
 Nodes (6): EntanglementRegistry, QBlockEntity, Appearance, BLOCK, FUZZ, SWIRL
 
 ### Community 275 - "Modifiers"
-Cohesion: 0.09
-Nodes (11): Modifiers, AbilityHelperBridge, AutoSmelt, BooleanMod, Buttertouch, Durability, IntegerMod, Reinforced (+3 more)
+Cohesion: 0.07
+Nodes (13): Modifiers, AbilityHelperBridge, AntiSpider, Attack, Blaze, Durability, IntegerMod, Piston (+5 more)
 
 ### Community 277 - "ICommonRecipe"
-Cohesion: 0.09
-Nodes (5): IEmptyContainer, IRecipeContainer, ISingleStackContainer, ItemStackList, size()
+Cohesion: 0.05
+Nodes (14): Port-Werkzeuge Forge 1.20.1 → NeoForge 26.3 (seit 27b, auch für Tinkers-Code), Teil 27 – Tinkers' Construct 3.12.1 für Hexxit Integrated (27a–27k), Teil 27d – Werkzeug-Datenmodell, Teil 27f2 – Client der Bibliothek, Teil 27i – Schmelzerei und Gießerei, Teil 27i – Stand (✅ erledigt), Teil 27j – Welt und Gadgets, Teil 27k – JEI, Handbücher, Umschalten, Gesamtprüfung (+6 more)
 
-### Community 278 - "NaturaItems"
-Cohesion: 0.08
-Nodes (16): NaturaItems, ToolSet, Wood, AMARANTH, BLOODWOOD, DARKWOOD, EUCALYPTUS, FUSEWOOD (+8 more)
+### Community 278 - "InvTweaksConfig"
+Cohesion: 0.09
+Nodes (3): InvTweaksConfig, OrderedProperties, InvTweaksHandlerAutoRefill
 
 ### Community 279 - "State"
 Cohesion: 0.15
@@ -1592,239 +1560,219 @@ Nodes (3): State, ChicoboRenderer, ChocoboRenderer
 
 ### Community 280 - "tconstruct/tools/gen.py"
 Cohesion: 0.07
-Nodes (36): block_tex(), box_model(), connected_glass(), faced(), glass_table(), pane(), slab(), slab_loot() (+28 more)
+Nodes (38): Zwei Versionen, ein Spiel, Die Lösung: beide registriert, nur eine aktiv, Teil 27a – Stand (✅ erledigt), block_tex(), box_model(), connected_glass(), faced(), glass_table() (+30 more)
 
 ### Community 281 - "TypedBuilder"
 Cohesion: 0.11
 Nodes (7): EitherLoadable, EitherImpl, KeyOption, Record, RecordBuilder, TypedBuilder, Typing
 
-### Community 282 - "ShieldBannerModifierSpriteSource"
-Cohesion: 0.11
-Nodes (6): 26.3-Muster aus 27h2 (Client der Werkzeuge), Teil 27g2 – Client der Tische, Teil 27g2 – Stand (✅ erledigt), CommonsClientEvents, ShieldBannerModifierSpriteSource, BannerModifierSpriteSupplier
+### Community 282 - "CommonsClientEvents.java"
+Cohesion: 0.07
+Nodes (6): Teil 27g2 – Client der Tische, Teil 27g2 – Stand (✅ erledigt), HexxitGearClient, IClientItemExtensions, ModifiableItemClientExtension, CommonsClientEvents
 
 ### Community 283 - "RuinTemplate"
-Cohesion: 0.05
-Nodes (10): Text-Vorlagen ohne Umwandlung (Ruins, Teil 14), QCraftWorldGen, RuinRotation, RuinsFiles, RuinsGen, Generator, Handler, History (+2 more)
+Cohesion: 0.04
+Nodes (12): Text-Vorlagen ohne Umwandlung (Ruins, Teil 14), NetherSoilGen, QCraftWorldGen, RuinRotation, RuinsFiles, RuinsGen, Generator, Handler (+4 more)
 
 ### Community 284 - "ElementScreen"
 Cohesion: 0.03
-Nodes (13): ElementScreen, ScalableElementScreen, SliderWidget, Widget, IScalingContainer, DynamicContainerScreen, GenericScreen, InfoPanelScreen (+5 more)
+Nodes (18): Teil 27c – Mantle-Client, Teil 27c – Stand (✅ erledigt), ElementScreen, ScalableElementScreen, SliderWidget, Widget, Icons, IScalingContainer (+10 more)
 
-### Community 285 - "ModifierManager"
-Cohesion: 0.10
-Nodes (3): ModifierManager, EmptyModifier, ModifiersLoadedEvent
-
-### Community 287 - "MaterialRepairModule"
+### Community 285 - "ArtificeBlocks"
 Cohesion: 0.08
-Nodes (7): MaterialRepairModule, ArmorBuilder, StatType, MaterialRepairToolHook, MaxMerger, StatlessPartRepairModule, ArmorBuilder
+Nodes (9): ArtificeBlocks, Tier, ADVANCED, BASIC, INDUSTRIAL, REINFORCED, DetectorBlock, FrameBlock (+1 more)
 
 ### Community 288 - "ArmorRenderContext"
 Cohesion: 0.06
-Nodes (10): State, TombstoneModel, TombstoneRenderer, ArmorRenderContext, MultilayerArmorModel, WingsRenderer, MultilayerArmorModel.WingsRenderer, CombatFishingHookRenderer (+2 more)
+Nodes (7): MantleRenderTypes, ArmorRenderContext, MultilayerArmorModel, WingsRenderer, MultilayerArmorModel.WingsRenderer, TinkerRenderTypes, MistWolfRenderer
 
-### Community 290 - "VoidContents"
-Cohesion: 0.12
-Nodes (4): EmptyVoidTearItem, VoidContents, VoidSatchelItem, XREvents
+### Community 290 - "MeleeAttack"
+Cohesion: 0.10
+Nodes (5): AttackHeal, ChargeAttack, GrenadeAttack, HookAttack, MeleeAttack
 
 ### Community 291 - ".angle"
-Cohesion: 0.04
-Nodes (9): BookcaseBlock, BookcaseBlockEntity, ArmorStandBlock, WritingDeskBlock, PotionShelfBlock, PotionShelfBlockEntity, ShelfBlock, ShelfBlockEntity (+1 more)
+Cohesion: 0.05
+Nodes (7): BookcaseBlock, BookcaseBlockEntity, LanternBlock, LightBlock, ArmorStandBlock, ArmorStand, ShelfBlock
 
-### Community 293 - "AbstractChestBlockEntity.java"
-Cohesion: 0.04
-Nodes (12): AbstractChestBlockEntity, CastChestBlockEntity, PartChestBlockEntity, TinkersChestBlockEntity, TinkersChestItemHandler, IChestItemHandler, CraftingStationScreen, SideInventoryContainer (+4 more)
+### Community 293 - "TinkerTables"
+Cohesion: 0.07
+Nodes (3): CraftingStationScreen, TinkerChestScreen, TinkerTables
 
-### Community 294 - "TinkerCommons.java"
+### Community 294 - "ClearGlassPaneBlock"
+Cohesion: 0.06
+Nodes (7): IMultipartConnectedBlock, BetterPaneBlock, ClearGlassPaneBlock, ClearStainedGlassBlock, ClearStainedGlassPaneBlock, SoulGlassBlock, ConnectedGlassBlock
+
+### Community 296 - "DisplayCastingRecipe"
+Cohesion: 0.07
+Nodes (3): DisplayCastingRecipe, Builder, ItemVisible
+
+### Community 297 - "net.neoforged.neoforge.common.ModConfigSpec"
 Cohesion: 0.03
-Nodes (15): BetterPaneBlock, ClearGlassPaneBlock, ClearStainedGlassBlock, ClearStainedGlassPaneBlock, GlowBlock, PlatformBlock, SoulGlassBlock, SoulGlassPaneBlock (+7 more)
+Nodes (45): Kind, AMOUNT, CHEST, DURABILITY, FEET, HEAD, LEGS, Unit (+37 more)
 
-### Community 296 - "MaterialStatType"
+### Community 298 - "NetworkWrapper"
 Cohesion: 0.09
-Nodes (4): ToFloatFunction, MaterialStatType, UpdateMaterialStatsPacket, GripMaterialStats
-
-### Community 297 - "org.jetbrains.annotations.ApiStatus.Internal"
-Cohesion: 0.08
-Nodes (14): Config, Config, Client, Common, OreRate, ToolSyncType, DISABLED, FULL_STACK (+6 more)
+Nodes (8): NetworkDirection, PLAY_TO_CLIENT, PLAY_TO_SERVER, Context, NetworkWrapper, Payload, Registration, BlockEntityPacket
 
 ### Community 299 - "CratePileData"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (3): CratePileCollection, CratePileData, SavedStack
 
-### Community 300 - "ThrownShuriken"
-Cohesion: 0.04
-Nodes (14): EntityModifierCapability, Data, EntityModifiers, PersistentDataCapability, Builder, LazyOptional, ThrownShuriken, ModifierLootModifier (+6 more)
+### Community 300 - "javax.annotation.Nonnull"
+Cohesion: 0.03
+Nodes (25): TinkerNetwork, Capability, ForgeCapabilities, ICapabilityBlockEntity, TinkerCapabilities, EmptyFluidHandlerItem, FluidTankAnimated, FluidValues (+17 more)
+
+### Community 301 - "OldPainting"
+Cohesion: 0.07
+Nodes (12): 1. Daten-Archive importieren, 2. Lesen ohne Spielklassen (für expect.sh), 3. In die Welt setzen (`OldWorld`), 4. Reichweite, 5. Prüfen, Vorlagen und Schematics von 1.5.2 übernehmen, Vorlagen zur Laufzeit in die Welt (Dimensional Doors, Teil 15), BDPainting (+4 more)
+
+### Community 303 - "net.minecraft.commands.CommandSourceStack"
+Cohesion: 0.05
+Nodes (12): CoFHCommand, LanCommands, Registrar, ClientSourcesCommand, RegistryArgument, RemoveRecipesCommand, SourcesCommand, SourceFolder (+4 more)
 
 ### Community 304 - "betterstorage/tools/gen.py"
 Cohesion: 0.36
 Nodes (7): generated(), model(), plated(), self_drop(), shaped(), tag(), write()
 
-### Community 305 - "ProjectileType"
-Cohesion: 0.06
-Nodes (29): RangedItems, Grenade, Pistol, ProjectileType, BUBBLE, BULLET_PISTOL, CAPSULE, EARTHQUAKE (+21 more)
+### Community 307 - "CombatFishingHookRenderer"
+Cohesion: 0.09
+Nodes (7): CombatFishingHookRenderer, MaterialTexture, State, ThrownShurikenRenderer, State, ThrownToolRenderer, State
 
-### Community 307 - "EntityEventHandler"
-Cohesion: 0.08
-Nodes (3): EntityEventHandler, MM_Darkness, MM_Sapper
+### Community 308 - "OldChunkGenerator.java"
+Cohesion: 0.04
+Nodes (7): LimboChunkGenerator, TFChunkGenerator, OldChunkGenerator, OldNetherChunkGenerator, World, OldVillagePiece, Expect
+
+### Community 309 - ".build"
+Cohesion: 0.04
+Nodes (26): Capabilities (NeoForge 26.3 Transfer-API), Mit echten fremden Mods testen (Teil 26f), Nur in Hexxit Legacy, Prüfen am Server, Rezepte über Tags, Schnittstellen für fremde Mods (26.3), Tags, 1.5.2-Dorfkomponente als Haus der 26.3-Dörfer (+18 more)
 
 ### Community 310 - "Daten-Konverter Tinkers 3.12.1 / Mantle – Bericht"
 Cohesion: 0.15
 Nodes (12): c: tags neither NeoForge nor Tinkers define (fine when other mods fill them) (462), custom ingredient types (port in 27b-27f) (135), custom item predicates as item sub predicates (register in 27d/27e) (126), Dateien je Art, Daten-Konverter Tinkers 3.12.1 / Mantle – Bericht, dropped files (1), forge:conditional recipes split into one file per alternative (66), item NBT tank converted to provisional component tconstruct3:tank (27i decides) (12) (+4 more)
 
 ### Community 311 - "TFLayout"
-Cohesion: 0.09
-Nodes (6): TFCaves, TFFeature, TFLayout, TFRavine, TFTerrain, Teil 24b – Dekoration (Kern)
+Cohesion: 0.05
+Nodes (12): TFCaves, TFFeature, TFLayout, BiomeBorders, Biomes, Stream, TFPopulator, TFRavine (+4 more)
 
-### Community 312 - ".getResource"
-Cohesion: 0.10
-Nodes (4): ClientSourcesCommand, MantleClientCommand, SourcesCommand, SourceFolder
-
-### Community 313 - "Mw"
-Cohesion: 0.03
-Nodes (19): Teil 22 – Client-Mods, Teil 22 – Stand, BlockColours, Entry, ChunkScanner, MapMode, MapPainter, MapView (+11 more)
+### Community 313 - "MwGui"
+Cohesion: 0.15
+Nodes (3): Marker, Label, MwGui
 
 ### Community 315 - "compare_original.py"
 Cohesion: 0.12
 Nodes (17): Häufigkeit von Strukturen gegen das Original messen, cells(), main(), read_nbt(), payload(), string(), take(), region_chunks() (+9 more)
 
-### Community 317 - "Builder"
-Cohesion: 0.18
-Nodes (6): PotionDeferredRegister, Builder, PotionType, LONG, NORMAL, STRONG
+### Community 316 - "MeteorType"
+Cohesion: 0.03
+Nodes (15): MeteorTimerBlockEntity, Craters, FallingMeteor, MeteorSummonerEntity, MeteorData, Crash, Ghost, MeteorEvents (+7 more)
 
-### Community 319 - "FluidTooltipHandler"
-Cohesion: 0.08
-Nodes (11): SafeClientAccess, ClientOnly, TooltipKey, ALT, CONTROL, NORMAL, SHIFT, UNKNOWN (+3 more)
+### Community 319 - "ClientEvents.orig.java"
+Cohesion: 0.02
+Nodes (23): Teil 27f2 – Stand (✅ erledigt), MantleClient, ColorData, LayerData, ResourceColorManager, SafeClientAccess, ClientOnly, TooltipKey (+15 more)
 
-### Community 320 - "HSEvents.java"
+### Community 320 - "SoulEntity"
+Cohesion: 0.03
+Nodes (25): HeadDrops, LostSoulEntity, SoulEntity, SpectralPets, HSEvents, HSEntities, ReapingWeaponItem, SkullItem (+17 more)
+
+### Community 322 - "KeeperItem"
 Cohesion: 0.04
-Nodes (4): FallenSoul, LostSoulEntity, SoulEntity, HSEntities
+Nodes (17): AmuletItem, Kind, ETHEREAL, NETHER, OVERWORLD, Essence, KeeperItem, Kind (+9 more)
 
-### Community 321 - "CratePlayerView"
-Cohesion: 0.11
-Nodes (3): CratePlayerView, CrateWatcher, ItemKey
-
-### Community 322 - "AmuletItem"
-Cohesion: 0.10
-Nodes (7): AmuletItem, Kind, ETHEREAL, NETHER, OVERWORLD, Ritual, TalismanItem
-
-### Community 323 - "BSMenu"
+### Community 323 - "InvTweaksConfigSortingRule"
 Cohesion: 0.08
-Nodes (7): CrateScreen, BSMenu, CrateMenu, DataSlot, KeyringMenu, Slot, Slot
+Nodes (7): InvTweaksConfigInventoryRuleset, InvTweaksConfigSortingRule, Type, COLUMN, RECTANGLE, ROW, SLOT
 
 ### Community 325 - "PostFixOperator"
-Cohesion: 0.03
-Nodes (38): LogicHelper, PostFixFormula, Builder, PostFixOperator, ABS, ADD, BinaryOperator, CEIL (+30 more)
-
-### Community 326 - "InfernalMobsClient"
-Cohesion: 0.09
-Nodes (5): InfernalMobsClient, Cached, MM_1UP, MM_Lifesteal, MM_Regen
+Cohesion: 0.06
+Nodes (29): PostFixOperator, ABS, ADD, BinaryOperator, CEIL, DIVIDE, DIVIDE_FLIPPED, DUPLICATE (+21 more)
 
 ### Community 329 - "HSSkullRenderer"
-Cohesion: 0.13
-Nodes (4): AltarRenderer, State, HSSkullRenderer, State
+Cohesion: 0.10
+Nodes (5): HSSkullBlockEntity, AltarRenderer, State, HSSkullRenderer, State
 
-### Community 331 - "Twilight Forest weiterbauen"
-Cohesion: 0.40
-Nodes (4): Aufbau, Prüfen, Stolperfallen, Twilight Forest weiterbauen
+### Community 331 - "IMasterLogic"
+Cohesion: 0.11
+Nodes (3): IMasterLogic, IServantLogic, ServantTileEntity
 
-### Community 332 - "lombok.Getter"
-Cohesion: 0.01
-Nodes (70): ActionProtocol, ProtocolGoToPage, StringActionProcessor, BookLoader, BookData, BookLoadException, ContentBlank, ContentBlockInteraction (+62 more)
+### Community 332 - "BookData"
+Cohesion: 0.02
+Nodes (45): ActionProtocol, ProtocolGoToPage, StringActionProcessor, BookHelper, BookLoader, BookData, BookLoadException, ContentBlank (+37 more)
 
 ### Community 333 - "EntityState"
-Cohesion: 0.11
-Nodes (14): EntityState, ATTACKING, FLEEING, FOLLOWING, IDLE, IN_COVER, IN_LOVE, LOOKING (+6 more)
+Cohesion: 0.10
+Nodes (12): EntityState, ATTACKING, FLEEING, FOLLOWING, IDLE, IN_COVER, IN_LOVE, LOOKING (+4 more)
 
 ### Community 334 - "MagicLogSpecialBlock"
 Cohesion: 0.12
 Nodes (7): MagicLogSpecialBlock, Effect, MINING, SORTING, TIME, TRANSFORMATION, OreMagnet
 
 ### Community 335 - "ToolHarvestEvent"
-Cohesion: 0.10
-Nodes (7): TinkerToolEvent, Result, ALLOW, DEFAULT, DENY, ToolHarvestEvent, ToolShearEvent
+Cohesion: 0.11
+Nodes (6): Result, ALLOW, DEFAULT, DENY, ToolHarvestEvent, ToolShearEvent
 
 ### Community 336 - "HydraHeadRenderer"
-Cohesion: 0.09
-Nodes (9): HydraHeadRenderer, HydraModels, Head, HeadState, Mortar, MortarState, Neck, PartState (+1 more)
-
-### Community 338 - "IntRange"
-Cohesion: 0.11
-Nodes (5): IntRange, HasModifierPredicate, ModifierCheck, ALL, UPGRADES
-
-### Community 339 - "IToolPart"
 Cohesion: 0.13
-Nodes (6): PartsModule, PartStatsModule, ArmorBuilder, Builder, IToolPart, ToolPartItem
+Nodes (7): HydraModels, Head, Mortar, MortarState, Neck, PartState, HydraMortarRenderer
 
-### Community 340 - "net.neoforged.neoforge.fluids.FluidType"
+### Community 339 - "net.minecraft.world.item.equipment.ArmorType"
 Cohesion: 0.05
-Nodes (10): Teil 27c – Mantle-Client, Teil 27c – Stand (✅ erledigt), FluidTypePredicate, InvertedFluidType, ClientTextureFluidType, FluidTextureManager, FluidTintSource, TextureFluidType (+2 more)
+Nodes (13): MaterialRepairModule, ArmorBuilder, StatType, ArmorBuilder, Builder, PartsModule, PartStatsModule, ArmorBuilder (+5 more)
 
-### Community 344 - "ArmorSet"
-Cohesion: 0.13
-Nodes (6): ArmorSet, SCALE, THIEF, TRIBAL, SetBonuses, State
+### Community 340 - "TableRenderer"
+Cohesion: 0.12
+Nodes (6): DecorClient, LightRenderer, State, ObjModel, TableRenderer, State
 
 ### Community 345 - "Waffen, Geschosse und Spezial-Items (1.5.2 → 26.3)"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (10): Blocken und „solange benutzt“, Bogen, magische Pfeile, Köcher, Damage-Varianten und alte IDs, Eigene Geschoss-Entity mit Typen (EntityBaseBall-Muster), Einmal-Spawner mit Spieler-Nähe, Kapseln (Bereich ins Item), Prüfen, Taschen / Köcher (+2 more)
 
-### Community 346 - "Type"
-Cohesion: 0.08
-Nodes (6): ChocoNetwork, Action, TNetwork, ToolNamePayload, HexxitWorldType, Payload
+### Community 346 - "InvTweaksHandlerShortcuts"
+Cohesion: 0.09
+Nodes (15): Action, DROP, MOVE, InvTweaksHandlerShortcuts, Scope, ALL_ITEMS, EVERYTHING, ONE_ITEM (+7 more)
 
-### Community 348 - "ZuluGear"
-Cohesion: 0.06
-Nodes (8): CampfireBlock, Kind, STONE, WOOD, JasperBlock, TombstoneBlock, CampfireItem, ZuluGear
+### Community 348 - "CampfireBlock"
+Cohesion: 0.18
+Nodes (4): CampfireBlock, Kind, STONE, WOOD
 
 ### Community 349 - "StructureBoundingBox"
 Cohesion: 0.01
-Nodes (70): ChunkCoordinates, ComponentTFDarkTowerBalcony, ComponentTFDarkTowerBeard, ComponentTFDarkTowerBossBridge, ComponentTFDarkTowerBossTrap, ComponentTFDarkTowerBridge, ComponentTFDarkTowerEntrance, ComponentTFDarkTowerEntranceBridge (+62 more)
+Nodes (51): ComponentTFDarkTowerBalcony, ComponentTFDarkTowerBeard, ComponentTFDarkTowerBossBridge, ComponentTFDarkTowerBossTrap, ComponentTFDarkTowerBridge, ComponentTFDarkTowerEntrance, ComponentTFDarkTowerEntranceBridge, ComponentTFDarkTowerMain (+43 more)
 
 ### Community 351 - ".fillMap"
 Cohesion: 0.03
-Nodes (20): Teil 12 und 13 – Better Dungeons (Chocolate Quest), Teil 13 – Stand, BDDungeons, Dungeon, BDFiles, Ordered, BDMobs, Mob (+12 more)
+Nodes (19): Teil 12 und 13 – Better Dungeons (Chocolate Quest), Teil 13 – Stand, BDDungeons, Dungeon, BDFiles, Ordered, BDMobs, Mob (+11 more)
 
 ### Community 353 - "SpikesBlock"
 Cohesion: 0.13
 Nodes (9): Mount, BARS, FENCE, NONE, SpikesBlock, Type, NORMAL, POISON (+1 more)
 
-### Community 354 - "ServantTileEntity"
-Cohesion: 0.11
-Nodes (3): IMasterLogic, IServantLogic, ServantTileEntity
-
-### Community 356 - "KeeperItem"
-Cohesion: 0.10
-Nodes (8): KeeperItem, Kind, BLOOD_VESSEL, BLOODKEEPER, ESSENCE_KEEPER, ESSENCE_VESSEL, SOUL_VESSEL, SOULKEEPER
-
-### Community 357 - "SoulShards"
-Cohesion: 0.10
-Nodes (6): HomeDimensions, ShadowPickaxeItem, SoulEvents, SoulShardItem, Soul, SoulShards
-
 ### Community 358 - "ZuluMonster"
 Cohesion: 0.02
-Nodes (19): CentipedeEntity, Segment, HauntedArmorEntity, LizardEntity, LizardSpitEntity, MimicEntity, MinotaurEntity, MummyEntity (+11 more)
+Nodes (18): CentipedeEntity, Segment, HauntedArmorEntity, LizardEntity, MimicEntity, MinotaurEntity, MummyEntity, MummyPharaohEntity (+10 more)
 
-### Community 359 - "net.minecraft.world.level.block.TintedParticleLeavesBlock"
-Cohesion: 0.09
-Nodes (7): PalmLeavesBlock, SlimeLeavesBlock, TFLeavesBlock, Kind, MAGIC, PLAIN, RUNES
+### Community 359 - "NaturaBlocks.java"
+Cohesion: 0.02
+Nodes (68): Blöcke (Java), Bark, NE, NW, SE, SW, BloodwoodLogBlock, CloudBlock (+60 more)
 
 ### Community 360 - "FluidCuboid"
-Cohesion: 0.08
-Nodes (9): ChannelFluids, Center, Side, FluidCuboid, Builder, FluidFace, FluidRenderer, FluidEffectProjectileRenderer (+1 more)
+Cohesion: 0.05
+Nodes (12): ChannelFluids, Center, Side, FluidCuboid, Builder, FluidFace, FluidRenderer, ChannelBlockEntityRenderer (+4 more)
 
 ### Community 361 - "PlatingMaterialStats"
-Cohesion: 0.09
-Nodes (4): PlatingMaterialStats, Builder, RepairStats, SkullStats
+Cohesion: 0.12
+Nodes (3): ToolPartBlockItem, RepairStats, SkullStats
 
-### Community 362 - "net.minecraft.world.entity.player.Player"
+### Community 362 - "net.minecraft.world.item.Item"
 Cohesion: 0.01
-Nodes (84): DispenseSledge, BDSummonedMob, GuardItem, Controller, ScrollOfEscape, TapeMeasureItem, ChaseItem, PlateItem (+76 more)
+Nodes (61): DispenseSledge, SickleItem, SledgeItem, BDEntityIds, BDSummonedMob, DaggerItem, RangedItems, Pistol (+53 more)
 
 ### Community 363 - "LegendGear – offen und bewusste Abweichungen"
 Cohesion: 0.40
 Nodes (4): Bewusste Abweichungen, Client-Prüfung offen, LegendGear – offen und bewusste Abweichungen, Nicht portiert (Client)
 
-### Community 364 - "BDCreatureRenderers.java"
-Cohesion: 0.02
-Nodes (31): Aus Teil 24c (Twilight Forest, `mods/twilightforest/.../entity`, `client/entity`), BackpackModel, BTClient, GolemRenderer, GolemState, ArmorStandRenderer, Dummy, State (+23 more)
+### Community 364 - "net.minecraft.client.renderer.entity.state.HumanoidRenderState"
+Cohesion: 0.04
+Nodes (16): BackpackModel, BTClient, GolemRenderer, GolemState, ArmorStandBlockEntity, ArmorStandRenderer, Dummy, State (+8 more)
 
 ### Community 365 - "Falling Meteors – offen und bewusste Abweichungen"
 Cohesion: 0.40
@@ -1835,68 +1783,84 @@ Cohesion: 0.29
 Nodes (10): block_model(), btex(), drop(), item_def(), itex(), n(), shaped(), shapeless() (+2 more)
 
 ### Community 369 - "CellType"
-Cohesion: 0.12
-Nodes (11): CellType, AirCell, DeadEnd, EastWall, InnerWall, NorthWall, RandomUnCarved, SoutherWall (+3 more)
+Cohesion: 0.10
+Nodes (12): BuildingManager, CellType, AirCell, DeadEnd, EastWall, InnerWall, NorthWall, RandomUnCarved (+4 more)
 
-### Community 370 - "com.google.gson.JsonObject"
-Cohesion: 0.02
-Nodes (17): FaucetFluid, DefaultingFaucetFluidLoader, RegistryDataMapLoader, JsonFile, UnsyncedField, Record, JsonHelper, ConnectedModelBuilder (+9 more)
+### Community 370 - "SizedIngredient"
+Cohesion: 0.06
+Nodes (4): SizedIngredient, MaterialIndexSwappingRecipe, PartSwappingOverrideRecipe, ToolBuildingRecipe
+
+### Community 371 - "net.minecraft.world.item.crafting.RecipeType"
+Cohesion: 0.03
+Nodes (21): Teil 27e – Modifikator-System, Teil 27e – Stand (✅ erledigt), Altars, RecipeHelper, AlloyRecipe, AlloyIngredient, IAlloyTank, IMutableAlloyTank (+13 more)
 
 ### Community 372 - "InfiTool"
 Cohesion: 0.12
-Nodes (4): Neues einhängen, ToolPartProperty, InfiTool, ToolCombat
+Nodes (4): Neues einhängen, ToolMod, InfiTool, ToolCombat
 
 ### Community 374 - "Connection"
 Cohesion: 0.15
 Nodes (8): Connection, DOWN, EAST, NONE, NORTH, SOUTH, UP, WEST
 
-### Community 377 - "LongLoadable"
-Cohesion: 0.12
-Nodes (3): LongArrayLoadable, LongLoadable, StringLongLoadable
+### Community 378 - "SmelteryTank"
+Cohesion: 0.06
+Nodes (7): WeakListenerList, Entry, DuctItemHandler, DuctTankWrapper, SmelteryAlloyTank, SmelteryTank, GuiSmelteryTank
 
-### Community 378 - "FunctionalInterface"
-Cohesion: 0.17
-Nodes (4): NonnullBiConsumer, WeakConsumerWrapper, WeakListenerList, Entry
-
-### Community 379 - "ClientGeneratePartTexturesCommand"
-Cohesion: 0.11
-Nodes (7): ClientGeneratePartTexturesCommand, GeneratorConfiguration, GeneratePartTexturesCommand, GeneratePartTexturesPacket, Operation, ALL, MISSING
+### Community 379 - ".runMaterial"
+Cohesion: 0.38
+Nodes (5): GeneratePartTexturesCommand, GeneratePartTexturesPacket, Operation, ALL, MISSING
 
 ### Community 380 - "Xeno's Reliquary – offen und bewusste Abweichungen"
 Cohesion: 0.40
 Nodes (4): Bewusste Abweichungen, Client-Prüfung offen, Nicht portiert, Xeno's Reliquary – offen und bewusste Abweichungen
 
+### Community 381 - "Ring"
+Cohesion: 0.08
+Nodes (5): EarthQuake, EarthQuakeArea, FireWall, Ring, WindBall
+
 ### Community 382 - "SecretRoomsMod – offen und bewusste Abweichungen"
 Cohesion: 0.50
 Nodes (3): Bewusste Abweichungen, Client-Prüfung offen, SecretRoomsMod – offen und bewusste Abweichungen
 
-### Community 386 - "ArmadilloRenderer"
-Cohesion: 0.10
-Nodes (8): State, ArmadilloRenderer, Easing, Eased, EasingCache, Easing, PingPong, VultureRenderer
+### Community 383 - "Mw"
+Cohesion: 0.14
+Nodes (3): Mw, Trail, Point
+
+### Community 386 - "ArmadilloEntity"
+Cohesion: 0.06
+Nodes (10): ArmadilloModel, State, ArmadilloRenderer, Easing, Eased, EasingCache, Easing, PingPong (+2 more)
 
 ### Community 394 - "BuilderHelper"
 Cohesion: 0.02
-Nodes (44): Dorf-Bauteile, Dorfbewohner und Truhen eines Mods (Tinkers' Construct, Teil 25d), Teil 12 – Stand, BDLoot, Entry, BDNbt, BDPainting, Hanging, BDSpawnerTile (+36 more)
+Nodes (42): Dorf-Bauteile, Dorfbewohner und Truhen eines Mods (Tinkers' Construct, Teil 25d), Truhen und Spawner, Teil 12 – Stand, BDLoot, Entry, BDNbt, BDSpawnerTile, BDTemplate (+34 more)
 
-### Community 395 - "FluidBuilder"
-Cohesion: 0.11
-Nodes (3): DelayedSupplier, FluidBuilder, FluidRegistryAdapter
+### Community 395 - "ItemRegistryAdapter"
+Cohesion: 0.13
+Nodes (3): BlockTooltipItem, TooltipItem, ItemRegistryAdapter
 
 ### Community 396 - "TextComponentElement.java"
-Cohesion: 0.03
-Nodes (16): ArrowButton, ArrowType, BACK_UP, DOWN, LEFT, NEXT, PREV, REFRESH (+8 more)
+Cohesion: 0.04
+Nodes (9): PageIconLinkElement, SelectionElement, SizedBookElement, SpriteElement, TextComponentElement, TooltipElement, ILayerRenderFunction, TextComponentDataRenderer (+1 more)
 
 ### Community 398 - "WorldGen152"
-Cohesion: 0.13
-Nodes (8): Container → `AbstractContainerMenu`, Eigener Rezepttyp für eine Maschine (Vorbild: Harken-Scythe-Altäre), Konfiguration und Spielerdaten, Menü, Screen und Pakete in 26.3 (NeoForge 26.3.0.102), Pakete → Custom Payloads, Regler und Ziehen (Maus), Truhen-GUIs und Inventory Tweaks, Vanilla-Block ersetzen (Mod hat Block-ID überschrieben)
+Cohesion: 0.10
+Nodes (9): Container → `AbstractContainerMenu`, Eigener Rezepttyp für eine Maschine (Vorbild: Harken-Scythe-Altäre), Konfiguration und Spielerdaten, Menü, Screen und Pakete in 26.3 (NeoForge 26.3.0.102), Pakete → Custom Payloads, Regler und Ziehen (Maus), Truhen-GUIs und Inventory Tweaks, Vanilla-Block ersetzen (Mod hat Block-ID überschrieben) (+1 more)
 
 ### Community 400 - "RegistryAdapter"
-Cohesion: 0.14
-Nodes (3): BlockRegistryAdapter, EntityTypeRegistryAdapter, RegistryAdapter
+Cohesion: 0.11
+Nodes (4): BlockRegistryAdapter, EntityTypeRegistryAdapter, EnumRegistryAdapter, RegistryAdapter
+
+### Community 401 - "ArrowButton"
+Cohesion: 0.05
+Nodes (15): ArrowButton, ArrowType, BACK_UP, DOWN, LEFT, NEXT, PREV, REFRESH (+7 more)
+
+### Community 402 - "MaterialBlockModel.java"
+Cohesion: 0.17
+Nodes (4): Unbaked, RetexturedModel, Unbaked, Unbaked
 
 ### Community 403 - "BlockID"
-Cohesion: 0.11
-Nodes (3): BlockID, Data, TreeRegistry
+Cohesion: 0.17
+Nodes (4): Teil 6 – bspkrsCore, TreeCapitator, Inventory Tweaks, Custom LAN Ports, TreeCapitatorMod, Data, TreeRegistry
 
 ### Community 405 - "ResourceValidator"
 Cohesion: 0.11
@@ -1907,468 +1871,476 @@ Cohesion: 0.13
 Nodes (3): Bunny, SmallCritter, Squirrel
 
 ### Community 408 - "Blueprint"
-Cohesion: 0.20
-Nodes (3): Blueprint, DeadEndChest, LabyrinthRandomWall
+Cohesion: 0.14
+Nodes (4): Blueprint, DeadEndChest, LabyrinthRandomWall, MimicPiece
 
-### Community 412 - "GuardEvents"
-Cohesion: 0.13
-Nodes (4): GuardHud, GuardEvents, GuardState, GuardStatePayload
-
-### Community 413 - "BloodSplashBlock"
+### Community 410 - "ModifiableArrow"
 Cohesion: 0.11
-Nodes (6): BloodColor, GREEN, PURPLE, RED, BloodSplashBlock, SoulLightBlock
+Nodes (6): ModifiableArrow, CaptureDiscard, CAPTURING, DISCARDED, NOT_CAPTURING, ToolProjectile
 
-### Community 414 - "BDBlockProjectile"
+### Community 411 - "net.minecraft.world.entity.player.Player"
+Cohesion: 0.01
+Nodes (45): EggItem, GuardItem, MiscItems, Controller, CursedBone, MagicPickaxe, PathMarker, ScrollOfEscape (+37 more)
+
+### Community 413 - "HSBlocks"
+Cohesion: 0.04
+Nodes (13): BiomassBlock, BiomassPlantBlock, BloodColor, GREEN, PURPLE, RED, BloodSplashBlock, ClothBlock (+5 more)
+
+### Community 414 - "BDItemUtil"
+Cohesion: 0.11
+Nodes (6): Lade-Angriffe (Speer, großes Schwert), BDItemUtil, BigSwordItem, Earth, Monking, SpearItem
+
+### Community 415 - "Override"
 Cohesion: 0.13
-Nodes (4): BigSwordItem, Earth, Monking, BDBlockProjectile
+Nodes (4): ControlledFollowOwner, HurtBy, NearestHurtAlly, OwnerTarget
 
 ### Community 417 - "net.neoforged.neoforge.transfer.fluid.FluidResource"
-Cohesion: 0.06
-Nodes (11): ConstantFluidContainerWrapper, FluidContainerFoodItem, IFluidContainerItem, PotionBucketItem, ToolAccessHandlers, Energy, Fluid, Inventory (+3 more)
+Cohesion: 0.03
+Nodes (25): 26.3-Muster aus 27g (Tische, gemeinsame Inhalte, Flüssigkeiten), FluidHandlers, HandlerWrapper, ItemHandler, Pending, ResourceWrapper, IFluidHandler, IFluidHandlerItem (+17 more)
 
 ### Community 420 - "BattleTowerGolem"
-Cohesion: 0.02
-Nodes (21): BattleTowerGolem, MeleeAttackGoal, Flagged, BlockGoblin, Minoshroom, DeathTome, FireBeetle, GoblinKnightLower (+13 more)
+Cohesion: 0.01
+Nodes (27): BattleTowerGolem, MeleeAttackGoal, ChargeAttack, Flagged, FlockToSameKind, KidnapRider, MagicAttack, PanicOnFlockDeath (+19 more)
 
-### Community 421 - ".setBlock"
-Cohesion: 0.02
-Nodes (63): Aufbau, Biome und Dekoratoren, Blöcke anmelden, Bäume im Spiel (Setzlinge), Mod-Dimension mit eigenem Gelände und Population (Twilight Forest, Teil 24a), Nether, Prüfen, Regel 1: Kern-Klassen ohne Spielklassen (+55 more)
+### Community 421 - "OldWorld"
+Cohesion: 0.01
+Nodes (65): Ein Bauwerk als 26.3-Struktur (Teil 26c), CatTail, EbxlPlantGens, Flowers, LeafPile, Marsh, Melon, Oasis (+57 more)
 
-### Community 422 - "Craters"
-Cohesion: 0.12
-Nodes (7): Craters, MeteorType, FREZARITE, KITTY, KREKNORITE, METEORITE, UNKNOWN
-
-### Community 423 - "Structure"
-Cohesion: 0.10
-Nodes (7): ZuluOasis, ZuluPyramid, Structure, Cemetary, Labyrinth, Oasis, Pyramid
-
-### Community 424 - ".getMobTarget"
-Cohesion: 0.12
-Nodes (3): MM_Quicksand, MM_Sprint, MM_Storm
-
-### Community 425 - "org.joml.Vector3f"
+### Community 423 - "it.unimi.dsi.fastutil.floats.FloatStack"
 Cohesion: 0.15
-Nodes (3): ModelHelper, Vector3fLoadable, INSTANCE
+Nodes (3): PushConstantOperation, PushVariableOperation, StackOperation
 
-### Community 426 - "OldNetherChunkGenerator"
-Cohesion: 0.15
-Nodes (6): Found, MapGenNetherBridge, Region, SpawnEntry, OldNetherChunkGenerator, World
+### Community 427 - "AbstractCastingBlock"
+Cohesion: 0.13
+Nodes (3): AbstractCastingBlock, CastingTableBlock, Table
 
-### Community 427 - "hexxit.worldgen152.core.layer.Layer"
-Cohesion: 0.18
-Nodes (4): BiomeBorders, Biomes, Stream, Stack
-
-### Community 428 - "BooleanArrayLoadable"
-Cohesion: 0.15
-Nodes (3): BooleanArrayLoadable, BooleanLoadable, INSTANCE
+### Community 428 - "TableBlock"
+Cohesion: 0.13
+Nodes (9): TableBlock, Kind, CRAFTING_STATION, PART_BUILDER, PATTERN_CHEST, STENCIL_TABLE, TOOL_FORGE, TOOL_STATION (+1 more)
 
 ### Community 429 - "LandmineLogic"
 Cohesion: 0.12
 Nodes (12): LandmineLogic, Kind, BLOCK_THROW, DUMMY, EXPLOSIVE, FIREBALL, FIREWORK, POTION (+4 more)
 
-### Community 431 - "MeteorData"
+### Community 430 - "TinkerFluids.java"
+Cohesion: 0.07
+Nodes (3): TinkerFluids, DefaultDispenseItemBehavior, TinkerMaterials
+
+### Community 431 - "MultiAlloyingModule"
 Cohesion: 0.17
-Nodes (3): MeteorData, Crash, Ghost
+Nodes (3): IAlloyingModule, MultiAlloyingModule, SingleAlloyingModule
 
 ### Community 432 - "list"
 Cohesion: 0.03
-Nodes (14): EbxlIds, HSWorldGen, ZuluLoot, OldBlocks, OldBlockInfo, Added, OldEntity, Villager (+6 more)
+Nodes (21): EbxlIds, HSWorldGen, ZuluLoot, TFBiomes, TFMobs, OldBlocks, OldBlockInfo, OldEntity (+13 more)
 
 ### Community 434 - "UrGhast"
 Cohesion: 0.05
 Nodes (6): UrGhast, MiniGhast, TFFlyingMonster, TowerGhast, Wraith, Einhängepunkte für andere Teile
 
-### Community 436 - "Kind"
-Cohesion: 0.12
-Nodes (14): Kind, ACID, APHRODITE, BLINDING, CONFUSION, FERTILIZER, GLOWING_WATER, GRENADE (+6 more)
+### Community 438 - "FireballModule"
+Cohesion: 0.18
+Nodes (4): FireballModule, Builder, Fireball, FireballType
 
-### Community 437 - "Pre"
-Cohesion: 0.12
-Nodes (4): ExtraHeartRenderHandler, PotionEvents, SlimeBounceHandler, BounceInfo
+### Community 439 - ".keyPressed"
+Cohesion: 0.16
+Nodes (3): Teil 22 – Client-Mods, Teil 22 – Stand, MarkerManager
 
-### Community 438 - "OldStructureBuild.java"
-Cohesion: 0.13
-Nodes (7): OldStructureBuild, ChunkBiomes, Context, Key, Result, Terrain, TerrainKey
+### Community 441 - "net.neoforged.bus.api.SubscribeEvent"
+Cohesion: 0.02
+Nodes (23): ArtificeEvents, BDEvents, BagItem, Holder, Menu, ChestTransporterItem, TransportEvents, ArmorSet (+15 more)
 
-### Community 441 - "Post"
-Cohesion: 0.09
-Nodes (4): BDEvents, BagItem, Holder, Menu
+### Community 442 - "Override"
+Cohesion: 0.17
+Nodes (3): TorchLeverBlock, Standing, Wall
 
-### Community 442 - "ImportOriginalAssets"
-Cohesion: 0.11
-Nodes (10): ImportOriginalAssets, 26.3 nachschlagen statt raten, Datenformate, Eigene Flüssigkeiten (FluidType): Entities frieren ein, ICraftingHandler (onCrafting) von 1.5.2, Maustasten zählen ab 1, Ressourcenpfade nur klein, Umbenennungen (1.21 → 26.3), die schon vorkamen (+2 more)
+### Community 443 - "net.minecraft.client.renderer.entity.state.EntityRenderState"
+Cohesion: 0.04
+Nodes (16): MagicArrowRenderer, State, TurtleModel, Part, PartState, Shell, SoulModel, SoulRenderer (+8 more)
 
-### Community 443 - "SoulRenderer"
-Cohesion: 0.20
-Nodes (3): SoulModel, SoulRenderer, SoulRenderState
+### Community 445 - "ArmorTextureSupplier"
+Cohesion: 0.16
+Nodes (8): ArmorTextureSupplier, TextureType, ARMOR, LEGGINGS, WINGS, getArmorTexture(), getLoader(), FirstArmorTextureSupplier
 
-### Community 445 - "Builder"
-Cohesion: 0.13
-Nodes (5): FluidTexture, Builder, FogShape, CYLINDER, SPHERE
+### Community 446 - "FrostArrow"
+Cohesion: 0.07
+Nodes (6): FrostArrowRenderer, MoreBowsClient, FrostArrow, CrystalshotRenderer, State, CrystalshotEntity
 
 ### Community 447 - "TFSpawns"
-Cohesion: 0.14
+Cohesion: 0.20
 Nodes (3): TFWorld, TFSpawns, Entry
 
 ### Community 448 - "Lizenzen der portierten Mods"
 Cohesion: 0.29
 Nodes (6): A – frei: veröffentlichen mit Auflagen, B – Erlaubnis nötig, C – unklar, behandeln wie ARR, Lizenzen der portierten Mods, Weg zum Veröffentlichen, Weitere Rechte
 
+### Community 449 - "MaterialRepairModule"
+Cohesion: 0.18
+Nodes (3): MaterialRepairModule, Builder, StatType
+
 ### Community 452 - ".runForType"
-Cohesion: 0.14
-Nodes (10): SlotTypeArgument, OptionalSlotType, ModifierUsageCommand, ModifierUsageRow, ModifierUsages, ALL, MATERIAL_TRAIT, RECIPE (+2 more)
+Cohesion: 0.11
+Nodes (11): RepairKitItem, SlotTypeArgument, OptionalSlotType, ModifierUsageCommand, ModifierUsageRow, ModifierUsages, ALL, MATERIAL_TRAIT (+3 more)
 
 ### Community 457 - "TinkerHeadType"
 Cohesion: 0.13
 Nodes (10): TinkerHeadType, BLAZE, CAVE_SPIDER, DROWNED, ENDERMAN, HUSK, PIGLIN_BRUTE, SPIDER (+2 more)
 
-### Community 465 - "Orientation2D"
-Cohesion: 0.13
-Nodes (13): Orientation2D, BOTTOM, BOTTOM_LEFT, BOTTOM_RIGHT, LEFT, Orientation1D, END, MIDDLE (+5 more)
+### Community 461 - "TFBlocks"
+Cohesion: 0.07
+Nodes (4): BlockDeferredRegisterExtension, CrystalBlock, CrystalClusterBlock, TFBlocks
+
+### Community 462 - "slimeknights.tconstruct.library.tools.context.EquipmentChangeContext"
+Cohesion: 0.02
+Nodes (39): ToolEquipmentChangeEvent, ModifierMaxLevel, EquipmentChangeModifierHook, AllMerger, ShowOffhandModule, ALLOW_BROKEN, DISALLOW_BROKEN, ArmorStatModule (+31 more)
+
+### Community 465 - "StructurePieceBlockSelector"
+Cohesion: 0.11
+Nodes (6): StructureTFMazeStones, StructureTFStrongholdStones, StructureTFTowerWoods, StructurePieceBlockSelector, StructureScatteredFeatureStones, StructureStrongholdStones
+
+### Community 466 - "inputconstants"
+Cohesion: 0.19
+Nodes (3): InvTweaksConst, InvTweaksKeys, InvTweaksLocalization
 
 ### Community 467 - "ItemOutput"
-Cohesion: 0.03
-Nodes (32): 26.3-Muster aus 27e (Modifikatoren), 26.3-Muster aus 27g2 (Client der Tische), 26.3-Muster aus 27h (Werkzeuge, Rüstung, Fernkampf), Daten einschalten, Große Ports in Stufen (seit 27d), Prüfen, Quellen und Assets, Tinkers-Bibliothek (seit 27d, `mods/tconstruct3/src/main/java/slimeknights/tconstruct/library`) (+24 more)
+Cohesion: 0.04
+Nodes (19): ItemOutput, Loadable, OPTIONAL_ITEM, OPTIONAL_STACK, REQUIRED_ITEM, REQUIRED_STACK, OfItem, OfLazy (+11 more)
 
-### Community 468 - "LegacyLoadable.java"
-Cohesion: 0.16
-Nodes (3): CatchErrorsField, LegacyLoadable, DeprecatedLoader
+### Community 473 - "ZuluBigAnimal"
+Cohesion: 0.18
+Nodes (3): ReachMeleeAttackGoal, SmoothSwimGoal, ZuluBigAnimal
 
-### Community 477 - "LootTableInjector"
-Cohesion: 0.14
-Nodes (5): LootTableInjection, Builder, LootPoolInjection, LootTableInjector, INSTANCE
+### Community 477 - "com.mojang.serialization.Codec"
+Cohesion: 0.07
+Nodes (12): MantleCodecs, SimpleCodecRegistry, LootTableInjection, Builder, LootPoolInjection, BlockContainerOpenedTrigger, Instance, ToolData (+4 more)
 
 ### Community 479 - "MoreBowItem"
 Cohesion: 0.18
 Nodes (7): Kind, ENDER, FLAME, FROST, MULTI, PLAIN, MoreBowItem
 
-### Community 481 - "TinkerAPIMaterialException"
-Cohesion: 0.15
-Nodes (3): TinkerAPIException, TinkerAPIMaterialException, TinkerJSONException
-
 ### Community 482 - "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent"
-Cohesion: 0.08
-Nodes (8): ItemCapabilities, ItemCapabilities, ItemCapabilities, ItemCapabilities, FluidEvents, ToolCapabilityProvider, IToolCapabilityProvider, ItemCapabilities
+Cohesion: 0.12
+Nodes (6): ItemCapabilities, ItemCapabilities, ItemCapabilities, ItemCapabilities, FluidEvents, ItemCapabilities
 
 ### Community 483 - "ToolCoreItem"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (3): TEvents, ToolAbilities, ToolCoreItem
 
-### Community 486 - "Artifice.java"
-Cohesion: 0.10
-Nodes (5): Artifice, LotusBlock, LotusLilyBlock, ArtificeIds, FertileLilypadBlock
+### Community 484 - ".registerMeta"
+Cohesion: 0.04
+Nodes (17): Aufbau, Bauteile aus dem Original übernehmen, Prüfen, Stolperfallen, Twilight Forest weiterbauen, Grower, Natura, BuiltIn (+9 more)
 
-### Community 488 - "ModifierCondition"
-Cohesion: 0.16
-Nodes (4): ModifierCondition, ConditionalModule, ModuleBuilder, Stack
+### Community 486 - "Tinkers' Construct 3.12.1 + Mantle auf 26.3 (Teil 27)"
+Cohesion: 0.12
+Nodes (11): 26.3-Muster aus 27e (Modifikatoren), 26.3-Muster aus 27g2 (Client der Tische), 26.3-Muster aus 27h2 (Client der Werkzeuge), 26.3-Muster aus 27h (Werkzeuge, Rüstung, Fernkampf), 26.3-Muster aus 27i (Schmelzerei), Daten einschalten, Große Ports in Stufen (seit 27d), Prüfen (+3 more)
+
+### Community 488 - "MaterialArmorTextureSupplier"
+Cohesion: 0.18
+Nodes (3): MaterialArmorTextureSupplier, Material, PersistentData
 
 ### Community 489 - "BookType"
 Cohesion: 0.19
 Nodes (8): TinkerBookItem, BookType, ENCYCLOPEDIA, FANTASTIC_FOUNDRY, MATERIALS_AND_YOU, MIGHTY_SMELTING, PUNY_SMELTING, TINKERS_GADGETRY
 
-### Community 496 - "ArmorBarHud"
-Cohesion: 0.14
-Nodes (10): Kind, AMOUNT, CHEST, DURABILITY, FEET, HEAD, LEGS, Unit (+2 more)
+### Community 495 - "net.minecraft.world.damagesource.DamageType"
+Cohesion: 0.06
+Nodes (6): ArrowDamage, CombatHelper, DamageTypePair, TinkerDamageTypes, CustomFireball, BleedingEffect
 
-### Community 497 - "Tinkers' Construct im Port (Stand Teil 25f, Port vollständig)"
-Cohesion: 0.11
-Nodes (11): Abbildung 1.5.2 → 26.3, Deko, Fallen, Maschinen (25f), Prüfen ohne Spieler, Schmelzerei (25c), Spieler (25e), Tinkers' Construct im Port (Stand Teil 25f, Port vollständig), Welt (25d), Werte und Regeln (+3 more)
+### Community 497 - "TMaterial"
+Cohesion: 0.06
+Nodes (26): Deko, Fallen, Maschinen (25f), Prüfen ohne Spieler, Schmelzerei (25c), Spieler (25e), Tinkers' Construct im Port (Stand Teil 25f, Port vollständig), Welt (25d), Werte und Regeln, TMaterial (+18 more)
 
-### Community 500 - "BS"
-Cohesion: 0.04
-Nodes (9): ArmorStandBlock, BackpackBlock, ConnectableBlock, LockerBlock, BS, BSConfig, BSUtil, BackpackItem (+1 more)
+### Community 498 - "NetherTerrain"
+Cohesion: 0.16
+Nodes (4): Teil 26b – Erze, Pflanzen, Bäume, Nether, Teil 26b – Stand (✅ erledigt), LimboTerrain, NetherTerrain
 
-### Community 502 - "net.minecraft.client.gui.screens.Screen"
+### Community 499 - "TinkerItemProperties"
+Cohesion: 0.16
+Nodes (5): NbtStackFactory, TinkerItemProperties, Predicate, Property, TreeGrower
+
+### Community 500 - "Builder"
 Cohesion: 0.03
-Nodes (14): RenameScreen, CustomLanClient, GuiCustomLan, GuiCustomLanPermissions, CLOptions, CLPermissions, CustomLAN, InvTweaksKeys (+6 more)
+Nodes (14): Builder, ConnectableBlock, LockerBlock, MobHeadBlock, TombstoneBlock, SlimeSaplingBlock, TrophyBlock, Kind (+6 more)
+
+### Community 502 - "net.minecraft.server.MinecraftServer"
+Cohesion: 0.06
+Nodes (8): BookFiles, CustomLanClient, GuiCustomLan, CLOptions, CustomLAN, RFTL, TCLog, HexxitWorldType
 
 ### Community 503 - "tconstruct"
 Cohesion: 0.01
-Nodes (70): TankModifierCacheKey, StatMultiplierVariable, IRepairableMaterialStats, Provider, Provider, PercentToolStat, ToolStatId, ToolStats (+62 more)
+Nodes (64): TooltipModifierHook, AllMerger, ConditionalStatTooltip, IntLevelModule, ConditionalModule, IModifierRecipe, AmbidextrousModifier, BouncyModifier (+56 more)
 
-### Community 504 - "Override"
-Cohesion: 0.16
-Nodes (3): Barley, Cotton, NaturaCropBlock
+### Community 507 - "BossSpawnerBlock"
+Cohesion: 0.17
+Nodes (7): BossSpawnerBlock, Kind, HYDRA, LICH, NAGA, TOWER, BossSpawnerBlockEntity
 
-### Community 505 - "FluidContainerIngredient.java"
-Cohesion: 0.05
-Nodes (7): EmptyIngredient, FluidContainerIngredient, PotionDisplayIngredient, MantleRecipes, BlockTagIngredient, NestedIngredient, NoContainerIngredient
+### Community 508 - "TFClient"
+Cohesion: 0.20
+Nodes (4): Block mit dem Modell eines anderen Blocks (Tarnblöcke, Vorlage `mods/secretrooms`), TFClient, BlockTintSource, WorldTint
 
-### Community 509 - "BlockVariable"
-Cohesion: 0.15
-Nodes (4): BlockVariableRangePredicate, BlockVariable, Constant, LoadConditionBlockVariable
+### Community 509 - "net.neoforged.neoforge.common.conditions.ICondition"
+Cohesion: 0.01
+Nodes (54): ConditionalArmorTextureSupplier, BlockVariableRangePredicate, EntityVariableRangePredicate, ToolVariableRangePredicate, VariableRangePredicate, BlockVariable, Constant, LoadConditionBlockVariable (+46 more)
 
 ### Community 510 - "MobModifier"
-Cohesion: 0.07
-Nodes (5): MobModifier, MM_Bulwark, MM_Fiery, MM_Sticky, MM_Vengeance
+Cohesion: 0.02
+Nodes (19): EntityEventHandler, IMConfig, InfernalMobsCore, Drop, ModEntry, MobModifier, MM_Berserk, MM_Bulwark (+11 more)
 
-### Community 511 - "item/BackpackItem.java"
-Cohesion: 0.08
-Nodes (3): BackpackEvents, Backpacks, EquippedBackpackInventory
+### Community 511 - "CamoChestBlockEntity"
+Cohesion: 0.03
+Nodes (9): BackpackData, Saved, BackpackEvents, Backpacks, EquippedBackpackInventory, ContainerWrapper, EnderBackpackInventory, BackpackItem (+1 more)
 
 ### Community 512 - ".PrintPressMenu"
-Cohesion: 0.22
-Nodes (4): Slot, Slot, Slot, Slot
+Cohesion: 0.28
+Nodes (3): Slot, Slot, Slot
+
+### Community 515 - "TimeTint.java"
+Cohesion: 0.17
+Nodes (3): ShieldColorTint, ModifierCrystalTint, TimeTint
 
 ### Community 517 - "net.minecraft.world.item.enchantment.Enchantment"
-Cohesion: 0.09
-Nodes (8): EplusJeiPlugin, EnchantException, EnchantHelper, OldCost, Restriction, EnchantTableMenu, Slot, Settings
+Cohesion: 0.06
+Nodes (9): TowerEvents, EnchantException, EnchantHelper, EnchantTableMenu, Slot, Settings, TableEvents, ILecternBookItem (+1 more)
 
 ### Community 519 - "KeyItem"
-Cohesion: 0.19
-Nodes (3): KeyLike, KeyringItem, KeyringInventory
+Cohesion: 0.09
+Nodes (6): KeyItem, KeyLike, KeyringItem, KeyringInventory, Slot, Slot
 
-### Community 520 - "StatsCommand"
-Cohesion: 0.15
-Nodes (10): Operation, ADD, SET, StatsCommand, Operation, MODIFY, SET, Type (+2 more)
+### Community 520 - "convert_tree.py"
+Cohesion: 0.20
+Nodes (9): camel(), convert(), emit_additions(), walk(), main(), Out, resolve_tags(), get() (+1 more)
 
-### Community 546 - "net.minecraft.resources.Identifier"
-Cohesion: 0.01
-Nodes (85): 26.3-Muster aus 27f (Rezept-Typen), Teil 27e – Stand (✅ erledigt), Altars, AppearanceData, Loader, Textures, IngredientLoadable, ALLOW_EMPTY (+77 more)
+### Community 522 - ".scan"
+Cohesion: 0.27
+Nodes (3): BlockColours, Entry, ChunkScanner
+
+### Community 523 - "Builder"
+Cohesion: 0.21
+Nodes (3): Builder, FormulaVariableBuilder, SerializeVariableName
+
+### Community 535 - "BookCommand.java"
+Cohesion: 0.12
+Nodes (4): BookCommand, ClearBookCacheCommand, MantleClientCommand, ClientOnly
+
+### Community 546 - "net.minecraft.core.RegistryAccess"
+Cohesion: 0.02
+Nodes (27): 26.3-Muster aus 27f (Rezept-Typen), IngredientLoadable, ALLOW_EMPTY, DISALLOW_EMPTY, LoadableRecipeSerializer, SimpleRecipeSerializer, TypeAwareRecipeSerializer, IMultiRecipe (+19 more)
+
+### Community 548 - "projectzulu/tools/gen.py"
+Cohesion: 0.21
+Nodes (8): n(), brew(), item_id(), potion_id(), simple_item(), uniform(), uniform_int(), write()
 
 ### Community 549 - "net.minecraft.world.level.block.state.BlockState"
 Cohesion: 0.01
-Nodes (51): Builder, LanternBlock, LightBlock, MysticShrubBlock, StateBlockItem, IMultipartConnectedBlock, ConnectedModelRegistry, MeteorTimerBlock (+43 more)
+Nodes (33): BDSpawnerBlock, BackpackBlock, CrateBlock, LightBlockEntity, RiftBlock, StateBlockItem, ConnectedModel, ConnectedModelRegistry (+25 more)
 
 ### Community 555 - "Override"
-Cohesion: 0.22
-Nodes (3): ArchitectCemetary, BuildingManagerCemetary, Weighted
+Cohesion: 0.17
+Nodes (4): ArchitectCemetary, BuildingManagerCemetary, TombstonePiece, Weighted
 
 ### Community 562 - "PartType"
-Cohesion: 0.04
-Nodes (49): CustomPartItem, IToolPart, ToolPartItem, PartType, ARROWHEAD, AXE_HEAD, BINDING, BOWSTRING (+41 more)
+Cohesion: 0.05
+Nodes (30): CustomPartItem, IToolPart, ToolPartItem, PartType, ARROWHEAD, AXE_HEAD, BINDING, BOWSTRING (+22 more)
 
-### Community 564 - "HSItems"
-Cohesion: 0.07
-Nodes (5): HSItems, GlaiveItem, ReapingWeaponItem, ScytheItem, SpectralArmorItem
+### Community 564 - "ModifierModel"
+Cohesion: 0.24
+Nodes (4): ModifierModel, ModifierModelLoadable, COMPACT, OPTIONAL_TYPE
 
 ### Community 575 - "ZuluBigAnimal"
-Cohesion: 0.03
-Nodes (13): BearEntity, Black, Brown, Polar, ElephantEntity, GiraffeEntity, GorillaEntity, MammothEntity (+5 more)
+Cohesion: 0.04
+Nodes (11): BearEntity, Black, Brown, Polar, ElephantEntity, GiraffeEntity, GorillaEntity, MammothEntity (+3 more)
 
-### Community 601 - "BlockTagLootCondition"
-Cohesion: 0.19
-Nodes (3): BlockTagLootCondition, HasLootContextSetCondition, Builder
+### Community 583 - "Monolith"
+Cohesion: 0.10
+Nodes (3): Monolith, Dungeons, Dungeon
 
 ### Community 620 - "Detailing"
-Cohesion: 0.17
-Nodes (12): Teil 25 – Tinkers' Construct (25a–25f), Teil 25a – Stand (✅ erledigt), Teil 25a – Werkzeug-Kern, Teil 25b – Stand (✅ erledigt), Teil 25b – Werkzeuge im Einsatz und Darstellung, Teil 25c – Schmelzerei, Teil 25c – Stand (✅ erledigt), Teil 25d – Stand (✅ erledigt) (+4 more)
-
-### Community 754 - "DummyArmorMaterial"
-Cohesion: 0.15
-Nodes (3): DummyArmorMaterial, MultilayerArmorItem, SlimeskullItem
+Cohesion: 0.18
+Nodes (11): Teil 25 – Tinkers' Construct (25a–25f), Teil 25a – Stand (✅ erledigt), Teil 25a – Werkzeug-Kern, Teil 25b – Stand (✅ erledigt), Teil 25b – Werkzeuge im Einsatz und Darstellung, Teil 25c – Schmelzerei, Teil 25c – Stand (✅ erledigt), Teil 25d – Stand (✅ erledigt) (+3 more)
 
 ### Community 756 - "XRItems.java"
-Cohesion: 0.07
-Nodes (11): DestructionCatalystItem, IceRodItem, MagicbaneItem, MercyCrossItem, ThrowerItem, TomeItem, VoidTearItem, WitherlessRoseItem (+3 more)
+Cohesion: 0.06
+Nodes (17): ConcussiveExplosion, ThrownEntity, AmmoItem, CondensedPotionItem, DestructionCatalystItem, EmptyVoidTearItem, FertileLilypadItem, MagicbaneItem (+9 more)
 
-### Community 771 - "CrystalshotRenderer.java"
-Cohesion: 0.26
-Nodes (3): FrostArrowRenderer, CrystalshotRenderer, State
+### Community 771 - "Ore"
+Cohesion: 0.15
+Nodes (10): OldTerrainGen.Listener, Ore, COAL, DIAMOND, DIRT, GOLD, GRAVEL, IRON (+2 more)
 
 ### Community 775 - "CellIndexDirection"
 Cohesion: 0.13
 Nodes (15): CellIndexDirection, EastMiddle, EastWall, Inner, Middle, NorthEastCorner, NorthMiddle, NorthWall (+7 more)
 
-### Community 781 - "Detailing.java"
-Cohesion: 0.23
-Nodes (4): Teil 25f – Stand (✅ erledigt), Detailing, Detail, ItemDetail
-
-### Community 786 - "AltarBlockEntity"
-Cohesion: 0.10
-Nodes (3): AltarBlock, CrucibleVisitor, AltarBlockEntity
-
-### Community 787 - "QCConfig"
-Cohesion: 0.15
-Nodes (3): Entanglements, QCConfig, Condition
-
-### Community 788 - "net.neoforged.neoforge.client.event.AddClientReloadListenersEvent"
-Cohesion: 0.07
-Nodes (3): ClientEvents, LibraryClientEvents, DomainDisplayName
+### Community 777 - "ToolStack"
+Cohesion: 0.04
+Nodes (8): Teil 27h – Stand (✅ erledigt, Client → 27h2), Teil 27h – Werkzeuge, DummyToolStack, MultiplierNBT, Builder, ToolDataNBT, ToolStack, SlotType
 
 ### Community 790 - "Operation"
 Cohesion: 0.22
 Nodes (5): HungerCommand, Operation, ADD, SET, SUBTRACT
 
-### Community 796 - "BDMagicArrow"
-Cohesion: 0.12
-Nodes (3): MagicArrowRenderer, State, BDMagicArrow
+### Community 809 - ".getDefaultValue"
+Cohesion: 0.11
+Nodes (3): FakeModifier, DynamicModifier, StaticModifier
 
 ### Community 810 - "slimeknights.tconstruct.library.tools.nbt.IToolStackView"
 Cohesion: 0.01
-Nodes (70): TextComponentData, ResourceColorManager, BlockTooltipItem, getCacheKey(), Builder, AllMerger, SingleEnchantment, SingleHarvestEnchantment (+62 more)
+Nodes (63): BowAmmoModifierHook, ArmorWalkRadiusModule, CoverGroundWalkerModule, Builder, ToolActionWalkerTransformModule, Builder, BlockTransformModule, ToolActionTransformModule (+55 more)
 
 ### Community 811 - ".potion"
 Cohesion: 0.25
 Nodes (7): Batches C, D, E (parallel in eigenen Worktrees), Kanonische Registrierungsnamen, Konventionen, Nicht portieren, Pakete (parallel, je eigener Worktree), Project Zulu Teil 10 – Portierungsnotizen (Kreaturen), Teil 11 – Blöcke, Items, Tränke, Weltgenerierung
 
 ### Community 821 - "Kind"
-Cohesion: 0.20
-Nodes (8): Kind, CLOVER_PATCH, FIDDLEHEAD, MAYAPPLE, MOSS_PATCH, MUSHGLOOM, ROOT_STRAND, TORCHBERRY
+Cohesion: 0.16
+Nodes (9): TFPlantBlock, Kind, CLOVER_PATCH, FIDDLEHEAD, MAYAPPLE, MOSS_PATCH, MUSHGLOOM, ROOT_STRAND (+1 more)
 
 ### Community 831 - "net.minecraft.world.level.block.Block"
 Cohesion: 0.02
-Nodes (26): FloraBlock, BiblioBlock, LampBlock, GysahlGreenBlock, StrawBlock, ChocoboNames, QuicksandBlock, HexbiscusBlock (+18 more)
+Nodes (30): FloraBlock, LotusBlock, LotusLilyBlock, BiblioBlock, LampBlock, ToolRackBlock, GysahlGreenBlock, StrawBlock (+22 more)
 
-### Community 888 - "BloodwoodLogBlock"
-Cohesion: 0.19
-Nodes (6): Bark, NE, NW, SE, SW, BloodwoodLogBlock
+### Community 833 - ".run"
+Cohesion: 0.35
+Nodes (3): GenerateMeltingRecipesCommand, MeltingCache, MeltingResult
 
-### Community 997 - "LevelingInt"
-Cohesion: 0.24
-Nodes (3): LevelingInt, LevelingIntModule, MapLevel
+### Community 871 - "QuarterLogBlock"
+Cohesion: 0.20
+Nodes (6): Bark, NE, NW, SE, SW, QuarterLogBlock
+
+### Community 887 - "HeroMC – Hexxit 1:1 für Minecraft 26.3"
+Cohesion: 0.18
+Nodes (9): Arbeitsplan, Aufbau, Bauen und Starten, HeroMC – Hexxit 1:1 für Minecraft 26.3, Referenzquellen des Originals, Status, Vorgaben, Wann ein Mod als portiert gilt (+1 more)
+
+### Community 997 - "INumericToolStat"
+Cohesion: 0.05
+Nodes (9): LevelingInt, StatInRangePredicate, StatMultiplierVariable, ToolStatVariable, CapacityBarModule, LevelingIntModule, TooltipBuilder, INumericToolStat (+1 more)
+
+### Community 998 - "entityrendererprovider"
+Cohesion: 0.03
+Nodes (12): BlockProjectileRenderer, ScarecrowRenderer, HeatscarSpiderRenderer, ImpRenderer, NaturaBoatModel, NaturaBoatRenderer, AerialRenderer, LandAnimalRenderer (+4 more)
+
+### Community 999 - "BudSize"
+Cohesion: 0.18
+Nodes (5): BudSize, CLUSTER, LARGE, MEDIUM, SMALL
 
 ### Community 1000 - "net.minecraft.core.BlockPos"
 Cohesion: 0.01
-Nodes (63): Tier, ADVANCED, BASIC, INDUSTRIAL, REINFORCED, DetectorBlock, FrameBlock, ScaffoldingBlock (+55 more)
+Nodes (31): ReinforcedChestBlock, Look, TableBlock, TypesettingBlock, CattailBlock, HexbiscusBlock, BombFlowerBlock, SugarCubeBlock (+23 more)
 
 ### Community 1002 - "ModifierFormula"
-Cohesion: 0.05
-Nodes (16): LevelingValue, Builder, FormulaLoadable, Builder, ModifierFormula, Builder, FormulaBuilder, FallbackFormula (+8 more)
+Cohesion: 0.09
+Nodes (8): FormulaLoadable, Builder, ModifierFormula, Builder, FormulaBuilder, FallbackFormula, SimpleLevelingFormula, VariableFormulaLoadable
 
 ### Community 1003 - "Tinkers' Construct – offen nach Teil 25f (Port abgeschlossen)"
 Cohesion: 0.25
 Nodes (7): Client-Prüfung offen, Nach 25b – kleine Abweichungen und Offenes, Nach 25c – Schmelzerei, Nach 25d – Welt, Nach 25e – Spieler, Nach 25f – Deko, Fallen, Redstone, Tinkers' Construct – offen nach Teil 25f (Port abgeschlossen)
 
+### Community 1006 - "InventoryMenuModule"
+Cohesion: 0.24
+Nodes (6): InventoryMenuModule, ALT, ANY, CONTROL, NORMAL, SHIFT
+
 ### Community 1011 - "CritterRenderer"
-Cohesion: 0.10
-Nodes (7): ExtractorRenderer, CritterRenderer, MoonwormModel, State, TrophyRenderer, HydraHead, State
-
-### Community 1016 - "OreRateType"
-Cohesion: 0.20
-Nodes (6): IOreRate, OreRateType, DEFAULT, GEM, METAL, NONE
-
-### Community 1018 - "PlayerData"
-Cohesion: 0.27
-Nodes (3): PlayerData, Inv, Saved
-
-### Community 1020 - "MoveBlocksFluidEffect.java"
-Cohesion: 0.13
-Nodes (3): MoveBlocksFluidEffect, PushBlockRowPacket, HandleClient
+Cohesion: 0.24
+Nodes (3): CritterRenderer, MoonwormModel, State
 
 ### Community 1022 - "ZuluLandAnimal"
 Cohesion: 0.03
 Nodes (17): AlligatorEntity, BeaverEntity, BoarEntity, FoxEntity, FollowOwnerGoal, Mode, FOLLOW, GUARD (+9 more)
 
-### Community 1025 - "net.minecraft.nbt.CompoundTag"
-Cohesion: 0.03
-Nodes (14): FluidStackLoadable, ComponentsField, NBTLoadable, ALLOW_STRING, DISALLOW_STRING, NullableNBTField, LegacyField, IAmLoadable (+6 more)
+### Community 1024 - ".get"
+Cohesion: 0.29
+Nodes (3): WhichEntity, CAUSING, DIRECT
+
+### Community 1025 - "javax.annotation.Nullable"
+Cohesion: 0.01
+Nodes (41): FluidStackLoadable, ComponentsField, LazyRegistryLoadable, IAmLoadable, Loadables, OfTagPreference, PotionDisplayIngredient, PotionIngredient (+33 more)
+
+### Community 1026 - "SmelteryScreen"
+Cohesion: 0.12
+Nodes (3): AmmoLayers, LiquidRender, SmelteryScreen
 
 ### Community 1029 - "Type"
 Cohesion: 0.20
 Nodes (9): Type, DROP, MOVE_ALL_ITEMS, MOVE_DOWN, MOVE_EVERYTHING, MOVE_ONE_ITEM, MOVE_ONE_STACK, MOVE_TO_SPECIFIC_HOTBAR_SLOT (+1 more)
 
-### Community 1030 - "ColorLoadable"
-Cohesion: 0.31
-Nodes (3): ColorLoadable, ALPHA, NO_ALPHA
+### Community 1033 - "Override"
+Cohesion: 0.07
+Nodes (6): RecipeSlot, Empty, RecipeSlots, Empty, IRepairKitItem, DisplayRecipe
 
-### Community 1034 - "MergingField"
-Cohesion: 0.27
-Nodes (5): MergingField, MissingMode, CREATE, DISALLOWED, IGNORE
+### Community 1044 - "NaturaEntities"
+Cohesion: 0.07
+Nodes (5): BabyHeatscarSpider, HeatscarSpider, ImpEntity, NitroCreeper, NaturaEntities
 
-### Community 1038 - ".checkSchedule"
-Cohesion: 0.17
-Nodes (5): Schedule, ListScheduler, ScheduleBuilder, ScheduleEntry, Scheduler
-
-### Community 1044 - "net.neoforged.neoforge.registries.DeferredHolder"
-Cohesion: 0.01
-Nodes (57): BattleTowers, GolemFireball, BDSounds, BDCreatures, ChocoCraft, ArrowStormEntity, BombBlastEntity, EnderBombEntity (+49 more)
-
-### Community 1047 - "Teil 27 – Tinkers' Construct 3.12.1 für Hexxit Integrated (27a–27k)"
-Cohesion: 0.13
-Nodes (15): Zwei Versionen, ein Spiel, Die Lösung: beide registriert, nur eine aktiv, Teil 27 – Tinkers' Construct 3.12.1 für Hexxit Integrated (27a–27k), Teil 27a – Grundlage, Teil 27a – Stand (✅ erledigt), Teil 27b – Mantle-Kern, Teil 27b – Stand (✅ erledigt), Teil 27d – Stand (✅ erledigt) (+7 more)
+### Community 1046 - "BooleanPredicate"
+Cohesion: 0.29
+Nodes (4): BooleanPredicate, ALWAYS, FALSE, TRUE
 
 ### Community 1060 - "net.minecraft.server.level.ServerLevel"
-Cohesion: 0.02
-Nodes (20): ASGiantSwordPerks, ASShieldPerks, Effects, TowerDestroyer, ChocoboSpawner, Hooks, SpectralPets, Harbinger (+12 more)
-
-### Community 1069 - "SlotType"
-Cohesion: 0.15
-Nodes (3): SlotType, SlotCount, NullableSlotCountField
-
-### Community 1070 - ".registerConnecting"
-Cohesion: 0.40
-Nodes (4): Abweichungen, Client-Prüfung offen (nur Code gelesen, kein Client gestartet), Einhängepunkte für andere Teile, Teil 24b – Spielseite
-
-### Community 1074 - ".from"
 Cohesion: 0.01
-Nodes (48): Teil 27f – Stand (Rezepte ✅ erledigt, Client offen → Teil 27f2), ModelProperties, MaterialHasPartPredicate, MaterialIdPredicate, MaterialStatTypePredicate, MaterialVariantPredicate, LazyMaterial, MaterialVariant (+40 more)
+Nodes (28): TowerDestroyer, BaseDungeonMonsters, RegisterDungeonMobs, BasedOnDistance, ByName, GoblinBlue, GoldenFeather, Frienderman (+20 more)
 
-### Community 1088 - "TFEntities.java"
+### Community 1063 - "ArmorTexture"
+Cohesion: 0.60
+Nodes (3): ArmorTexture, TrimArmorTextureSupplier, TrimArmorTexture
+
+### Community 1070 - "ProjectilePredicate"
+Cohesion: 0.33
+Nodes (4): ProjectilePredicate, ALWAYS, MELEE, PROJECTILE
+
+### Community 1074 - "ToolDefinition"
 Cohesion: 0.03
-Nodes (11): LichBolt, LichBomb, UrGhastFireball, WildDeer, MoonwormShot, NatureBolt, SlimeBlob, TFThrowable (+3 more)
+Nodes (16): MaterialVariant, ShapedMaterialsRecipe, ToolRebuildContext, MaterialToolName, UniqueMaterialToolName, DefaultMaterialsModule, MaterialStatsModule, MissingMaterialsToolHook (+8 more)
 
-### Community 1225 - "MaterialToolNameModule"
-Cohesion: 0.36
-Nodes (3): MaterialToolNameModule, ALL, REPAIRABLE
+### Community 1088 - "net.minecraft.world.level.Level"
+Cohesion: 0.01
+Nodes (27): GolemFireball, BDEntities, PurpleChocoboEgg, Sounds, AlienCreeper, CometKitty, BloodwoodBoat, LizardSpitEntity (+19 more)
 
-### Community 1237 - "CastPurpose"
-Cohesion: 0.29
-Nodes (7): CastPurpose, CATALYST, CONSUMED, CONSUMED_OFFSET, FIRST_MATERIAL, MAYBE_MATERIAL, SECOND_MATERIAL
-
-### Community 1240 - "HeartRenderer"
-Cohesion: 0.50
-Nodes (4): HeartRenderer, DISABLE, NO_MAX, WITH_MAX
-
-### Community 1242 - "LogInvalidToolStack"
-Cohesion: 0.50
-Nodes (4): LogInvalidToolStack, IGNORED, STACKTRACE, WARNING
-
-### Community 1243 - "ToolType"
-Cohesion: 0.29
-Nodes (7): ToolType, ARMOR, HARVEST, LAUNCHER, MELEE, MELEE_UNARMED, RANGED
-
-### Community 1244 - "QCraftClient"
-Cohesion: 0.16
-Nodes (3): QCraftClient, QBlockSide, QBlockTint
+### Community 1244 - "QCraftClient.java"
+Cohesion: 0.03
+Nodes (15): ArtificeClient, BackpackClient, EbxlClient, MwClient, ColormapTint, NaturaClient, OffLawnClient, PlantsClient (+7 more)
 
 ### Community 1251 - "Holzsets und Pflanzen in 26.3"
 Cohesion: 0.29
 Nodes (6): Brennwert und Brennbarkeit, Holzsets und Pflanzen in 26.3, Modelle und Blockstates aus Vanilla erzeugen, Prüfen, Rezeptkonflikte mit Vanilla, Tags (Block + Item)
 
 ### Community 1257 - "ToolHarvestContext"
-Cohesion: 0.09
-Nodes (5): AllMerger, BlockItemProviderCapability, SimpleBlockItem, ToolHarvestContext, ToolHarvestLogic
+Cohesion: 0.04
+Nodes (13): BlockBreakModifierHook, AllMerger, BlockHarvestModifierHook, AllMerger, HarvestEnchantmentsModifierHook, AllMerger, RemoveBlockModifierHook, FirstMerger (+5 more)
 
-### Community 1259 - "ToolData"
-Cohesion: 0.67
-Nodes (5): ToolData, Durability, Mods, Stats, Tip
+### Community 1264 - "RegistryObject"
+Cohesion: 0.03
+Nodes (22): LootTableInjector, INSTANCE, BlockPropertiesMixin, ItemPropertiesMixin, PendingRegistrationMixin, RecipeIdContext, ArgumentTypeDeferredRegister, AttributeDeferredRegister (+14 more)
 
-### Community 1264 - "com.mojang.datafixers.util.Either"
-Cohesion: 0.10
-Nodes (12): BlockPropertiesMixin, ItemPropertiesMixin, PendingRegistrationMixin, RecipeIdContext, RegistrationContext, Entry, 27c erledigt (Client), Fertig (src/main) (+4 more)
+### Community 1270 - "WeaponCaseRenderer"
+Cohesion: 0.06
+Nodes (9): BookcaseRenderer, Parts, State, LabelRenderer, State, WeaponCaseRenderer, Parts, State (+1 more)
 
-### Community 1277 - "CaptureDiscard"
-Cohesion: 0.50
-Nodes (4): CaptureDiscard, CAPTURING, DISCARDED, NOT_CAPTURING
+### Community 1271 - "CastItemObject"
+Cohesion: 0.14
+Nodes (3): CastItemObject, ItemDeferredRegisterExtension, PartCastItem
 
-### Community 1281 - "WhichEntity"
-Cohesion: 0.67
-Nodes (3): WhichEntity, ATTACKER, TARGET
-
-### Community 1282 - "Operation"
-Cohesion: 0.67
-Nodes (3): Operation, ADD, SET
+### Community 1288 - "ChannelBlockEntity"
+Cohesion: 0.04
+Nodes (13): SafeClient, ClientOnly, FluidTankBase, IFluidTankUpdater, ChannelBlockEntity, IFluidCannon, ITankBlockEntity, ChannelSideTank (+5 more)
 
 ## Knowledge Gaps
-- **982 isolated node(s):** `ARMOR`, `LEGGINGS`, `WINGS`, `INSTANCE`, `HELMET` (+977 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6315 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **886 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **999 isolated node(s):** `DISABLE`, `NO_MAX`, `WITH_MAX`, `INSTANCE`, `OPTIONAL_ITEM` (+994 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6515 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **851 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `OldWorld` connect `list` to `MapGenTFMajorFeature.java`, `StructureComponent`, `BuilderHelper`, `OldBiome`, `DimDoors.java`, `Blueprint`, `Architect`, `RuinTemplate`, `.setBlock`, `.setBlock`, `.getBlockId`, `Structure`, `list`, `Override`, `OldPainting`, `DimDoors.java`, `OldStructureBuild.java`, `BuildingManager`, `Material`, `EbxlTreeGens`, `StructureBoundingBox`, `.fillMap`, `OldStructures`, `.generate`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
-- **What connects `ARMOR`, `LEGGINGS`, `WINGS` to the rest of the system?**
-  _982 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `OldWorld` connect `OldWorld` to `MapGenTFMajorFeature.java`, `Ore`, `.write`, `OldGeneratorFeature`, `StructureComponent`, `BuilderHelper`, `OldBiome`, `Blueprint`, `Architect`, `RuinTemplate`, `.setBlock`, `.getBlockId`, `arraylist`, `TFMaze`, `Override`, `OldPainting`, `list`, `DimDoors.java`, `OldChunkGenerator.java`, `.build`, `.setBlock`, `ComponentTFTowerOutbuilding`, `.Piece`, `Material`, `ZuluMaze`, `StructureBoundingBox`, `.fillMap`, `net.minecraft.world.item.Item`, `CellType`, `.generate`, `Arbeitsplan: Hexxit 1.0.11 → NeoForge 26.3`, `.generate`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **What connects `DISABLE`, `NO_MAX`, `WITH_MAX` to the rest of the system?**
+  _999 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `StructureTFStrongholdComponent` be split into smaller, more focused modules?**
-  _Cohesion score 0.026371899899001235 - nodes in this community are weakly interconnected._
-- **Why does `ModuleHook` connect `ModuleHook` to `net.minecraft.commands.CommandSourceStack`, `Tier`, `MaterialRepairModule`, `net.minecraft.resources.Identifier`, `list`, `net.minecraft.world.item.ItemStack`, `slimeknights.tconstruct.library.tools.nbt.IToolStackView`, `ShowInTooltips`, `com.google.gson.JsonElement`, `.from`, `TreeAOEIterator.java`, `net.minecraft.world.entity.LivingEntity`, `MaterialToolNameModule`, `IToolPart`, `MaterialStatsModule`, `net.minecraft.world.entity.player.Player`, `DummyArmorMaterial`, `StatTypesToolNameModule`, `tconstruct`, `slimeknights.mantle.data.predicate.IJsonPredicate`, `TinkerTags.java`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Should `Layer` be split into smaller, more focused modules?**
-  _Cohesion score 0.07451923076923077 - nodes in this community are weakly interconnected._
-- **Why does `RecordLoadable` connect `RecordLoadable` to `net.minecraft.nbt.CompoundTag`, `com.mojang.datafixers.util.Function3`, `EntityIngredient`, `TypedMap`, `IJsonPredicate`, `TypedBuilder`, `net.minecraft.resources.Identifier`, `list`, `org.joml.Vector3f`, `com.google.gson.JsonElement`, `com.google.gson.Gson`, `Block`, `net.minecraft.world.effect.MobEffect`, `slimeknights.mantle.data.loadable.record.RecordLoadable`, `LegacyLoadable.java`, `net.neoforged.neoforge.fluids.FluidType`, `Key`, `net.minecraft.world.level.block.state.properties.Property`, `net.minecraft.world.entity.Entity`, `AlwaysPresentRecordField`, `com.google.gson.JsonObject`, `tconstruct`?**
+  _Cohesion score 0.026143790849673203 - nodes in this community are weakly interconnected._
+- **Why does `BDProjectile` connect `BDProjectile` to `net.minecraft.world.level.Level`, `HookShoot`, `net.minecraft.world.item.ItemStack`, `net.minecraft.world.item.Item`, `Override`, `net.minecraft.world.entity.EntityType`, `com.mojang.blaze3d.vertex.PoseStack`, `MageEntity`, `BDBlockProjectile`, `net.minecraft.world.entity.LivingEntity`, `Behaviors`, `Ring`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Should `Layer` be split into smaller, more focused modules?**
+  _Cohesion score 0.0763888888888889 - nodes in this community are weakly interconnected._
+- **Why does `SingleKeyMultimap` connect `SingleKeyMultimap` to `javax.annotation.Nullable`, `net.minecraft.world.entity.EquipmentSlot`, `arraylist`, `slimeknights.mantle.data.loadable.record.RecordLoadable`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `net.minecraft.client.gui.GuiGraphicsExtractor` be split into smaller, more focused modules?**
-  _Cohesion score 0.019256683329710932 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.016942401960784313 - nodes in this community are weakly interconnected._

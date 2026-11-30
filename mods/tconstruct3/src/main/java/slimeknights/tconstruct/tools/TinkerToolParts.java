@@ -124,8 +124,9 @@ public final class TinkerToolParts extends TinkerModule {
     accept(output, arrowHead);
     accept(output, arrowShaft);
     accept(output, fletching);
-    // plating (TODO 27i: paired with the dummy plating of the smeltery)
+    // plating, pair each one with the dummy plating item
     for (ArmorType type : ArmorModuleBuilder.ARMOR_TYPES) {
+      output.accept(new net.minecraft.world.item.ItemStack(slimeknights.tconstruct.smeltery.TinkerSmeltery.dummyPlating.get(type)));
       plating.get(type).addVariants(output, "");
     }
     accept(output, maille);

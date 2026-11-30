@@ -34,7 +34,7 @@ import static slimeknights.tconstruct.tools.menu.ToolContainerMenu.TITLE_SIZE;
 import static slimeknights.tconstruct.tools.menu.ToolContainerMenu.UI_START;
 
 /** Screen for a tool inventory */
-public class ToolContainerScreen extends AbstractContainerScreen<ToolContainerMenu> {
+public class ToolContainerScreen extends AbstractContainerScreen<ToolContainerMenu> implements slimeknights.tconstruct.smeltery.client.screen.IScreenWithFluidTank {
   /** The Identifier containing the chest GUI texture. */
   private static final Identifier TEXTURE = TConstruct.getResource("textures/gui/tool_inventory.png");
 
@@ -65,6 +65,9 @@ public class ToolContainerScreen extends AbstractContainerScreen<ToolContainerMe
   private final int inventoryRows;
   /** Number of slots in the final row */
   private final int slotsInLastRow;
+  /** Tool tank rendering logic */
+  @javax.annotation.Nullable
+  private final slimeknights.tconstruct.smeltery.client.screen.module.GuiTankModule tank;
   public ToolContainerScreen(ToolContainerMenu menu, Inventory inv, Component title) {
     super(menu, inv, title);
     int slots = menu.getItemHandler().getSlots();
@@ -83,7 +86,13 @@ public class ToolContainerScreen extends AbstractContainerScreen<ToolContainerMe
     this.slotsInLastRow = slotsInLastRow;
     int craftingHeight = menu.getCraftingHeight() * SLOT_SIZE;
     this.imageHeight = UI_START + TITLE_SIZE + PLAYER_INVENTORY_HEIGHT + this.inventoryRows * SLOT_SIZE + craftingHeight;
-    // Port (Teil 27h2): the fluid tank of tank modifiers (GuiTankModule, smeltery screens) comes in Teil 27i
+    slimeknights.tconstruct.library.fluid.SimpleFluidTank fluidTank = menu.getTank();
+    if (fluidTank.getCapacity() > 0) {
+      this.imageHeight += FLUID_TANK.h;
+      this.tank = new slimeknights.tconstruct.smeltery.client.screen.module.GuiTankModule(this, fluidTank, 8, this.imageHeight - PLAYER_INVENTORY_HEIGHT - 9, 160, 8, true, null);
+    } else {
+      this.tank = null;
+    }
     if (slots > 0) {
       this.titleLabelY += craftingHeight;
     }
@@ -124,6 +133,11 @@ public class ToolContainerScreen extends AbstractContainerScreen<ToolContainerMe
       }
       // draw last partial chunk
       graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, xStart, yStart + yOffset, 0, REPEAT_BACKGROUND_START, this.imageWidth, remainingBackground, 256, 256);
+    }
+    // draw tank if we have capacity
+    if (tank != null) {
+      FLUID_TANK.draw(graphics, xStart, yStart + slotBackground);
+      slotBackground += FLUID_TANK.h;
     }
     // draw the player inventory background
     graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, xStart, yStart + slotBackground, 0, PLAYER_INVENTORY_START, this.imageWidth, PLAYER_INVENTORY_HEIGHT, 256, 256);
@@ -204,6 +218,45 @@ public class ToolContainerScreen extends AbstractContainerScreen<ToolContainerMe
       }
     }
 
+    if (tank != null) {
+      tank.draw(graphics);
+    }
   }
 
+  @Override
+  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    super.extractLabels(graphics, mouseX, mouseY);
+    if (tank != null) {
+      tank.highlightHoveredFluid(graphics, mouseX - this.leftPos, mouseY - this.topPos);
+    }
+  }
+
+  @Override
+  protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    super.extractTooltip(graphics, mouseX, mouseY);
+    if (tank != null) {
+      tank.renderTooltip(graphics, mouseX, mouseY);
+    }
+  }
+
+  @Override
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+    // Port 26.3: buttons start at 1, the 1.20.1 logic counts from 0
+    int button = event.button() - com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
+    if (tank != null && minecraft != null && minecraft.player != null && (button == 0 || button == 1) && !menu.getCarried().isEmpty() && !minecraft.player.isSpectator()) {
+      if (tank.tryClick((int)event.x() - leftPos, (int)event.y() - topPos, button, 0)) {
+        return true;
+      }
+    }
+    return super.mouseClicked(event, doubleClick);
+  }
+
+  @javax.annotation.Nullable
+  @Override
+  public slimeknights.tconstruct.smeltery.client.screen.IScreenWithFluidTank.FluidLocation getFluidUnderMouse(int mouseX, int mouseY) {
+    if (tank != null) {
+      return tank.getFluidUnderMouse(mouseX - leftPos, mouseY - topPos);
+    }
+    return null;
+  }
 }

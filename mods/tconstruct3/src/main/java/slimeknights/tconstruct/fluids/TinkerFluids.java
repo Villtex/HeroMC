@@ -87,8 +87,8 @@ public final class TinkerFluids extends TinkerModule {
   /** Creative tab for general items, or those that lack another tab */
   public static final RegistryObject<CreativeModeTab> tabFluids = CREATIVE_TABS.register(
     "fluids", () -> CreativeModeTab.builder().title(TConstruct.makeTranslation("itemGroup", "fluids"))
-                                   .icon(() -> new ItemStack(TinkerFluids.moltenCobalt.asItem()))  // TODO 27i: filled seared fuel gauge
-                                   .displayItems(TinkerFluids::addTabItems)  // TODO 27i: filled containers here, the buckets in the smeltery tab
+                                   .icon(() -> slimeknights.tconstruct.smeltery.item.TankItem.fillTank(slimeknights.tconstruct.smeltery.TinkerSmeltery.searedTank, slimeknights.tconstruct.smeltery.block.component.SearedTankBlock.TankType.FUEL_GAUGE, TinkerFluids.moltenCobalt.get()))
+                                   .displayItems(TinkerFluids::addFilledContainers)
                                    .withTabsBefore(TinkerTables.tabTables.getId())
                                    .withSearchBar()
                                    .build());
@@ -457,7 +457,12 @@ public final class TinkerFluids extends TinkerModule {
       output.accept(PotionFluidType.potionBucket(holder.key())));
   }
 
-  // Teil 27g: addFilledContainers (copper cans, tanks) comes with the smeltery in 27i
+  /** Adds all filled containers to the fluids tab. */
+  private static void addFilledContainers(ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output) {
+    // add copper cans, tanks, and lanterns for all the fluids
+    slimeknights.tconstruct.smeltery.item.CopperCanItem.addFilledVariants(output::accept);
+    slimeknights.tconstruct.smeltery.item.TankItem.addFilledVariants(output::accept);
+  }
 
   /**
    * Accepts the given item if the passed ingot is present

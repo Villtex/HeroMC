@@ -13,4 +13,14 @@ public final class TinkerItemDisplays {
 
   /** Used by throwing to allow adjusting the tool position, falls back to {@link ItemDisplayContext#FIXED} */
   public static final ItemDisplayContext THROWN = ItemDisplayContext.valueOf("TCONSTRUCT3_THROWN");
+  /** Used by the melter and smeltery for display of items its melting (Teil 27i) */
+  public static final ItemDisplayContext MELTER = ItemDisplayContext.valueOf("TCONSTRUCT3_MELTER");
+  /** Used by the part builder, crafting station, tinkers station, and tinker anvil */
+  public static final ItemDisplayContext TABLE = ItemDisplayContext.valueOf("TCONSTRUCT3_TABLE");
+  /** Used by the casting table for item rendering */
+  public static final ItemDisplayContext CASTING_TABLE = ItemDisplayContext.valueOf("TCONSTRUCT3_CASTING_TABLE");
+  /** Used by the casting basin for item rendering */
+  public static final ItemDisplayContext CASTING_BASIN = ItemDisplayContext.valueOf("TCONSTRUCT3_CASTING_BASIN");
+  /** Used by the fluid cannon for display of the item in front */
+  public static final ItemDisplayContext FLUID_CANNON = ItemDisplayContext.valueOf("TCONSTRUCT3_FLUID_CANNON");
 }
