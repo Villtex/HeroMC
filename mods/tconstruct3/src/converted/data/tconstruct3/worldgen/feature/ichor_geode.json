@@ -1,10 +1,16 @@
 {
   "type": "minecraft:geode",
   "blocks": {
-    "alternate_inner_layer_provider": "tconstruct3:budding_ichor_slime_crystal",
+    "alternate_inner_layer_provider": {
+      "id": "tconstruct3:budding_ichor_slime_crystal"
+    },
     "cannot_replace": "#minecraft:features_cannot_replace",
-    "filling_provider": "minecraft:air",
-    "inner_layer_provider": "tconstruct3:ichor_slime_crystal_block",
+    "filling_provider": {
+      "id": "minecraft:air"
+    },
+    "inner_layer_provider": {
+      "id": "tconstruct3:ichor_slime_crystal_block"
+    },
     "inner_placements": [
       {
         "id": "tconstruct3:small_ichor_slime_crystal_bud",
@@ -43,8 +49,12 @@
       }
     ],
     "invalid_blocks": "#minecraft:geode_invalid_blocks",
-    "middle_layer_provider": "minecraft:calcite",
-    "outer_layer_provider": "minecraft:netherrack"
+    "middle_layer_provider": {
+      "id": "minecraft:calcite"
+    },
+    "outer_layer_provider": {
+      "id": "minecraft:netherrack"
+    }
   },
   "crack": {
     "base_crack_size": 2.0,

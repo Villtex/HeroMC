@@ -2,6 +2,9 @@
   "feature": "tconstruct3:sky_geode",
   "placement": [
     {
+      "type": "worldgen152:integrated_only"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 128
     },

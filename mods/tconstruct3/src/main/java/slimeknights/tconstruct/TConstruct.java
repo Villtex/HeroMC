@@ -73,6 +73,10 @@ public final class TConstruct {
         // Teil 27g/27i: tables and smeltery
         new slimeknights.tconstruct.tables.TinkerTables(modBus);
         new slimeknights.tconstruct.smeltery.TinkerSmeltery(modBus);
+        // Teil 27j: world (slime islands, geodes, cobalt, slimes, heads) and gadgets; content only in Hexxit Integrated
+        new slimeknights.tconstruct.world.TinkerWorld(modBus);
+        new slimeknights.tconstruct.world.TinkerStructures(modBus);
+        new slimeknights.tconstruct.gadgets.TinkerGadgets(modBus);
         slimeknights.tconstruct.library.recipe.ingredient.TinkerIngredients.init(modBus);
         // Teil 27e: modifier library (1.20.1 TinkerModifiers constructor and TinkerTools#commonSetup)
         slimeknights.tconstruct.library.modifiers.util.DynamicModifier.init();

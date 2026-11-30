@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "tconstruct3:overworld_ocean_island",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:overworld_sky_island",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:nether_ocean_island",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:end_sky_island",
+      "required": false
+    }
+  ]
+}

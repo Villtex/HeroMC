@@ -29,12 +29,21 @@ import org.slf4j.Logger;
 @Mod(WorldGen152.MOD_ID)
 public final class WorldGen152 {
     public static final String MOD_ID = "worldgen152";
+    /** Entity types that spawn naturally only in Hexxit Integrated (Teil 27j). */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> INTEGRATED_ONLY_MOBS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath(MOD_ID, "integrated_only"));
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(Registries.CHUNK_GENERATOR, MOD_ID);
     private static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.levelgen.feature.Feature>> FEATURE_TYPES =
             DeferredRegister.create(Registries.FEATURE_TYPE, MOD_ID);
+    /** Teil 27j: placement filter worldgen152:integrated_only */
+    private static final DeferredRegister<com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.placement.PlacementModifier>> PLACEMENT_MODIFIERS =
+            DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, MOD_ID);
+    static {
+        PLACEMENT_MODIFIERS.register("integrated_only", () -> IntegratedOnlyFilter.CODEC);
+    }
     private static final DeferredRegister<MapCodec<? extends net.neoforged.neoforge.common.world.BiomeModifier>> BIOME_MODIFIERS =
             DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, MOD_ID);
     private static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
@@ -59,6 +68,7 @@ public final class WorldGen152 {
         // a 1.5.2 world generator as a feature of today (world type Hexxit Integrated), see OldGeneratorFeature
         FEATURE_TYPES.register("old_generator", () -> OldGeneratorFeature.CODEC);
         FEATURE_TYPES.register(modBus);
+        PLACEMENT_MODIFIERS.register(modBus);
         // a 1.5.2 structure as a structure of today (world type Hexxit Integrated), see OldStructure
         OldStructure.TYPE = STRUCTURE_TYPES.register("old_structure", () -> () -> OldStructure.CODEC);
         OldStructure.PIECE = STRUCTURE_PIECES.register("old_piece",
@@ -78,6 +88,17 @@ public final class WorldGen152 {
         CHUNK_GENERATORS.register(modBus);
         BIOME_SOURCES.register(modBus);
         NeoForge.EVENT_BUS.addListener(WorldGen152::onServerAboutToStart);
+        // Teil 27j: mobs that only spawn in Hexxit Integrated (spawns from biome modifiers, which the world type
+        // condition cannot decide) never spawn naturally in Hexxit Legacy
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.level.LevelEvent.PotentialSpawns.class, event -> {
+            if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level && HexxitWorldType.isLegacy(level)) {
+                for (var entry : java.util.List.copyOf(event.getSpawnerDataList())) {
+                    if (entry.value().type().builtInRegistryHolder().is(INTEGRATED_ONLY_MOBS)) {
+                        event.removeSpawnerData(entry);
+                    }
+                }
+            }
+        });
         if (net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
             hexxit.worldgen152.client.DefaultWorldType.register();
         }

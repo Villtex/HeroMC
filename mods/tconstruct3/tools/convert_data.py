@@ -823,6 +823,9 @@ def convert(o, cat, rest, where):
     elif cat == 'worldgen':
         if rest.startswith(('worldgen/configured_feature/', 'worldgen/feature/')):
             o = worldgen_feature(o)
+        if rest.startswith('worldgen/placed_feature/') and isinstance(o.get('placement'), list):
+            # Teil 27j: Integrated only, also in the vanilla End of Hexxit Legacy (load conditions cannot decide worldgen)
+            o['placement'] = [{'type': 'worldgen152:integrated_only'}] + o['placement']
         o = spawners_263(o)
     elif cat == 'biome_modifier':
         o = spawners_263(o)
@@ -852,7 +855,9 @@ def worldgen_263(o):
     if set(o) <= {'Name', 'Properties'} and 'Name' in o:
         return {'id': o['Name'], 'properties': o['Properties']} if o.get('Properties') else o['Name']
     if o.get('type') == 'minecraft:simple_state_provider':
-        return worldgen_263(o['state'])
+        # a provider given as a string is a reference into the block_state_provider registry: always the object form
+        st = o['state']
+        return {'id': st['Name'], **({'properties': st['Properties']} if st.get('Properties') else {})}
     if o.get('type') == 'minecraft:randomized_int_state_provider':
         o = {**o, 'type': 'minecraft:randomized_int'}
     if o.get('type') in ('minecraft:uniform', 'minecraft:biased_to_bottom', 'minecraft:clamped') and isinstance(o.get('value'), dict):

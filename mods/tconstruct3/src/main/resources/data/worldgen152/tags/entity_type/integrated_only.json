@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "tconstruct3:sky_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:terracube",
+      "required": false
+    }
+  ]
+}

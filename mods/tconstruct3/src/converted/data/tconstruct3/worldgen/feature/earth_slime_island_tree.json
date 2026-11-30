@@ -19,5 +19,7 @@
       "axis": "y"
     }
   },
-  "vines_provider": "minecraft:air"
+  "vines_provider": {
+    "id": "minecraft:air"
+  }
 }

@@ -63,3 +63,25 @@ Stand nach 27i (Schmelzerei und Gießerei). Ausführlich: Skill `tinkers3-263`, 
   Codec zusätzlich unter `tconstruct3:has_context_set` (1× in den Daten).
 - `common/recipe/LoadableFinishedRecipe` (Datagen).
 - `Config`: „Feuer-/Explosionsschutz auf alle Slots“ (Enchantment-Slots sind in 26.3 Daten, ggf. 27h als JSON).
+
+## Teil 27j
+
+Beim Kompilieren von `wip/java` (world, gadgets) vereinfacht oder weggefallen:
+- **Enderman-Kopf** (`EndermanHeadItem`): `isEnderMask` gibt es nicht mehr; Endermen prüfen den Item-Tag
+  `minecraft:gaze_disguise_equipment` → `tconstruct3:enderman_head` per Daten in diesen Tag (noch nicht angelegt).
+- **Kuchen** (`FoodCakeBlock`): Effekt-Tooltip des Kuchen-Items fehlt (Blöcke haben keinen Tooltip mehr).
+- **Huckepack-Effekt** (`PiggyBackPackItem.CarryPotionEffect`): Symbol je Stufe (carry, carry_2, carry_3) braucht
+  einen Client-Effekt-Renderer; Effekt-Tick läuft in 26.3 nur am Server.
+- **Fallschienen-Schiene** (`DropperRailBlock`): `onMinecartPass` fehlt in NeoForge 26.3 → über `entityInside` der Schiene.
+- **Gepanzerte Schleime** (`ArmoredSlimeEntity`): Teilen läuft über Vanillas `convertTo` (Hooks `getSplitCount` /
+  `setUpSplitCube`) statt eigener `remove`-Kopie; Plünderung über `EnchantmentHelper.processEquipmentDropChance`.
+- **Ender-Schleim**: Teleport nach Treffer in einer Kopie von `AbstractCubeMob#dealDamage` (kein `doEnchantDamageEffects`).
+- **Kongelierter Schleim**: Abprallen über `bounceRestitution(1.0)` (Nicht-Lebewesen 0.8 von Vanilla; XP-Kugeln
+  prallen jetzt auch ab).
+- **Schicker Rüstungsständer**: `brokenByPlayer` ist privat → der beim Zerschlagen gedroppte Vanilla-Ständer wird in
+  `hurtServer` gegen das eigene Item getauscht.
+- **Schicker Rahmen**: `DATA_ROTATION` und `setRotation(int, boolean)` privat → Accessor per Reflection, 16 Stellungen
+  nach dem Laden wiederhergestellt.
+- **Creeper-Köpfe** (`WorldEvents.creeperKill`): `canDropMobsSkull/increaseDroppedSkulls` weg → Feld `droppedSkulls` per
+  Reflection. Alternative: Tinkers-Köpfe in die Beutetabelle `minecraft:charged_creeper` (Daten).
+- **Wurfgeschosse** (Glowball, EFLN, Shuriken): keine eigenen Spawn-Daten mehr, das Item synchronisiert 26.3 selbst.

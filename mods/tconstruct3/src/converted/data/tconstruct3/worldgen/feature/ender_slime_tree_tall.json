@@ -66,7 +66,9 @@
         "tconstruct3:earth_enderbark_roots",
         "tconstruct3:earth_congealed_slime"
       ],
-      "muddy_roots_provider": "tconstruct3:earth_enderbark_roots",
+      "muddy_roots_provider": {
+        "id": "tconstruct3:earth_enderbark_roots"
+      },
       "random_skew_chance": 0.2
     },
     "root_provider": {
@@ -81,21 +83,27 @@
           "tconstruct3:sky_enderbark_roots",
           "tconstruct3:sky_congealed_slime"
         ],
-        "state_provider": "tconstruct3:sky_enderbark_roots"
+        "state_provider": {
+          "id": "tconstruct3:sky_enderbark_roots"
+        }
       },
       {
         "matches": [
           "tconstruct3:ichor_enderbark_roots",
           "tconstruct3:ichor_congealed_slime"
         ],
-        "state_provider": "tconstruct3:ichor_enderbark_roots"
+        "state_provider": {
+          "id": "tconstruct3:ichor_enderbark_roots"
+        }
       },
       {
         "matches": [
           "tconstruct3:ender_enderbark_roots",
           "tconstruct3:ender_congealed_slime"
         ],
-        "state_provider": "tconstruct3:ender_enderbark_roots"
+        "state_provider": {
+          "id": "tconstruct3:ender_enderbark_roots"
+        }
       }
     ],
     "trunk_offset_y": {
@@ -128,5 +136,7 @@
       "axis": "y"
     }
   },
-  "below_trunk_provider": "minecraft:soil_beneath_tree"
+  "below_trunk_provider": {
+    "id": "minecraft:dirt"
+  }
 }

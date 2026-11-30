@@ -84,7 +84,21 @@ public final class OldNetherChunkGenerator extends ChunkGenerator {
     };
 
     public OldNetherChunkGenerator(BiomeSource biomeSource) {
-        super(biomeSource);
+        // Teil 27j: features of other mods stay, only the Integrated-only ones (tag worldgen152:integrated_only) go
+        super(biomeSource, OldChunkGenerator::withoutIntegratedOnly);
+    }
+
+    /** Teil 27j: structure sets of Hexxit Integrated only (tag worldgen152:integrated_only) stay out of the Legacy Nether. */
+    @Override
+    public ChunkGeneratorStructureState createState(net.minecraft.core.HolderLookup<net.minecraft.world.level.levelgen.structure.StructureSet> structureSets, net.minecraft.world.level.levelgen.RandomState randomState, long seed) {
+        if (structureSets instanceof net.minecraft.core.HolderLookup.RegistryLookup<net.minecraft.world.level.levelgen.structure.StructureSet> lookup) {
+            java.util.Set<net.minecraft.world.level.levelgen.structure.StructureSet> skip = new java.util.HashSet<>();
+            lookup.get(OldChunkGenerator.INTEGRATED_ONLY_STRUCTURES).ifPresent(tag -> tag.forEach(set -> skip.add(set.value())));
+            if (!skip.isEmpty()) {
+                structureSets = lookup.filterElements(set -> !skip.contains(set));
+            }
+        }
+        return super.createState(structureSets, randomState, seed);
     }
 
     @Override

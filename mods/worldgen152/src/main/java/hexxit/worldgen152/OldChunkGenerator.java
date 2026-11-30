@@ -1,5 +1,8 @@
 package hexxit.worldgen152;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import hexxit.worldgen152.core.BiomeLayout;
@@ -94,6 +97,26 @@ public final class OldChunkGenerator extends ChunkGenerator {
      * every other {@code minecraft:} feature. Features of other mods and the Hexxit features (which do nothing in
      * Legacy) stay.
      */
+    /**
+     * Placed features and structure sets that only belong to Hexxit Integrated (Teil 27j, Tinkers 3.12.1). The load
+     * condition {@code worldgen152:world_type} cannot decide worldgen data (the dimensions are loaded after the
+     * worldgen registries), so the Legacy generators leave out everything in these tags.
+     */
+    public static final TagKey<PlacedFeature> INTEGRATED_ONLY_FEATURES = TagKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(WorldGen152.MOD_ID, "integrated_only"));
+    public static final TagKey<StructureSet> INTEGRATED_ONLY_STRUCTURES = TagKey.create(Registries.STRUCTURE_SET, Identifier.fromNamespaceAndPath(WorldGen152.MOD_ID, "integrated_only"));
+
+    /** Generation settings of a Legacy biome without the Integrated-only features (Nether: all other features stay). */
+    static BiomeGenerationSettings withoutIntegratedOnly(Holder<Biome> biome) {
+        BiomeGenerationSettings settings = biome.value().getGenerationSettings();
+        List<HolderSet<PlacedFeature>> steps = new ArrayList<>();
+        for (HolderSet<PlacedFeature> step : settings.features()) {
+            steps.add(HolderSet.direct(step.stream().filter(feature -> !feature.is(INTEGRATED_ONLY_FEATURES)).toList()));
+        }
+        List<Holder<net.minecraft.world.level.levelgen.carver.WorldCarver>> carvers = new ArrayList<>();
+        settings.getCarvers().forEach(carvers::add);
+        return new BiomeGenerationSettings(HolderSet.direct(carvers), steps);
+    }
+
     private static BiomeGenerationSettings legacySettings(Holder<Biome> biome) {
         return LEGACY_SETTINGS.computeIfAbsent(biome, b -> {
             BiomeGenerationSettings settings = b.value().getGenerationSettings();
@@ -101,6 +124,7 @@ public final class OldChunkGenerator extends ChunkGenerator {
             for (HolderSet<PlacedFeature> step : settings.features()) {
                 steps.add(HolderSet.direct(step.stream()
                         .filter(feature -> feature.unwrapKey().map(key -> !key.identifier().getNamespace().equals("minecraft")).orElse(true))
+                        .filter(feature -> !feature.is(INTEGRATED_ONLY_FEATURES))
                         .toList()));
             }
             return new BiomeGenerationSettings(HolderSet.empty(), steps);
@@ -115,7 +139,7 @@ public final class OldChunkGenerator extends ChunkGenerator {
     @Override
     public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structureSets, RandomState randomState, long legacyLevelSeed) {
         return ChunkGeneratorStructureState.createForFlat(randomState, legacyLevelSeed, this.getOrigin(randomState), this.biomeSource,
-                structureSets.listElements().filter(set -> !set.key().identifier().getNamespace().equals("minecraft"))
+                structureSets.listElements().filter(set -> !set.key().identifier().getNamespace().equals("minecraft") && !set.is(INTEGRATED_ONLY_STRUCTURES))
                         .map(set -> (Holder<StructureSet>) set));
     }
 

@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "tconstruct3:cobalt_ore_small",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:cobalt_ore_large",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:earth_geode",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:sky_geode",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ichor_geode",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:ender_geode",
+      "required": false
+    }
+  ]
+}
