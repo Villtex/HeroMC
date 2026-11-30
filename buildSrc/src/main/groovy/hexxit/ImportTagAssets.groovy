@@ -216,6 +216,18 @@ abstract class ImportTagAssets extends DefaultTask {
      */
     private static final Set<String> HANDWRITTEN_ITEMS = ['tconstruct3:tinkers_chest', 'tconstruct3:modifier_crystal'] as Set
 
+    /** Colors of the Tinkers slime foliage ({@code FoliageType}), used by {@link #ITEM_TINTS} */
+    private static final Map<String, Integer> SLIME_FOLIAGE = [earth: 0x8CD782, sky: 0x00F4DA, ichor: 0xD09800, ender: 0xA92DFF, blood: 0xB80000]
+
+    /**
+     * 1.20.1 item colors that are a constant per item, written as a {@code minecraft:constant} tint (index 0) into the
+     * generated definition: item id -> RGB color, or null. Tinkers slime grass, leaves, ferns, tall grass and vines (Teil 27j).
+     */
+    private static final Closure<Integer> ITEM_TINTS = { String id ->
+        def m = id =~ /^tconstruct3:(earth|sky|ichor|ender|blood)_(?:(?:vanilla|earth|sky|ender|ichor)_slime_grass|slime_leaves|slime_fern|slime_tall_grass|slime_vine)$/
+        return m.matches() ? SLIME_FOLIAGE[m.group(1)] : null
+    }
+
     /**
      * 26.3 draws an item only with an item model definition {@code assets/<ns>/items/<id>.json}; the 1.20.1 assets have
      * none. For every top-level item model {@code models/item/<id>.json} of the namespace this writes one: the model
@@ -280,6 +292,10 @@ abstract class ImportTagAssets extends DefaultTask {
                                  on_true: modelFor(override.model as String), on_false: model]
                     }
                 }
+            }
+            Integer tint = ITEM_TINTS("${namespace}:${name}".toString())
+            if (tint != null && model.type == 'minecraft:model') {
+                model = model + [tints: [[type: 'minecraft:constant', value: tint]]]
             }
             Files.createDirectories(items)
             Files.writeString(dst, groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([model: model])), StandardCharsets.UTF_8)

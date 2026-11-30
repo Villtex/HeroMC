@@ -124,6 +124,8 @@ public final class TConstruct {
             slimeknights.tconstruct.tables.TableClientEvents.init(modBus);
             slimeknights.tconstruct.smeltery.SmelteryClientEvents.init(modBus);
             slimeknights.tconstruct.tools.ToolClientEvents.init(modBus);
+            slimeknights.tconstruct.world.WorldClientEvents.init(modBus);
+            slimeknights.tconstruct.gadgets.GadgetClientEvents.init(modBus);
         }
     }
 

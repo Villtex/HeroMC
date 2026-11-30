@@ -85,3 +85,18 @@ Beim Kompilieren von `wip/java` (world, gadgets) vereinfacht oder weggefallen:
 - **Creeper-Köpfe** (`WorldEvents.creeperKill`): `canDropMobsSkull/increaseDroppedSkulls` weg → Feld `droppedSkulls` per
   Reflection. Alternative: Tinkers-Köpfe in die Beutetabelle `minecraft:charged_creeper` (Daten).
 - **Wurfgeschosse** (Glowball, EFLN, Shuriken): keine eigenen Spawn-Daten mehr, das Item synchronisiert 26.3 selbst.
+
+Client (world, gadgets) auf 26.3, vereinfacht oder offen:
+- **Schleim-Rüstung** (`SlimeArmorLayer`): Helm mit dem Kopf-Modell des Spieler-Rüstungssatzes; Tinkers-Rüstung über den
+  `ArmorModelManager`-Dispatcher, Vanilla-Rüstung über `EquipmentLayerRenderer` (Farbe, Verzierung, Glanz von dort),
+  Köpfe mit ihrem Schädelmodell (Spielerköpfe ohne Skin des Profils), sonst Kopf-Item. Eigene Armor-Modelle anderer Mods
+  (`IClientItemExtensions.getHumanoidArmorModel`) greifen nur, soweit `EquipmentLayerRenderer` sie selbst abfragt.
+- **Schleim-Außenhülle:** Vanillas `SlimeOuterLayer` nimmt in 26.3 immer die Vanilla-Textur → eigene Außenschicht in
+  `TinkerSlimeRenderer`. Terracube-Schatten wächst jetzt mit der Größe (Vanilla `AbstractCubeMobRenderer`).
+- **`BlockModelSkullRenderer`** (Schleimschädel aus einem Block-Item) gestrichen: im Original nie registriert.
+- **Schädel-Modelle** Drache/Piglin für den Schleimschädel: Verschiebung/Skalierung am Wurzelteil in `setupAnim`.
+- **Item-Farben** der Schleim-Pflanzen: konstante Tönung in den erzeugten Item-Definitionen (`ImportTagAssets.ITEM_TINTS`),
+  Block-Farben als `BlockTintSource` (Tint-Index 0) mit der Farbkarte je Position.
+- **Schicker Rahmen:** Rahmenmodelle als Standalone-Modelle, Karten folgen der 26.3-Drehung; unsichtbarer Rahmen rückt den
+  Inhalt nicht nach hinten (wie 1.20.1-Tinkers, anders als Vanilla). `RenderItemInFrameEvent` wird nicht gefeuert.
+- **`RenderShuriken`** (veraltet) gestrichen, Shuriken nutzen `ThrownShurikenRenderer`.

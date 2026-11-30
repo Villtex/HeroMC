@@ -45,7 +45,7 @@ import java.util.function.Function;
  * <p>Port (Teil 27h2): no longer a {@code Model} but the armor model dispatcher of the slimeskull. The skull is
  * submitted at the head of the entity model (like the vanilla {@code CustomHeadLayer}), the helmet layers slightly
  * larger around it. Vanilla heads are registered in {@link #registerVanillaHeads()}, the Tinkers heads (blaze, stray,
- * husk, spiders …) with their skull blocks in Teil 27j.
+ * husk, spiders …) with their skull blocks in {@code WorldClientEvents} (Teil 27j).
  */
 public final class SlimeskullArmorModel {
   private SlimeskullArmorModel() {}
@@ -147,12 +147,12 @@ public final class SlimeskullArmorModel {
 
   /** Registers the heads of the vanilla skulls (1.20.1 {@code WorldClientEvents#clientSetup}) */
   public static void registerVanillaHeads() {
-    registerHeadModel(MaterialIds.dragonScale, SkullBlock.Types.DRAGON);
+    registerHeadModel(MaterialIds.dragonScale, modelSet -> new slimeknights.tconstruct.world.client.DragonSkullModel(modelSet.bakeLayer(net.minecraft.client.model.geom.ModelLayers.DRAGON_SKULL)), SkullBlockRenderer.SKIN_BY_TYPE.get(SkullBlock.Types.DRAGON));
     registerHeadModel(MaterialIds.gunpowder, SkullBlock.Types.CREEPER);
     registerHeadModel(MaterialIds.bone, SkullBlock.Types.SKELETON);
     registerHeadModel(MaterialIds.necroticBone, SkullBlock.Types.WITHER_SKELETON);
     registerHeadModel(MaterialIds.leather, SkullBlock.Types.ZOMBIE);
-    registerHeadModel(MaterialIds.gold, SkullBlock.Types.PIGLIN);
+    registerHeadModel(MaterialIds.gold, modelSet -> new slimeknights.tconstruct.world.client.PiglinSkullModel(modelSet.bakeLayer(net.minecraft.client.model.geom.ModelLayers.PIGLIN_HEAD)), SkullBlockRenderer.SKIN_BY_TYPE.get(SkullBlock.Types.PIGLIN));
   }
 
   /** Map of baked head models, if null it is not currently computed */
