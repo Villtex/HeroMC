@@ -159,8 +159,9 @@ RULES = [
     (r'\bnet\.minecraftforge\.common\.Tags\b', 'net.neoforged.neoforge.common.Tags'),
     (r'\bnet\.minecraftforge\.common\.ForgeMod\b', 'net.neoforged.neoforge.common.NeoForgeMod'),
     (r'\bForgeMod\.', 'NeoForgeMod.'),
-    (r'\bnet\.minecraftforge\.common\.ForgeI18n\b', 'net.neoforged.neoforge.common.I18nExtension'),
-    (r'\bForgeI18n\b', 'I18nExtension'),
+    # 26.3 has no I18nExtension: the raw pattern of a key is Language#getOrDefault
+    (r'^import net\.minecraftforge\.common\.ForgeI18n;\n', ''),
+    (r'\bForgeI18n\.getPattern\(', 'net.minecraft.locale.Language.getInstance().getOrDefault('),
     (r'\bnet\.minecraftforge\.common\.ForgeHooks\b', 'net.neoforged.neoforge.common.CommonHooks'),
     (r'\bForgeHooks\.', 'CommonHooks.'),
     (r'\bnet\.minecraftforge\.event\.ForgeEventFactory\b', 'net.neoforged.neoforge.event.EventHooks'),

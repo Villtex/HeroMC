@@ -8,8 +8,8 @@ import slimeknights.mantle.item.AbstractBookItem;
 import java.util.function.Function;
 
 /**
- * Tinkers' books. Teil 27g: the item; the books themselves ({@code library/book/TinkerBook}) come in Teil 27k, which
- * sets {@link #books} on the client. Until then, using a book does nothing.
+ * Tinkers' books. Teil 27g: the item; the books themselves ({@code library/client/book/TinkerBook}, Teil 27k) set
+ * {@link #books} on the client (CommonsClientEvents), the server keeps the empty default.
  */
 public class TinkerBookItem extends AbstractBookItem {
   /** Book for each type, set by the client (Teil 27k) */

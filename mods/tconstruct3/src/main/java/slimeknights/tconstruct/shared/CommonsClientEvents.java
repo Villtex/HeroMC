@@ -20,7 +20,7 @@ import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.shared.client.FluidParticle;
 
 /**
- * Client events of the shared module. Teil 27g: fluid particles; the book fonts come with the books (27k), the
+ * Client events of the shared module. Teil 27g: fluid particles; Teil 27k: the books and their fonts; the
  * {@code gui} model loader with the library ({@code LibraryClientEvents}).
  * Teil 27g2: the see-through block overlay of soul glass (was {@code TinkerClient#renderBlockOverlay}).
  */
@@ -28,6 +28,18 @@ public final class CommonsClientEvents {
   private CommonsClientEvents() {}
 
   public static void init(IEventBus modBus) {
+    // Teil 27k: the books (1.20.1 TinkerClient#onConstruct, fonts in clientSetup)
+    slimeknights.tconstruct.library.client.book.TinkerBook.initBook();
+    slimeknights.tconstruct.shared.item.TinkerBookItem.books = slimeknights.tconstruct.library.client.book.TinkerBook::getBook;
+    modBus.addListener(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent.class, event -> event.enqueueWork(() -> {
+      net.minecraft.client.gui.Font unicode = slimeknights.mantle.client.screen.book.BookScreen.getUniformFont();
+      for (slimeknights.mantle.client.book.data.BookData book : new slimeknights.mantle.client.book.data.BookData[] {
+        slimeknights.tconstruct.library.client.book.TinkerBook.MATERIALS_AND_YOU, slimeknights.tconstruct.library.client.book.TinkerBook.TINKERS_GADGETRY,
+        slimeknights.tconstruct.library.client.book.TinkerBook.PUNY_SMELTING, slimeknights.tconstruct.library.client.book.TinkerBook.MIGHTY_SMELTING,
+        slimeknights.tconstruct.library.client.book.TinkerBook.FANTASTIC_FOUNDRY, slimeknights.tconstruct.library.client.book.TinkerBook.ENCYCLOPEDIA}) {
+        book.fontRenderer = unicode;
+      }
+    }));
     modBus.addListener(RegisterParticleProvidersEvent.class, event -> event.registerSpecial(TinkerCommons.fluidParticle.get(), new FluidParticle.Factory()));
     NeoForge.EVENT_BUS.addListener(ExtractBlockScreenEffectEvent.class, CommonsClientEvents::extractBlockOverlay);
   }
