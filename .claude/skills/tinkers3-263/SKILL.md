@@ -376,3 +376,20 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   Daten-Maps `neoforge:compostables`/`flammable`, Entity-Spawndaten (`IEntityWithComplexSpawn`) für Wurf-Items unnötig.
   Attachment statt Entity-Capability ohne Speichern: `AttachmentType.builder(holder -> …).build()`, Klasse im
   Mod-Konstruktor laden (sonst „Cannot register … after RegisterEvent“).
+
+## 26.3-Muster aus 27k (JEI)
+
+- **JEI 15 → 31:** `ForgeTypes` → `NeoForgeTypes`, `IIngredientSubtypeInterpreter` → `ISubtypeInterpreter#getSubtypeData`
+  (`null` = kein Subtyp), Trank-Subtypen `registerFromDataComponentTypes(item, POTION_CONTENTS)`, `RecipeIngredientRole.CATALYST`
+  → `CRAFTING_STATION`, `IRecipeSlotTooltipCallback` → nur `addRichTooltipCallback`, Helfer `getIdentifier` statt
+  `getResourceLocation`/`getUniqueId`, `register(type, list, helper, renderer, Codec)` (Codec aus Loadable: Mantle `LoadableCodec`).
+- **Werkbank:** `RecipeTypes.CRAFTING` nimmt `RecipeHolder<CraftingRecipe>`; JEI-15-Erweiterungen je Rezept über
+  `plugin/jei/util/CraftingExtension` (Adapter mit Cache), eigene Anzeige-Rezepte mit `CategoryUtil.toHolders`.
+  `Ingredient#getItems()` → `CategoryUtil.getItems` (über `display()`, zeigt Komponenten eigener Zutaten).
+- **Katalysator mit Varianten:** `addCraftingStation(type, new SlotDisplay.Composite(...))`. GUI: `gui_to_extract.py` benennt
+  `IIngredientRenderer#render` fälschlich um – zurück auf `render`; Alpha über `blit(…, ARGB.white(a))`.
+- **Rezepte am Client** (`sendRecipes`): erst im Client mit **Server** (nicht Einzelspieler) prüfen – Fehler beim
+  Kodieren/Dekodieren trennen die Verbindung (`Failed to encode/decode … neoforge:recipe_content`). Behoben in Mantle:
+  leere `ItemOutput` im Netz, faule Tags (`LazyTagHolderSet`) in Verbund-Zutaten (`IngredientLoadable.forNetwork`).
+- **Welttyp:** JEI baut seine Liste aus den Kreativ-Tabs beim Start → Welttyp kommt schon in der Konfigurationsphase
+  (`HexxitWorldType`), `WorldTypeJeiPlugin` blendet erst nach allen `onRuntimeAvailable` aus.
