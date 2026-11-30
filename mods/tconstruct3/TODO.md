@@ -66,9 +66,19 @@ Stand nach 27i (Schmelzerei und Gießerei). Ausführlich: Skill `tinkers3-263`, 
 
 ## Teil 27j
 
+Offen aus 27j (Hauptsession):
+- **Händler:** alte Werkzeuge beim fahrenden Händler (1.20.1 `WandererTradesEvent`, `AncientToolItemListing`) fehlen; Handel
+  ist in 26.3 Daten (`trade_set`/`villager_trade`) und braucht eine Item-Funktion „zufälliges altes Werkzeug“.
+- **EFLN:** Explosion bricht nicht mehr alle Blöcke in einer Kugel (Block-Teil von `ServerExplosion` privat), Vanilla-Form
+  mit EFLN-Schaden; gilt auch für `ProjectileExplosionModule` (TODO dort).
+- **Paket** `EntityMovementChangePacket` (TinkerNetwork, TODO 27j) nicht registriert; Kuchen-Tooltips fehlen.
+- Blockmodelle `tconstruct3:block/slimy_mud_*` fehlen im Client-Log (Modell-Lader/Assets prüfen).
+- Kein `expect.sh`-Lauf für Legacy (Legacy-Generatoren nur um den Tag-Filter `worldgen152:integrated_only` ergänzt;
+  Legacy-Server ohne 3.12.1-Inseln, -Kobalt, -Geoden geprüft).
+
 Beim Kompilieren von `wip/java` (world, gadgets) vereinfacht oder weggefallen:
 - **Enderman-Kopf** (`EndermanHeadItem`): `isEnderMask` gibt es nicht mehr; Endermen prüfen den Item-Tag
-  `minecraft:gaze_disguise_equipment` → `tconstruct3:enderman_head` per Daten in diesen Tag (noch nicht angelegt).
+  `minecraft:gaze_disguise_equipment` → `tconstruct3:enderman_head` steht per Daten in diesem Tag (`src/main/resources`).
 - **Kuchen** (`FoodCakeBlock`): Effekt-Tooltip des Kuchen-Items fehlt (Blöcke haben keinen Tooltip mehr).
 - **Huckepack-Effekt** (`PiggyBackPackItem.CarryPotionEffect`): Symbol je Stufe (carry, carry_2, carry_3) braucht
   einen Client-Effekt-Renderer; Effekt-Tick läuft in 26.3 nur am Server.

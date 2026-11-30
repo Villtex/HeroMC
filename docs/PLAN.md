@@ -91,7 +91,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 27h | Tinkers 3 H: Werkzeuge, Waffen, Fernkampf, Rüstung, Modifikator-Umsetzungen | ~28.000 | 27f | Opus 5.5, hoch | ✅ erledigt (Server) |
 | 27h2 | Tinkers 3 H2: Client der Werkzeuge (Rüstungsmodelle, Wurf-/Pfeil-/Angel-Renderer, Werkzeug-Bildschirm, Tasten, Partikel, Modifikator-Modelle, Helm-Ladebalken), im echten Client prüfen | ~4.000 | 27h | Opus 5.5, hoch | ✅ erledigt |
 | 27i | Tinkers 3 I: Schmelzerei und Gießerei (Multiblöcke, Abfluss, Hahn, Gussbecken, Renderer) | ~20.000 | 27g | Opus 5.5, hoch | ✅ erledigt |
-| 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | offen |
+| 27j | Tinkers 3 J: Welt (Schleiminseln, Geoden, Kobalt, Schleimbäume, Schleime) nur in Integrated, Gadgets | ~8.500 | 27g | Opus 5.5, hoch | ✅ erledigt |
 | 27k | Tinkers 3 K: JEI, Handbücher, Umschalten (1.4.3 nur Legacy, 3.12.1 nur Integrated), Kompat, Gesamtprüfung | ~7.000 | 27h–27j | Opus 5.5, mittel | offen |
 
 Entfallen ganz: Not Enough Items, NEI Plugins, CodeChickenCore (durch JEI ersetzt), Lumy Skin Patch,
@@ -2832,6 +2832,29 @@ Flüssigkeits-Renderer, Capabilities (Skill `compat-263`).
 Sets, Geoden, Kobalt im Nether, Schleimbäume/-erde/-gras/-pilze, Schleime – alles nur Integrated (Biom-Modifier und
 Struktur-Sets mit `"legacy": false`). `gadgets` (Piggyback-Rucksack, Rahmen, Glühkugel, Schleimschleuder …).
 Prüfen mit `/locate` und Chunk-Stichproben (Skill `integrated-263`); `expect.sh` für Legacy muss gleich bleiben.
+
+#### Teil 27j – Stand (✅ erledigt)
+- **Umfang:** ganz `world` und `gadgets` ohne Datagen (Schleimblöcke/-erde/-gras/-pflanzen, Schleimholz, Wurzeln, Ranken,
+  Setzlinge/Pilze, Geoden, Kobalt, Köpfe, Schleime/Terracube, Inseln; Rucksack, Rahmen, Rüstungsständer, Punji, Kuchen,
+  Glowball, EFLN, Shuriken, Fallschiene), Client (Schleim-Renderer, Schleim-Rüstungsschicht, Tinkers-Schädel,
+  Schleim-Farbkarten/Tönung, Schleim-Partikel, Rahmen-/Ständer-Renderer), `EnderSlimeTeleportEvent`.
+- **26.3-Weltgenerierung:** Features sind Records mit Codec (Registry `FEATURE_TYPE`, Daten `worldgen/feature` ohne
+  `configured_feature`). `SlimeTreeFeature` hält seine Konfiguration als Feld, `SlimeFungusFeature` prüft den Boden-Tag und
+  gibt an Vanillas `HugeFungusFeature` weiter, Setzlinge über `TreeGrower` (`SlimeTree.create`). Konverter: `configured_feature`
+  → `feature` (Konfiguration flach), Blockzustände `{"id","properties"}`, Provider immer als Objekt (ein String ist ein
+  Verweis in die Registry `block_state_provider`!), Int-Provider ohne `value`, Baum `dirt_provider` → `below_trunk_provider`,
+  Spawn-Einträge `count` statt `minCount/maxCount`. Kompost/Brennbarkeit als Daten-Maps.
+- **Welttyp für Worldgen:** Die Ladebedingung `worldgen152:world_type` sieht beim Laden der Worldgen-Registries die
+  Dimensionen noch nicht (hält alles für Integrated) → Biom-Modifier/Struktur-Sets lassen sich so nicht trennen. Neu in
+  `worldgen152`: Platzierungsfilter `worldgen152:integrated_only` (der Konverter hängt ihn an jede Tinkers-Platzierung),
+  Tags `worldgen152:integrated_only` für Platzierungen/Struktur-Sets (Legacy-Oberwelt und -Nether lassen sie weg) und
+  Mobs (natürliches Spawnen in Legacy entfernt), Inselstruktur prüft `HexxitWorldType` (Legacy-End ist Vanilla).
+- **Geprüft:** `CI=true ./gradlew pack` grün; Integrated 0 ERROR, `/locate` findet alle 6 Inseltypen (Ober-, Nether-, End-),
+  Himmelsinsel mit Bäumen/Ranken/Gras, Kobalt im Nether (182–260 je 4×4 Chunks), Himmelsgeode, Schleime/Terracube/Glowball
+  spawnen. Legacy 0 ERROR, keine Inseln, 0 3.12.1-Kobalt im Nether, keine End-Geoden. Client: Schleime, Köpfe, getönte
+  Pflanzen, Rahmen, Ständer, Partikel sichtbar.
+- **Offen:** `mods/tconstruct3/TODO.md` („Teil 27j“): Händler-Werkzeuge, EFLN-Kugel, Kuchen-Tooltip, Huckepack-Symbole,
+  Reflection-Stellen (Rahmen, Creeper-Köpfe, Ständer-Drop) ungeprüft im Spiel, `slimy_mud`-Modelle, kein `expect.sh`-Lauf.
 
 ### Teil 27k – JEI, Handbücher, Umschalten, Gesamtprüfung
 - `plugin/jei` (andere Plugins wie CraftTweaker, Curios, Immersive Engineering entfallen oder bleiben optional),

@@ -52,6 +52,14 @@ Konfiguration herausnehmen: Biom-Modifier-Typ `worldgen152:replace_vanilla_ores`
 automatisch zur Deepslate-Variante. Teile, die in Legacy zum Gelände gehörten (Natura-Nether-Boden), als
 Nachbearbeitung im Schritt `raw_generation` (`natura/gen/NetherSoilGen`).
 
+## Inhalte nur für Integrated (seit 27j)
+
+Ladebedingungen (`worldgen152:world_type`) wirken nicht auf Worldgen-Daten (Dimensionen beim Laden unbekannt). Für echte
+26.3-Features/Strukturen fremder Mods, die in Legacy fehlen sollen: Platzierungsfilter `{"type":"worldgen152:integrated_only"}`
+an die `placed_feature`, Tags `worldgen152:integrated_only` für `worldgen/placed_feature`, `worldgen/structure_set` (die
+Legacy-Generatoren lassen sie weg) und `entity_type` (kein natürliches Spawnen in Legacy). Im End (Legacy = Vanilla) greift
+nur der Filter bzw. eine Welttyp-Prüfung in der Struktur selbst.
+
 ## Die Brücke (`mods/worldgen152/.../OldGeneratorFeature.java`)
 
 - Alte Koordinaten = echte + 8 (`SHIFT`): Der 1.5.2-Populationsbereich ist genau der Chunk, Reichweite 16 nach jeder

@@ -355,3 +355,24 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   Element → Datei, nur Fehler „Unknown registry key“ späterer Teile ausschließen, Rest beheben. Tinkers-eigene Lader
   (Modifikatoren, Fluid-Effekte) melden sich nicht dort – deren Ausschlüsse von Hand prüfen.
 
+
+## 26.3-Muster aus 27j (Welt, Gadgets)
+
+- **Features sind Records mit Codec** (`Feature` ist ein Interface, Registry `FEATURE_TYPE` hält `MapCodec`s, Daten liegen
+  in `worldgen/feature/` – kein `configured_feature`). Eigene Feature-Klasse: Konfiguration als Feld, `place(level,
+  generator, random, origin)`. Finale Vanilla-Features (`HugeFungusFeature`) nicht ableiten, sondern mit passenden Werten
+  neu bauen und aufrufen. Setzlinge: `TreeGrower` (final, `WeightedList` aus `ResourceKey<Feature>`), Pilze `NetherFungusBlock`.
+- **JSON-Formate Worldgen:** Blockzustand `"id"`/`{"id","properties"}`; **Provider immer als Objekt** – ein String ist ein
+  Verweis in die Registry `block_state_provider` („Unbound values … minecraft:air“). Uniform-Int ohne `"value"`, Spawner
+  `count` (Int-Provider), `WeightedList` als `{"data","weight"}`. Der Konverter erledigt das (`worldgen_263`, `spawners_263`).
+- **Welttyp und Worldgen-Daten:** `worldgen152:world_type` taugt **nicht** für Biom-Modifier/Struktur-Sets/Features (beim
+  Laden der Worldgen-Registries sind die Dimensionen unbekannt → immer „Integrated“). Stattdessen: Platzierungsfilter
+  `{"type":"worldgen152:integrated_only"}` (Konverter hängt ihn an alle Tinkers-Platzierungen), Tags
+  `worldgen152:integrated_only` (placed_feature, structure_set, entity_type) in `tconstruct3/src/main/resources/data/worldgen152/tags`,
+  Strukturen prüfen `HexxitWorldType.isLegacy(ServerLifecycleHooks.getCurrentServer())` selbst (Legacy-End ist Vanilla).
+- **Sonstiges:** `PlantType`/`canSustainPlant` weg (Pflanzen prüfen `mayPlaceOn`), Spawn-Platzierung
+  `RegisterSpawnPlacementsEvent` + `SpawnPlacementTypes`, Schädel-BE `BlockEntityTypeAddBlocksEvent` mit
+  `BlockEntityTypes.SKULL`, Endermen-Maske = Item-Tag `minecraft:gaze_disguise_equipment`, Kompost/Brennbarkeit
+  Daten-Maps `neoforge:compostables`/`flammable`, Entity-Spawndaten (`IEntityWithComplexSpawn`) für Wurf-Items unnötig.
+  Attachment statt Entity-Capability ohne Speichern: `AttachmentType.builder(holder -> …).build()`, Klasse im
+  Mod-Konstruktor laden (sonst „Cannot register … after RegisterEvent“).
