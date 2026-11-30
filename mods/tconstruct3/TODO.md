@@ -51,8 +51,12 @@ Stand nach 27i (Schmelzerei und Gießerei). Ausführlich: Skill `tinkers3-263`, 
   Werkzeug-Tank. `mob_equipment`/Befehle weiter 27k.
 - **27j:** `trim_material` (16) auf das 26.3-Format; `EnderSlimeTeleportEvent` (todo, braucht `EnderSlimeEntity`);
   Geoden-Klänge (`Sounds` mit `GeodeItemObject.BudSize` sind da); `minecraft:geode`/`ore`/`tree`-Features prüfen.
-- **27k:** Integrated-Features von 1.4.3 abschalten; JEI/Kreativ-Tabs über `HexxitWorldType.onClientChange` neu
-  aufbauen (der Teile-Tab `tconstruct3:tool_parts` ist in Legacy noch sichtbar).
+- **27k erledigt:** 1.4.3 nur in Legacy (Features, Dorfhäuser, Code-Rezepte, Spielerereignisse), Ausblenden über
+  `HexxitWorldType.exclusiveNamespace` (Kreativ-Tabs `worldgen152/client/WorldTypeVisibility`, JEI
+  `worldgen152/compat/WorldTypeJeiPlugin`), Handbücher (`library/client/book`), Befehle `/tconstruct3`, Schleimbäume für
+  TreeCapitator. Offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer), Befehle
+  `generate …` (Datagen-Werkzeuge, in `todo/java`), `Config.toolTweaks`, `verifyTagAfterLoad`, Händler-Werkzeuge (27j),
+  Extra-Herzen von Mantle (`mods/mantle/todo-27k`).
 
 ## In 27d gestrichen (in 3.12.1 veraltet oder doppelt)
 

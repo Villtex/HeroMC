@@ -262,7 +262,7 @@ public class InfoPanelScreen<P extends MultiModuleScreen<?>, C extends AbstractC
     int scaledFontHeight = this.getScaledFontHeight();
     if (this.hasTooltips() && mouseX >= this.guiRight() - this.border.w - this.font.width("?") / 2 && mouseX < this.guiRight()
         && mouseY > this.topPos + 5 && mouseY < this.topPos + 5 + scaledFontHeight) {
-      graphics.setTooltipForNextFrame(this.font, this.font.split(Component.translatable("gui.tconstruct.general.hover"), 150), mouseX - 155, mouseY);
+      graphics.setTooltipForNextFrame(this.font, this.font.split(Component.translatable("gui.tconstruct3.general.hover"), 150), mouseX - 155, mouseY);
     }
 
     // are we hovering over an entry?

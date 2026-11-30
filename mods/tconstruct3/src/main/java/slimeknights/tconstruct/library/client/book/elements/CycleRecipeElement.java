@@ -37,7 +37,7 @@ public class CycleRecipeElement extends ArrowElement {
   @Override
   public void drawOverlay(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, Font fontRenderer) {
     if (this.isHovered(mouseX, mouseY)) {
-      this.drawTooltip(graphics, Collections.singletonList(Component.translatable("gui.tconstruct.manual.cycle.recipes")), mouseX, mouseY, fontRenderer);
+      this.drawTooltip(graphics, Collections.singletonList(Component.translatable("gui.tconstruct3.manual.cycle.recipes")), mouseX, mouseY, fontRenderer);
     }
   }
 }

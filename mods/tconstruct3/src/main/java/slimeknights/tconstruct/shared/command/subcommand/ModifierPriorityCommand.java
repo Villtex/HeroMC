@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 
 /** Command to list priorities for all modifiers */
 public class ModifierPriorityCommand {
-  private static final Component SUCCESS = Component.translatable("command.tconstruct.modifier_priority");
+  private static final Component SUCCESS = Component.translatable("command.tconstruct3.modifier_priority");
 
   /**
    * Registers this sub command with the root command

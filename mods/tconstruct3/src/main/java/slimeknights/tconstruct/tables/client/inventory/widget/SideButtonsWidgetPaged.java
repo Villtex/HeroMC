@@ -51,7 +51,7 @@ public class SideButtonsWidgetPaged<T extends Button> extends SideButtonsWidget<
         this.buttonHeight = buttonHeight;
         this.buttonWidth = buttonWidth;
         this.previousPageButton = new Button.Builder(
-                Component.translatableWithFallback("button.tconstruct.previous_page", "<"),
+                Component.translatableWithFallback("button.tconstruct3.previous_page", "<"),
                 new Button.OnPress() {
                     @Override
                     public void onPress(Button button) {
@@ -61,7 +61,7 @@ public class SideButtonsWidgetPaged<T extends Button> extends SideButtonsWidget<
                         }
                     }
                 }).pos(leftPos, topPos).size(buttonWidth, buttonHeight).build();
-        this.nextPageButton = new Button.Builder(Component.translatableWithFallback("button.tconstruct.next_page", ">"),
+        this.nextPageButton = new Button.Builder(Component.translatableWithFallback("button.tconstruct3.next_page", ">"),
                 new Button.OnPress() {
                     @Override
                     public void onPress(Button button) {
