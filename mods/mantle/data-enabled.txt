@@ -2,3 +2,5 @@
 # One path prefix per line, e.g. data/tconstruct3/tinkering/materials/ . Teil 27a: nothing yet; each part of
 # Teil 27 adds the folders whose loaders, registry entries and formats it has ported.
 data/mantle/mantle/fluid_transfer/
+# Teil 27k: fluid tags mantle:water/lava/soup (Tinkers recipes use mantle:water, e.g. tip clearing; vanilla fluids only)
+data/mantle/tags/fluid/
