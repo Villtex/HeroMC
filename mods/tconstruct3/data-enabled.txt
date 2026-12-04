@@ -47,7 +47,7 @@ data/tconstruct3/recipe/world/
 data/tconstruct3/recipe/gadgets/
 data/tconstruct3/loot_table/entities/
 data/tconstruct3/tinkering/mob_equipment/
-# recycling of Twilight Forest armor that our Twilight Forest port does not have (arctic/yeti)
+# permanently excluded: the 1.5.2 Twilight Forest has no arctic/yeti armor, so these recycling recipes have no items
 !data/tconstruct3/recipe/tables/recycling/twilightforest/arctic_boots.json
 !data/tconstruct3/recipe/tables/recycling/twilightforest/arctic_chestplate.json
 !data/tconstruct3/recipe/tables/recycling/twilightforest/arctic_helmet.json

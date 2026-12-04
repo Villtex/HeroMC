@@ -27,7 +27,7 @@ Aufgaben.
 
 | Teil | Inhalt | Modell, Aufwand | Status |
 |---|---|---|---|
-| T1 | Aufräumen: veraltete TODO-Einträge abhaken | Sonnet 5.5, niedrig | offen |
+| T1 | Aufräumen: veraltete TODO-Einträge abhaken | Sonnet 5.5, niedrig | erledigt |
 | T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | offen |
 | T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | offen |
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | offen |
@@ -73,6 +73,10 @@ Viele Einträge stammen aus frühen Unterteilen und wurden später erledigt, ste
   im 1.5.2-TF nicht gibt. Dauerhaft ausgeschlossen lassen und das im Kommentar dort festhalten.
 
 Prüfung: nur Doku. Den Bau nur laufen lassen, wenn Code angefasst wurde.
+
+Stand: erledigt. Nur Doku, kein Code geändert. Erledigte Einhängepunkte (Twilight Forest, Mantle, Tinkers 3) abgehakt oder
+auf eine Zeile gekürzt, Rest in kurze „Offen“-Listen mit Verweis auf T-Teile; `data-enabled.txt`: Arktis-/Yeti-Ausschlüsse
+dauerhaft. Neu aufgenommen: menuFactory, Kreativ-Tab-Items (T5), Bottle-Tag (T4).
 
 ## T2 – Mantle/Tinkers 3: Holz-Daten
 
@@ -120,6 +124,7 @@ Quelle: `mods/tconstruct3/TODO.md` (27e, 27g).
 - Gießrezepte, die beim Laden `ItemStack`s bauen (`ItemCastingRecipe`: `encyclopedia`, `mighty_smelting`), auf
   `ItemOutput` umstellen und einschalten.
 - `LayoutIcon` (Tisch-Layouts) ohne `ItemStack` beim Laden.
+- Bottle-Typ der Trank-Flüssigkeiten in `TagPredicate.legacyTag` (TODO 27g).
 - BlockItem-Prüfung von `BlockItemProviderModule`.
 - Brau-Rezepte mit Schleimblöcken als `recipe/brewing`-Daten.
 - `mob_equipment` (Tinkers-Werkzeuge für Mobs).
@@ -144,6 +149,8 @@ Quelle: `mods/tconstruct3/TODO.md` (27h, 27j, 27k-Rest).
   `tconstruct3:*` in die Item-Definitionen der Vanilla-Rüstungen einhängen, oder die Lücke als Abweichung notieren.
 - Befehle `generate …` (Datagen-Hilfen, `todo/java`): entscheiden, ob portieren oder streichen (Hilfe nur für
   Pack-Autoren). Empfehlung: streichen und in TODO.md als Abweichung notieren.
+- `ToolInventoryCapability.menuFactory = ToolContainerMenu::new` setzen (TODO 27h), sonst öffnet das Werkzeug-Inventar nicht.
+- Kreativ-Tab: `TinkerModifiers.addTabItems` (in `TinkerCommons`) und `ModifierCrystalItem.addVariants` (in `TinkerToolParts`) einhängen.
 - `wandererAncientToolWeight` für die Händler-Werkzeuge nutzen oder streichen.
 
 Prüfung: Testserver mit FakePlayer-Befehl (EFLN, Pfeile), Client für Tooltip, Symbole und Trims.

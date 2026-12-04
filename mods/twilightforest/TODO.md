@@ -1,17 +1,11 @@
-# Twilight Forest – offen nach Teil 24a
+# Twilight Forest – offen und Abweichungen
 
-Stand nach 24a (Dimension, Gelände, Biome, Portal, Struktur-Raster). Was die nächsten Unterteile brauchen.
+Stand nach T1 (Einhängepunkte der Teile 24a–24f im Code geprüft und abgehakt). Offen: Boggard und Turm-Schneemann,
+`CommandTFLocate` (T11), „Kern gegen Original“ (T11, Abgleich), alle „Client-Prüfung offen“-Punkte (T13).
 
 ## Einhängepunkte
 
-- Strukturen (24d/24e): `majorFeatureGenerator.generateStructuresInChunk` fehlt in `TFPopulator.populate` (Kommentar
-  an der Stelle). Es zieht als Erstes Zufallszahlen aus dem Chunk-Zufall: bis dahin liegen Seen/Dungeons in den
-  Chunks, die ein Bauwerk schneidet, anders als im Original. Auch `majorFeatureGenerator.generate` in
-  `provideChunk` (Startstücke) fehlt; `TFTerrain` braucht davon nichts.
-- `TFFeature`: Mob-Listen der Bauwerke und `getSpawnableList` (24c), `structureEnabled` für 24d/24e.
-- Mob-Spawns (24c): Biom-JSONs haben leere Listen (`tools/gen.py`, `BIOMES`), `TFChunkGenerator.spawnOriginalMobs`
-  und `getMobsAt` (Untergrund-Liste `TFFeature.underground` unter y 32, Listen der Bauwerke) fehlen.
-- Fortschritte „Portal“/„Ankunft“ (24f, `TFAchievementPage`).
+Erledigt (geprüft in T1): Strukturen in `TFPopulator.populate`, `TFFeature.structureEnabled`/Spawnlisten, Biom-Spawns, Fortschritte.
 
 ## Abweichungen
 
@@ -54,14 +48,7 @@ Offen bzw. vereinfacht:
 
 ### Einhängepunkte für andere Teile
 
-- Setzlinge: `TFBlocks.GROWER` (`TreeGrower.grow(level, pos, meta, random)`) liefert bis jetzt immer `false`, der
-  Setzling bleibt stehen. Die 1.5.2-Generatoren von `BlockTFSapling.growTree` (meta 0..9, Regenbogeneiche 1 in 7 groß)
-  über worldgen152 `OldLiveGen` einhängen.
-- Befallenes Turmholz: `TowerWoodBlock.TERMITE` setzen, sobald `EntityTFTowerTermite` existiert (24c).
-- Labyrinthstein: `MazestoneBlock.SPARED` um die Labyrinthbrecher-Spitzhacke ergänzen (24f).
-- Erzmagnet (24f): `block/OreMagnet.doMagnet(level, x0, y0, z0, x1, y1, z1)` mit der Blicklinie aufrufen
-  (`ItemTFOreMagnet.doMagnet` mit Gier-/Nick-Versatz ±10° und `getOffsetLook`).
-- Amulett des Lebens I / der Bewahrung I: nur Items mit Textur; Wirkung (TFEventListener) kommt mit 24f.
+Erledigt (geprüft in T1): `TFBlocks.GROWER`, `TowerWoodBlock.TERMITE`, `MazestoneBlock.SPARED`, Erzmagnet, Amulette.
 
 ### Abweichungen
 
@@ -107,15 +94,9 @@ Sounds, Loot, Biom-Spawnlisten), Spawn-Logik `world/TFSpawns` (getPossibleCreatu
 
 ### Einhängepunkte für andere Teile
 
-- Bauwerks-Spawnlisten (Hügel, Labyrinth, Turm, Festung …) stehen in `TFSpawns`; sie greifen erst, wenn
-  `TFSpawns.spawnListIndexAt` (MapGenTFMajorFeature.getSpawnListIndexAt) mit 24d/24e die Bauteile kennt (bis dahin -1).
-- Boss-Spawner (24f): Mini-Ghast als Diener `MiniGhast.makeBossMinion()`, Ghast-Falle (24e) `TowerGhast.setInTrap()`.
-- Drops, die erst 24f als richtige Items bringt: Zerbröselhorn des Widders (`twilightforest:crumble_horn`, wird nur
-  fallen gelassen, wenn das Item existiert), Eisenholz-Spitzhacke/-Stiefel der Pioniere (bis dahin Eisen),
-  Kartenfokus-Items und Bohreressenz sind schon da (nur Items, Rezepte mit 24f).
-- Fortschritte „Jäger“, „Hügel“ usw. (onDeath → triggerAchievement) mit 24f.
-- Boggard (registriert, ohne Ei, nirgends gespawnt, „[NYI]“) und Turm-Schneemann nicht portiert; Lich-Diener, treuer
-  Zombie, Minoshroom und die Bosse mit 24f.
+Erledigt (geprüft in T1): Bauwerks-Spawnlisten mit `spawnListIndexAt`, Diener/Ghast-Falle, Zerbröselhorn, Eisenholz-Werkzeuge,
+Fortschritte, Minoshroom, treuer Zombie, Lich-Diener. Offen: Boggard (registriert, ohne Ei, nirgends gespawnt, „[NYI]“) und
+Turm-Schneemann nicht portiert (T11).
 
 ### Abweichungen
 
@@ -154,14 +135,8 @@ Einhängepunkt: `TFPopulator.populate` ruft `generateStructuresInChunk` als Erst
 
 ### Einhängepunkte für andere Teile
 
-- 24e: `StructureTFMajorFeatureStart.makeFirstComponent` gibt für Hydra-Höhle, Dunklen Turm und Ritter-Festung noch `null`
-  zurück (Start ohne Teile, zieht keine Zufallszahlen); dort die ersten Bauteile einsetzen. Die Ritter-Festung braucht danach
-  den Zweig mit `ComponentStrongholdStairs2`/`offY = -33` aus dem Original, der Dunkle Turm `moveToAvgGroundLevel` und `y - 1`.
-- 24f: Boss-Spawner `twilightforest:{naga,lich,hydra,tower}_boss_spawner` (alte ID 1351:0..3) sind Platzhalter ohne
-  Funktion (Aussehen des Monster-Spawners). Der Minoshroom im Labyrinth heißt im Kern `TwilightForest.Minoshroom@7`
-  (setHomeArea Radius 7): mit `OldGameIds.registerEntity` anmelden, Heimat setzen, und den Ausschluss in
-  `tools/java/Expect.java` (Mob-Zeilen) entfernen. Beute-Items, die erst 24f bringt (Eisenholz, Stahlblatt, Naga-Schuppe,
-  Pfauenfächer, Labyrinth-Waffeln …), lässt der Chunk-Writer bis dahin mit einer Warnung weg.
+Erledigt (geprüft in T1): `makeFirstComponent` (Hydra-Höhle, Dunkler Turm mit y-1, Ritter-Festung), Boss-Spawner, Minoshroom
+(`TFBosses`, kein Ausschluss mehr in `tools/java/Expect.java`).
 
 ### Abweichungen
 
@@ -187,9 +162,7 @@ Ritter-Festung (`ComponentTFStronghold*`, `StructureTFStronghold*`, `TFStronghol
 
 ### Einhängepunkte für andere Teile
 
-- 24f: Ur-Ghast in der Ghast-Falle: `GhastTrapBlockEntity.IS_UR_GHAST` und `UR_GHAST_IN_TRAP` (stopTantrum) setzen. Der
-  Turm-Boss-Spawner (1351:3) im Dunklen Turm und der Hydra-Spawner (1351:2) in der Höhle sind die Platzhalter aus 24d.
-- 24f: Karminit-Rezept (Bohreressenz, Redstone, Ghast-Träne; die Bilderrahmen der Turmschmiede zeigen es), Fortschritte.
+Erledigt (geprüft in T1): Ur-Ghast-Falle, Karminit-Rezepte, Fortschritte.
 
 ### Abweichungen
 
@@ -265,14 +238,9 @@ alles nur durch Lesen des Codes gegen 1.5.2 abgeglichen.
 - Registrierung nur in `TFHydra` (Entities, Ei, 5 Sounds, Partikel, Attribute), Daten in `tools/gen_hydra.py`
   (schreibt `sounds.json` nach gen_mobs.py noch einmal mit den Hydra-Sounds).
 
-#### Einzuhängen (Hauptsession)
+#### Einzuhängen
 
-- `TFHydra.TAB_ITEMS` (Spawn-Ei) in den Kreativ-Tab, `TFHydra.registerOld()` aufrufen.
-- Boss-Spawner: In 26.3 heißt `restrictTo` jetzt `Mob.setHomeTo(BlockPos, int)` (`setHomeTo(spawnerPos, 50)`).
-  Die Hydra nutzt die Heimat nicht (sie läuft nie), wie in 1.5.2.
-- **Loot-Tabelle verweist auf `twilightforest:hydra_trophy`**, das es noch nicht gibt: bis das Item registriert ist,
-  lädt `loot_table/entities/hydra.json` nicht (je nach Stand bricht das den Serverstart ab, vgl. api-263-lookup).
-- Erfolg `twilightHunter` beim Tod (TFAchievementPage) fehlt noch (gibt es im Port schon Fortschritte?).
+Erledigt (geprüft in T1): `TAB_ITEMS`, `registerOld`, `setHomeTo`, `hydra_trophy`, Fortschritt „Jäger“.
 
 #### Bewusste Abweichungen von 1.5.2
 

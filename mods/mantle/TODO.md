@@ -36,32 +36,30 @@ Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). 
 - `command` (ohne `command/client`, das ist 27c) und `MantleEvents` sind portiert, die Registrierungen aus dem alten
   `Mantle.java` (Prädikat-Lader, `TagPreference.init`, `MantleCommand.init`, Konfiguration) stehen in `Mantle`.
 
-## Offen für spätere Teile (Folgen der 26.3-Änderungen)
+## Offen
+- **Brennwerte, Entrinden, Entflammbarkeit, Blumentöpfe** (27g/27j) der Tinkers-Holz-Sets: siehe T2 (`docs/TODO-PLAN.md`).
+- **Fluid-Transfer im Spiel prüfen** (Lader parst erst beim ersten Gebrauch): siehe T2.
+
+Erledigt (geprüft in T1): Item-NBT von `SingleItemHandler` (`write(ValueOutput)`), Lebensmittel-Effekte (`TinkerFood` mit
+`Consumable`/`ApplyStatusEffectsConsumeEffect`), Item-Modelle (`ImportTagAssets.writeItemDefinitions`).
+
+## Abweichungen
+- **Spawn-Eier**: Farben gibt es nicht mehr (Texturen), `registerWithEgg` ignoriert sie.
+
+## Hinweise
 - **Keine ItemStacks beim Reload**: 26.3 bindet Item-Komponenten erst nach allen Reload-Listenern („Components not
   bound yet“). Lader, die `ItemOutput`/`ItemStack` lesen, parsen deshalb erst beim ersten Gebrauch (Vorbild:
-  `FluidContainerTransferManager.ensureLoaded`). Gilt für alle Tinkers-Lader (27d–27h).
-- **Fluid-Transfer im Spiel prüfen** (Client oder FakePlayer): Lader parst erst beim ersten Gebrauch, am Server ohne
-  Spieler noch nicht ausgelöst.
-- **Brennwerte** (27g/27j): `Burnable*Item` speichern die Zeit nur noch; 26.3 kennt Brennstoff nur über die Datenkarte
-  `neoforge:furnace_fuels`. Für die Holz-Sets von Tinkers (Greenheart, Skyroot, Bloodshroom: Holz 300, Knopf 100,
-  Schild 200 …) eine Datenkarte schreiben.
-- **Entrinden** (27j): `StrippableLogBlock` entrindet nicht mehr selbst; Einträge in der Datenkarte `neoforge:transformable`.
-- **Entflammbarkeit** (27j): prüfen, ob `registerWood` sie setzt; in 26.3 Datenkarte `neoforge:flammable`.
-- **Blumentöpfe** (27j): `FlowerPotBlock#addPlant` fehlt in 26.3; prüfen, ob der Supplier-Konstruktor den Topf füllt.
-- **Spawn-Eier**: Farben gibt es nicht mehr (Texturen), `registerWithEgg` ignoriert sie.
-- **Item-NBT von SingleItemHandler** jetzt `write(ValueOutput)`/`read(ValueInput)` (Tinkers 27g anpassen).
-- **Lebensmittel-Effekte** kommen aus der Komponente `minecraft:consumable` (`ContainerFoodItem.getEffects`), Tinkers'
-  `TinkerFood` (27g) muss Effekte als `ApplyStatusEffectsConsumeEffect` setzen.
+  `FluidContainerTransferManager.ensureLoaded`). Gilt für alle Tinkers-Lader.
 
 ## 27c erledigt (Client)
 - Bildschirm-Hilfen, Handbuch-Engine (Bücher, Seiten-Typen, Buch-Pakete und -Items, `/mantle book open`),
   Flüssigkeits-Tooltips/-Texturen, Render-Helfer (Submit-Pipeline), Modell-Lader, HUD (Nebenhand-Angriff, Gauge).
 - Einzelheiten und Entscheidungen: `docs/PLAN.md`, Teil 27c – Stand; Muster im Skill `tinkers3-263` („Client 26.3“).
 
-## Offen aus 27c (für 27k bzw. die Tinkers-Teile)
+## Offen aus 27c
 - **Bauwerk-Vorschau in Büchern** (`ContentStructure`, `StructureElement`, `client/book/structure`, in `todo-27k/`):
   braucht einen eigenen Picture-in-Picture-Renderer (`RegisterPictureInPictureRenderersEvent`) mit einer Template-Welt;
-  bis dahin zeigt `mantle:structure` Titel und Text. Tinkers nutzt es auf 2 Seiten (Schmelzerei, Gießerei).
+  bis dahin zeigt `mantle:structure` Titel und Text. Tinkers nutzt es auf 2 Seiten (Schmelzerei, Gießerei). Siehe T6.
 - **Extra-Herzen:** erledigt (27k-Rest), `client/ExtraHeartRenderHandler` über `RenderGuiLayerEvent.Pre` (`player_health`), nur Integrated.
 - **Item-Modelle**: 26.3 braucht `assets/<ns>/items/<id>.json`. Für Tische mit Holztextur (`mantle:retextured` am
   Item), `mantle:nbt_key` (Varianten über `minecraft:select` auf einer Komponente) und alle Tinkers-Items legen 27f–27h
@@ -70,7 +68,7 @@ Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). 
 - **Mantle-Shader** (Nebel-Fix, Fullbright) gestrichen; `MantleRenderTypes` nimmt Vanilla-Typen.
 - **Effekt-Tönung von Item-Symbolen** in Buch-Auswahlseiten (gesperrte Abschnitte) nur als Farbfläche (kein globaler
   Shader-Farbwert in 26.3).
-- **Im Client prüfen, sobald Tinkers-Blöcke existieren (27g/27i):** verbundenes Glas, Tische mit Holz, Flüssigkeiten in
+- **Im Client prüfen (T12):** verbundenes Glas, Tische mit Holz, Flüssigkeiten in
   Tanks, Gauge-Tooltip, Nebenhand-Anzeige.
 
 ## Hinweise für Tinkers (27d–27h)
