@@ -36,6 +36,7 @@ public final class SmelteryClientEvents {
     modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, SmelteryClientEvents::registerRenderers);
     modBus.addListener(RegisterMenuScreensEvent.class, SmelteryClientEvents::registerScreens);
     modBus.addListener(FMLClientSetupEvent.class, SmelteryClientEvents::clientSetup);
+    modBus.addListener(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent.class, slimeknights.tconstruct.library.client.TinkerRenderTypes::registerPipelines);
   }
 
   private static void addResourceListener(AddClientReloadListenersEvent event) {

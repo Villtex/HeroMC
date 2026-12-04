@@ -16,7 +16,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import slimeknights.mantle.client.render.FluidCuboid;
 import slimeknights.mantle.client.render.RenderItem;
 import slimeknights.mantle.client.render.RenderingHelper;
-import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.library.client.RenderUtils;
 import slimeknights.tconstruct.library.fluid.FluidTankAnimated;
 import slimeknights.tconstruct.smeltery.block.entity.ITankBlockEntity.ITankInventoryBlockEntity;
@@ -41,7 +40,8 @@ public class TankInventoryBlockEntityRenderer<T extends BlockEntity & ITankInven
     BlockEntityRenderer.super.extractRenderState(melter, state, partialTicks, cameraPos, crumbling);
     BlockState blockState = melter.getBlockState();
     state.facing = blockState.getValue(directionProperty);
-    state.fluids = Config.CLIENT.tankFluidModel.get() ? List.of() : FluidCuboid.REGISTRY.get(blockState, List.of());
+    // Port (T3): always drawn here, the block models no longer bake the fluid (tankFluidModel has no effect)
+    state.fluids = FluidCuboid.REGISTRY.get(blockState, List.of());
     state.renderItems = RenderItem.STATE_REGISTRY.get(blockState, List.of());
     FluidTankAnimated tank = melter.getTank();
     state.fluid = tank.getFluid().copy();

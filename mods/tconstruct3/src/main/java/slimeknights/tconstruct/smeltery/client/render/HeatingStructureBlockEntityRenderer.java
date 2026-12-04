@@ -35,11 +35,13 @@ import java.util.List;
 
 /**
  * Renders the fluids, items and the error block of a smeltery or foundry.
- * Port 26.3: the item limit of {@code maxSmelteryItemQuads} counts items (estimated 50 quads each), not baked quads.
+ * Port (T3): the limit {@code maxSmelteryItemQuads} counts the quads of the resolved item models like 1.20.1 (items drawn
+ * by special renderers count as {@value #SPECIAL_QUADS} quads).
  */
 public class HeatingStructureBlockEntityRenderer implements BlockEntityRenderer<HeatingStructureBlockEntity, HeatingStructureBlockEntityRenderer.State> {
   private static final float ITEM_SCALE = 15f/16f;
-  private static final int QUADS_PER_ITEM = 50;
+  /** Quads counted for an item layer drawn by a special renderer, which has no quads to count (1.20.1: 100) */
+  private static final int SPECIAL_QUADS = 100;
 
   public HeatingStructureBlockEntityRenderer(Context context) {}
 
@@ -112,7 +114,7 @@ public class HeatingStructureBlockEntityRenderer implements BlockEntityRenderer<
           mc.getItemModelResolver().updateForTopItem(itemState, stack, TinkerItemDisplays.MELTER, world, null, i);
           state.items.add(new RenderedItem(itemState, offsetX, height, offsetZ, net.minecraft.util.LightCoordsUtil.getLightCoords(world, minPos.offset(offsetX, height, offsetZ))));
           if (max != -1) {
-            quads += QUADS_PER_ITEM;
+            quads += countQuads(itemState);
             if (quads > max) {
               break;
             }
@@ -120,6 +122,16 @@ public class HeatingStructureBlockEntityRenderer implements BlockEntityRenderer<
         }
       }
     }
+  }
+
+  /** Counts the quads of a resolved item */
+  private static int countQuads(ItemStackRenderState item) {
+    int quads = 0;
+    for (int i = 0; i < item.activeLayerCount; i++) {
+      int layer = item.layers[i].quads.all().size();
+      quads += layer == 0 ? SPECIAL_QUADS : layer;
+    }
+    return quads;
   }
 
   @Override

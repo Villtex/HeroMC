@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import slimeknights.mantle.client.render.FluidCuboid;
-import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.library.client.RenderUtils;
 import slimeknights.tconstruct.library.fluid.FluidTankAnimated;
 import slimeknights.tconstruct.smeltery.block.entity.ITankBlockEntity;
@@ -29,7 +28,8 @@ public class TankBlockEntityRenderer<T extends BlockEntity & ITankBlockEntity> i
   @Override
   public void extractRenderState(T tile, State state, float partialTicks, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
     BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, crumbling);
-    state.fluids = Config.CLIENT.tankFluidModel.get() ? List.of() : FluidCuboid.REGISTRY.get(tile.getBlockState(), List.of());
+    // Port (T3): always drawn here, the block models no longer bake the fluid (tankFluidModel has no effect)
+    state.fluids = FluidCuboid.REGISTRY.get(tile.getBlockState(), List.of());
     FluidTankAnimated tank = tile.getTank();
     state.fluid = tank.getFluid().copy();
     state.capacity = tank.getCapacity();

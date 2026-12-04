@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import slimeknights.mantle.inventory.compat.IItemHandler;
-import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.library.client.SafeClient;
 import slimeknights.tconstruct.library.fluid.FluidTankAnimated;
 import slimeknights.tconstruct.library.fluid.IFluidTankUpdater;
@@ -79,9 +78,9 @@ public interface ITankBlockEntity extends IFluidTankUpdater, FluidUpdatePacket.I
    * Fluid tank updater
    */
 
-  /** If true, the fluid is rendered as part of the model */
+  /** If true, the fluid is rendered as part of the model. Port (T3): always false, the block entity renderers draw it */
   default boolean isFluidInModel() {
-    return Config.CLIENT.tankFluidModel.get();
+    return false;
   }
 
   @Override

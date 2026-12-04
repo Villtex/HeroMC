@@ -637,7 +637,7 @@ public class ToolModel extends DelegateUnbakedModel {
 
       // use material IDs for the sake of internal rendering materials
       List<MaterialVariantId> materialIds = MaterialIdNBT.from(stack).getMaterials();
-      IToolStackView tool = ToolStack.from(stack);
+      IToolStackView tool = ToolStack.fromRendering(stack);
 
       // if nothing unique, render original
       ModifierNBT modifiers = config.showTraits ? tool.getModifiers() : tool.getUpgrades();

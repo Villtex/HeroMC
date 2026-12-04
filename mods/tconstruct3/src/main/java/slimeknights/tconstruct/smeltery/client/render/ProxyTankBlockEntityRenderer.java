@@ -16,7 +16,6 @@ import slimeknights.mantle.client.render.FluidCuboid;
 import slimeknights.mantle.client.render.RenderItem;
 import slimeknights.mantle.client.render.FluidRenderer;
 import slimeknights.mantle.client.render.RenderingHelper;
-import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.smeltery.block.entity.ProxyTankBlockEntity;
 import slimeknights.tconstruct.smeltery.block.entity.tank.ProxyItemTank;
 
@@ -40,7 +39,8 @@ public class ProxyTankBlockEntityRenderer implements BlockEntityRenderer<ProxyTa
     BlockEntityRenderer.super.extractRenderState(proxyTank, state, partialTicks, cameraPos, crumbling);
     BlockState blockState = proxyTank.getBlockState();
     state.facing = blockState.getValue(HORIZONTAL_FACING);
-    state.fluids = Config.CLIENT.tankFluidModel.get() ? List.of() : FluidCuboid.REGISTRY.get(blockState, List.of());
+    // Port (T3): always drawn here, the block models no longer bake the fluid (tankFluidModel has no effect)
+    state.fluids = FluidCuboid.REGISTRY.get(blockState, List.of());
     state.renderItems = RenderItem.STATE_REGISTRY.get(blockState, List.of());
     ProxyItemTank<?> itemTank = proxyTank.getItemTank();
     state.fluid = itemTank.getFluidInTank(0).copy();

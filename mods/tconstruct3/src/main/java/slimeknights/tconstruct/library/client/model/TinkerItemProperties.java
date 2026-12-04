@@ -57,7 +57,7 @@ public class TinkerItemProperties {
   /** Int declaring ammo type */
   private static final Property AMMO = (stack, level, entity, seed) -> {
     if (ModifierUtil.checkPersistentPresent(stack, KEY_CROSSBOW_AMMO)) {
-      CompoundTag ammo = ToolStack.from(stack).getPersistentData().getCompound(KEY_CROSSBOW_AMMO);
+      CompoundTag ammo = ToolStack.fromRendering(stack).getPersistentData().getCompound(KEY_CROSSBOW_AMMO);
       if (!ammo.isEmpty()) {
         // no sense having two keys for ammo, just set 1 for arrow, 2 for fireworks
         return FIREWORKS_ID.equals(ammo.getStringOr("id", "")) ? 2 : 1;

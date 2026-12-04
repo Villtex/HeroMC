@@ -176,6 +176,17 @@ public class ToolStack implements IToolStackView {
   }
 
   /**
+   * Creates a tool stack from the given item stack without the warning for items that are no tools. Port (T3): for
+   * item models, which also draw other items with a Tinkers item model (component {@code item_model}).
+   * @param stack  Stack, not copied
+   * @return  Tool stack
+   */
+  public static ToolStack fromRendering(ItemStack stack) {
+    Item item = stack.getItem();
+    return from(item, item instanceof IModifiable mod ? mod.getToolDefinition() : ToolDefinition.EMPTY, stack);
+  }
+
+  /**
    * Creates a tool stack from the given item stack, copying the NBT
    * @param stack  Stack
    * @return  Tool stack

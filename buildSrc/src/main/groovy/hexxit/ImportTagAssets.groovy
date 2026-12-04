@@ -143,14 +143,10 @@ abstract class ImportTagAssets extends DefaultTask {
     private static String forgeToNeo(String text) {
         return text.replace('"forge:item/', '"neoforge:item/').replace('"forge:block/', '"neoforge:block/')
                    .replaceAll(/("loader"\s*:\s*")forge:/, '$1neoforge:')
-                   // Teil 27i: tank models bake like the GUI model (fluid drawn by the block entity renderer), fluid
-                   // textured drains and controllers like Mantle's retextured model (fluid face keeps its default texture)
-                   .replaceAll(/("loader"\s*:\s*")tconstruct3:tank"/, '$1tconstruct3:gui"')
-                   .replaceAll(/("loader"\s*:\s*")tconstruct3:fluid_texture"/, '$1mantle:retextured"')
     }
 
     /** Model loaders whose blocks need a world-aware block state model in 26.3 (Mantle, Teil 27c) */
-    private static final Set<String> BLOCKSTATE_LOADERS = ['mantle:connected', 'mantle:retextured', 'tconstruct3:material_block'] as Set
+    private static final Set<String> BLOCKSTATE_LOADERS = ['mantle:connected', 'mantle:retextured', 'tconstruct3:material_block', 'tconstruct3:fluid_texture', 'tconstruct3:tank'] as Set
 
     /**
      * 26.3 only lets block state models see the world (neighbours, block entity data). Every block state variant whose
@@ -226,6 +222,9 @@ abstract class ImportTagAssets extends DefaultTask {
         'tconstruct3:fluid_container': 'tconstruct3:fluid_container',
         'tconstruct3:material_block': 'tconstruct3:material_block',
         'tconstruct3:gui': 'tconstruct3:gui',
+        // T3: tanks add the fluid of the stack; drains/controllers only swap the texture block in items (as in 1.20.1)
+        'tconstruct3:tank': 'tconstruct3:tank',
+        'tconstruct3:fluid_texture': 'mantle:retextured',
         'mantle:retextured': 'mantle:retextured',
     ]
 
@@ -285,6 +284,14 @@ abstract class ImportTagAssets extends DefaultTask {
             return typeOf(entry[1], depth + 1)
         }
         def modelFor = { String id -> [type: typeOf(id, 0), model: full(id)] }
+        def missingParent
+        missingParent = { String id, int depth ->
+            if (id == null || depth > 32) return false
+            String key = full(id)
+            def entry = chain[key]
+            if (entry == null) return key.startsWith(namespace + ':')
+            return missingParent(entry[1], depth + 1)
+        }
         Path items = assets.resolve(namespace).resolve('items')
         int written = 0
         Path itemModels = models.resolve('item')
@@ -301,6 +308,10 @@ abstract class ImportTagAssets extends DefaultTask {
             try {
                 json = slurper.parseText(Files.readString(file, StandardCharsets.UTF_8))
             } catch (Exception ignored) {
+                return
+            }
+            // T3: 1.20.1 left item models whose parent model is gone (slimy_mud_*, no such item); no definition for them
+            if (missingParent("${namespace}:item/${name}".toString(), 0)) {
                 return
             }
             def model = modelFor("${namespace}:item/${name}".toString())

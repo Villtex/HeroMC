@@ -410,3 +410,17 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   Caches, die sich beim Laden der Rezepte füllen (`MaterialCastingLookup` über `material_fluid` im Typ `tconstruct3:data`),
   sind im Client sonst leer → JEI-Anzeigen leer ohne Absturz. Prüfen: Meldung „no fluid casting matches conditions“.
 - Altes NBT in Buch-JSON (`"type": "forge:nbt"`) läuft über `IngredientData.nbtStackFactory` (`TinkerBook.legacyBookStack`).
+
+## 26.3-Muster aus T3 (Flüssigkeits-Modelle, Render-Typen)
+
+- Flüssigkeit im Blockmodell: `CustomUnbakedBlockStateModel` (Codec in `RegisterBlockStateModels`, Blockstate `"type"`) →
+  `DynamicBlockStateModel`, Daten über `level.getModelData(pos)`; Quads je (Flüssigkeit mit Menge 1, Stufe) cachen.
+  Vorlagen: `library/client/model/block/TankModel.java`, `FluidTextureModel.java`.
+- Quads aus `FluidRenderer.putTexturedQuad` sammeln: `QuadBakingVertexConsumer`-Unterklasse, die nach je 4 Ecken `bakeQuad`
+  ruft (`TankModel.FluidQuadSink`). Flüssigkeit zum Item: eigenes `ItemModel.Unbaked` (`RegisterItemModelsEvent`).
+- Asset-Import: neuer Lader braucht Einträge in `BLOCKSTATE_LOADERS` und `ITEM_MODEL_TYPES` (`ImportTagAssets.groovy`).
+- Linien ohne Tiefentest: `RenderPipeline.builder(RenderPipelines.LINES_SNIPPET).withDepthStencilState(Optional.empty())`,
+  in `RegisterRenderPipelinesEvent` registrieren, `RenderType.create` mit `RenderSetup` (`TinkerRenderTypes.ERROR_BLOCK`).
+- Item im Block-Renderer tönen/durchscheinend: Quads in `ItemStackRenderState.layers[i].quads` (AT) mit neuem `MaterialInfo`
+  (Transparency.TRANSLUCENT) und `BakedColors` ersetzen (`CastingBlockEntityRenderer.applyCooling`).
+- Client-Test eines Blocks: Block nicht im selben Tick ersetzen (Client behält sonst die alte Block-Entity); neue Stelle nehmen.

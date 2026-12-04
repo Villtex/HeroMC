@@ -30,7 +30,7 @@ Aufgaben.
 | T1 | Aufräumen: veraltete TODO-Einträge abhaken | Sonnet 5.5, niedrig | erledigt |
 | T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | erledigt |
 | T2b | Tinkers 3: tote Datenkarten (Lohenblut-Eimer als Brennstoff, Kompostierbares) | Sonnet 5.5, mittel | erledigt |
-| T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | offen |
+| T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | erledigt |
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | offen |
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | offen |
 | T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | offen |
@@ -156,6 +156,23 @@ Quelle: `mods/tconstruct3/TODO.md` (27f2, 27g2, 27i, 27j).
 
 Prüfung: Client-Log ohne „Failed to load model“ für `tconstruct3:`, Screenshots von Tank, Schmelzerei und Gießtisch.
 Skill `tinkers3-263` (Client-Abschnitte).
+
+Stand: erledigt, im Client geprüft (Xvfb, Szene per RCON). Kein „Failed to load model“ für `tconstruct3:`, keine
+`ToolStack`-Warnungen. Gesehen: Tank-Items mit Lava/Gold/Wasser in Hand und Leiste, Laternen, Tanks und Anzeigen mit
+Flüssigkeit, Fenster der Steuerung und Abfluss mit geschmolzenem Gold, roter Fehlerblock durch Wände, Gießbecken mit
+Eisen: Flüssigkeit → orange getöntes Gussstück, das ausblendet → Eisenblock.
+- `material_block`, `gui`, Modifikator-Modelle und `registerSmallTool` waren schon da (T1).
+- Neu: `TankModel` (Blockstate-Typ und Item-Modell `tconstruct3:tank`) und `FluidTextureModel` (`tconstruct3:fluid_texture`,
+  Items über `mantle:retextured`), beide als `DynamicBlockStateModel`. Der Asset-Import bildet sie nicht mehr auf
+  `gui`/`mantle:retextured` ab.
+- Abweichung: `Config.tankFluidModel` wirkt nicht. Tanks, Schmelzer und Proxy-Tanks zeichnen die Flüssigkeit immer im
+  Block-Renderer (`ITankBlockEntity.isFluidInModel` = false). Nur Laternen (`render_fluid_in_model`) haben sie im Modell.
+- Abkühlung: `CastingBlockEntityRenderer.applyCooling` tönt die Quads des Item-Zustands (Access Transformer auf
+  `ItemStackRenderState`) und macht sie durchscheinend.
+- `ERROR_BLOCK`: eigene Pipeline ohne Tiefentest (`TinkerRenderTypes`, `RegisterRenderPipelinesEvent`).
+- `slimy_mud_*`: die Modelle fehlen auch im Original-Tag; der Import schreibt keine Item-Definitionen mehr für Modelle, deren
+  Eltern im selben Namensraum fehlen.
+- Soul-Glass-Overlay war schon portiert (`CommonsClientEvents.extractBlockOverlay`).
 
 ## T4 – Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks
 

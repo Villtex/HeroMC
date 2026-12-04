@@ -88,11 +88,15 @@ public final class LibraryClientEvents {
     event.register(getResource("fluid_container"), FluidContainerModel.LOADER);
     event.register(slimeknights.tconstruct.library.client.model.tools.MaterialBlockModel.ID, slimeknights.tconstruct.library.client.model.tools.MaterialBlockModel.LOADER);
     event.register(slimeknights.tconstruct.library.client.model.UniqueGuiModel.ID, slimeknights.tconstruct.library.client.model.UniqueGuiModel.LOADER);
+    event.register(slimeknights.tconstruct.library.client.model.block.TankModel.ID, slimeknights.tconstruct.library.client.model.block.TankModel.LOADER);
+    event.register(slimeknights.tconstruct.library.client.model.block.FluidTextureModel.ID, slimeknights.tconstruct.library.client.model.block.FluidTextureModel.LOADER);
   }
 
   /** Port (Teil 27g2): world aware block state models ({@code "type"} in the block state JSON, set by the asset import) */
   private static void registerBlockStateModels(net.neoforged.neoforge.client.event.RegisterBlockStateModels event) {
     event.registerModel(slimeknights.tconstruct.library.client.model.tools.MaterialBlockModel.ID, slimeknights.tconstruct.library.client.model.tools.MaterialBlockModel.Unbaked.MAP_CODEC);
+    event.registerModel(slimeknights.tconstruct.library.client.model.block.FluidTextureModel.ID, slimeknights.tconstruct.library.client.model.block.FluidTextureModel.Unbaked.MAP_CODEC);
+    event.registerModel(slimeknights.tconstruct.library.client.model.block.TankModel.ID, slimeknights.tconstruct.library.client.model.block.TankModel.Unbaked.MAP_CODEC);
   }
 
   /** Item model types of the item model definitions ({@code assets/tconstruct3/items/*.json}) */
@@ -102,6 +106,7 @@ public final class LibraryClientEvents {
     event.register(getResource("fluid_container"), FluidContainerModel.Unbaked.MAP_CODEC);
     event.register(slimeknights.tconstruct.library.client.model.tools.MaterialBlockModel.ID, slimeknights.tconstruct.library.client.model.tools.MaterialBlockModel.ItemUnbaked.MAP_CODEC);
     event.register(slimeknights.tconstruct.library.client.model.UniqueGuiModel.ID, slimeknights.tconstruct.library.client.model.UniqueGuiModel.ItemUnbaked.MAP_CODEC);
+    event.register(slimeknights.tconstruct.library.client.model.block.TankModel.ID, slimeknights.tconstruct.library.client.model.block.TankModel.ItemUnbaked.MAP_CODEC);
   }
 
   private static void addReloadListeners(AddClientReloadListenersEvent event) {

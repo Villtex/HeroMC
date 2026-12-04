@@ -20,13 +20,16 @@ Modifikator-Modelle (`trim`, `banner`, `overslime`, `slimeskull`, `smashing_flui
 Händler, `Config.toolTweaks`, Extra-Herzen, Tank im Werkzeug-Inventar (`ToolContainerScreen`/`ToolContainerMenu`,
 `ToolContainerFluidUpdatePacket`).
 
+Erledigt und im Client geprüft (T3): Block-Lader `tank` (`TankModel`, auch Item-Modell mit Flüssigkeit) und `fluid_texture`
+(`FluidTextureModel`, Abfluss/Steuerung), Abkühl-Einblendung des Gussstücks, `ERROR_BLOCK` durch Wände, `maxSmelteryItemQuads`
+zählt Quads, `slimy_mud_*` (Item-Definitionen ohne Modell übersprungen), Soul-Glass-Overlay, `ToolStack.fromRendering` ohne Warnung.
+Abweichung: `Config.tankFluidModel` wirkt nicht mehr, Tanks zeichnen die Flüssigkeit immer im Block-Renderer (nur Laternen im Modell).
+
 - `ToolInventoryCapability.menuFactory` wird nie gesetzt (`ToolContainerMenu::new`, TODO 27h): Werkzeug-Inventar öffnet nicht (T5).
 - Bottle-Typ der Trank-Flüssigkeiten in `TagPredicate.legacyTag` (TODO 27g, T4).
 - `TinkerModifiers.addTabItems` (`TinkerCommons`) und `ModifierCrystalItem.addVariants` (`TinkerToolParts`) fehlen im Kreativ-Tab (TODO 27h, T5).
 - `LayoutIcon` baut beim Laden einen `ItemStack`; Gießrezepte `encyclopedia`/`mighty_smelting`; Modifikator-Daten und -Rezepte,
   die `data-enabled.txt` mit `!` ausschließt; `tinkering/tags/modifiers/`; Brau-Rezepte mit Schleimblöcken (T4).
-- Block-Lader `tank`/`fluid_texture`, Tank-Item mit Flüssigkeit, Flüssigkeitsfläche von Abfluss/Steuerung, Abkühl-Einblendung des
-  Gussstücks, `ERROR_BLOCK`, `maxSmelteryItemQuads`, `slimy_mud_*`-Modelle, Soul-Glass-Overlay, `ToolStack.from`-Warnung (T3).
 - EFLN-Explosion, `EntityMovementChangePacket`, Kuchen-Tooltip, Huckepack-Symbole, Geoden-Klänge, Features geode/ore/tree,
   Punch-Knockback, Trims an Vanilla-Rüstungs-Icons, Befehle `generate …`, `wandererAncientToolWeight` (T5).
 - `GeneratePartTexturesPacket`/Sprite-Transformer: nur für Addon-Materialien, bewusste Abweichung (nicht portiert).
@@ -49,7 +52,7 @@ Offen aus 27j (Hauptsession):
 - **EFLN:** Explosion bricht nicht mehr alle Blöcke in einer Kugel (Block-Teil von `ServerExplosion` privat), Vanilla-Form
   mit EFLN-Schaden; gilt auch für `ProjectileExplosionModule` (TODO dort).
 - **Paket** `EntityMovementChangePacket` (TinkerNetwork, TODO 27j) nicht registriert; Kuchen-Tooltips fehlen.
-- Blockmodelle `tconstruct3:block/slimy_mud_*` fehlen im Client-Log (Modell-Lader/Assets prüfen).
+- ~~Blockmodelle `slimy_mud_*`~~ erledigt (T3: Item-Definitionen ohne Modell werden beim Import übersprungen).
 - Kein `expect.sh`-Lauf für Legacy (Legacy-Generatoren nur um den Tag-Filter `worldgen152:integrated_only` ergänzt;
   Legacy-Server ohne 3.12.1-Inseln, -Kobalt, -Geoden geprüft).
 

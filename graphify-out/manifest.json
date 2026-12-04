@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796399522.5781896,
-    "seen": 1796400731.7632477,
+    "mtime": 1796404360.771184,
+    "seen": 1796404442.625528,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -642,8 +642,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796400048.7229567,
-    "seen": 1796400731.830201,
+    "mtime": 1796402540.931119,
+    "seen": 1796404442.6650202,
     "ast_hash": "45f66e36efb90ba2d07e59acebec4ea9",
     "semantic_hash": ""
   },
@@ -16974,8 +16974,8 @@
     "semantic_hash": ""
   },
   ".claude/skills/wood-sets-263/SKILL.md": {
-    "mtime": 1796401684.5172584,
-    "seen": 1796401746.154633,
+    "mtime": 1796402540.931119,
+    "seen": 1796404442.6650164,
     "ast_hash": "d19ae84a42951cb25ae965d661653c15",
     "semantic_hash": ""
   },
@@ -67416,8 +67416,8 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/TODO.md": {
-    "mtime": 1796399934.93095,
-    "seen": 1796400731.8303368,
+    "mtime": 1796402541.114067,
+    "seen": 1796404442.6655173,
     "ast_hash": "26a4cb0fee9f835da0443c4994ff34fb",
     "semantic_hash": ""
   },
@@ -94818,9 +94818,9 @@
     "semantic_hash": ""
   },
   "buildSrc/src/main/groovy/hexxit/ImportTagAssets.groovy": {
-    "mtime": 1796399522.581324,
-    "seen": 1796400731.7632604,
-    "ast_hash": "8cd1bc23650fff9b284d3ac21a257a5c",
+    "mtime": 1796403107.4386575,
+    "seen": 1796404442.6255398,
+    "ast_hash": "3772cfefc739777b590f95b541ae531e",
     "semantic_hash": ""
   },
   "mods/mantle/src/converted/data/mantle/mantle/fluid_transfer/beetroot_soup_empty.json": {
@@ -129348,8 +129348,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/TConstruct.java": {
-    "mtime": 1796401670.8010416,
-    "seen": 1796401746.1480265,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.658055,
     "ast_hash": "4049abadcfacc44147d92746b477f3ca",
     "semantic_hash": ""
   },
@@ -129372,9 +129372,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/tinkers3-263/SKILL.md": {
-    "mtime": 1796399522.5781896,
-    "seen": 1796400731.8301857,
-    "ast_hash": "ee1d6711e1f2950a42d2bddc47c63a8f",
+    "mtime": 1796404391.087185,
+    "seen": 1796404442.6650088,
+    "ast_hash": "44660f525f2f6263ec4a7080251eccca",
     "semantic_hash": ""
   },
   "mods/mantle/data-enabled.txt": {
@@ -129384,14 +129384,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/TODO.md": {
-    "mtime": 1796399934.93095,
-    "seen": 1796400731.8303292,
-    "ast_hash": "07881cc7bca6ad82bf8b0ebb76a86330",
+    "mtime": 1796404382.5345788,
+    "seen": 1796404442.665124,
+    "ast_hash": "c27fe81baf3f8030316829c64cccff9a",
     "semantic_hash": ""
   },
   "mods/tconstruct3/data-enabled.txt": {
-    "mtime": 1796399934.93095,
-    "seen": 1796400731.8303308,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.6651256,
     "ast_hash": "3622b3e599ea4da532aad4e60a89ec40",
     "semantic_hash": ""
   },
@@ -130932,8 +130932,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/TODO.md": {
-    "mtime": 1796401684.5160644,
-    "seen": 1796401746.1547294,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.6650827,
     "ast_hash": "70a5e1b61d613bf2bf913b713f213f0d",
     "semantic_hash": ""
   },
@@ -130980,8 +130980,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/StrippableLogBlock.java": {
-    "mtime": 1796400307.9691505,
-    "seen": 1796400731.7797918,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.635413,
     "ast_hash": "a52b93a1b3f75103046e8f65b28943e6",
     "semantic_hash": ""
   },
@@ -131544,8 +131544,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/registration/deferred/BlockDeferredRegister.java": {
-    "mtime": 1796400587.6248999,
-    "seen": 1796400731.7820063,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.636101,
     "ast_hash": "9a441e85924d76c53153529d404ec7d1",
     "semantic_hash": ""
   },
@@ -135000,9 +135000,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/tools/nbt/ToolStack.java": {
-    "mtime": 1796399523.9670615,
-    "seen": 1796400731.8236594,
-    "ast_hash": "d927208a9a0d765d3284126dcf5d8f63",
+    "mtime": 1796403139.7610788,
+    "seen": 1796404442.659725,
+    "ast_hash": "0a6c048bea97b2bc14b6691827a974e1",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/tools/nbt/package-info.java": {
@@ -137118,9 +137118,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/LibraryClientEvents.java": {
-    "mtime": 1796399523.941597,
-    "seen": 1796400731.8214788,
-    "ast_hash": "13e9b0d2e1bf3db98be7cd20c36332d8",
+    "mtime": 1796403113.4361737,
+    "seen": 1796404442.658249,
+    "ast_hash": "f0bf61722427ec20854514b7af061150",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/TinkerSprites.java": {
@@ -137166,9 +137166,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/TinkerItemProperties.java": {
-    "mtime": 1796399523.9438288,
-    "seen": 1796400731.82156,
-    "ast_hash": "7ffd273206fb4ceb214f2279ab7f4125",
+    "mtime": 1796403139.7615836,
+    "seen": 1796404442.6583102,
+    "ast_hash": "6886a8f6116e7b5b3d52c920586c68c9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/tools/MaterialModel.java": {
@@ -137178,9 +137178,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/tools/ToolModel.java": {
-    "mtime": 1796399523.9441707,
-    "seen": 1796400731.8215725,
-    "ast_hash": "8a7c6851587008efca80441ca1b82c27",
+    "mtime": 1796403139.7613516,
+    "seen": 1796404442.6583257,
+    "ast_hash": "b14e1de67a4da989d5d06a76f77064d6",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/modifiers/DyedModifierModel.java": {
@@ -140358,9 +140358,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/TinkerRenderTypes.java": {
-    "mtime": 1796399523.941597,
-    "seen": 1796400731.8214855,
-    "ast_hash": "04ab9544e947265fb2d426fc40ea0c1f",
+    "mtime": 1796403180.9031417,
+    "seen": 1796404442.6582546,
+    "ast_hash": "22ed5e710ffae7db4fafa00194b08ff6",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/block/package-info.java": {
@@ -140394,9 +140394,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/SmelteryClientEvents.java": {
-    "mtime": 1796399523.9733129,
-    "seen": 1796400731.8239994,
-    "ast_hash": "0c6593cfae9a416d48a0a91f7e44790c",
+    "mtime": 1796403183.2606707,
+    "seen": 1796404442.6599834,
+    "ast_hash": "2afe1e19a84c71c2e0c440ad7a422ad9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/block/AbstractCastingBlock.java": {
@@ -140604,8 +140604,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/block/entity/CastingBlockEntity.java": {
-    "mtime": 1796399523.9743354,
-    "seen": 1796400731.8240962,
+    "mtime": 1796404363.1133249,
+    "seen": 1796404442.6600482,
     "ast_hash": "54cd371f211e91fcf3219deb82d32c38",
     "semantic_hash": ""
   },
@@ -140646,9 +140646,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/block/entity/ITankBlockEntity.java": {
-    "mtime": 1796399523.9745944,
-    "seen": 1796400731.8241167,
-    "ast_hash": "4fe0c713a12be8e2abbcf8aac35a4cd0",
+    "mtime": 1796403056.9652233,
+    "seen": 1796404442.6600628,
+    "ast_hash": "6ba298e7468abcb08f2dcd90b29fa15b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/block/entity/LanternBlockEntity.java": {
@@ -140970,9 +140970,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/CastingBlockEntityRenderer.java": {
-    "mtime": 1796399523.9767854,
-    "seen": 1796400731.8242624,
-    "ast_hash": "a2f86cd36ea4d3c3e6c082f4500d1509",
+    "mtime": 1796404363.091184,
+    "seen": 1796404442.660157,
+    "ast_hash": "b5358c6718cf042850724f9fc9119838",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/ChannelBlockEntityRenderer.java": {
@@ -140994,15 +140994,15 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/HeatingStructureBlockEntityRenderer.java": {
-    "mtime": 1796399523.9768019,
-    "seen": 1796400731.8242729,
-    "ast_hash": "2971f6a16455d20a1dc28d16d9c4b79f",
+    "mtime": 1796403274.8651643,
+    "seen": 1796404442.6601634,
+    "ast_hash": "0ab071128cb96429b219e1a748daea2e",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/ProxyTankBlockEntityRenderer.java": {
-    "mtime": 1796399523.9768019,
-    "seen": 1796400731.824276,
-    "ast_hash": "6b76d1bc848c83586f47bd9df56aab0e",
+    "mtime": 1796403056.9648547,
+    "seen": 1796404442.6601653,
+    "ast_hash": "097b651862da87ef1397d0fe9dd850e1",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/SmelteryTankRenderer.java": {
@@ -141012,15 +141012,15 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/TankBlockEntityRenderer.java": {
-    "mtime": 1796399523.9768019,
-    "seen": 1796400731.8242807,
-    "ast_hash": "737532a1137bfb0ee69a1a4525a0407f",
+    "mtime": 1796403056.9640126,
+    "seen": 1796404442.6601691,
+    "ast_hash": "d425a659e34bd82c47b4914e8ad88296",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/TankInventoryBlockEntityRenderer.java": {
-    "mtime": 1796399523.9768019,
-    "seen": 1796400731.8242826,
-    "ast_hash": "5398e05291d902620e66ecd7a2aab0d1",
+    "mtime": 1796403056.964482,
+    "seen": 1796404442.660171,
+    "ast_hash": "9c61085b394855cdba9b046ddfbc2e80",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/package-info.java": {
@@ -141342,8 +141342,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/TinkerGadgets.java": {
-    "mtime": 1796401035.3199,
-    "seen": 1796401746.1481915,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.6581693,
     "ast_hash": "21423d66d63c8c0288402e2be3b42348",
     "semantic_hash": ""
   },
@@ -141558,8 +141558,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/world/TinkerWorld.java": {
-    "mtime": 1796401035.3229535,
-    "seen": 1796401746.1507785,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.6609752,
     "ast_hash": "5f33d11e9a173d60b84927f2ed582811",
     "semantic_hash": ""
   },
@@ -141888,8 +141888,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/neoforge/data_maps/block/flammable.json": {
-    "mtime": 1796400245.6611743,
-    "seen": 1796400731.825353,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.6610901,
     "ast_hash": "3290cae977ebbd29632242d12234ab61",
     "semantic_hash": ""
   },
@@ -142182,39 +142182,51 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/neoforge/data_maps/block/transformables.json": {
-    "mtime": 1796400307.9693975,
-    "seen": 1796400731.8253567,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.661095,
     "ast_hash": "bfd1a55d9a1d751a32c85280b7017380",
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796401684.5168173,
-    "seen": 1796401746.1546504,
-    "ast_hash": "d25b3b7feea9d64269ae2ab0c589b4a3",
+    "mtime": 1796404382.5354598,
+    "seen": 1796404442.6650307,
+    "ast_hash": "d16164f384d1a8401afb126012851577",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
-    "mtime": 1796401096.189128,
-    "seen": 1796401746.1496513,
+    "mtime": 1796402541.1071188,
+    "seen": 1796404442.6598742,
     "ast_hash": "920db99ab48e4ccb63aec272087b2e8a",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/compostable/chance_35.json": {
-    "mtime": 1796401035.2148335,
-    "seen": 1796401746.150968,
+    "mtime": 1796402541.1140323,
+    "seen": 1796404442.6610997,
     "ast_hash": "4c74fd184540e1c7b2393221ba5354c4",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/compostable/chance_40.json": {
-    "mtime": 1796401035.260445,
-    "seen": 1796401746.1509705,
+    "mtime": 1796402541.114067,
+    "seen": 1796404442.6611016,
     "ast_hash": "d140aea3caf0bb74a99473f22cf61181",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/cooking/time_blazing_blood_bucket.json": {
-    "mtime": 1796401035.2727277,
-    "seen": 1796401746.1509724,
+    "mtime": 1796402541.114067,
+    "seen": 1796404442.6611037,
     "ast_hash": "b9c9c04eceb88ee92ddf5339d89bc5ac",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/block/FluidTextureModel.java": {
+    "mtime": 1796403021.9462893,
+    "seen": 1796404442.6583154,
+    "ast_hash": "fbe10ea8beda2da593544947c77ebce7",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/block/TankModel.java": {
+    "mtime": 1796403127.9425673,
+    "seen": 1796404442.6583178,
+    "ast_hash": "8af972747168f86b49f264b63a9d9925",
     "semantic_hash": ""
   }
 }

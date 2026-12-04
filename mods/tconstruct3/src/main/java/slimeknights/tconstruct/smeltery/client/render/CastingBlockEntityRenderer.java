@@ -7,6 +7,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Con
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import com.mojang.blaze3d.platform.Transparency;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
+import net.neoforged.neoforge.client.model.quad.BakedColors;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,11 +27,13 @@ import slimeknights.tconstruct.library.client.RenderUtils;
 import slimeknights.tconstruct.smeltery.block.entity.CastingBlockEntity;
 import slimeknights.tconstruct.smeltery.block.entity.tank.CastingFluidHandler;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Renders casting tables and basins. Port 26.3: the cooling item is no longer tinted and faded in (1.20.1 wrapped the
- * vertex buffer); it shows once the fluid is fully poured, while the fluid on top fades out as before.
+ * Renders casting tables and basins. Port (T3): the cooling item fades in and cools down from an orange tint like 1.20.1
+ * ({@code CastingItemRenderTypeBuffer} wrapped the vertex buffer); here the quads of the resolved item get the color and
+ * a translucent render type instead (special item renderers are drawn as they are).
  */
 public class CastingBlockEntityRenderer implements BlockEntityRenderer<CastingBlockEntity, CastingBlockEntityRenderer.State> {
   public CastingBlockEntityRenderer(Context context) {}
@@ -70,6 +79,9 @@ public class CastingBlockEntityRenderer implements BlockEntityRenderer<CastingBl
           output = casting.getRecipeOutput();
         }
         state.output = RenderingHelper.resolveItem(output, state.renderItems.get(1), casting.getLevel(), seed + 1);
+        if (itemOpacity > 0 && casting.getItem(1).isEmpty()) {
+          applyCooling(state.output, itemOpacity, state.fluidOpacity);
+        }
       }
     }
   }
@@ -100,6 +112,42 @@ public class CastingBlockEntityRenderer implements BlockEntityRenderer<CastingBl
     }
     if (isRotated) {
       matrices.popPose();
+    }
+  }
+
+  /**
+   * Tints and fades the quads of a cooling item, 1.20.1 {@code CastingItemRenderTypeBuffer}
+   * @param item         Resolved item
+   * @param alpha        Opacity of the item from 0 to 255, 255 is the end of the animation
+   * @param temperature  Temperature of the item from 0 to 255, 0 is the end of the animation when the item is untinted
+   */
+  private static void applyCooling(ItemStackRenderState item, int alpha, int temperature) {
+    alpha = Mth.clamp(alpha, 0, 0xFF);
+    temperature = Mth.clamp(temperature, 0, 0xFF);
+    // RGB based on temperature, fades from 0xB06020 tint to 0xFFFFFF
+    int color = ARGB.color(alpha,
+      0xFF - (temperature * (0xFF - 0xB0) / 0xFF),
+      0xFF - (temperature * (0xFF - 0x60) / 0xFF),
+      0xFF - (temperature * (0xFF - 0x20) / 0xFF));
+    boolean translucent = alpha < 0xFF;
+    for (int i = 0; i < item.activeLayerCount; i++) {
+      ItemStackRenderState.LayerRenderState layer = item.layers[i];
+      List<BakedQuad> quads = layer.quads.all();
+      if (quads.isEmpty()) {
+        continue;
+      }
+      List<BakedQuad> tinted = new ArrayList<>(quads.size());
+      for (BakedQuad quad : quads) {
+        BakedQuad.MaterialInfo info = quad.materialInfo();
+        if (translucent) {
+          info = BakedQuad.MaterialInfo.of(new Material.Baked(info.sprite(), true), Transparency.TRANSLUCENT, info.tintIndex(), info.shadeDirectionOverride(), info.lightEmission(), info.ambientOcclusion());
+        }
+        BakedColors old = quad.bakedColors();
+        BakedColors colors = BakedColors.of(ARGB.multiply(old.color(0), color), ARGB.multiply(old.color(1), color), ARGB.multiply(old.color(2), color), ARGB.multiply(old.color(3), color));
+        tinted.add(new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
+          quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), info, quad.bakedNormals(), colors));
+      }
+      layer.setQuads(ItemQuads.split(tinted));
     }
   }
 
