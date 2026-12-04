@@ -195,6 +195,7 @@ public final class TPlayer {
         modBus.addListener(BuildCreativeModeTabContentsEvent.class, TPlayer::tabs);
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(TPlayer::setup));
         PlayerEvents.register();
+        tconstruct.player.FoodRegen.register();
     }
 
     /** TContent.registerItems: the stack sizes TConstruct changed on vanilla items. */

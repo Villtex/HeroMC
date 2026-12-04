@@ -33,6 +33,7 @@ public final class TPlayerClient {
             event.register(TPlayer.KNAPSACK_MENU.get(), KnapsackScreen::new);
         });
         modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(ARMOR_KEY));
+        LegacyHearts.register();
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
             Minecraft mc = Minecraft.getInstance();
             while (ARMOR_KEY.consumeClick()) {

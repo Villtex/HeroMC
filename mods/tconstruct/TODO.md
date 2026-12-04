@@ -17,7 +17,7 @@ Stand nach 25a (Werkzeug-Kern) und 25b (Werkzeuge im Einsatz, Darstellung). Was 
   multiBrickFancy 0–15, 25f), Geschwindigkeitsblöcke (speedBlock 0–6, 25f); die versengten Blöcke sind mit 25c eingetragen;
   die Gegenstands-Zutaten (Eisenbarren, Gold, Lapis, Diamant, Redstone, Knochen, Schleim, Fleischblock, Endstein,
   Aluminium) brauchen dann eigene Einträge, weil `Detailing` heute nur Blöcke kennt.
-- Kein JEI für die Meißel-Rezepte (Code-Rezept).
+- Erledigt mit 25f (abgehakt in T7): JEI für die Meißel-Rezepte.
 - Trankwerfer: das Geräusch "launcher_clank" fehlt im Archiv, ersetzt durch das Armbrust-Laden.
 - Pfeile, die einen Mob treffen, landen wie im Original in einem leeren Ausrüstungs-Slot (sichtbar in der Hand).
 - Erledigt mit 25e: Enthaupten (Köpfe). Erledigt mit 25f: Meißel-Stufen für Ziegel/Brownstone (auch aus Items), JEI-Kategorie Meißel.
@@ -28,8 +28,8 @@ Stand nach 25a (Werkzeug-Kern) und 25b (Werkzeuge im Einsatz, Darstellung). Was 
 - Erledigt mit 25f: klares Glas gießen/schmelzen, Tanks mit klarem Glas, Brownstone aus Kies + Zinn. Beute der Doppelstufen
   und Tanks auf das 26.3-Format (`modifier`/`condition`) korrigiert.
 - Erledigt mit 25d: Erzbeeren schmelzen (16 mB bei 100°) und im Ofen (Klumpen), Rezept für blauen Schleimschlamm.
-- Die Flüssigkeiten haben keine Fluid-Capability (Transfer-API von NeoForge); die Blöcke sprechen untereinander über
-  `smeltery.LiquidContainer`. Bei Bedarf (Rohre anderer Mods) nachrüsten.
+- Erledigt mit 26e (abgehakt in T7): Fluid-Capability (`Capabilities.Fluid.BLOCK`) für Tanks, Abfluss, Gießblöcke und
+  Kanäle über `smeltery.LiquidHandler` (`ItemCapabilities`).
 - Fluss-Blöcke alter Welten (1313/1314) werden geschmolzenes Eisen (die Art stand in einer TileEntity).
 
 ## Nach 25d – Welt
@@ -44,18 +44,20 @@ Stand nach 25a (Werkzeug-Kern) und 25b (Werkzeuge im Einsatz, Darstellung). Was 
 - Tüftler (Beruf 78943): Handel 14 Kolben → Aluminium-Beerenbusch, 23 Kolben → Eisen-Beerenbusch (was `addToListWithCheck`
   vom Original übrig ließ), beide gleich auf Stufe 1/2 statt eines je Stufe. Ohne Arbeitsblock; Strukturdorfbewohner kommen
   mit Stufe 2.
-- Erzbeeren-Büsche: Tooltips der Items fehlen; Schleimblätter zerfallen ohne Holz oder erstarrten Schleim im Umkreis 4
+- Erledigt mit T7: Tooltips der Erzbeeren und Busch-Items („Sweet Irony“ …, `tooltip.tconstruct.oreberry.*`).
+- Schleimblätter zerfallen ohne Holz oder erstarrten Schleim im Umkreis 4
   (vereinfacht wie bei Natura).
 - Musterkiste mit freien Mustern ("Add Patterns to Pattern Chests" = false im Pack) – nichts zu tun.
 - Erledigt mit 25e: Handbuch-Rezepte.
 
 ## Nach 25e – Spieler
 
-- Herz-Anzeige: Vanilla 26.3 zeichnet Leben über 20 in weiteren Reihen; die farbigen Herzen (`newhearts.png`) des Originals in
-  derselben Reihe sind nicht nachgebaut (die Vanilla-Ebene PLAYER_HEALTH enthält auch Rüstung/Hunger/Luft und lässt sich nicht
-  einzeln ersetzen). Die Textur ist schon im Jar.
-- TFoodStats: das Original setzte nach jedem Respawn eigene FoodStats ein (Heilung ab Hunger 12 + 2 × Schwierigkeit statt 18); hier
-  bleibt Vanilla-Hunger.
+- Erledigt mit T7: farbige Herzen (`client/player/LegacyHearts`, nur Legacy): die Vanilla-Ebene `player_health` wird ersetzt,
+  eine Reihe mit höchstens 10 Herzen wie in 1.5.2, darüber `newhearts.png` je weitere 20 Leben (nicht bei Gift/Wither).
+  Absorption wie in Vanilla in der Reihe darüber; die farbigen Herzen wackeln mit (im Original nicht).
+- Erledigt mit T7: TFoodStats (`player/FoodRegen`, nur Legacy): wie im Original nur nach einem Respawn bis zum nächsten
+  Login, Heilung 1 je 80 Ticks ab Hunger 12 + 2 × Schwierigkeit. Abweichung: ab Hunger 18 heilt weiter Vanilla (mit dem
+  Sättigungs-Schub bei 20 und Erschöpfung je Herz, die TFoodStats nicht hatte); ergänzt wird nur der Bereich darunter.
 - Goldener Kopf Damage 1 (leuchtend, Regeneration IV …) hatte kein Rezept und keinen Kreativ-Eintrag: weggelassen.
 - Rezepte Goldene Karotte bzw. Goldener Kopf aus Gold-Erzbeeren um einen Apfel haben dasselbe Raster wie der Goldene Apfel, der in 1.5.2
   immer gewann: nur der Goldene Apfel ist eingetragen.

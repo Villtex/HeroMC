@@ -30,6 +30,10 @@ static void render(GuiGraphicsExtractor g, DeltaTracker delta) { ... }   // Mine
 - Text: `g.text(font, s, x, y, 0xFF000000 | rgb, false)` – Farbe braucht Alpha, `drawString` von 1.5.2 hatte keinen Schatten.
 - Gegenstand: `g.fakeItem(stack, x, y)`. Skalieren: `g.pose()` ist `Matrix3x2fStack` (`pushMatrix/translate/scale/popMatrix`).
 - Was „alle N Frames“ aktualisierte, auf `ClientTickEvent.Post` (NeoForge-Bus) legen.
+- Vanilla-Herzen ersetzen/übermalen (1.5.2 `RenderGameOverlayEvent` mit `ElementType.HEALTH`): `RenderGuiLayerEvent.Pre` für
+  `VanillaGuiLayers.PLAYER_HEALTH` (nur Herzen; Rüstung/Hunger/Luft sind eigene Ebenen), selbst zeichnen (Vorlage
+  `Hud.extractHealthLevel/extractHearts`, Sprites über `Hud.HeartType.X.getSprite(hardcore, half, blink)`), `hud.leftHeight`
+  erhöhen, abbrechen und das `Post`-Event selbst senden. Beispiele: `tconstruct.client.player.LegacyHearts`, Mantle `ExtraHeartRenderHandler`.
 
 ## Mob im HUD zeigen (Portrait, Vorschaukasten)
 

@@ -43,7 +43,7 @@ import java.util.Collection;
 /**
  * TPlayerHandler, TCraftingHandler and the rest of TEventHandler (onHurt, onLivingDrop, onLivingSpawn) with the pack
  * configuration: levels and hunger kept on death, the beginner book on the first login. "Passive Health Regen" and
- * the alpha options are the vanilla behaviour (see TODO.md for the TFoodStats detail after a respawn).
+ * the alpha options are the vanilla behaviour; the TFoodStats healing after a respawn is {@link FoodRegen}.
  */
 public final class PlayerEvents {
     private static final net.minecraft.resources.Identifier HEARTS = TConstruct.id("heart_canisters");

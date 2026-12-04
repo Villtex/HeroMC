@@ -69,8 +69,8 @@ public final class TWorld {
 
     static {
         for (int i = 0; i < BERRIES.length; i++) {
-            boolean essence = i == 5;
-            ORE_BERRIES.add(TItems.ITEMS.registerItem(BERRIES[i] + "_oreberry", p -> new OreberryItem(essence, p)));
+            String berry = BERRIES[i];
+            ORE_BERRIES.add(TItems.ITEMS.registerItem(berry + "_oreberry", p -> new OreberryItem(berry, p)));
         }
     }
 
@@ -95,9 +95,13 @@ public final class TWorld {
     static {
         for (int i = 0; i < BERRIES.length; i++) {
             int index = i;
-            BUSHES.add(block(BERRIES[i] + "_oreberry_bush", p -> new OreberryBushBlock(index >= 4, ORE_BERRIES.get(index), p),
+            String name = BERRIES[i] + "_oreberry_bush";
+            DeferredBlock<OreberryBushBlock> bush = TBlocks.BLOCKS.registerBlock(name, p -> new OreberryBushBlock(index >= 4, ORE_BERRIES.get(index), p),
                     () -> BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.3F).sound(SoundType.METAL).noOcclusion()
-                            .isSuffocating((s, l, p) -> false).pushReaction(PushReaction.POPPED)));
+                            .isSuffocating((s, l, p) -> false).pushReaction(PushReaction.POPPED));
+            BUSHES.add(bush);
+            ITEMS.add(TItems.ITEMS.registerItem(name, p -> new tconstruct.world.OreberryBushItem(bush.get(), BERRIES[index], p),
+                    p -> p.useBlockDescriptionPrefix()));
         }
     }
 

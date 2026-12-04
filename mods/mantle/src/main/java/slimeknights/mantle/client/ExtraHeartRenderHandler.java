@@ -26,7 +26,7 @@ import java.util.Random;
  * Renders hearts above 20 health by changing their color instead of stacking rows (Mantle extra hearts).
  * Port 26.3 (Teil 27k): replaces the vanilla GUI layer {@code player_health} through {@link RenderGuiLayerEvent.Pre},
  * reads the tick counter and {@code leftHeight} from {@link Hud}. Hexxit: only in Hexxit Integrated, Legacy keeps the
- * vanilla hearts (Tinkers 1.4.3 has no colored hearts in this port).
+ * the colored hearts of Tinkers 1.4.3 ({@code tconstruct.client.player.LegacyHearts}).
  */
 public class ExtraHeartRenderHandler {
   private static final Identifier ICON_HEARTS = Identifier.fromNamespaceAndPath(Mantle.modId, "textures/gui/extra_hearts.png");

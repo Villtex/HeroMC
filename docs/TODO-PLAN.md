@@ -34,7 +34,7 @@ Aufgaben.
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | erledigt |
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | erledigt |
 | T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | erledigt |
-| T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | offen |
+| T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | erledigt |
 | T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | offen |
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | offen |
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | offen |
@@ -260,6 +260,13 @@ Quelle: `mods/tconstruct/TODO.md`.
 - Meißel-Rezepte in JEI. Prüfen: 25f nennt eine JEI-Kategorie Meißel, ggf. nur abhaken.
 
 Prüfung: Testserver Legacy, Client für die Herzen.
+
+**Status: erledigt.** Farbige Herzen (`client/player/LegacyHearts`: eine Reihe wie in 1.5.2, `newhearts.png` je weitere
+20 Leben, nicht bei Gift/Wither), TFoodStats (`player/FoodRegen`: nach einem Respawn bis zum nächsten Login Heilung ab
+Hunger 12 + 2 × Schwierigkeit, ab 18 weiter Vanilla), Tooltips der Erzbeeren und Busch-Items. Fluid-Capability (26e)
+und Meißel in JEI (25f) waren schon da, nur abgehakt. Geprüft am Legacy-Testserver mit Client: 50 Leben = 5 grüne über
+gelben Herzen in einer Reihe, Gift zeigt die Vanilla-Giftherzen, Tooltips „Tastes like Creeper“/„Sweet Irony“, nach dem
+Respawn heilt Hunger 15 auf „Einfach“ 1 Leben je 80 Ticks.
 
 ## T8 – Project Zulu: Structure Placer, Spawner-Editor, Befehle
 
