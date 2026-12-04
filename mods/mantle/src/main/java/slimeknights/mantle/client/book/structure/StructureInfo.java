@@ -1,17 +1,17 @@
 package slimeknights.mantle.client.book.structure;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.Predicate;
 
 //Stolen back from Blu stealing back boni's stolen code
 public class StructureInfo implements Predicate<BlockPos> {
 
-  public Map<BlockPos, StructureBlockInfo> data = new HashMap<>();
+  /** Positions holding a block. Port (T6): a set of positions, the states live in the template level */
+  public final Set<BlockPos> data = new HashSet<>();
   public final int structureHeight;
   public final int structureLength;
   public final int structureWidth;
@@ -20,17 +20,16 @@ public class StructureInfo implements Predicate<BlockPos> {
   public int showLayer = -1;
   public int blockIndex;
 
-  public StructureInfo(List<StructureBlockInfo> structure) {
+  public StructureInfo(Collection<BlockPos> structure) {
     int structureHeight = 0;
     int structureWidth = 0;
     int structureLength = 0;
 
-    for (StructureBlockInfo block : structure) {
-      BlockPos pos = block.pos();
+    for (BlockPos pos : structure) {
       structureHeight = Math.max(structureHeight, pos.getY() + 1);
       structureWidth = Math.max(structureWidth, pos.getZ() + 1);
       structureLength = Math.max(structureLength, pos.getX() + 1);
-      data.put(pos, block);
+      data.add(pos.immutable());
     }
 
     this.maxBlockIndex = this.blockIndex = structureHeight * structureLength * structureWidth;
@@ -68,7 +67,7 @@ public class StructureInfo implements Predicate<BlockPos> {
     int x = r / this.structureWidth;
     int z = r % this.structureWidth;
 
-    return !this.data.containsKey(new BlockPos(x, y, z));
+    return !this.data.contains(new BlockPos(x, y, z));
   }
 
   public int getLimiter() {

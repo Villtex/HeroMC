@@ -33,7 +33,7 @@ Aufgaben.
 | T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | erledigt |
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | erledigt |
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | erledigt |
-| T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | offen |
+| T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | erledigt |
 | T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | offen |
 | T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | offen |
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | offen |
@@ -237,6 +237,14 @@ Quellen: `mods/mantle/TODO.md` („Offen aus 27c“), `mods/mantle/todo-27k/`.
 
 Prüfung: Client-Screenshots beider Seiten. Danach `todo-27k/` löschen. Neues Wissen (PiP-Renderer) in
 `client-render-263` oder `tinkers3-263` festhalten.
+
+**Stand (erledigt):** Vorschau portiert, `todo-27k/` gelöscht. PiP-Renderer `StructurePictureRenderer` mit
+`StructureRenderState`, Blöcke über `ModelBlockRenderer` gegen ein schlankes `TemplateLevel` (`BlockAndTintGetter`
+statt Fake-`Level`), Textur wird nur bei Änderung (Drehung, Animationsschritt) neu gezeichnet. Zwei Fallen: die
+Struktur-NBT von Tinkers 3 nennt `tconstruct:`-Blöcke, die es auch im 1.4.3-Port gibt (IDs zuerst im Namensraum der
+Datei suchen), und nach dem Datafixer heißen die Paletten-Schlüssel `id`/`properties`. Im Client geprüft: beide Seiten,
+Drehen mit der Maus, Aufbau-Animation. Neu: `/mantle book open <buch> "<abschnitt>.<seite>"`. Wissen im Skill
+`client-render-263` („3D im GUI: Picture-in-Picture“).
 
 ## T7 – Tinkers 1.4.3: Reste
 

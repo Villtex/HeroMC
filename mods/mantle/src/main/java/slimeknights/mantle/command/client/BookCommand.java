@@ -31,7 +31,10 @@ public class BookCommand {
     subCommand.requires(source -> MantleCommand.hasPermission(source, MantleCommand.PERMISSION_GAME_COMMANDS) && source.getEntity() instanceof AbstractClientPlayer)
       .then(Commands.literal("open")
         .then(Commands.argument("id", IdentifierArgument.id()).suggests(MantleClientCommand.REGISTERED_BOOKS)
-          .executes(BookCommand::openBook)));
+          .executes(context -> openBook(context, ""))
+          // Port (T6): optional start page "<section>.<page>", e.g. to look at one page while testing
+          .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.string())
+            .executes(context -> openBook(context, com.mojang.brigadier.arguments.StringArgumentType.getString(context, "page"))))));
   }
 
   /**
@@ -39,14 +42,14 @@ public class BookCommand {
    * @param context  Command context
    * @return  Integer return
    */
-  private static int openBook(CommandContext<CommandSourceStack> context) {
+  private static int openBook(CommandContext<CommandSourceStack> context, String page) {
     Identifier book = IdentifierArgument.getId(context, "id");
 
     BookData bookData = BookLoader.getBook(book);
     if(bookData != null) {
       // Delay execution to ensure chat window is closed
       Minecraft.getInstance().schedule(() ->
-        bookData.openGui(Component.literal("Book"), "", null, null)
+        bookData.openGui(Component.literal("Book"), page, null, null)
       );
     } else {
       bookNotFound(book);

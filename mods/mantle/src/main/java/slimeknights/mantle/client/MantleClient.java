@@ -43,6 +43,9 @@ public final class MantleClient {
     NeoForge.EVENT_BUS.addListener(RecipesReceivedEvent.class, event -> RecipeHelper.setClientRecipes(event.getRecipeMap()));
     bus.addListener(AddClientReloadListenersEvent.class, MantleClient::registerListeners);
     bus.addListener(FMLClientSetupEvent.class, MantleClient::clientSetup);
+    // book structures (T6)
+    bus.addListener(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent.class,
+                    event -> event.register(slimeknights.mantle.client.book.structure.StructureRenderState.class, slimeknights.mantle.client.book.structure.StructurePictureRenderer::new));
     bus.addListener(RegisterFluidModelsEvent.class, FluidTextureManager::registerModels);
     bus.addListener(RegisterClientExtensionsEvent.class, MantleClient::registerClientExtensions);
     bus.addListener(ModelEvent.RegisterLoaders.class, MantleClient::registerModelLoaders);

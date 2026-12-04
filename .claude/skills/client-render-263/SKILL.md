@@ -165,3 +165,25 @@ Hatte das Original eine eigene Texturdatei je Farbe (`getArmorTexture` mit Metad
 - Tönung: `RegisterColorHandlersEvent.BlockTintSources` mit einer Liste von `BlockTintSource` je Tint-Index, die
   `Minecraft.getInstance().getBlockColors().getTintSource(copy, i).colorInWorld(copy, level, pos)` zurückgeben.
 - Neu zeichnen ohne Blockänderung: `clientLevel.setSectionRangeDirty(...)`.
+
+## 3D im GUI: Picture-in-Picture (Vorlage `mantle/client/book/structure`, T6)
+
+Blöcke oder Modelle direkt im Bildschirm zeichnen (alt: `PoseStack` + `MultiBufferSource.immediate` in `render`) geht in
+26.3 nur über einen eigenen PiP-Renderer, der in eine Textur zeichnet:
+- Zustand: `record X(..., int x0, y0, x1, y1, float scale, ScreenRectangle scissorArea, ScreenRectangle bounds) implements
+  PictureInPictureRenderState`, `bounds` über `PictureInPictureRenderState.getBounds(...)`. Koordinaten in Bildschirm-
+  Pixeln: die Seiten-Pose (`graphics.pose().transformPosition`) selbst anwenden. Abgeben mit
+  `graphics.submitPictureInPictureRenderState(state)`, Schere: `graphics.peekScissorStack()`.
+- Renderer: `extends PictureInPictureRenderer<X>`, registriert über `RegisterPictureInPictureRenderersEvent`
+  (Mod-Bus) mit `event.register(X.class, Renderer::new)`. In `renderToTexture(state, poseStack, collector)` zeichnen;
+  der Ursprung liegt unten mittig (`getTranslateY` überschreiben, `height / 2f` = Mitte), 1 Einheit = `scale` GUI-Pixel.
+- PiP-Raum hat Y nach unten. **Nicht spiegeln** (`scale(1,-1,1)`), sondern `rotateX(π)` (Vanilla-Entity: `rotateZ(π)`),
+  sonst werden die Vorderseiten weggeworfen und man sieht in die Bauwerke hinein.
+- Blöcke: `new ModelBlockRenderer(false, true, mc.getBlockColors()).tesselateBlock(output, 0,0,0, getter, pos, state,
+  mc.getModelManager().getBlockStateModelSet().get(state), state.getSeed(pos))`; `getter` ist ein eigener
+  `BlockAndTintGetter` (Vorlage `TemplateLevel`, Nachbarn werden gekullt). Im `output` je Quad die Schicht
+  `quad.materialInfo().layer()` auf `RenderTypes.solid/cutout/translucentMovingBlock()` abbilden und über
+  `collector.submitCustomGeometry(poseStack, renderType, (pose, buffer) -> buffer.putBakedQuad(...))` schreiben
+  (Muster: Vanilla `MovingBlockFeatureRenderer`). Licht: `instance.setLightCoords(0xF000F0)`.
+- `textureIsReadyToBlit(state)` mit `state.equals(lastState)` spart das Neuzeichnen, solange sich nichts ändert
+  (Zustand nur aus Werten bauen, veränderliche Objekte wie `Quaternionf` kopieren).

@@ -1,7 +1,7 @@
 # Mantle 1.11.117 auf 26.3 – Stand nach Teil 27c
 
-Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). Was noch nicht portiert ist, liegt in
-`mods/mantle/todo-27k/` (Bauwerk-Vorschau der Bücher), gestrichene Klassen in `mods/mantle/todo/dropped/`. Beides wird nicht kompiliert. Vorgehen je Paket: nach `src/main/java` verschieben, kompilieren,
+Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). Gestrichene Klassen liegen in `mods/mantle/todo/dropped/` (nicht kompiliert); die Bauwerk-Vorschau der Bücher
+(früher `todo-27k/`) ist seit T6 portiert. Vorgehen je Paket: nach `src/main/java` verschieben, kompilieren,
 `python3 tools/fix_by_errors.py <log>` laufen lassen, Rest von Hand (Skill `tinkers3-263`, Abschnitt „Port-Werkzeuge“).
 
 ## Fertig (src/main)
@@ -61,9 +61,11 @@ Erledigt (geprüft in T1): Item-NBT von `SingleItemHandler` (`write(ValueOutput)
 - Einzelheiten und Entscheidungen: `docs/PLAN.md`, Teil 27c – Stand; Muster im Skill `tinkers3-263` („Client 26.3“).
 
 ## Offen aus 27c
-- **Bauwerk-Vorschau in Büchern** (`ContentStructure`, `StructureElement`, `client/book/structure`, in `todo-27k/`):
-  braucht einen eigenen Picture-in-Picture-Renderer (`RegisterPictureInPictureRenderersEvent`) mit einer Template-Welt;
-  bis dahin zeigt `mantle:structure` Titel und Text. Tinkers nutzt es auf 2 Seiten (Schmelzerei, Gießerei). Siehe T6.
+- **Bauwerk-Vorschau in Büchern:** erledigt (T6). `ContentStructure` liest die Struktur-NBT selbst (Datafixer, Block-IDs
+  erst im Namensraum der Datei), `StructureElement` gibt einen `StructureRenderState` an den PiP-Renderer
+  `StructurePictureRenderer` (registriert in `MantleClient`), `TemplateLevel` ist nur noch ein `BlockAndTintGetter`.
+  Wie im Original: Blockmodelle voll beleuchtet, ohne Flüssigkeiten und Block-Entity-Renderer. Im Client geprüft
+  (Schmelzerei, Gießerei, Drehen, Aufbau-Animation). `/mantle book open <buch> "<abschnitt>.<seite>"` öffnet eine Seite.
 - **Extra-Herzen:** erledigt (27k-Rest), `client/ExtraHeartRenderHandler` über `RenderGuiLayerEvent.Pre` (`player_health`), nur Integrated.
 - **Item-Modelle**: 26.3 braucht `assets/<ns>/items/<id>.json`. Für Tische mit Holztextur (`mantle:retextured` am
   Item), `mantle:nbt_key` (Varianten über `minecraft:select` auf einer Komponente) und alle Tinkers-Items legen 27f–27h

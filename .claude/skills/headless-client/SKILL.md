@@ -18,8 +18,15 @@ software renderer (llvmpipe) is slow.
 
 ## Recipe
 
+**Erst alles installieren und `fml.toml` anpassen, dann starten.** Ein frischer Container hat weder `xdotool` noch die
+EGL-Bibliothek; startet der Client vorher, bricht er nach Minuten mit „Failed to create window: Could not load EGL
+library“ ab (T6 hat so zwei Startversuche verloren). `xdotool` findet apt erst nach `apt-get update`.
+Gibt es `run/client/config/fml.toml` noch nicht, die Datei vor dem ersten Start mit `earlyWindowControl = false`
+anlegen, statt einen Fehlstart abzuwarten.
+
 ```bash
-apt-get install -y xdotool mesa-utils libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+apt-get update -q && apt-get install -y xdotool xvfb imagemagick mesa-utils libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libegl1
+mkdir -p run/client/config; grep -q earlyWindowControl run/client/config/fml.toml 2>/dev/null || echo 'earlyWindowControl = false' >> run/client/config/fml.toml
 Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset &
 # turn off the early window (fails on Xvfb); run/ is not in git
 sed -i 's/earlyWindowControl = true/earlyWindowControl = false/' run/client/config/fml.toml
