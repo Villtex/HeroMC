@@ -28,7 +28,8 @@ Aufgaben.
 | Teil | Inhalt | Modell, Aufwand | Status |
 |---|---|---|---|
 | T1 | Aufräumen: veraltete TODO-Einträge abhaken | Sonnet 5.5, niedrig | erledigt |
-| T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | offen |
+| T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | erledigt |
+| T2b | Tinkers 3: tote Datenkarten (Lohenblut-Eimer als Brennstoff, Kompostierbares) | Sonnet 5.5, mittel | offen |
 | T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | offen |
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | offen |
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | offen |
@@ -93,6 +94,34 @@ Quelle: `mods/mantle/TODO.md` („Offen für spätere Teile“).
 - **Fluid-Transfer im Spiel:** `FluidContainerTransferManager` mit FakePlayer auslösen (Eimer in Tank, Flasche aus Tank).
 
 Prüfung: Testserver (Integrated), Crafter/Ofen über RCON. Skill `wood-sets-263`.
+
+Stand: erledigt. Entscheidungen:
+- **Brennwerte:** keine Holz-Brennwerte. Im Original sind alle vier Sets (greenheart, skyroot, bloodshroom, enderbark) mit
+  `registerWood(..., false)` angelegt (nicht brennbar, alle Items in `minecraft:non_flammable_wood`); `setWoodFireInfo` wird nie
+  aufgerufen. Am Server: Planken/Stämme/Zäune/Türen/Knöpfe = 0 Brennzeit. Nur die Schilder brennen (200, wie 1.20.1 über
+  `#signs`): `signProps.cookingFuel(...)` in `BlockDeferredRegister.registerWood`.
+- **Entflammbarkeit:** `flammable.json` auf Original gekürzt: Blätter/Gras/Farn der Nicht-Nether-Typen (earth, sky, ender) 30/60,
+  sky/ender-Ranken 15/100; die falschen Holzeinträge (5/20, 5/5) entfernt. Am Server geprüft.
+- **Entrinden:** 26.3 hat kein `getToolModifiedState`/`AXE_STRIP`, sondern die Datenkarte `neoforge:transformables`
+  (Transformer `minecraft:axe`, `copy_properties` mit `axis`). Neu `data_maps/block/transformables.json` (8 Einträge,
+  Bedingung `legacy: false`); `StrippableLogBlock` behält nur den Supplier. Mit FakePlayer und Eisenaxt am Server geprüft.
+- **Blumentöpfe:** nichts nötig: NeoForge (`NeoForgeRegistryCallbacks.BlockCallbacks`) trägt jeden `FlowerPotBlock` mit
+  Supplier-Konstruktor in die Topf-Tabelle ein; `getFullPot` liefert für alle 5 Setzlinge und den Farn den Topf. Kommentar angepasst.
+- **Fluid-Transfer:** Flasche aus dem Tank (`FillFluidContainerTransfer`, Wasser → Flasche, Tank 2000 → 1500) geprüft. Für
+  Eimer gibt es in Mantle keinen Eintrag (Eimer laufen über die Item-Capability), `getTransfer` liefert dort null.
+- Offen/neu: `furnace_fuels.json` (Lohenblut-Eimer) und `compostables.json` in `tconstruct3` sind tot (Datenkarten gibt es in
+  26.3 nicht, WARN beim Start); siehe `mods/mantle/TODO.md`.
+
+## T2b – Tinkers 3: tote Datenkarten
+
+Aus T2. `mods/tconstruct3/src/main/resources/data/neoforge/data_maps/item/furnace_fuels.json` (Lohenblut-Eimer 30000)
+und `compostables.json` wirken nicht: 26.3 kennt diese Datenkarten nicht (WARN beim Serverstart).
+
+- **Brennwert:** Lohenblut-Eimer über die Item-Komponente `cooking_fuel` (`Item.Properties#cookingFuel`, ggf. eigener
+  `ContextIntProvider` für 30000) statt Datenkarte; nur in Hexxit Integrated wirksam lassen, wenn möglich.
+- **Kompost:** 26.3-Weg für Kompostierbares nachschlagen (`api-263-lookup`) und die Werte aus dem Original
+  (`TinkerWorld.commonSetup`: Blätter 0,35/Nether 0,85, Setzlinge/Gras/Samen 0,35, Farn 0,65, Ranken 0,5, Wurzeln 0,4) eintragen.
+- Tote JSON-Dateien entfernen, wenn ersetzt. Prüfung am Testserver (Ofen, Komposter mit FakePlayer).
 
 ## T3 – Tinkers 3: Client-Modelle und Modell-Lader
 

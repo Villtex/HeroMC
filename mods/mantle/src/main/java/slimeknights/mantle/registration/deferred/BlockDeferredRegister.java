@@ -235,7 +235,8 @@ public class BlockDeferredRegister extends DeferredRegisterWrapper<Block> {
     Function<? super Block, ? extends BlockItem> burnableTallItem;
     BiFunction<? super Block, ? super Block, ? extends BlockItem> burnableSignItem;
     BiFunction<? super Block, ? super Block, ? extends BlockItem> burnableHangingSignItem;
-    Item.Properties signProps = new Item.Properties().stacksTo(16);
+    // signs burn (200) even in non-flammable wood sets: the 1.20.1 furnace used the #signs tag, only non_flammable_wood items were removed
+    Item.Properties signProps = new Item.Properties().stacksTo(16).cookingFuel(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE);
     if (flammable) {
       burnableItem     = burnTime -> block -> new BurnableBlockItem(block, itemProps, burnTime);
       burnableTallItem = block -> new BurnableTallBlockItem(block, itemProps, 200);
@@ -300,7 +301,8 @@ public class BlockDeferredRegister extends DeferredRegisterWrapper<Block> {
    */
   public RegistryObject<FlowerPotBlock> registerPotted(String name, Supplier<? extends Block> block) {
     RegistryObject<FlowerPotBlock> potted = registerNoItem("potted_" + name, () -> new FlowerPotBlock(() -> (FlowerPotBlock)Blocks.FLOWER_POT, block, POTTED_PROPS));
-    // Port: FlowerPotBlock#addPlant is gone in 26.3; NeoForge fills the pot map from the supplier constructor (check in 27j)
+    // Port: FlowerPotBlock#addPlant is gone in 26.3; NeoForge fills its empty-pot/flower table itself in the block registry
+    // callbacks (NeoForgeRegistryCallbacks.BlockCallbacks) for every FlowerPotBlock built with the supplier constructor, so nothing to do here
     return potted;
   }
 

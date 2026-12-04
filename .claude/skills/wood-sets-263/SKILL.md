@@ -29,6 +29,15 @@ Python-Generator erzeugt (Muster unten), nicht von Hand.
   `ITEMS.registerSimpleBlockItem(block, itemProps)`. Es gibt keine `furnace_fuels`-Data-Map mehr.
 - Feuer: `FireBlock.setFlammable` ist privat. Stattdessen Data-Map `data/neoforge/data_maps/block/flammable.json`:
   `{"values": {"mod:x": {"ignite_odds": 5, "burn_odds": 20}}}` (= `setBurnProperties(id, 5, 20)` von 1.5.2).
+- Nicht brennbares Holz (Tag `non_flammable_wood`, z. B. Tinkers-Schleimholz): weder `cookingFuel` noch `flammable`;
+  Vanilla-Tags wie `planks` geben Fremd-Items keinen Brennwert.
+- Entrinden: kein `getToolModifiedState`/`AXE_STRIP` mehr. Data-Map `data/neoforge/data_maps/block/transformables.json`,
+  je Stamm/Holz `{"transformer": "minecraft:axe", "transform_data": {"block_state_provider": {"type": "minecraft:rule_based",
+  "rules": [{"if_true": {"type": "minecraft:matching_blocks", "blocks": "<stamm>"}, "then": {"type": "minecraft:copy_properties",
+  "source": {"id": "<entrindet>", "properties": {"axis": "y"}}}}]}, "sound": "minecraft:item.axe.strip", "item_damage_per_use": 1}}`.
+  Vorlage: `mods/tconstruct3/src/main/resources/data/neoforge/data_maps/block/transformables.json`.
+- Blumentöpfe: `new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, pflanze, props)` reicht, NeoForge trägt den
+  Topf selbst ein (`addPlant` gibt es nicht mehr).
 
 ## Modelle und Blockstates aus Vanilla erzeugen
 

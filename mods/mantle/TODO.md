@@ -37,8 +37,13 @@ Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). 
   `Mantle.java` (Prädikat-Lader, `TagPreference.init`, `MantleCommand.init`, Konfiguration) stehen in `Mantle`.
 
 ## Offen
-- **Brennwerte, Entrinden, Entflammbarkeit, Blumentöpfe** (27g/27j) der Tinkers-Holz-Sets: siehe T2 (`docs/TODO-PLAN.md`).
-- **Fluid-Transfer im Spiel prüfen** (Lader parst erst beim ersten Gebrauch): siehe T2.
+- Nichts Mantle-spezifisches mehr offen aus T2. Zu klären (T4/T-Rest): `tconstruct3` `data_maps/item/furnace_fuels.json`
+  (Lohenblut-Eimer 30000) und `compostables.json` sind tot (26.3 kennt die Datenkarten nicht, WARN beim Start);
+  Brennwert wäre eine `cookingFuel`-Komponente mit eigenem `ContextIntProvider`.
+- `registerWood(..., flammable=true)`: `Burnable*Item` ignorieren die Brennzeit (kein Aufrufer, alle 4 Sets sind `false`).
+
+Erledigt in T2: Entrinden (Datenkarte `neoforge:transformables`), Blumentöpfe (NeoForge trägt sie selbst ein),
+Entflammbarkeit (nur Blätter/Gras/Farn/Ranken wie im Original), Schilder brennen (200), Fluid-Transfer am Testserver geprüft.
 
 Erledigt (geprüft in T1): Item-NBT von `SingleItemHandler` (`write(ValueOutput)`), Lebensmittel-Effekte (`TinkerFood` mit
 `Consumable`/`ApplyStatusEffectsConsumeEffect`), Item-Modelle (`ImportTagAssets.writeItemDefinitions`).
