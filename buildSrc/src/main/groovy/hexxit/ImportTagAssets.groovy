@@ -108,9 +108,19 @@ abstract class ImportTagAssets extends DefaultTask {
                         // subtitle keys point into the renamed lang keys (Teil 27g2)
                         text = text.replaceAll(/("subtitle"\s*:\s*")([^"]*)"/) { all, pre, key -> pre + key.replaceAll(keyPattern, to) + '"' }
                     }
+                    if (rel.contains('/atlases/')) {
+                        text = ImportTagAssets.trimPalettes(text)
+                    }
                     Files.writeString(dst, text, StandardCharsets.UTF_8)
                 } else {
                     Files.copy(file, dst)
+                    // 26.3: trim palettes moved to textures/palettes/trim/ (palette_id of trim_material, atlases)
+                    def palette = rel =~ /^([^\/]+)\/textures\/trims\/color_palettes\/([^\/]+\.png)$/
+                    if (palette.matches() && palette.group(2) != 'trim_palette.png') {
+                        Path moved = out.resolve(top).resolve("${palette.group(1)}/textures/palettes/trim/${palette.group(2)}")
+                        Files.createDirectories(moved.parent)
+                        Files.copy(file, moved, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    }
                 }
                 count++
             }
@@ -118,6 +128,15 @@ abstract class ImportTagAssets extends DefaultTask {
         int states = rewriteBlockstates(out.resolve('assets'))
         int items = itemDefinitions.getOrElse(false) ? writeItemDefinitions(out.resolve('assets'), to) : 0
         logger.lifecycle("${url.get()} @ ${ref.get()}: ${count} files, ${states} blockstates with Mantle block state models, ${items} item definitions")
+    }
+
+    /**
+     * 1.20.1 trim palettes ({@code textures/trims/color_palettes/}, key {@code trim_palette}) are
+     * {@code textures/palettes/trim/} with the key {@code minecraft:trim_base} in 26.3
+     */
+    static String trimPalettes(String text) {
+        return text.replace('"minecraft:trims/color_palettes/trim_palette"', '"minecraft:trim_base"')
+                   .replaceAll(/"([a-z0-9_.\-]+):trims\/color_palettes\//, '"$1:trim/')
     }
 
     /** Forge model namespaces of 1.20.1 that NeoForge 26.3 ships as neoforge: (parents item/default..., loader composite) */

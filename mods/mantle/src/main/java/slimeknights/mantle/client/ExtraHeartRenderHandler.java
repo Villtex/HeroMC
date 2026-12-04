@@ -1,37 +1,38 @@
 package slimeknights.mantle.client;
 
-import net.minecraft.client.renderer.RenderPipelines;
-
-import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.util.Util;
+import hexxit.worldgen152.HexxitWorldType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.event.RenderGuiOverlayEvent;
-import net.neoforged.neoforge.client.gui.overlay.ForgeGui;
-import net.neoforged.neoforge.client.gui.overlay.VanillaGuiOverlay;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.common.NeoForge;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.config.Config;
 import slimeknights.mantle.config.Config.HeartRenderer;
 
 import java.util.Random;
 
+/**
+ * Renders hearts above 20 health by changing their color instead of stacking rows (Mantle extra hearts).
+ * Port 26.3 (Teil 27k): replaces the vanilla GUI layer {@code player_health} through {@link RenderGuiLayerEvent.Pre},
+ * reads the tick counter and {@code leftHeight} from {@link Hud}. Hexxit: only in Hexxit Integrated, Legacy keeps the
+ * vanilla hearts (Tinkers 1.4.3 has no colored hearts in this port).
+ */
 public class ExtraHeartRenderHandler {
   private static final Identifier ICON_HEARTS = Identifier.fromNamespaceAndPath(Mantle.modId, "textures/gui/extra_hearts.png");
-  private static final Identifier ICON_VANILLA = Gui.GUI_ICONS_LOCATION;
   /** Number of heart color variants */
   private static final int HEART_VARIANTS = 12;
-  /** Number of heart color variants */
+  /** Size of a heart */
   private static final int HEART_SIZE = 9;
   /** Offset between hearts in the renderer */
   private static final int HEART_OFFSET = HEART_SIZE - 1;
@@ -75,37 +76,39 @@ public class ExtraHeartRenderHandler {
   private long lastHealthTime = 0;
   private final Random rand = new Random();
 
+  /** Registers the handler on the game event bus */
+  public static void register() {
+    ExtraHeartRenderHandler handler = new ExtraHeartRenderHandler();
+    NeoForge.EVENT_BUS.addListener(EventPriority.LOW, false, RenderGuiLayerEvent.Pre.class, handler::renderHealthbar);
+  }
+
   /* HUD */
 
-  /**
-   * Event listener
-   * @param event  Event instance
-   */
-  @SubscribeEvent(priority = EventPriority.LOW)
-  public void renderHealthbar(RenderGuiOverlayEvent.Pre event) {
-    HeartRenderer renderer = Config.HEART_RENDERER.get();
-    if (renderer == HeartRenderer.DISABLE || event.isCanceled() || event.getOverlay() != VanillaGuiOverlay.PLAYER_HEALTH.type()) {
+  private void renderHealthbar(RenderGuiLayerEvent.Pre event) {
+    if (event.isCanceled() || !VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName())) {
       return;
     }
-    // ensure its visible
-    if (!(mc.gui instanceof ForgeGui gui) || mc.options.hideGui || !gui.shouldDrawSurvivalElements()) {
+    HeartRenderer renderer = Config.HEART_RENDERER.get();
+    if (renderer == HeartRenderer.DISABLE || HexxitWorldType.clientLegacy()) {
+      return;
+    }
+    // ensure its visible (1.20.1 ForgeGui#shouldDrawSurvivalElements)
+    if (this.mc.gui.hud.isHidden() || this.mc.gameMode == null || !this.mc.gameMode.canHurtPlayer()) {
       return;
     }
     Entity renderViewEnity = this.mc.getCameraEntity();
-    if (!(renderViewEnity instanceof Player player)) {
+    if (!(renderViewEnity instanceof Player player) || this.mc.level == null) {
       return;
     }
-    gui.setupOverlayRenderState(true, false);
-
-    this.mc.getProfiler().push("health");
+    Hud hud = this.mc.gui.hud;
 
     // based on the top of Gui#renderPlayerHealth
-    int tickCount = this.mc.gui.getGuiTicks();
+    int tickCount = hud.getGuiTicks();
     int health = Mth.ceil(player.getHealth());
     boolean highlight = this.healthBlinkTime > tickCount && (this.healthBlinkTime - tickCount) / 3L % 2L == 1L;
 
     long systemTime = Util.getMillis();
-    if (player.invulnerableTime > 0) {
+    if (player.getInvulnerableTime() > 0) {
       if (health < this.lastHealth) {
         this.lastHealthTime = systemTime;
         this.healthBlinkTime = tickCount + 20;
@@ -118,15 +121,13 @@ public class ExtraHeartRenderHandler {
       this.displayHealth = health;
       this.lastHealthTime = systemTime;
     }
-
     this.lastHealth = health;
     int displayHealth = this.displayHealth;
     this.rand.setSeed(tickCount * 312871L);
 
-    // setup window size
-    Window window = this.mc.getWindow();
-    int left = window.getGuiScaledWidth() / 2 - 91;
-    int top = window.getGuiScaledHeight() - gui.leftHeight;
+    GuiGraphicsExtractor graphics = event.getGuiGraphics();
+    int left = graphics.guiWidth() / 2 - 91;
+    int top = graphics.guiHeight() - hud.leftHeight;
 
     // grab max health as the max of it or the health we will display
     // cap it to 20, as this just determines heart count
@@ -156,7 +157,6 @@ public class ExtraHeartRenderHandler {
       heartOffset = FREEZE_VARIANT;
     }
     // if hardcore, switch to the hardcore hearts
-    assert this.mc.level != null;
     if (this.mc.level.getLevelData().isHardcore()) {
       heartOffset += HARDCORE_OFFSET;
       absorpOffset += HARDCORE_OFFSET;
@@ -175,8 +175,6 @@ public class ExtraHeartRenderHandler {
     // if we have less than a row of hearts, and at most 1 row of absorption,
     boolean compactAbsorption = showHearts < 10 && absorb <= 2 * (10 - showHearts);
 
-    // time to draw heart backgrounds
-    GuiGraphicsExtractor graphics = event.getGuiGraphics();
 
     // render max health backgrounds
     int absorptionOffset = ROW_HEIGHT;
@@ -222,18 +220,15 @@ public class ExtraHeartRenderHandler {
       renderHearts(graphics, left, top - absorptionOffset, absorpOffset, absorb, 10);
     }
 
-    // prepare the GUI for the event
-    RenderSystem.setShaderTexture(0, ICON_VANILLA);
-    gui.leftHeight += ROW_HEIGHT;
+    // move the layers above the health bar (food is on the right)
+    hud.leftHeight += ROW_HEIGHT;
     if (!compactAbsorption && absorb > 0) {
-      gui.leftHeight += absorptionOffset;
+      hud.leftHeight += absorptionOffset;
     }
 
     event.setCanceled(true);
-    RenderSystem.disableBlend();
-    this.mc.getProfiler().pop();
-    //noinspection UnstableApiUsage  I do what I want (more accurately, we override the renderer but want to let others still respond in post)
-    NeoForge.EVENT_BUS.post(new RenderGuiOverlayEvent.Post(event.getWindow(), graphics, event.getPartialTick(), VanillaGuiOverlay.PLAYER_HEALTH.type()));
+    // we replace the vanilla layer, but others may still want to respond in post
+    NeoForge.EVENT_BUS.post(new RenderGuiLayerEvent.Post(graphics, event.getPartialTick(), event.getName(), event.getLayer()));
   }
 
   /** Computes the color U offset for a given heart index */

@@ -28,6 +28,7 @@ data/c/tags/
 data/minecraft/tags/
 data/tconstruct3/tinkering/station_layouts/
 data/tconstruct3/damage_type/
+data/tconstruct3/trim_material/
 data/tconstruct3/loot_modifiers/
 data/tconstruct3/recipe/tools/armor/
 data/tconstruct3/recipe/tools/building/

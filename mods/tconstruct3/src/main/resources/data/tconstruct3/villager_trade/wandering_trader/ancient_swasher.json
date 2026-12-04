@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "worldgen152:world_type",
+      "legacy": false
+    }
+  ],
+  "given_item_modifier": [
+    {
+      "type": "tconstruct3:add_tool_data",
+      "materials": [
+        {
+          "type": "tconstruct3:random",
+          "material": {
+            "type": "mantle:inverted",
+            "inverted_type": "mantle:tag",
+            "tag": "tconstruct3:exclude_from_loot"
+          }
+        },
+        {
+          "type": "tconstruct3:random",
+          "material": {
+            "type": "mantle:inverted",
+            "inverted_type": "mantle:tag",
+            "tag": "tconstruct3:exclude_from_loot"
+          }
+        },
+        {
+          "type": "tconstruct3:random",
+          "material": {
+            "type": "mantle:inverted",
+            "inverted_type": "mantle:tag",
+            "tag": "tconstruct3:exclude_from_loot"
+          }
+        },
+        {
+          "type": "tconstruct3:random",
+          "material": {
+            "type": "mantle:inverted",
+            "inverted_type": "mantle:tag",
+            "tag": "tconstruct3:exclude_from_loot"
+          }
+        }
+      ]
+    }
+  ],
+  "gives": {
+    "id": "tconstruct3:swasher"
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.2,
+  "xp": 1,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 32
+  }
+}

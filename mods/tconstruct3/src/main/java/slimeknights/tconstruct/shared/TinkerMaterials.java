@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.shared;
 
+import slimeknights.tconstruct.TConstruct;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
 import net.minecraft.world.item.CreativeModeTab.Output;
@@ -73,6 +75,28 @@ public final class TinkerMaterials extends TinkerModule {
   // Teil 27g: the material predicates and ingredients are registered in TinkerCommons#registerSerializers and TinkerIngredients
 
   /** Adds all relevant items to the creative tab, called by general tab */
+  /** Trim materials of Tinkers and their item (1.20.1 {@code ingredient} of the trim material JSON) */
+  private static final java.util.Map<String, String> TRIM_MATERIALS = java.util.Map.ofEntries(
+    java.util.Map.entry("amethyst_bronze", "amethyst_bronze_ingot"), java.util.Map.entry("cinderslime", "cinderslime_ingot"),
+    java.util.Map.entry("cobalt", "cobalt_ingot"), java.util.Map.entry("earthslime", "earth_slime_crystal"),
+    java.util.Map.entry("enderslime", "ender_slime_crystal"), java.util.Map.entry("hepatizon", "hepatizon_ingot"),
+    java.util.Map.entry("ichor", "ichor_slime_crystal"), java.util.Map.entry("knightmetal", "knightmetal_ingot"),
+    java.util.Map.entry("knightslime", "knightslime_ingot"), java.util.Map.entry("manyullyn", "manyullyn_ingot"),
+    java.util.Map.entry("pig_iron", "pig_iron_ingot"), java.util.Map.entry("queens_slime", "queens_slime_ingot"),
+    java.util.Map.entry("rose_gold", "rose_gold_ingot"), java.util.Map.entry("skyslime", "sky_slime_crystal"),
+    java.util.Map.entry("slimesteel", "slimesteel_ingot"), java.util.Map.entry("steel", "steel_ingot"));
+
+  /**
+   * Port 26.3: the item of a trim material carries {@code minecraft:provides_trim_material} (1.20.1: {@code ingredient}
+   * in the trim material JSON). Items whose trim material is not loaded (world type) keep no component.
+   */
+  public static void addTrimMaterials(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent event) {
+    TRIM_MATERIALS.forEach((material, itemName) -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(TConstruct.getResource(itemName)).ifPresent(item ->
+      event.modify(item, (components, context, unused) -> context.lookup(net.minecraft.core.registries.Registries.TRIM_MATERIAL)
+        .flatMap(lookup -> lookup.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TRIM_MATERIAL, TConstruct.getResource(material))))
+        .ifPresent(holder -> components.set(net.minecraft.core.component.DataComponents.PROVIDES_TRIM_MATERIAL, holder)))));
+  }
+
   public static void addTabItems(ItemDisplayParameters itemDisplayParameters, Output output) {
     // non-metals
     // necrotic bone is in world

@@ -1,5 +1,4 @@
 {
-  "asset_name": "tconstruct_cinderslime",
   "description": {
     "color": "#B80000",
     "translate": "trim_material.tconstruct3.format",
@@ -9,6 +8,5 @@
       }
     ]
   },
-  "ingredient": "tconstruct3:cinderslime_ingot",
-  "item_model_index": 0.4
+  "palette_id": "tconstruct3:trim/cinderslime"
 }

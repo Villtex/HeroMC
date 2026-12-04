@@ -20,7 +20,8 @@ import slimeknights.tconstruct.common.config.Config;
 
 /**
  * Game events of the world module. Hexxit: head drops only in Hexxit Integrated (Teil 27 world type rule).
- * The ancient tool trade of the wandering trader (1.20.1 WandererTradesEvent) is data in 26.3 (trade sets), see TODO.md.
+ * The ancient tool trade of the wandering trader (1.20.1 WandererTradesEvent) is data in 26.3: villager_trade
+ * tconstruct3:wandering_trader/ancient_* in the tag minecraft:wandering_trader/uncommon (config weight unused).
  */
 public class WorldEvents {
   private WorldEvents() {}

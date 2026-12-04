@@ -1,5 +1,4 @@
 {
-  "asset_name": "tconstruct_enderslime",
   "description": {
     "color": "#AF4CF6",
     "translate": "trim_material.tconstruct3.format",
@@ -9,6 +8,5 @@
       }
     ]
   },
-  "ingredient": "tconstruct3:ender_slime_crystal",
-  "item_model_index": 1.0
+  "palette_id": "tconstruct3:trim/enderslime"
 }

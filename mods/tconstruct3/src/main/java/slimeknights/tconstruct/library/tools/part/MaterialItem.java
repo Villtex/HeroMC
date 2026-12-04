@@ -180,7 +180,7 @@ public class MaterialItem extends Item implements IMaterialItem {
     }
   }
 
-  /** Resolves material redirects of the stack (1.20.1 verifyTagAfterLoad; 26.3 has no hook when stacks load, TODO 27h: call it where tools are read, e.g. the tinker station) */
+  /** Resolves material redirects of the stack (1.20.1 verifyTagAfterLoad; 26.3 has no hook when stacks load, called for the player inventory on login and data pack reload in ToolEvents) */
   public static void verifyTag(ItemStack stack) {
     // if the material exists and was changed, update it
     MaterialVariantId id = getMaterialId(stack);

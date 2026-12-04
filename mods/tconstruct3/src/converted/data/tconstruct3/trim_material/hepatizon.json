@@ -1,5 +1,4 @@
 {
-  "asset_name": "tconstruct_hepatizon",
   "description": {
     "color": "#60496B",
     "translate": "trim_material.tconstruct3.format",
@@ -9,6 +8,5 @@
       }
     ]
   },
-  "ingredient": "tconstruct3:hepatizon_ingot",
-  "item_model_index": 0.3
+  "palette_id": "tconstruct3:trim/hepatizon"
 }

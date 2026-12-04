@@ -817,9 +817,13 @@ def convert(o, cat, rest, where):
                 return {'id': e, 'required': False}
             return e
         o['values'] = [optional(e) for e in o['values']]
-    elif cat == 'trim_material':
-        note('trim materials (26.3: no ingredient/item_model_index; the item gets a provides_trim_material component)',
-             rest)
+    elif cat == 'trim_material' and isinstance(o, dict):
+        # 26.3: description and palette_id (textures/palettes/trim/<name>.png, copied by ImportTagAssets); ingredient
+        # and item_model_index are gone, the item gets a provides_trim_material component (TinkerMaterials/TrimItems)
+        name = rest.rsplit('/', 1)[-1][:-len('.json')]
+        o = {k: v for k, v in o.items() if k not in ('ingredient', 'item_model_index', 'asset_name')}
+        o['palette_id'] = f'{NS_NEW}:trim/{name}'
+        note('trim materials (26.3 format: palette_id, the item gets a provides_trim_material component in code)', rest)
     elif cat == 'worldgen':
         if rest.startswith(('worldgen/configured_feature/', 'worldgen/feature/')):
             o = worldgen_feature(o)

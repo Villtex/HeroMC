@@ -47,6 +47,7 @@ public final class MantleClient {
     bus.addListener(RegisterClientExtensionsEvent.class, MantleClient::registerClientExtensions);
     bus.addListener(ModelEvent.RegisterLoaders.class, MantleClient::registerModelLoaders);
     MantleHud.register(bus);
+    ExtraHeartRenderHandler.register();
     bus.addListener(RegisterBlockStateModels.class, MantleClient::registerBlockStateModels);
     bus.addListener(net.neoforged.neoforge.client.event.RegisterItemModelsEvent.class, event -> event.register(RetexturedModel.ID, RetexturedModel.ItemUnbaked.MAP_CODEC));
   }

@@ -96,6 +96,35 @@ import java.util.Objects;
  */
 @EventBusSubscriber(modid = TConstruct.MOD_ID)
 public class ToolEvents {
+  /**
+   * Port 26.3: 1.20.1 {@code verifyTagAfterLoad} ran whenever a stack was read from NBT. 26.3 has no such hook, so the
+   * tools in a player's inventory are verified (material redirects resolved, stats rebuilt) when the player joins and
+   * after a data pack reload, which covers redirected or changed materials from data.
+   */
+  @SubscribeEvent
+  static void verifyToolsOnLogin(PlayerEvent.PlayerLoggedInEvent event) {
+    verifyTools(event.getEntity());
+  }
+
+  @SubscribeEvent
+  static void verifyToolsOnReload(net.neoforged.neoforge.event.OnDatapackSyncEvent event) {
+    event.getRelevantPlayers().forEach(ToolEvents::verifyTools);
+  }
+
+  /** Runs {@link slimeknights.tconstruct.library.tools.nbt.ToolStack#verifyTag} and {@code MaterialItem#verifyTag} on all tools and parts of the player inventory and ender chest */
+  private static void verifyTools(Player player) {
+    for (net.minecraft.world.Container container : List.of(player.getInventory(), player.getEnderChestInventory())) {
+      for (int i = 0; i < container.getContainerSize(); i++) {
+        ItemStack stack = container.getItem(i);
+        if (stack.getItem() instanceof slimeknights.tconstruct.library.tools.item.IModifiable modifiable) {
+          slimeknights.tconstruct.library.tools.nbt.ToolStack.verifyTag(stack, modifiable.getToolDefinition());
+        } else if (stack.getItem() instanceof slimeknights.tconstruct.library.tools.part.IMaterialItem) {
+          slimeknights.tconstruct.library.tools.part.MaterialItem.verifyTag(stack);
+        }
+      }
+    }
+  }
+
   @SuppressWarnings("removal")
   @SubscribeEvent
   static void onBreakSpeed(PlayerEvent.BreakSpeed event) {

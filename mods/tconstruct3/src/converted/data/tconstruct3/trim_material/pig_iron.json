@@ -1,5 +1,4 @@
 {
-  "asset_name": "tconstruct_pig_iron",
   "description": {
     "color": "#F0A8A4",
     "translate": "trim_material.tconstruct3.format",
@@ -9,6 +8,5 @@
       }
     ]
   },
-  "ingredient": "tconstruct3:pig_iron_ingot",
-  "item_model_index": 0.5
+  "palette_id": "tconstruct3:trim/pig_iron"
 }

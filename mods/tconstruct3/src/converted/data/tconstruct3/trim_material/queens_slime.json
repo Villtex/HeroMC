@@ -1,5 +1,4 @@
 {
-  "asset_name": "tconstruct_queens_slime",
   "description": {
     "color": "#236C45",
     "translate": "trim_material.tconstruct3.format",
@@ -9,6 +8,5 @@
       }
     ]
   },
-  "ingredient": "tconstruct3:queens_slime_ingot",
-  "item_model_index": 0.7
+  "palette_id": "tconstruct3:trim/queens_slime"
 }

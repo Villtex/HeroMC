@@ -267,7 +267,9 @@ public final class TinkerTools extends TinkerModule {
     EquipmentChangeWatcher.register();
     // Teil 27e: fluid, inventory and energy providers are registered in the TConstruct constructor
     ToolCapabilityProvider.register((stack, tool) -> new BlockItemProviderModifierHook.Provider(tool));
-    // TODO 27k: Config.COMMON.toolTweaks (configurable vanilla tool actions)
+    // Config.COMMON.toolTweaks: the two 1.20.1 actions widened the slots of fire/blast protection; in 26.3 those slots
+    // are enchantment data (minecraft:fire_protection), so the actions are no-ops (overriding vanilla enchantments
+    // would clash with other mods)
     event.enqueueWork(() -> {
       DispenserBlock.registerBehavior(TinkerTools.arrow.get(), ModifiableArrowDispenserBehavior.INSTANCE);
       DispenserBlock.registerBehavior(TinkerTools.shuriken.get(), ModifiableShurikenDispenserBehavior.INSTANCE);

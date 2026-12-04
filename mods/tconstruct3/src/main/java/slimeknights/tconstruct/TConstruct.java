@@ -91,6 +91,7 @@ public final class TConstruct {
         slimeknights.tconstruct.library.tools.capability.ToolCapabilityProvider.registerCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.ITEM);
         modBus.register(new TinkerAttributes(modBus));
         modBus.addListener(net.neoforged.neoforge.registries.RegisterEvent.class, TinkerCommons::registerSerializers);
+        modBus.addListener(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent.class, slimeknights.tconstruct.shared.TinkerMaterials::addTrimMaterials);
         slimeknights.tconstruct.library.materials.RandomMaterial.init();
         modBus.addListener(FMLCommonSetupEvent.class, event -> {
             slimeknights.tconstruct.library.modifiers.ModifierHooks.init();
@@ -120,6 +121,10 @@ public final class TConstruct {
         });
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modBus.addListener(AddClientReloadListenersEvent.class, MaterialTooltipCache::init);
+            // Port 26.3: recipe caches filled from synced recipes (material fluids) are cleared before the next recipe
+            // list, so joining another server does not add them twice (1.20.1 client recipe reload)
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut.class,
+                event -> slimeknights.tconstruct.common.recipe.RecipeCacheInvalidator.reload(true));
             slimeknights.tconstruct.library.client.LibraryClientEvents.init(modBus);
             slimeknights.tconstruct.fluids.FluidClientEvents.init();
             slimeknights.tconstruct.shared.CommonsClientEvents.init(modBus);

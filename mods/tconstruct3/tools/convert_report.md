@@ -125,7 +125,7 @@ umsetzen können oder nur vorläufig umgesetzt; die Teile 27b–27k arbeiten die
 - 15× `ingredient`
 - 2× `amount_needed,tag`
 
-## trim materials (26.3: no ingredient/item_model_index; the item gets a provides_trim_material component) (16)
+## trim materials (26.3 format: palette_id, the item gets a provides_trim_material component in code) (16)
 
 - `trim_material/amethyst_bronze.json`
 - `trim_material/cinderslime.json`

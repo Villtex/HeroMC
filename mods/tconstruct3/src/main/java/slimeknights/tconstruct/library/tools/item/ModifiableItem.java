@@ -157,7 +157,7 @@ public class ModifiableItem extends TooltipItem implements IModifiableDisplay {
 
   /* Loading */
 
-  /** 1.20.1 {@code verifyTagAfterLoad}: 26.3 has no load hook for stacks, the stats are rebuilt when the tool is used or modified (TODO 27k: mixin on ItemStack loading if redirected materials show up) */
+  /** 1.20.1 {@code verifyTagAfterLoad}: 26.3 has no load hook for stacks, the tools of a player are verified on login and data pack reload ({@code ToolEvents#verifyTools}) */
   public void verifyTagAfterLoad(ItemStack stack) {
     ToolStack.verifyTag(stack, getToolDefinition());
   }

@@ -68,6 +68,8 @@ public class TinkerBook extends BookData {
    * Initializes the books
    */
   public static void initBook() {
+    // 26.3: stacks given with 1.20.1 NBT in the book JSON (section icons, showcases) get the Tinkers components
+    slimeknights.mantle.client.book.data.element.IngredientData.nbtStackFactory = TinkerBook::legacyBookStack;
     // 26.3: no Component.Serializer, components in book JSON go through the codec
     BookLoader.registerGsonTypeAdapter(Component.class, (com.google.gson.JsonDeserializer<Component>) (json, type, context) ->
       net.minecraft.network.chat.ComponentSerialization.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow(com.google.gson.JsonParseException::new));
@@ -214,5 +216,39 @@ public class TinkerBook extends BookData {
       case FANTASTIC_FOUNDRY -> FANTASTIC_FOUNDRY;
       case ENCYCLOPEDIA      -> ENCYCLOPEDIA;
     };
+  }
+
+  /**
+   * Port 26.3: turns the 1.20.1 NBT of a book stack into components: {@code Material} (parts), {@code tic_materials}
+   * and {@code tic_display} (tools), {@code Damage}; {@code tic_broken}/{@code tic_stats} are computed by the tool.
+   */
+  private static net.minecraft.world.item.ItemStack legacyBookStack(net.minecraft.world.item.Item item, int count, net.minecraft.nbt.CompoundTag nbt) {
+    net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(item, count);
+    net.minecraft.nbt.CompoundTag rest = nbt.copy();
+    String material = rest.getStringOr(slimeknights.tconstruct.library.tools.part.IMaterialItem.MATERIAL_TAG, "");
+    rest.remove(slimeknights.tconstruct.library.tools.part.IMaterialItem.MATERIAL_TAG);
+    if (!material.isEmpty()) {
+      slimeknights.tconstruct.library.materials.definition.MaterialVariantId id = slimeknights.tconstruct.library.materials.definition.MaterialVariantId.tryParse(material);
+      if (id != null) {
+        stack.set(slimeknights.tconstruct.library.tools.nbt.ToolDataComponents.MATERIAL.get(), id);
+      }
+    }
+    net.minecraft.nbt.Tag materials = rest.get(slimeknights.tconstruct.library.tools.nbt.ToolStack.TAG_MATERIALS);
+    rest.remove(slimeknights.tconstruct.library.tools.nbt.ToolStack.TAG_MATERIALS);
+    if (materials != null) {
+      stack.set(slimeknights.tconstruct.library.tools.nbt.ToolDataComponents.MATERIALS.get(), slimeknights.tconstruct.library.tools.nbt.MaterialNBT.readFromNBT(materials));
+    }
+    if (rest.getBooleanOr("tic_display", false)) {
+      stack.set(slimeknights.tconstruct.library.tools.nbt.ToolDataComponents.DISPLAY.get(), net.minecraft.util.Unit.INSTANCE);
+    }
+    int damage = rest.getIntOr("Damage", 0);
+    if (damage > 0) {
+      stack.set(net.minecraft.core.component.DataComponents.DAMAGE, damage);
+    }
+    for (String key : java.util.List.of("tic_display", "tic_broken", "tic_stats", "Damage")) {
+      rest.remove(key);
+    }
+    stack.applyComponents(slimeknights.mantle.util.LegacyNbt.toComponents(rest));
+    return stack;
   }
 }

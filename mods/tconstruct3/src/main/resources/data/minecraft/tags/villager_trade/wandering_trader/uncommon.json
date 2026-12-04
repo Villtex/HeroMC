@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct3:wandering_trader/ancient_melting_pan",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wandering_trader/ancient_war_pick",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wandering_trader/ancient_battlesign",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wandering_trader/ancient_swasher",
+      "required": false
+    },
+    {
+      "id": "tconstruct3:wandering_trader/ancient_minotaur_axe",
+      "required": false
+    }
+  ]
+}
