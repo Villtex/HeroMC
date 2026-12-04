@@ -13,6 +13,8 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 import projectzulu.ZuluMonsters;
 
@@ -63,6 +65,19 @@ public class MimicEntity extends ZuluMonster {
         if (!this.level().isClientSide() && this.getState() != State.IDLE && this.level().getNearestPlayer(this, 5.0) != null) {
             this.angerLevel = 400;
         }
+    }
+
+    /** Saved so a structure mob still hovers in its cell after the chunk is loaded again (1.5.2 kept it in memory only). */
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putBoolean("ShouldHover", this.shouldHover);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.shouldHover = input.getBooleanOr("ShouldHover", false);
     }
 
     @Override

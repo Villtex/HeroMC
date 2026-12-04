@@ -150,6 +150,16 @@ Weide nur unter y 128, Blutholz-Decke unter 120, Hopseed sucht Boden ab y 128 ab
 (Saguaro): `OldBlockStates.registerConnecting(block)`, dann rechnet der Chunk-Writer sie per Post-Processing und
 `OldLiveGen` per `updateFromNeighbourShapes` nach. Vorbild: `natura/Natura.java` (`grow`, `registerOldBlocks`).
 
+**Ganze Bauwerke im Spiel** (Item, Befehl): `OldLiveGen.build` (wie `generate`, aber ohne Nachbar-Reaktionen beim
+Schreiben, sonst fällt Gras/Fackeln ab und liegt als Item herum) schreibt außer Blöcken auch Türhälften,
+Doppeltruhen, Tile-Daten (`world.setTile`: Truhen, Spawner, `OldTile.Mod` über `OldModData.registerTile`) und die
+Entities aus `world.spawnEntity` im Kasten (über `OldGameIds.registerEntity(name, id, init)`, `addFreshEntity`).
+Die Umgebung wird vorher in die `OldWorld` kopiert, der Builder sieht also echtes Gelände. Kasten großzügig wählen
+(z. B. radius 32, depth 16, height 32). Vorbild: `projectzulu/item/world/StructurePlacerItem`. Liegt das Bauwerk
+in einer leeren Welt (Taschendimension), stattdessen `OldLiveGen.place(level, world, box)` (Dimensional Doors).
+Flags, die ein Mob nur im Speicher hielt (Schweben), in `addAdditionalSaveData` speichern, sonst sind sie nach
+dem Chunk-Writer weg.
+
 ## Prüfen
 
 ```

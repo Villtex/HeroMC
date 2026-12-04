@@ -262,6 +262,25 @@ public final class ZuluWorldGen {
         }
     }
 
+    /** The structures of the Structure Placer by item damage (ItemStructurePlacer.structureName). */
+    public static final String[] PLACER_STRUCTURES = {"Oasis", "Pyramid", "Labyrinth", "Cemetary"};
+
+    /**
+     * StructureManager.tryToGenerateSpecificStructure, what the Structure Placer calls: builds structure {@code kind}
+     * (index into {@link #PLACER_STRUCTURES}) at x/y/z without biome, terrain or rarity checks. y is the one the item
+     * passes (player y for oasis, labyrinth and cemetery, one below for the pyramid); the builders apply their own
+     * offsets as in the world generation.
+     */
+    public static boolean placeStructure(int kind, OldWorld world, Random random, int x, int y, int z) {
+        Structure structure = Structure.valueOf(PLACER_STRUCTURES[kind]);
+        boolean built = structure.generate(world, x, y, z, random);
+        Consumer<String> report = ZuluWorldGen.built;
+        if (built && report != null) {
+            report.accept(structure.name() + " " + x + " " + y + " " + z);
+        }
+        return built;
+    }
+
     /** Fixed replacement for world.rand of the cemetery (not seed-fixed in 1.5.2): world seed and position. */
     static Random worldRand(long seed, int x, int y, int z) {
         return new Random(seed ^ x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL ^ y * 0x165667B19E3779F9L ^ 0x43454D45L);

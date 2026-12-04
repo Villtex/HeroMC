@@ -2,6 +2,7 @@ package hexxit.worldgen152;
 
 import hexxit.worldgen152.core.OldChunk;
 import hexxit.worldgen152.core.populate.OldBlockInfo;
+import hexxit.worldgen152.core.populate.OldEntity;
 import hexxit.worldgen152.core.populate.OldGen;
 import hexxit.worldgen152.core.populate.OldTile;
 import hexxit.worldgen152.core.populate.OldWorld;
@@ -9,6 +10,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -30,7 +33,9 @@ import java.util.Random;
  * Runs a 1.5.2 generator ({@link OldGen}) in a live world: a sapling growing into one of the mod trees. The
  * blocks around the spot are copied into an {@link OldWorld} as the 1.5.2 ids the generators ask about (air,
  * water, grass, dirt, sand, logs, leaves, plants, otherwise stone), the generator runs there, and every block it
- * changed is written back with {@link OldBlockStates}.
+ * changed is written back with {@link OldBlockStates}. Builders that leave more than blocks (structures placed by
+ * an item: chests, spawners, {@link OldTile.Mod} data, mobs) get that written too: door halves and double chests as
+ * in {@link #place}, then the tile data into the block entities, then the entities.
  */
 public final class OldLiveGen {
     private static final byte[] NO_BLOCKS = new byte[256 * OldChunk.HEIGHT];
@@ -136,11 +141,29 @@ public final class OldLiveGen {
 
     /**
      * Grows {@code gen} at x/y/z. The generator may touch {@code radius} blocks to the sides, {@code depth} blocks
-     * below y (roots, trees that hang from a ceiling) and {@code height} blocks above.
+     * below y (roots, trees that hang from a ceiling) and {@code height} blocks above. What the generator puts
+     * into tile entities ({@link OldWorld#setTile}) and the entities it spawns ({@link OldWorld#spawnEntity}) inside
+     * that box are written as well.
      *
      * @return what the generator returned; on {@code false} nothing is written
      */
     public static boolean generate(ServerLevel level, OldGen gen, Random random, int x, int y, int z, int radius, int depth, int height) {
+        return run(level, gen, random, x, y, z, radius, depth, height, false);
+    }
+
+    /**
+     * Builds a whole structure with {@code gen} at x/y/z (an item or command placing it): like
+     * {@link #generate(ServerLevel, OldGen, Random, int, int, int, int, int, int)}, but like setBlockDirectly of the
+     * mods no block reacts to its neighbours while it is written (no grass or torch pops off half-built walls); the
+     * blocks find their neighbours (stairs, fences, door halves) afterwards.
+     */
+    public static boolean build(ServerLevel level, OldGen gen, Random random, int x, int y, int z, int radius, int depth, int height) {
+        return run(level, gen, random, x, y, z, radius, depth, height, true);
+    }
+
+    private static boolean run(ServerLevel level, OldGen gen, Random random, int x, int y, int z, int radius, int depth, int height,
+            boolean quiet) {
+        int flags = quiet ? Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE : Block.UPDATE_ALL;
         OldWorld world = new OldWorld(level.getSeed(), (cx, cz) -> new OldChunk(cx, cz, NO_BLOCKS, NO_BIOMES));
         int minY = Math.max(level.getMinY(), y - depth);
         int maxY = Math.min(level.getMaxY(), y + height);
@@ -219,11 +242,16 @@ public final class OldLiveGen {
                     }
                     BlockPos at = new BlockPos(x + dx, by, z + dz);
                     BlockState state = id == 0 ? Blocks.AIR.defaultBlockState() : OldBlockStates.get(id, meta);
+                    if (state.getBlock() instanceof DoorBlock) {
+                        state = door(world, state, at.getX(), by, at.getZ());
+                    }
+                    state = chest(state, at.getX(), by, at.getZ(),
+                            (cx, cy, cz) -> OldBlockStates.get(world.getBlockId(cx, cy, cz), world.getBlockMetadata(cx, cy, cz)));
                     if (state.getBlock() instanceof LeavesBlock) {
                         leaves.add(at);
                         leafStates.add(state.setValue(LeavesBlock.DISTANCE, Math.max(1, distance[i])));
                     } else {
-                        level.setBlock(at, state, Block.UPDATE_ALL);
+                        level.setBlock(at, state, flags);
                         written.add(at);
                     }
                 }
@@ -233,15 +261,54 @@ public final class OldLiveGen {
         for (BlockPos at : written) {
             BlockState state = level.getBlockState(at);
             BlockState shaped = Block.updateFromNeighbourShapes(state, level, at);
-            if (shaped != state) {
-                level.setBlock(at, shaped, Block.UPDATE_CLIENTS);
+            if (shaped != state && !(quiet && shaped.isAir())) {
+                level.setBlock(at, shaped, quiet ? Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE : Block.UPDATE_CLIENTS);
             }
         }
         // leaves last and without neighbour updates, as the 1.5.2 generators left them (see the chunk writer)
         for (int n = 0; n < leaves.size(); n++) {
             level.setBlock(leaves.get(n), leafStates.get(n), Block.UPDATE_CLIENTS);
         }
+        writeTiles(level, world, written);
+        spawnEntities(level, world, x - radius, minY, z - radius, x + radius, maxY, z + radius);
         return true;
+    }
+
+    /** What the 1.5.2 tile entities at {@code positions} held, into the block entities of today. */
+    private static void writeTiles(ServerLevel level, OldWorld world, List<BlockPos> positions) {
+        for (BlockPos at : positions) {
+            OldTile tile = world.getTile(at.getX(), at.getY(), at.getZ());
+            BlockEntity blockEntity = tile == null ? null : level.getBlockEntity(at);
+            if (blockEntity != null) {
+                OldChunkWriter.fillTile(blockEntity, tile, level.registryAccess(), at);
+                blockEntity.setChanged();
+                level.sendBlockUpdated(at, level.getBlockState(at), level.getBlockState(at), Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    /**
+     * Spawns the entities a 1.5.2 builder put into {@code world} (World.spawnEntityInWorld) inside the box, as the
+     * chunk writer creates them (mobs with what their constructor did, OldGameIds.initEntity).
+     */
+    private static void spawnEntities(ServerLevel level, OldWorld world, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+        for (int cx = minX >> 4; cx <= maxX >> 4; cx++) {
+            for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
+                for (OldEntity old : world.entities(cx, cz)) {
+                    if (old.x() < minX || old.x() >= maxX + 1 || old.z() < minZ || old.z() >= maxZ + 1 || old.y() < minY || old.y() > maxY + 1) {
+                        continue;
+                    }
+                    Entity entity = OldChunkWriter.entity(old, level, level.registryAccess(), 0, 0);
+                    if (entity == null) {
+                        continue;
+                    }
+                    if (!(entity instanceof HangingEntity)) {
+                        entity.snapTo(old.x(), old.y(), old.z(), old instanceof OldEntity.Mob mob ? mob.yaw() : 0.0F, 0.0F);
+                    }
+                    level.addFreshEntity(entity);
+                }
+            }
+        }
     }
 
     /**
@@ -271,15 +338,7 @@ public final class OldLiveGen {
                 }
             }
         }
-        for (BlockPos at : written) {
-            OldTile tile = world.getTile(at.getX(), at.getY(), at.getZ());
-            BlockEntity blockEntity = tile == null ? null : level.getBlockEntity(at);
-            if (blockEntity != null) {
-                OldChunkWriter.fillTile(blockEntity, tile, level.registryAccess(), at);
-                blockEntity.setChanged();
-                level.sendBlockUpdated(at, level.getBlockState(at), level.getBlockState(at), Block.UPDATE_CLIENTS);
-            }
-        }
+        writeTiles(level, world, written);
         for (BlockPos at : written) {
             BlockState state = level.getBlockState(at);
             BlockState shaped = Block.updateFromNeighbourShapes(state, level, at);

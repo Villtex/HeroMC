@@ -23,6 +23,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jspecify.annotations.Nullable;
 
@@ -112,6 +114,19 @@ public class HauntedArmorEntity extends ZuluMonster {
             }
             this.entityData.set(WAKE_UP_TIMER, Math.max(wakeUp - 1, 0));
         }
+    }
+
+    /** Saved so a structure mob still hovers in its cell after the chunk is loaded again (1.5.2 kept it in memory only). */
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putBoolean("ShouldHover", this.shouldHover);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.shouldHover = input.getBooleanOr("ShouldHover", false);
     }
 
     @Override

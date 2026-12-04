@@ -5,6 +5,7 @@ import hexxit.worldgen152.OldGameIds;
 import hexxit.worldgen152.OldModData;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
@@ -17,6 +18,7 @@ import projectzulu.block.gear.TombstoneBlockEntity;
 import projectzulu.entity.HauntedArmorEntity;
 import projectzulu.entity.MimicEntity;
 import projectzulu.gen.ZuluIds;
+import projectzulu.item.world.StructurePlacerItem;
 import projectzulu.gen.ZuluStructureContent;
 import projectzulu.world.LimitedMobSpawnerBlock;
 import projectzulu.world.LimitedMobSpawnerBlockEntity;
@@ -39,6 +41,17 @@ public final class ZuluWorld {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LimitedMobSpawnerBlockEntity>> LIMITED_MOB_SPAWNER_ENTITY =
             BLOCK_ENTITIES.register("limited_mob_spawner", () -> new BlockEntityType<>(LimitedMobSpawnerBlockEntity::new, LIMITED_MOB_SPAWNER.get()));
 
+    /** ItemStructurePlacer: one item per damage of 1.5.2 (oasis, pyramid, labyrinth, cemetery). */
+    public static final String[] STRUCTURE_PLACERS = {"oasis_structure_placer", "pyramid_structure_placer", "labyrinth_structure_placer",
+            "cemetary_structure_placer"};
+
+    static {
+        for (int kind = 0; kind < STRUCTURE_PLACERS.length; kind++) {
+            int k = kind;
+            ITEMS.registerItem(STRUCTURE_PLACERS[kind], p -> new StructurePlacerItem(k, p), p -> p.rarity(Rarity.RARE));
+        }
+    }
+
     private ZuluWorld() {
     }
 
@@ -48,6 +61,9 @@ public final class ZuluWorld {
         BLOCK_ENTITIES.register(modBus);
         OldBlockStates.register(ZuluIds.LIMITED_MOB_SPAWNER, () -> LIMITED_MOB_SPAWNER.get().defaultBlockState());
         OldGameIds.registerItem(ZuluIds.LIMITED_MOB_SPAWNER, ProjectZulu.MOD_ID + ":limited_mob_spawner");
+        for (int kind = 0; kind < STRUCTURE_PLACERS.length; kind++) {
+            OldGameIds.registerItem(ZuluIds.STRUCTURE_PLACER, kind, ProjectZulu.MOD_ID + ":" + STRUCTURE_PLACERS[kind]);
+        }
         registerStructureContent();
     }
 

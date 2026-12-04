@@ -35,7 +35,8 @@ Aufgaben.
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | erledigt |
 | T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | erledigt |
 | T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | erledigt |
-| T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | offen |
+| T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | erledigt (Editor → T8b) |
+| T8b | Project Zulu: Editor des Limited Mob Spawners | Opus 5.5, hoch | offen |
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | offen |
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | offen |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | offen |
@@ -282,6 +283,27 @@ Quelle: `mods/projectzulu/TODO.md`.
   brauchen. Sonst als Abweichung streichen.
 
 Prüfung: Testserver, Placer über FakePlayer, Ergebnis mit `/data` und Blockabfragen.
+
+**Status: erledigt.** Structure Placer (4 Items; `OldLiveGen.generate`/`build` schreiben jetzt auch Türen, Doppeltruhen,
+Tile-Daten und Entities), `ShouldHover` gespeichert, Dungeon-Befehle als Abweichung gestrichen (keine Vorlage nutzt
+sie, Vanilla-Befehle decken sie ab). Der Editor ist zu groß für diesen Teil: T8b. Geprüft am Testserver (Placer
+direkt und über FakePlayer, Truhen, Spawner, Grabsteine, Mimics).
+
+## T8b – Project Zulu: Editor des Limited Mob Spawners
+
+Quelle: `mods/projectzulu/TODO.md`, Original `projectzulu.common.dungeon` (`GuiLimitedMobSpawner`, `GUISelectionList`,
+`GUINBTList`, `GuiScrollingList`, `SpawnerFields`, `CreatureFields`, `NBTTree`/`NBTNode`/`Node`, `NBTHelper`,
+`PacketManagerMobSpawner`; zusammen ~2.000 Zeilen).
+
+- Rechtsklick im Kreativmodus öffnet den Editor (`BlockLimitedMobSpawner.onBlockActivated`). Reiner Client-Bildschirm,
+  kein Container: Werte des Spawners (Seite 0) und je Eintrag der Spawn-Liste (Mob, Gewicht, NBT-Baum der Mob-Daten,
+  Sound), Debug-Modus, „Save & Quit“ schickt die ganze NBT an den Server (Paket Client → Server nach
+  `menu-gui-263`, Server prüft Kreativmodus und Entfernung, dann `loadWithComponents`).
+- Optional: `SpawnSound` einer SpawnData abspielen (Datei aus `config/Project Zulu/CustomResources`), sonst als
+  Abweichung notieren.
+
+Prüfung: Paket über einen temporären Befehl (FakePlayer) auslösen und mit `/data get block` prüfen; Bildschirm nach
+`headless-client` oder „nur im Code geprüft“.
 
 ## T9 – Fehlende Renderer: LegendGear, Falling Meteors
 

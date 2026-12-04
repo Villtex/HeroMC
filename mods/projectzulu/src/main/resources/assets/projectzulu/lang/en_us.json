@@ -238,5 +238,9 @@
   "item.projectzulu.white_cloth_chestplate": "White Cloth Chestplate",
   "item.projectzulu.white_cloth_helmet": "White Cloth Helmet",
   "item.projectzulu.white_cloth_leggings": "White Cloth Leggings",
-  "itemGroup.projectzulu": "Project Zulu"
+  "itemGroup.projectzulu": "Project Zulu",
+  "item.projectzulu.oasis_structure_placer": "Oasis Structure Placer",
+  "item.projectzulu.pyramid_structure_placer": "Pyramid Structure Placer",
+  "item.projectzulu.labyrinth_structure_placer": "Labyrinth Structure Placer",
+  "item.projectzulu.cemetary_structure_placer": "Cemetary Structure Placer"
 }
