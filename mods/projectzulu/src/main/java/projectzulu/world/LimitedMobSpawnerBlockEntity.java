@@ -9,6 +9,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -43,7 +45,8 @@ import java.util.Optional;
  * {@code MaxNearbyEntities} of that kind are around. A mob gets the NBT of {@code SpawnData} written over it, or
  * initCreature (finalizeSpawn) without. {@code SpawnPotentials} picks the next SpawnData by weight. The saved keys are
  * those of 1.5.2; {@code EntityId} is an entity type id now (1.5.2 names such as "Chicken" are still understood).
- * Not ported: the spawn sound of a SpawnData (a file from the config folder) and the editor.
+ * The editor ({@code LimitedMobSpawnerScreen}) sends the whole saved data back ({@link #applyEditorData}). The spawn
+ * sound of a SpawnData is a sound event id now; files from the config folder of 1.5.2 are not loaded.
  */
 public class LimitedMobSpawnerBlockEntity extends BlockEntity implements Spawner {
     /** TileEntityLimitedMobSpawnData: weight, entity type, NBT written over the mob, spawn sound. */
@@ -94,7 +97,7 @@ public class LimitedMobSpawnerBlockEntity extends BlockEntity implements Spawner
     }
 
     /** The entity type of an id of today or a 1.5.2 entity name, or {@code null}. */
-    static @Nullable EntityType<?> entityType(String name) {
+    public static @Nullable EntityType<?> entityType(String name) {
         if (name.indexOf(':') >= 0) {
             Identifier id = Identifier.tryParse(name);
             return id == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
@@ -180,6 +183,7 @@ public class LimitedMobSpawnerBlockEntity extends BlockEntity implements Spawner
                 if (living != null) {
                     living.spawnAnim();
                 }
+                spawner.playSpawnSound(server);
                 spawned = true;
             }
         }
@@ -197,8 +201,35 @@ public class LimitedMobSpawnerBlockEntity extends BlockEntity implements Spawner
         TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         entity.saveWithoutId(output);
         CompoundTag tag = output.buildResult();
-        tag.merge(this.spawnerTags.properties());
+        CompoundTag properties = this.spawnerTags.properties().copy();
+        // a second mob with the UUID of the first would not be added to the world
+        properties.remove("UUID");
+        tag.merge(properties);
         entity.load(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
+    }
+
+    /** PacketManagerPlaySound: the SpawnSound of the current SpawnData, heard within 64 blocks. */
+    private void playSpawnSound(ServerLevel level) {
+        if (this.spawnerTags == null || this.spawnerTags.spawnSound().isEmpty()) {
+            return;
+        }
+        Identifier id = Identifier.tryParse(this.spawnerTags.spawnSound());
+        if (id != null) {
+            level.playSound(null, this.worldPosition, SoundEvent.createVariableRangeEvent(id), SoundSource.HOSTILE, 1.0F, 1.0F);
+        }
+    }
+
+    /**
+     * PacketManagerMobSpawner.processPacket: readFromNBT of what the editor sent (keys as {@link #saveAdditional}
+     * writes them), then forceUpdate.
+     */
+    public void applyEditorData(CompoundTag data) {
+        if (this.level == null) {
+            return;
+        }
+        this.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, this.level.registryAccess(), data));
+        this.setChanged();
+        this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
     }
 
     private void updateDelay(ServerLevel level) {
@@ -246,13 +277,15 @@ public class LimitedMobSpawnerBlockEntity extends BlockEntity implements Spawner
             Entity entity = type == null ? null : type.create(this.level, EntitySpawnReason.SPAWNER);
             if (entity != null) {
                 this.writeNBTTagsTo(entity, this.level);
+                // never added to the level, so it has no id; renderers ask for one (item model seeds)
+                entity.setId(-1 - (int) (this.worldPosition.asLong() & 0x3FFFFFFF));
             }
             this.displayEntity = entity;
         }
         return this.displayEntity;
     }
 
-    // ---- Spawner: a spawn egg sets the mob (instead of the editor of the original)
+    // ---- Spawner: a spawn egg sets the mob (besides the editor)
 
     @Override
     public void setEntityId(EntityType<?> type, RandomSource random) {

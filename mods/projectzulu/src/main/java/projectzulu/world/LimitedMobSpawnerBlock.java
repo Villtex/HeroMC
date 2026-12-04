@@ -1,6 +1,14 @@
 package projectzulu.world;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.network.PacketDistributor;
+import projectzulu.network.world.OpenLimitedMobSpawnerPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -16,8 +24,9 @@ import projectzulu.ZuluWorld;
 
 /**
  * BlockLimitedMobSpawner (Project Zulu|Dungeon, id 956): looks like the vanilla spawner, drops nothing but 15 to 43
- * experience, and spawns until its limit is reached ({@link LimitedMobSpawnerBlockEntity}). The editor the original
- * opened for players in creative mode is left out; a spawn egg sets the mob like on the vanilla spawner.
+ * experience, and spawns until its limit is reached ({@link LimitedMobSpawnerBlockEntity}). A player in creative
+ * mode opens the editor with a right click (GuiLimitedMobSpawner, {@code projectzulu.client.world.LimitedMobSpawnerScreen});
+ * a spawn egg still sets the mob like on the vanilla spawner.
  */
 public class LimitedMobSpawnerBlock extends BaseEntityBlock {
     public LimitedMobSpawnerBlock(Properties properties) {
@@ -27,6 +36,28 @@ public class LimitedMobSpawnerBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new LimitedMobSpawnerBlockEntity(pos, state);
+    }
+
+    /** A spawn egg goes on to the item (sets the mob), anything else opens the editor in creative mode. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+            BlockHitResult hit) {
+        if (stack.getItem() instanceof SpawnEggItem) {
+            return InteractionResult.PASS;
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
+    /** onBlockActivated: creative players get the editor. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isCreative()) {
+            return InteractionResult.PASS;
+        }
+        if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof LimitedMobSpawnerBlockEntity) {
+            PacketDistributor.sendToPlayer(serverPlayer, new OpenLimitedMobSpawnerPayload(pos));
+        }
+        return InteractionResult.SUCCESS;
     }
 
     @Override

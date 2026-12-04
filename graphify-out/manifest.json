@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796417124.043974,
-    "seen": 1796424317.9220405,
+    "mtime": 1796427470.0816202,
+    "seen": 1796427551.7061532,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -6114,9 +6114,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/menu-gui-263/SKILL.md": {
-    "mtime": 1796417124.0439048,
-    "seen": 1796424317.9687622,
-    "ast_hash": "fc4bee089db1963d698e93ef3164832f",
+    "mtime": 1796427501.573622,
+    "seen": 1796427551.7431085,
+    "ast_hash": "7603332f5c21f2840511f3f57fb172c4",
     "semantic_hash": ""
   },
   "mods/enchantingplus/original-assets.txt": {
@@ -24540,8 +24540,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/ProjectZulu.java": {
-    "mtime": 1796424266.4483612,
-    "seen": 1796424317.9380393,
+    "mtime": 1796427470.0744503,
+    "seen": 1796427551.7199483,
     "ast_hash": "1761b54c139cbfac741e315927f8cd68",
     "semantic_hash": ""
   },
@@ -25830,9 +25830,9 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/original-assets.txt": {
-    "mtime": 1796417126.0427723,
-    "seen": 1796424317.9688542,
-    "ast_hash": "8ce03b80c8ab7029f95281142ef5340e",
+    "mtime": 1796424936.3734696,
+    "seen": 1796427551.743183,
+    "ast_hash": "21c2b9f4534e84310fc29aeb6e4a4163",
     "semantic_hash": ""
   },
   "mods/projectzulu/tools/PORTING.md": {
@@ -26868,9 +26868,9 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/ZuluWorld.java": {
-    "mtime": 1796423593.7149348,
-    "seen": 1796424317.9380617,
-    "ast_hash": "6b55dd1a68ba708a74b8a238cc97ab8e",
+    "mtime": 1796425071.4002173,
+    "seen": 1796427551.7199647,
+    "ast_hash": "8d050fff0716b9d02a26a96638cc53ee",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/GearClient.java": {
@@ -26892,9 +26892,9 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/WorldClient.java": {
-    "mtime": 1796417126.044904,
-    "seen": 1796424317.9381094,
-    "ast_hash": "cfdf30f75370f81d0a68706946f08185",
+    "mtime": 1796425228.8228903,
+    "seen": 1796427551.7200224,
+    "ast_hash": "0731f67b2a7060ff942f3d4877b45620",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/gen/ZuluIds.java": {
@@ -42582,15 +42582,15 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/world/LimitedMobSpawnerBlock.java": {
-    "mtime": 1796417126.051238,
-    "seen": 1796424317.938325,
-    "ast_hash": "ae2f420ea9cb25bb57b93dadc71964f2",
+    "mtime": 1796425071.3995268,
+    "seen": 1796427551.7201748,
+    "ast_hash": "2691973de226100c60a835a1ea19acb9",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/world/LimitedMobSpawnerBlockEntity.java": {
-    "mtime": 1796417126.0513682,
-    "seen": 1796424317.9383264,
-    "ast_hash": "92ef663a6eb75c9144b02c51851e2e66",
+    "mtime": 1796426989.0191264,
+    "seen": 1796427551.7201762,
+    "ast_hash": "7a4c2caf2638b3a9d265552e4199f4a5",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/resources/assets/projectzulu/blockstates/aloe_vera.json": {
@@ -44778,9 +44778,9 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/TODO.md": {
-    "mtime": 1796424200.3741224,
-    "seen": 1796424317.9688525,
-    "ast_hash": "4305ca0d19afad67d394f8628ce04c09",
+    "mtime": 1796426986.0302513,
+    "seen": 1796427551.743181,
+    "ast_hash": "8de4871e30ce3d160143c1f5ac96d4f9",
     "semantic_hash": ""
   },
   "mods/secretrooms/src/main/java/secretrooms/SRBlocks.java": {
@@ -142122,9 +142122,9 @@
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796424200.3772657,
-    "seen": 1796424317.9687915,
-    "ast_hash": "feb761c72b3cf53becfc7364968dee2c",
+    "mtime": 1796426986.03074,
+    "seen": 1796427551.7431335,
+    "ast_hash": "8537cd7366fede180ffde5014dd14833",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
@@ -142593,6 +142593,42 @@
     "mtime": 1796423593.7225885,
     "seen": 1796424317.9386015,
     "ast_hash": "b26f13ea89cfb98ca9f207bb34a645ec",
+    "semantic_hash": ""
+  },
+  "mods/projectzulu/src/main/java/projectzulu/client/world/LimitedMobSpawnerScreen.java": {
+    "mtime": 1796427310.7736597,
+    "seen": 1796427551.7200944,
+    "ast_hash": "8c270a8eee10187e65e0ce225c2558ef",
+    "semantic_hash": ""
+  },
+  "mods/projectzulu/src/main/java/projectzulu/client/world/NameNode.java": {
+    "mtime": 1796425091.2706466,
+    "seen": 1796427551.7200956,
+    "ast_hash": "d1826d389966c82556a9ced04cf2b8a5",
+    "semantic_hash": ""
+  },
+  "mods/projectzulu/src/main/java/projectzulu/client/world/NbtNode.java": {
+    "mtime": 1796425091.2720468,
+    "seen": 1796427551.720097,
+    "ast_hash": "5755fb3a3a8029404361d7e800d20877",
+    "semantic_hash": ""
+  },
+  "mods/projectzulu/src/main/java/projectzulu/client/world/SpawnerEditorModel.java": {
+    "mtime": 1796425156.7054827,
+    "seen": 1796427551.7200983,
+    "ast_hash": "92beb0b3d01e12f1d503983d9fbb1828",
+    "semantic_hash": ""
+  },
+  "mods/projectzulu/src/main/java/projectzulu/network/world/LimitedMobSpawnerEditPayload.java": {
+    "mtime": 1796425071.386452,
+    "seen": 1796427551.7201686,
+    "ast_hash": "4030a214da5cb2b8169892eec29038fe",
+    "semantic_hash": ""
+  },
+  "mods/projectzulu/src/main/java/projectzulu/network/world/OpenLimitedMobSpawnerPayload.java": {
+    "mtime": 1796425071.3851268,
+    "seen": 1796427551.7201698,
+    "ast_hash": "94fad26fea0bf70aa1f494eaddeb9382",
     "semantic_hash": ""
   }
 }

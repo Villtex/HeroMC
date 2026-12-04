@@ -17,7 +17,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import projectzulu.block.gear.TombstoneBlockEntity;
 import projectzulu.entity.HauntedArmorEntity;
 import projectzulu.entity.MimicEntity;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import projectzulu.gen.ZuluIds;
+import projectzulu.network.world.LimitedMobSpawnerEditPayload;
+import projectzulu.network.world.OpenLimitedMobSpawnerPayload;
 import projectzulu.item.world.StructurePlacerItem;
 import projectzulu.gen.ZuluStructureContent;
 import projectzulu.world.LimitedMobSpawnerBlock;
@@ -59,12 +63,20 @@ public final class ZuluWorld {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        modBus.addListener(ZuluWorld::registerPayloads);
         OldBlockStates.register(ZuluIds.LIMITED_MOB_SPAWNER, () -> LIMITED_MOB_SPAWNER.get().defaultBlockState());
         OldGameIds.registerItem(ZuluIds.LIMITED_MOB_SPAWNER, ProjectZulu.MOD_ID + ":limited_mob_spawner");
         for (int kind = 0; kind < STRUCTURE_PLACERS.length; kind++) {
             OldGameIds.registerItem(ZuluIds.STRUCTURE_PLACER, kind, ProjectZulu.MOD_ID + ":" + STRUCTURE_PLACERS[kind]);
         }
         registerStructureContent();
+    }
+
+    private static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(LimitedMobSpawnerEditPayload.TYPE, LimitedMobSpawnerEditPayload.CODEC, LimitedMobSpawnerEditPayload::handle);
+        // handled by the client (projectzulu.client.WorldClient)
+        registrar.playToClient(OpenLimitedMobSpawnerPayload.TYPE, OpenLimitedMobSpawnerPayload.CODEC);
     }
 
     private static void registerStructureContent() {

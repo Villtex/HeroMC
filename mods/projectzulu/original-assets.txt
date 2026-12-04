@@ -259,3 +259,5 @@ mods/projectzulucore/sounds/mimicliving.ogg -> assets/projectzulu/sounds/mimicli
 mods/projectzulucore/sounds/mummyroar.ogg -> assets/projectzulu/sounds/mummyroar.ogg
 mods/projectzulucore/sounds/summonwhispers.ogg -> assets/projectzulu/sounds/summonwhispers.ogg
 mods/projectzulucore/sounds/MummyShortRoar.ogg -> assets/projectzulu/sounds/mummyshortroar.ogg
+mods/projectzuludungeon/mobspawnergui.png -> assets/projectzulu/textures/gui/mob_spawner.png
+mods/projectzuludungeon/creaturelistgui.png -> assets/projectzulu/textures/gui/creature_list.png

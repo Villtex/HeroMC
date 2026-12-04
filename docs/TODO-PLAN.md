@@ -36,7 +36,7 @@ Aufgaben.
 | T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | erledigt |
 | T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | erledigt |
 | T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | erledigt (Editor → T8b) |
-| T8b | Project Zulu: Editor des Limited Mob Spawners | Opus 5.5, hoch | offen |
+| T8b | Project Zulu: Editor des Limited Mob Spawners | Opus 5.5, hoch | erledigt |
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | offen |
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | offen |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | offen |
@@ -304,6 +304,12 @@ Quelle: `mods/projectzulu/TODO.md`, Original `projectzulu.common.dungeon` (`GuiL
 
 Prüfung: Paket über einen temporären Befehl (FakePlayer) auslösen und mit `/data get block` prüfen; Bildschirm nach
 `headless-client` oder „nur im Code geprüft“.
+
+**Status: erledigt.** Editor als reiner Client-Bildschirm mit den Texturen des Originals (`textures/gui/mob_spawner.png`,
+`creature_list.png` über `original-assets.txt`), Modell ohne Bildschirmklassen (`SpawnerEditorModel`), Spawn-Sound
+abgespielt. Geprüft: Modell und Paket am Testserver (FakePlayer: Werte, NBT-Wert ändern, ungültiger Eintrag
+verworfen, Überlebensmodus abgewiesen, Debug an/zurücksetzen), Bildschirm im Headless-Client. Dabei gefunden und
+behoben: der Anzeige-Mob im Spawner-Renderer hatte keine Entity-ID und brachte den Client zum Absturz.
 
 ## T9 – Fehlende Renderer: LegendGear, Falling Meteors
 

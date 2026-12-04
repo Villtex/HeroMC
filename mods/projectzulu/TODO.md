@@ -7,9 +7,13 @@
   Loslassen vor 16 Ticks `ZuluWorldGen.placeStructure` über `OldLiveGen.build` (schreibt auch Türen,
   Doppeltruhen, Tile-Daten und Entities). Abweichung: der Friedhof nimmt wie in der Weltgenerierung einen Zufall aus
   Seed und Position statt `world.rand`.
-- **Limited Mob Spawner, Editor** (→ T8b in `docs/TODO-PLAN.md`): `GuiLimitedMobSpawner` (NBT-Baum, Spawn-Listen, Debug-Modus, Pakete) fehlt. Ersatz:
-  ein Spawn-Ei setzt den Mob (Interface `Spawner`); Werte sonst per `/data`. `SpawnSound` einer SpawnData (Datei aus
-  `config/Project Zulu/CustomResources`) wird nicht abgespielt.
+- ~~**Limited Mob Spawner, Editor**~~ erledigt (T8b): `client/world/LimitedMobSpawnerScreen` (+ `SpawnerEditorModel`,
+  `NbtNode`, `NameNode`), Rechtsklick im Kreativmodus, Pakete `OpenLimitedMobSpawnerPayload`/`LimitedMobSpawnerEditPayload`
+  (Server prüft Kreativmodus und Reichweite). Spawn-Eier setzen den Mob weiterhin. Bewusste Abweichungen: Mobs und
+  Sounds als IDs von heute (Namensraum als erster Ordner), Compounds/Listen als SNBT statt „Name:Typ,…“, der
+  Debug-Knopf zeigt „Debug: On“ statt grau, „Recreate NBT“ lässt die UUID weg (und der Spawner entfernt sie beim
+  Übertragen), `SpawnSound` ist eine Sound-ID; eigene Sounddateien aus `config/Project Zulu/CustomResources` werden
+  nicht geladen.
 - ~~**ProjectZulu|Dungeon-Befehle**~~ `/playsound`, `/streamsound`, `/spawnentity`, `/placeblock`: bewusste Abweichung
   (T8). Keine Vorlage und kein Bauwerk des Packs nutzt sie (keine Befehlsblöcke); Vanilla `/playsound`, `/summon` und
   `/setblock` decken sie ab, `/playsound` hieße zudem wie der Vanilla-Befehl.

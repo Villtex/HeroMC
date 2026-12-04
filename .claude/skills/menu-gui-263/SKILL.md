@@ -92,3 +92,15 @@ Menüs, die von `ChestMenu`, `ShulkerBoxMenu` oder `DispenserMenu` erben, erkenn
 `mouseClicked` startet (und gibt `true` zurück), `mouseDragged` bewegt, `mouseReleased` beendet. Zustand, den
 `containerTick` aus Menüdaten neu aufbaut, nach **Inhalt** vergleichen (`equals`, `ItemStack.matches`), nicht nach
 Objekt, sonst geht ein laufendes Ziehen bei jeder Slot-Meldung verloren. Vorlage: `eplus.client.EnchantTableScreen`.
+
+## Screens ohne Container (Editoren, Vorbild: Project-Zulu-Spawner-Editor)
+
+- Öffnen vom Server: Block sendet ein `playToClient`-Paket (nur Kreativ), Client-Handler holt die Block-Entity und
+  öffnet den Screen mit `be.saveCustomOnly(registries)`. Speichern: `playToServer`-Paket mit `CompoundTag`, Server
+  prüft Kreativ + `isWithinBlockInteractionRange` und lädt mit `loadCustomOnly`. `projectzulu.client.world.LimitedMobSpawnerScreen`.
+- **Linke Maustaste ist in 26.3 `InputConstants.MOUSE_BUTTON_LEFT` (= 1, SDL3), nicht 0.** Eigene Klickflächen in
+  `mouseClicked(MouseButtonEvent, boolean)` vor `super` prüfen.
+- Seiten wechseln: Felder im Modell halten, dann `rebuildWidgets()`. `EditBox` hat kein `setFilter`, Ziffern im
+  `setResponder` filtern.
+- Anzeige-Entities, die nie in eine Welt kommen (`EntityType.create` für Renderer/Vorschau), brauchen `setId(...)`,
+  sonst wirft `getId()` „Tried to access entity ID before ID assignment“.
