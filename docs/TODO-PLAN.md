@@ -1,0 +1,295 @@
+# HeroMC – TODO-Plan (Restarbeiten nach Teil 27)
+
+Der eigentliche Port (Teile 1–27 in `docs/PLAN.md`) ist abgeschlossen. Dieser Plan sammelt alles, was in den
+`mods/*/TODO.md` und in den Offen-Notizen von `docs/PLAN.md` noch offen ist, und teilt es in Teile T1–T14 auf, die
+je in eine Session passen. Sagt der Nutzer „starte T<n>“, die Regeln unten und den Abschnitt T<n> lesen und genau
+diesen Teil abarbeiten.
+
+Nicht aufgenommen sind die **bewussten Abweichungen** der TODO-Dateien. Sie sind dokumentierte Entscheidungen, keine
+Aufgaben.
+
+## Regeln für jeden Teil
+
+1. **Vorbereitung:** Den Nutzer an Modell und Aufwand aus der Übersicht erinnern, dann sofort anfangen. Branch nach
+   `CLAUDE.md` („Branches“) holen. Den Abschnitt des Teils und die genannten TODO-Dateien lesen.
+2. **Erst prüfen, dann bauen:** Manche Punkte können inzwischen erledigt sein. Im Code nachsehen (graphify zuerst),
+   und Erledigtes nur abhaken.
+3. **Bauen und prüfen** wie in `docs/PLAN.md`, „Regeln für jeden Teil“, Schritt 5. Server-Prüfungen nach dem Skill
+   `server-tests-263`, Client-Prüfungen nach `headless-client`. Gibt es keinen Client, „nur im Code geprüft“ notieren.
+4. **Abschluss:**
+   - In der Quell-TODO-Datei Erledigtes streichen oder als erledigt markieren.
+   - Hier den Status des Teils eintragen.
+   - Skill-Check nach `CLAUDE.md`.
+   - `graphify update .`, `CI=true ./gradlew pack`, committen, pushen.
+5. Was sich als zu groß herausstellt, als eigenen Unterteil (z. B. T3b) hier eintragen, statt es halb liegen zu lassen.
+
+## Übersicht
+
+| Teil | Inhalt | Modell, Aufwand | Status |
+|---|---|---|---|
+| T1 | Aufräumen: veraltete TODO-Einträge abhaken | Sonnet 5.5, niedrig | offen |
+| T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | offen |
+| T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | offen |
+| T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | offen |
+| T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | offen |
+| T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | offen |
+| T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | offen |
+| T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | offen |
+| T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | offen |
+| T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | offen |
+| T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | offen |
+| T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | offen |
+| T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
+| T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
+
+Reihenfolge: T1 zuerst, weil es die Listen der anderen Teile verkürzt. Danach ist die Reihenfolge frei. Die
+Sichtprüfungen T12–T14 am besten nach den Teilen, die dieselben Mods ändern (T3/T5/T7 vor T12, T11 vor T13, T9/T10
+vor T14).
+
+---
+
+## T1 – Aufräumen: veraltete TODO-Einträge abhaken
+
+Quellen: `mods/twilightforest/TODO.md`, `mods/mantle/TODO.md`, `mods/tconstruct3/TODO.md`.
+
+Viele Einträge stammen aus frühen Unterteilen und wurden später erledigt, stehen aber noch als offen da.
+
+- **Twilight Forest, „Einhängepunkte“ (24a–24e):** Bei der Vorprüfung schon vorhanden: `TFBlocks.GROWER` (gesetzt in
+  `TwilightForest.java`), `TowerTermite`, `OreMagnet.doMagnet`, `hydra_trophy`, Fortschritte (15 Dateien, auch
+  `hunter.json`), `TFChunkGenerator.spawnOriginalMobs`. Noch im Code bestätigen:
+  - Bauwerke in `TFPopulator`, `TFFeature`-Spawnlisten, Biom-Spawns,
+  - Labyrinthbrecher in `MazestoneBlock.SPARED`, Amulette, Boss-Spawner,
+  - Ur-Ghast in der Ghast-Falle, Hydra-Einhängepunkte (`TAB_ITEMS`, `registerOld`, `setHomeTo`).
+  Die Abschnitte dann auf „erledigt“ kürzen.
+- **Mantle „Offen für spätere Teile“:**
+  - Erledigt sind vermutlich: Item-NBT von `SingleItemHandler`, Lebensmittel-Effekte, Item-Modelle, Spawn-Eier.
+  - Brennwerte, Entrinden und Blumentöpfe gehen nach T2.
+- **Tinkers 3 „Für die nächsten Teile“:** Die Einträge aus 27e–27i gegen den Stand nach 27k prüfen:
+  - `menuFactory`, Bottle-Tags, `MaterialItem.verifyTag`, `FluidDataSerializer`,
+  - Effekte der Modifikatoren, `GuiUtil.renderFluidTank`, Tank im Werkzeug-Inventar,
+  - Köpfe des Schleimschädels, Trim-Palette.
+  Den Rest in eine kurze Liste „offen“ zusammenziehen.
+- **`data-enabled.txt`:** Die 8 Ausschlüsse sind Recycling-Rezepte für Twilight-Forest-Rüstungen (arctic/yeti), die es
+  im 1.5.2-TF nicht gibt. Dauerhaft ausgeschlossen lassen und das im Kommentar dort festhalten.
+
+Prüfung: nur Doku. Den Bau nur laufen lassen, wenn Code angefasst wurde.
+
+## T2 – Mantle/Tinkers 3: Holz-Daten
+
+Quelle: `mods/mantle/TODO.md` („Offen für spätere Teile“).
+
+- **Brennwerte:** `data/neoforge/data_maps/item/furnace_fuels.json` in `mods/tconstruct3` kennt nur den Lohenblut-Eimer.
+  Nachtragen für die Holz-Sets Greenheart, Skyroot, Bloodshroom (Werte aus den 1.20.1-`Burnable*Item`-Aufrufen:
+  Holz 300, Knopf 100, Schild 200 …). Die Bedingung `worldgen152:world_type` `legacy: false` beibehalten.
+- **Entrinden:** Es gibt keine Strippable-Daten. Einträge in die Datenkarte `neoforge:transformable` bzw. das
+  26.3-Gegenstück für Stämme → entrindete Stämme, Holz → entrindetes Holz (in `api-263-lookup` nachsehen).
+- **Entflammbarkeit:** `data_maps/block/flammable.json` gibt es schon. Prüfen, ob alle Holzblöcke drinstehen.
+- **Blumentöpfe:** Prüfen, ob die Tinkers-Setzlinge in Töpfe gehen (Supplier-Konstruktor von `FlowerPotBlock`).
+  Wenn nicht, Topf-Blöcke an den Vanilla-Topf anmelden.
+- **Fluid-Transfer im Spiel:** `FluidContainerTransferManager` mit FakePlayer auslösen (Eimer in Tank, Flasche aus Tank).
+
+Prüfung: Testserver (Integrated), Crafter/Ofen über RCON. Skill `wood-sets-263`.
+
+## T3 – Tinkers 3: Client-Modelle und Modell-Lader
+
+Quelle: `mods/tconstruct3/TODO.md` (27f2, 27g2, 27i, 27j).
+
+- Block-Modell-Lader `tank`, `fluid_texture`, `material_block`, `gui` (`UniqueGuiModel`). Ohne sie meldet das
+  Client-Log „Failed to load model“.
+- Modifikator-Modelle `trim`, `banner`, `overslime`, `slimeskull`, `smashing_fluid` registrieren
+  (`todo/java/.../library/client/modifiers`).
+- `ToolModel.registerSmallTool` für die Gieß-/Schmelz-Anzeigen.
+- Flüssigkeit im Tank-Item-Modell: eigenes Item-Modell mit `TinkerSprites.fluidQuads`.
+- Flüssigkeitsfläche von Abfluss und Steuerung (1.20.1 `FluidTextureModel`).
+- Abkühl-Einblendung des Gussstücks (1.20.1 `CastingItemRenderTypeBuffer`).
+- Fehlerblock der Schmelzerei durch Wände (`ERROR_BLOCK`).
+- `maxSmelteryItemQuads` zählt Items statt Quads.
+- Blockmodelle `tconstruct3:block/slimy_mud_*` fehlen (Assets/Lader prüfen).
+- `TinkerClient`: Soul-Glass-Overlay.
+- `ToolStack.from` warnt bei Test-Stöcken mit `item_model` bei jedem Bild: still machen, wenn das Item kein Werkzeug ist.
+
+Prüfung: Client-Log ohne „Failed to load model“ für `tconstruct3:`, Screenshots von Tank, Schmelzerei und Gießtisch.
+Skill `tinkers3-263` (Client-Abschnitte).
+
+## T4 – Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks
+
+Quelle: `mods/tconstruct3/TODO.md` (27e, 27g).
+
+- Modifikator-Daten und -Rezepte, die noch aus sind, sowie `tinkering/tags/modifiers/`: einzeln einschalten,
+  Ladefehler im Log sammeln, beheben. T1 klärt vorher, was wirklich noch fehlt.
+- Gießrezepte, die beim Laden `ItemStack`s bauen (`ItemCastingRecipe`: `encyclopedia`, `mighty_smelting`), auf
+  `ItemOutput` umstellen und einschalten.
+- `LayoutIcon` (Tisch-Layouts) ohne `ItemStack` beim Laden.
+- BlockItem-Prüfung von `BlockItemProviderModule`.
+- Brau-Rezepte mit Schleimblöcken als `recipe/brewing`-Daten.
+- `mob_equipment` (Tinkers-Werkzeuge für Mobs).
+- `TinkerModifiers`/`TinkerTables`: Abgleich mit dem Original, ob Registrierungen fehlen.
+
+Prüfung: Testserver Integrated bis `Done` ohne `Registry loading errors`. Rezepte über RCON/Crafter. Skill `tinkers3-263`.
+
+## T5 – Tinkers 3: Gameplay-Reste
+
+Quelle: `mods/tconstruct3/TODO.md` (27h, 27j, 27k-Rest).
+
+- **EFLN-Explosion:** Die Kugel-Zerstörung des Originals nachbauen (eigene Blockliste statt des privaten Block-Teils
+  von `ServerExplosion`), auch in `ProjectileExplosionModule`.
+- `EntityMovementChangePacket` in `TinkerNetwork` registrieren (steht als `TODO 27j` auskommentiert).
+- `EnderSlimeTeleportEvent` gibt es schon. Prüfen, ob Listener (Modifikatoren) es auslösen bzw. abfangen.
+- Effekt-Tooltip des Kuchen-Items (`FoodCakeBlock`), über ein eigenes BlockItem oder `ItemTooltipEvent`.
+- Huckepack-Effekt: Symbol je Stufe (`carry`, `carry_2`, `carry_3`) über einen Client-Effekt-Renderer.
+- Geoden-Klänge (`GeodeItemObject.BudSize`).
+- Features `minecraft:geode`/`ore`/`tree` prüfen.
+- Punch-Knockback an Vanilla-Pfeilen.
+- Trims an den Rüstungs-Icons: Vanilla-Item-Modelle kennen keine fremden Trim-Materialien. Fälle für
+  `tconstruct3:*` in die Item-Definitionen der Vanilla-Rüstungen einhängen, oder die Lücke als Abweichung notieren.
+- Befehle `generate …` (Datagen-Hilfen, `todo/java`): entscheiden, ob portieren oder streichen (Hilfe nur für
+  Pack-Autoren). Empfehlung: streichen und in TODO.md als Abweichung notieren.
+- `wandererAncientToolWeight` für die Händler-Werkzeuge nutzen oder streichen.
+
+Prüfung: Testserver mit FakePlayer-Befehl (EFLN, Pfeile), Client für Tooltip, Symbole und Trims.
+
+## T6 – Mantle: Bauwerk-Vorschau im Buch
+
+Quellen: `mods/mantle/TODO.md` („Offen aus 27c“), `mods/mantle/todo-27k/`.
+
+- `ContentStructure`, `StructureElement`, `client/book/structure` portieren.
+- Eigener Picture-in-Picture-Renderer (`RegisterPictureInPictureRenderersEvent`) mit einer Vorlagen-Welt
+  (Template-Level mit den Blöcken der Struktur-NBT), drehbar mit der Maus wie im Original.
+- Tinkers nutzt die Vorschau auf 2 Buchseiten (Schmelzerei, Gießerei).
+
+Prüfung: Client-Screenshots beider Seiten. Danach `todo-27k/` löschen. Neues Wissen (PiP-Renderer) in
+`client-render-263` oder `tinkers3-263` festhalten.
+
+## T7 – Tinkers 1.4.3: Reste
+
+Quelle: `mods/tconstruct/TODO.md`.
+
+- **Farbige Herzen** (`newhearts.png`, schon im Jar): nach dem Muster von Mantles `ExtraHeartRenderHandler`
+  (`RenderGuiLayerEvent.Pre`, `player_health`), aber nur in Hexxit Legacy.
+- **TFoodStats:** Heilung ab Hunger 12 + 2 × Schwierigkeit statt 18, z. B. über ein Tick-Event, das die
+  Vanilla-Heilung ergänzt. Nur Legacy.
+- Tooltips der Erzbeeren-Busch-Items.
+- Fluid-Capability für die Tinkers-Flüssigkeiten in Tanks und Schmelzerei (Transfer-API), damit Rohre anderer Mods
+  greifen. Skill `compat-263`.
+- Meißel-Rezepte in JEI. Prüfen: 25f nennt eine JEI-Kategorie Meißel, ggf. nur abhaken.
+
+Prüfung: Testserver Legacy, Client für die Herzen.
+
+## T8 – Project Zulu: Structure Placer, Spawner-Editor, Befehle
+
+Quelle: `mods/projectzulu/TODO.md`.
+
+- **Structure Placer** (4 Varianten: Oase, Pyramide, Labyrinth, Friedhof). Ablauf nach der TODO-Datei. Vorher
+  `OldLiveGen` so erweitern, dass es neben Blöcken auch Tile-Daten (Truhen, Spawner, `OldTile.Mod`) und Entities
+  schreibt. Das nützt auch anderen Mods: Wissen in `worldgen152`-Skill eintragen.
+- **Schweben der Strukturmobs:** `setHovering` in `MimicEntity`/`HauntedArmorEntity` speichern.
+- **Limited Mob Spawner, Editor** (`GuiLimitedMobSpawner`): Menü nach `menu-gui-263`, Pakete Client → Server.
+  Wenn zu groß: als T8b abspalten.
+- Dungeon-Befehle `/playsound`, `/streamsound`, `/spawnentity`, `/placeblock`: prüfen, ob die Vorlagen sie
+  brauchen. Sonst als Abweichung streichen.
+
+Prüfung: Testserver, Placer über FakePlayer, Ergebnis mit `/data` und Blockabfragen.
+
+## T9 – Fehlende Renderer: LegendGear, Falling Meteors
+
+Quellen: `mods/legendgear/TODO.md`, `mods/meteorsmod/TODO.md`. Skill `client-render-263`.
+
+- **LegendGear:**
+  - Schwert im Sockel, Himmelsstrahl, Sternenstein-Hülle (Block-Entity-Renderer).
+  - Enderbomben-Ring, Sternenstrahl-Stern, Hakenkette (Entity-Renderer).
+  - Regenbogen-Erfahrungskugeln.
+  - Ziffern auf Köcher/Bombentasche (Item-Dekorator).
+  - Portal-Verzerrung von Spiegel und Ender-Rückruf.
+  - Leuchtender mystischer Samen bei Gewitter, blinkende Bombe.
+- **Falling Meteors:**
+  - Schildstrahl (Block-Entity-Renderer), Raumhelm der Kometenkatze.
+  - Meteor-Timer-Modell (statt halber Stufe).
+  - Partikelbilder aus `particles.png`.
+- **Wirbelwindstiefel:** Die doppelte Luftsteuerung nachrüsten, wenn einfach.
+
+Prüfung: Client-Screenshots. Danach die Punkte aus „Client-Prüfung offen“ beider Mods gleich mit ansehen.
+
+## T10 – Kleine Client-Reste
+
+Quellen: `mods/betterstorage`, `xreliquary`, `damageindicators`, `mapwriter` (je `TODO.md`).
+
+- **BetterStorage:**
+  - Hervorhebung des Slots am Rüstungsständer (Block-Umriss je Slot).
+  - Tooltip „Bound backpack …“ des Ender-Rucksacks.
+  - Inventory Tweaks: Screens anmelden, nur wenn es einen 26.3-Port gibt, sonst streichen.
+  - Frienderman und Endertruhe: Zufallsweg im Testserver beobachten.
+- **Reliquary:** Blinzel-Bilder von Salamander- und Gespensterauge (Overlay 0–3 alle 80 Ticks), z. B. über eine
+  Item-Modell-Eigenschaft mit der Spielzeit.
+- **Damage Indicators:**
+  - Weitere Häute (WoWLike, Minimal) und eine Auswahl, oder bewusst bei „Default“ bleiben.
+  - Einstell-GUIs: mindestens das Verschieben (`RepositionGui`).
+  - Verhalten mit Mehrteiler-Mobs (Enderdrache, Hydra, Naga) prüfen.
+- **MapWriter:**
+  - Untergrundkarte (im Pack aus, niedrige Priorität: streichen oder nachbauen).
+  - Spur (`playerTrailEnabled`) kurz im Client prüfen.
+
+## T11 – Twilight Forest: Mobs und Abgleich
+
+Quelle: `mods/twilightforest/TODO.md`. Skill `twilight-forest-263`, `mobs-263`.
+
+- **Boggard** (im Original „[NYI]“, ohne Ei, nirgends gespawnt): entscheiden, ob er registriert bleibt. Er gehört
+  nicht zum Spiel, also nur die Registrierung für alte Welten behalten und das notieren.
+- **Turm-Schneemann:** portieren, falls er im Original spawnt. Sonst wie Boggard behandeln.
+- `CommandTFLocate`: als `/twilightforest locate` (nächstes Bauwerk über `TFFeature.getNearestFeature`) für Tests.
+- Graskolorierung der TF-Biome prüfen.
+- **Kern gegen Original:** Der 1.5.2-Server erzeugt ohne Spieler keine Chunks der Dimension 7. Versuchen, im
+  Referenz-Server einen FakePlayer oder ein Lade-Ticket in Dim 7 zu setzen, dann `tools/expect.sh` vergleichen.
+  Wenn das nicht geht, als dauerhafte Lücke notieren.
+- **Hydra am Server** (Abschnitt „Ohne Spieler zu prüfen“):
+  - 7 Köpfe, Speichern/Laden,
+  - Kopf töten und Nachwachsen,
+  - `loot spawn` mit Trophäe.
+
+## T12 – Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3
+
+Quellen: `mods/tconstruct/TODO.md` („Client-Prüfung offen“ 25b–25f), `mods/tconstruct3/TODO.md` (27g2, 27h2, 27i,
+27j, 27k), `mods/mantle/TODO.md`. Skill `headless-client`.
+
+- **Tinkers 1.4.3 (Welt Hexxit Legacy):**
+  - Werkzeugmodelle, Bogen-Spannzustände, Pfeil- und Dolch-Renderer, Bratpfanne.
+  - Alle GUIs, Tische, Schmelzerei mit Renderern.
+  - Flüssigkeiten, Busch-Modelle, Schleimwelt, Handbuch, Tabs.
+  - Verbundenes Glas, Zugbrücke/Landmine (Tarnung, GUIs), Barrikaden.
+- **Tinkers 3 (Welt Hexxit Integrated):**
+  - Bildschirme der Tische, Schmelzerei, Legierer.
+  - Kanal, Kanonen, Werkzeug-Tank.
+  - Angelhaken, Flüssigkeitsstrahl, Werkzeug-Inventar, Tasten, Ladebalken, Abbau-Umrisse.
+  - Schleimschädel mit Köpfen am Spieler, Karten im Rahmen, Klarer Rüstungsständer.
+  - JEI-Kategorien, die noch nicht im Bild geprüft sind.
+  - Buch-Symbole „Tier 1 General/Ranged“, „Basic Ammo“.
+  - Legacy: ist alles `tconstruct3` ausgeblendet?
+- **Mantle:** verbundenes Glas, Tische mit Holz, Gauge-Tooltip, Nebenhand-Anzeige.
+
+Jeden gefundenen Fehler sofort beheben, wenn klein. Sonst als neuen Unterteil hier eintragen.
+
+## T13 – Client-Sichtprüfung: Twilight Forest
+
+Quelle: `mods/twilightforest/TODO.md`, alle Abschnitte „Client-Prüfung offen“ und „Im Client prüfen“.
+
+- **Dimension:** Himmel, Nebel, Sterne, Helligkeit, Portal und Partikel, Wasserfarben.
+- **Blöcke:**
+  - Nagastein-UV-Drehungen, magisches Laub, Moos-/Kleefleck.
+  - Kritter, Glühwürmchen.
+  - Turmblöcke, Ghast-Falle.
+- **Mobs:**
+  - Alle Modelle, besonders Fragewidder, Mückenschwarm, Zweibeiner-Hüte (`OldBiped`).
+  - Turm-Ghast.
+  - Bosse: Naga, Lich, Minoshroom, Ur-Ghast, Hydra (Hälse, Kiefer, Treffer der Teile).
+- **Ausrüstung:** Rüstungen, Item-Modelle, Trophäen, Entwerkbank-GUI, Karten (Zauber-, Labyrinth-, Erzkarte).
+
+## T14 – Client-Sichtprüfung: übrige Mods
+
+Quellen: „Client-Prüfung offen“ in `betterstorage`, `infernalmobs`, `legendgear`, `meteorsmod`, `secretrooms`,
+`xreliquary` (je `TODO.md`).
+
+- **BetterStorage:** Blockrenderer (Ausrichtung, Deckel), Rucksack am Spieler und am Frienderman, Screens, JEI.
+- **Infernal Mobs:** HUD (Name, Leiste, Modifikator-Zeilen), Partikel.
+- **LegendGear:** Partikel, Item-Modelle, Krug, Sockel, Stirnband/Stiefel am Spieler, JEI-Spezialrezepte.
+- **Falling Meteors:** Meteor-Modell, Alien Creeper, Kometenkatze, Detektor-Nadeln, Rüstungen.
+- **SecretRooms:** Tarn-Modell, Tönung, `/srm-show`, Einweg-Taste.
+- **Reliquary:** Billboards, Item-Tönungen, Kelch/Münze, Altar-Leuchten, JEI-Seiten.

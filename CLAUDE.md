@@ -14,6 +14,7 @@ Projektüberblick und Bauen/Starten stehen in `README.md`.
 ## Arbeitsweise beim Portieren
 
 - Die Arbeit ist in Teile aufgeteilt: `docs/PLAN.md`. Sagt der Nutzer „starte Teil N“, den Abschnitt „Regeln für jeden Teil“ und den Abschnitt von Teil N lesen und genau diesen Teil abarbeiten. Am Ende den Status in `docs/PLAN.md` und `README.md` eintragen, committen, pushen.
+- Restarbeiten nach dem Port stehen in `docs/TODO-PLAN.md` (Teile T1–T14). Sagt der Nutzer „starte T<n>“, dort die Regeln und den Abschnitt T<n> lesen und abarbeiten; Status dort eintragen.
 
 ## Branches
 
