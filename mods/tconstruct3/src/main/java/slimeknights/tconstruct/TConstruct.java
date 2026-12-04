@@ -92,6 +92,7 @@ public final class TConstruct {
         modBus.register(new TinkerAttributes(modBus));
         modBus.addListener(net.neoforged.neoforge.registries.RegisterEvent.class, TinkerCommons::registerSerializers);
         modBus.addListener(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent.class, slimeknights.tconstruct.shared.TinkerMaterials::addTrimMaterials);
+        modBus.addListener(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent.class, slimeknights.tconstruct.shared.TinkerItemComponents::register);
         slimeknights.tconstruct.library.materials.RandomMaterial.init();
         modBus.addListener(FMLCommonSetupEvent.class, event -> {
             slimeknights.tconstruct.library.modifiers.ModifierHooks.init();

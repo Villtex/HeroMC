@@ -16974,9 +16974,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/wood-sets-263/SKILL.md": {
-    "mtime": 1796400824.3871136,
-    "seen": 1796400883.4541554,
-    "ast_hash": "862de044eb643bcbad7255ecf268a42c",
+    "mtime": 1796401684.5172584,
+    "seen": 1796401746.154633,
+    "ast_hash": "d19ae84a42951cb25ae965d661653c15",
     "semantic_hash": ""
   },
   "mods/natura/original-assets.txt": {
@@ -129348,9 +129348,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/TConstruct.java": {
-    "mtime": 1796400650.254248,
-    "seen": 1796400731.8212051,
-    "ast_hash": "91ed3ce07146c1e4085203bd830b02c6",
+    "mtime": 1796401670.8010416,
+    "seen": 1796401746.1480265,
+    "ast_hash": "4049abadcfacc44147d92746b477f3ca",
     "semantic_hash": ""
   },
   "mods/tconstruct3/tools/convert_data.py": {
@@ -130932,9 +130932,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/TODO.md": {
-    "mtime": 1796400663.0890443,
-    "seen": 1796400731.8302786,
-    "ast_hash": "9a940704850db9e8e073b424e72b3885",
+    "mtime": 1796401684.5160644,
+    "seen": 1796401746.1547294,
+    "ast_hash": "70a5e1b61d613bf2bf913b713f213f0d",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/GaugeBlock.java": {
@@ -138311,12 +138311,6 @@
     "ast_hash": "20bca264daf6843b6c274120c7acd948",
     "semantic_hash": ""
   },
-  "mods/tconstruct3/src/main/resources/data/neoforge/data_maps/item/furnace_fuels.json": {
-    "mtime": 1796399523.9939897,
-    "seen": 1796400731.8253624,
-    "ast_hash": "9d3439c49cfe420b4589d88c4cc6a230",
-    "semantic_hash": ""
-  },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_bottle.json": {
     "mtime": 1796399523.9940217,
     "seen": 1796400731.825364,
@@ -141348,9 +141342,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/TinkerGadgets.java": {
-    "mtime": 1796399523.940394,
-    "seen": 1796400731.8213573,
-    "ast_hash": "94c703f5aa26b17ad79a0309eeacdebc",
+    "mtime": 1796401035.3199,
+    "seen": 1796401746.1481915,
+    "ast_hash": "21423d66d63c8c0288402e2be3b42348",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/block/DropperRailBlock.java": {
@@ -141564,9 +141558,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/world/TinkerWorld.java": {
-    "mtime": 1796399523.991956,
-    "seen": 1796400731.8252523,
-    "ast_hash": "2d0d45098ba0cd88c759f3085c8b80f5",
+    "mtime": 1796401035.3229535,
+    "seen": 1796401746.1507785,
+    "ast_hash": "5f33d11e9a173d60b84927f2ed582811",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/world/WorldClientEvents.java": {
@@ -141899,12 +141893,6 @@
     "ast_hash": "3290cae977ebbd29632242d12234ab61",
     "semantic_hash": ""
   },
-  "mods/tconstruct3/src/main/resources/data/neoforge/data_maps/item/compostables.json": {
-    "mtime": 1796399523.9939399,
-    "seen": 1796400731.8253613,
-    "ast_hash": "7a02e1eb679ed79b745f22d4269d981f",
-    "semantic_hash": ""
-  },
   "mods/tconstruct3/src/main/resources/data/worldgen152/tags/entity_type/integrated_only.json": {
     "mtime": 1796399523.9942002,
     "seen": 1796400731.825387,
@@ -142200,9 +142188,33 @@
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796400809.9036334,
-    "seen": 1796400883.4541824,
-    "ast_hash": "8a9854a3bdbdc5a6af8926d537af08d3",
+    "mtime": 1796401684.5168173,
+    "seen": 1796401746.1546504,
+    "ast_hash": "d25b3b7feea9d64269ae2ab0c589b4a3",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
+    "mtime": 1796401096.189128,
+    "seen": 1796401746.1496513,
+    "ast_hash": "920db99ab48e4ccb63aec272087b2e8a",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/compostable/chance_35.json": {
+    "mtime": 1796401035.2148335,
+    "seen": 1796401746.150968,
+    "ast_hash": "4c74fd184540e1c7b2393221ba5354c4",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/compostable/chance_40.json": {
+    "mtime": 1796401035.260445,
+    "seen": 1796401746.1509705,
+    "ast_hash": "d140aea3caf0bb74a99473f22cf61181",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/cooking/time_blazing_blood_bucket.json": {
+    "mtime": 1796401035.2727277,
+    "seen": 1796401746.1509724,
+    "ast_hash": "b9c9c04eceb88ee92ddf5339d89bc5ac",
     "semantic_hash": ""
   }
 }

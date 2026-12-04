@@ -154,7 +154,7 @@ public final class TinkerGadgets extends TinkerModule {
   }
 
   void commonSetup(final FMLCommonSetupEvent event) {
-    // compostables: data map neoforge:compostables (Hexxit data, Teil 27j)
+    // compostables: item component, see shared.TinkerItemComponents
     event.enqueueWork(() -> {
 
       DispenserBlock.registerBehavior(glowBall, new ShootProjectileDispenserBehavior(glowBallEntity.get()));

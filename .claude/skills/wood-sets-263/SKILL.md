@@ -27,6 +27,13 @@ Python-Generator erzeugt (Muster unten), nicht von Hand.
 - Ofen-Brennwert ist eine Item-Komponente: `p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)` (300),
   `COOKING_TIME_WOOD_ITEMS_LARGE` (200), `COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL` (100). Für Block-Items über
   `ITEMS.registerSimpleBlockItem(block, itemProps)`. Es gibt keine `furnace_fuels`-Data-Map mehr.
+- Eigener Brennwert (z. B. 30000): `cookingFuel` nimmt nur einen `ResourceKey<ContextIntProvider>` (Daten-Registry
+  `data/<ns>/context_int_provider/cooking/x.json`, Vorlage `minecraft:cooking/time_lava_bucket`: `div` von Zahl durch
+  `conditional`-Faktor). Für Fremd-Items ohne eigene Registrierung: `ModifyDefaultComponentsEvent` (Mod-Bus),
+  `event.modify(item, (b, ctx, unused) -> b.set(DataComponents.COOKING_FUEL, new CookingFuel(key, ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)))`.
+- Kompost: Item-Komponente `COMPOSTABLE` = `new Compostable(key)` (`p.compostable(key)`), Schlüssel aus `ContextIntProviders.COMPOSTABLE_*`
+  (0,3/0,5/0,65/0,85/1,0) oder eigene Datei `compostable/chance_NN.json` (Kopie von `low.json` mit `weighted_list` NN/100-NN).
+  Keine `compostables`-Datenkarte, kein `ComposterBlock.add`. Vorlage: `tconstruct3 shared/TinkerItemComponents`.
 - Feuer: `FireBlock.setFlammable` ist privat. Stattdessen Data-Map `data/neoforge/data_maps/block/flammable.json`:
   `{"values": {"mod:x": {"ignite_odds": 5, "burn_odds": 20}}}` (= `setBurnProperties(id, 5, 20)` von 1.5.2).
 - Nicht brennbares Holz (Tag `non_flammable_wood`, z. B. Tinkers-Schleimholz): weder `cookingFuel` noch `flammable`;

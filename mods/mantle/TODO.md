@@ -37,9 +37,8 @@ Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). 
   `Mantle.java` (Prädikat-Lader, `TagPreference.init`, `MantleCommand.init`, Konfiguration) stehen in `Mantle`.
 
 ## Offen
-- Nichts Mantle-spezifisches mehr offen aus T2. Zu klären (T4/T-Rest): `tconstruct3` `data_maps/item/furnace_fuels.json`
-  (Lohenblut-Eimer 30000) und `compostables.json` sind tot (26.3 kennt die Datenkarten nicht, WARN beim Start);
-  Brennwert wäre eine `cookingFuel`-Komponente mit eigenem `ContextIntProvider`.
+- Nichts Mantle-spezifisches mehr offen aus T2. Erledigt in T2b: `furnace_fuels.json`/`compostables.json` ersetzt durch
+  Item-Komponenten (`shared/TinkerItemComponents`, Daten `data/tconstruct3/context_int_provider`).
 - `registerWood(..., flammable=true)`: `Burnable*Item` ignorieren die Brennzeit (kein Aufrufer, alle 4 Sets sind `false`).
 
 Erledigt in T2: Entrinden (Datenkarte `neoforge:transformables`), Blumentöpfe (NeoForge trägt sie selbst ein),

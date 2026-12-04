@@ -336,7 +336,7 @@ public final class TinkerWorld extends TinkerModule {
   }
 
   static void commonSetup(final FMLCommonSetupEvent event) {
-    // 26.3: compostables (data map neoforge:compostables) and flammability (neoforge:flammable) are Hexxit data
+    // 26.3: compostables (item component, shared.TinkerItemComponents) and flammability (neoforge:flammable) are Hexxit data
     // (tconstruct3 data maps with the values of 1.20.1); heads dispense as equippable items
   }
 

@@ -29,7 +29,7 @@ Aufgaben.
 |---|---|---|---|
 | T1 | Aufräumen: veraltete TODO-Einträge abhaken | Sonnet 5.5, niedrig | erledigt |
 | T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | erledigt |
-| T2b | Tinkers 3: tote Datenkarten (Lohenblut-Eimer als Brennstoff, Kompostierbares) | Sonnet 5.5, mittel | offen |
+| T2b | Tinkers 3: tote Datenkarten (Lohenblut-Eimer als Brennstoff, Kompostierbares) | Sonnet 5.5, mittel | erledigt |
 | T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | offen |
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | offen |
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | offen |
@@ -122,6 +122,19 @@ und `compostables.json` wirken nicht: 26.3 kennt diese Datenkarten nicht (WARN b
 - **Kompost:** 26.3-Weg für Kompostierbares nachschlagen (`api-263-lookup`) und die Werte aus dem Original
   (`TinkerWorld.commonSetup`: Blätter 0,35/Nether 0,85, Setzlinge/Gras/Samen 0,35, Farn 0,65, Ranken 0,5, Wurzeln 0,4) eintragen.
 - Tote JSON-Dateien entfernen, wenn ersetzt. Prüfung am Testserver (Ofen, Komposter mit FakePlayer).
+
+Stand: erledigt. Beides sind Item-Komponenten, gesetzt über `ModifyDefaultComponentsEvent` in
+`slimeknights.tconstruct.shared.TinkerItemComponents` (statt in jeder Registrierung); die Werte (`ContextIntProvider`) sind ein
+Schlüssel in der Daten-Registry `context_int_provider`:
+- **Brennwert:** Lohenblut-Eimer `cooking_fuel` mit `data/tconstruct3/context_int_provider/cooking/time_blazing_blood_bucket.json`
+  (30000 geteilt durch den Reduktionsfaktor, Aufbau wie `time_lava_bucket`). Am Server per `FuelHelper.getBurnTime` mit Ofen:
+  30000 (Lavaeimer 20000, Kohle 1600). Weitere Brennwerte hatte das Original nicht (nur `FluidEvents.onFurnaceFuel`).
+- **Kompost:** Komponente `compostable`. Vanilla-Schlüssel wo passend (Farn 0,65 = `medium`, Ranken 0,5 = `low_medium`, Blätter
+  Nether 0,85 = `medium_high`, Kuchen 1,0 = `always_add_one`), neu `compostable/chance_35.json` (Blätter, Setzlinge, Gras, Samen)
+  und `chance_40.json` (Enderrinden-Wurzeln). Alle 34 Items mit 20.000 Würfen im Komposter (FakePlayer, `insertItem`) ausgezählt:
+  Abweichung unter 1 Prozentpunkt vom Original. Die Werte der alten `compostables.json` stimmten (Kuchen waren dort auch 1,0).
+- Tote Dateien `data_maps/item/furnace_fuels.json` und `compostables.json` gelöscht; WARN beim Start weg.
+- Komponenten lassen sich nicht per Welttyp abschalten; in Hexxit Legacy sind die Items ohnehin nicht erhältlich.
 
 ## T3 – Tinkers 3: Client-Modelle und Modell-Lader
 
