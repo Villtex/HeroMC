@@ -60,7 +60,8 @@ Jeder Mod wird deshalb gegen das dekompilierte Original als Referenz **neu gesch
   27k: JEI-Plugin (15 Kategorien), Handbücher, Befehle `/tconstruct3`, Schleimbäume für TreeCapitator; 1.4.3 ist in
   Integrated ganz aus (keine Erze/Inseln/Dorfhäuser, keine Code-Rezepte und Spielerereignisse), Kreativ-Tabs und JEI
   zeigen je Welttyp nur die passende Version. Geprüft: `expect.sh` Legacy 0 Abweichungen, beide Welttypen ohne Fehler,
-  auch mit den fremden Testmods; Bücher, Tabs und JEI im Client.
+  auch mit den fremden Testmods; Bücher, Tabs und JEI im Client. Nachtrag: Werkzeug-Gießen in JEI, Trankfarben,
+  farbige Extra-Herzen (Mantle), alte Werkzeuge beim fahrenden Händler, Tinkers-Trim-Materialien.
 - **Welttypen (Teil 26 erledigt):** „Hexxit Integrated“ ist der Standard (`minecraft:normal`: 26.3-Generierung
   plus Hexxit-Inhalte, offen für fremde 26.3-Mods: deren Biome, Bauwerke, Rohre und Werkzeuge arbeiten mit der Welt).
   „Hexxit Legacy (1.5.2)“ (`hexxit:legacy`) ist die bitgenaue 1.5.2-Welt. Am Server: `level-type=hexxit\:legacy` in
