@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796398274.1319845,
-    "seen": 1796398456.069654,
+    "mtime": 1796398874.7799575,
+    "seen": 1796399047.4923882,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -684,9 +684,9 @@
     "semantic_hash": ""
   },
   "docs/PLAN.md": {
-    "mtime": 1796075379.384386,
-    "seen": 1796398456.1026905,
-    "ast_hash": "97bc5489c637fd861f0661402d83e9c8",
+    "mtime": 1796398893.9962814,
+    "seen": 1796399047.5247798,
+    "ast_hash": "3a538bb42257a657cf8d8aad45cc41f5",
     "semantic_hash": ""
   },
   ".mcp.json": {
@@ -94818,9 +94818,9 @@
     "semantic_hash": ""
   },
   "buildSrc/src/main/groovy/hexxit/ImportTagAssets.groovy": {
-    "mtime": 1796076273.9359944,
-    "seen": 1796398456.069665,
-    "ast_hash": "26641c7ebb1667d3127ce7744041fcc4",
+    "mtime": 1796398802.287552,
+    "seen": 1796399047.4923975,
+    "ast_hash": "8cd1bc23650fff9b284d3ac21a257a5c",
     "semantic_hash": ""
   },
   "mods/mantle/src/converted/data/mantle/mantle/fluid_transfer/beetroot_soup_empty.json": {
@@ -129372,9 +129372,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/tinkers3-263/SKILL.md": {
-    "mtime": 1796075379.3803859,
-    "seen": 1796398456.102679,
-    "ast_hash": "28627e367f7a9e2fd4201a55b6135c2b",
+    "mtime": 1796398900.7799563,
+    "seen": 1796399047.524767,
+    "ast_hash": "ee1d6711e1f2950a42d2bddc47c63a8f",
     "semantic_hash": ""
   },
   "mods/mantle/data-enabled.txt": {
@@ -129384,9 +129384,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/TODO.md": {
-    "mtime": 1796075380.144386,
-    "seen": 1796398456.1027431,
-    "ast_hash": "4239e78bd5daa418fe02d9f5b74f51e2",
+    "mtime": 1796398893.994593,
+    "seen": 1796399047.5248325,
+    "ast_hash": "ca24665e3fa3530e87d389fd290afe80",
     "semantic_hash": ""
   },
   "mods/tconstruct3/data-enabled.txt": {
@@ -130932,9 +130932,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/TODO.md": {
-    "mtime": 1796075380.108386,
-    "seen": 1796398456.102721,
-    "ast_hash": "b3d79646d0ff4e99e065ba943466f25e",
+    "mtime": 1796398893.994911,
+    "seen": 1796399047.5248094,
+    "ast_hash": "d920d08fb78f9de1cf59850e7b2f621b",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/GaugeBlock.java": {
@@ -136596,9 +136596,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/recipe/casting/DisplayCastingRecipe.java": {
-    "mtime": 1796075380.2233996,
-    "seen": 1796398456.0992951,
-    "ast_hash": "0a1f92a14b2c5bf7ff6d193a5ace0e0b",
+    "mtime": 1796398691.3087723,
+    "seen": 1796399047.5206563,
+    "ast_hash": "a58078cf914292c61b4f3f67347ccb2b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/recipe/casting/ICastingContainer.java": {
@@ -142152,9 +142152,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/client/ExtraHeartRenderHandler.java": {
-    "mtime": 1796075971.4614773,
-    "seen": 1796398456.0776124,
-    "ast_hash": "2035e2820d4bdc74d9eb5ab401367c68",
+    "mtime": 1796398691.323252,
+    "seen": 1796399047.5008216,
+    "ast_hash": "947e26e3ab42c0563b1e2d6e995cd415",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/minecraft/tags/villager_trade/wandering_trader/uncommon.json": {

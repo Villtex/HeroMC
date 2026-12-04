@@ -2888,3 +2888,7 @@ Prüfen mit `/locate` und Chunk-Stichproben (Skill `integrated-263`); `expect.sh
 - **Offen** (`mods/tconstruct3/TODO.md`): Bauwerk-Vorschau im Buch und Extra-Herzen (`mods/mantle/todo-27k`), Symbole der
   Tier-Abschnitte im Buch, Trank-Flüssigkeiten ohne Textur in JEI, Tool-Casting-Anzeigen (slime_skull, slimelytra,
   plate_shield), `generate`-Befehle, `Config.toolTweaks`, `verifyTagAfterLoad`, Händler-Werkzeuge (27j), Trim-Palette.
+- **Nachtrag 27k-Rest (✅):** Werkzeug-Gießen in JEI (Rezepttyp `tconstruct3:data` zum Client), Trank-Farben,
+  Buch-Symbole, Extra-Herzen, Händler-Werkzeuge (Daten), Trim-Materialien im 26.3-Format, `verifyTagAfterLoad` beim
+  Einloggen; `toolTweaks` entfällt. Offen bleiben Bauwerk-Vorschau im Buch und `generate`-Befehle. Details in
+  `mods/tconstruct3/TODO.md` („27k-Rest“).

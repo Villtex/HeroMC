@@ -62,7 +62,7 @@ public class ExtraHeartRenderHandler {
   /** Background container for absorption hearts */
   private static final int ABSORPTION_CONTAINER = 234;
 
-  private final Minecraft mc = Minecraft.getInstance();
+  private Minecraft mc;
   /** Offsets for each heart position */
   private final int[] offsets = new int[20];
 
@@ -87,6 +87,10 @@ public class ExtraHeartRenderHandler {
   private void renderHealthbar(RenderGuiLayerEvent.Pre event) {
     if (event.isCanceled() || !VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName())) {
       return;
+    }
+    // registered from the mod constructor, before the Minecraft instance exists
+    if (this.mc == null) {
+      this.mc = Minecraft.getInstance();
     }
     HeartRenderer renderer = Config.HEART_RENDERER.get();
     if (renderer == HeartRenderer.DISABLE || HexxitWorldType.clientLegacy()) {

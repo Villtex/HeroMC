@@ -404,3 +404,9 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
 - Eigene Buch-Schrift nie die geteilte `BookScreen.getUniformFont()` (setzt `BookData.load` auf null → NPE beim
   Blättern), sondern `BookScreen.newUniformFont()`. Buch-JSON nutzt noch `tconstruct3:tag_not_empty` (registriert).
 - Sprachschlüssel im Code: `"command.tconstruct."` → `"command.tconstruct3."` (der Asset-Import benennt nur die Dateien um).
+
+## Rezepte im Client (27k-Rest)
+- 26.3 schickt nur Rezepttypen, die per `OnDatapackSyncEvent#sendRecipes` angemeldet sind (`TinkerTables`, `TinkerSmeltery`).
+  Caches, die sich beim Laden der Rezepte füllen (`MaterialCastingLookup` über `material_fluid` im Typ `tconstruct3:data`),
+  sind im Client sonst leer → JEI-Anzeigen leer ohne Absturz. Prüfen: Meldung „no fluid casting matches conditions“.
+- Altes NBT in Buch-JSON (`"type": "forge:nbt"`) läuft über `IngredientData.nbtStackFactory` (`TinkerBook.legacyBookStack`).

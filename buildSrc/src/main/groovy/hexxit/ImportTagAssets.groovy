@@ -316,6 +316,10 @@ abstract class ImportTagAssets extends DefaultTask {
             if (tint != null && model.type == 'minecraft:model') {
                 model = model + [tints: [[type: 'minecraft:constant', value: tint]]]
             }
+            // potion bucket: contents (layer0) tinted by the potion_contents component (1.20.1 item color handler)
+            if (name == 'potion_bucket' && model.type == 'minecraft:model') {
+                model = model + [tints: [[type: 'minecraft:potion', default: -524040]]]
+            }
             Files.createDirectories(items)
             Files.writeString(dst, groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([model: model])), StandardCharsets.UTF_8)
             written++

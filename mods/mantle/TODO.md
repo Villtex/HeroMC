@@ -1,7 +1,7 @@
 # Mantle 1.11.117 auf 26.3 – Stand nach Teil 27c
 
 Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). Was noch nicht portiert ist, liegt in
-`mods/mantle/todo-27k/` (Bauwerk-Vorschau der Bücher, Extra-Herzen), gestrichene Klassen in `mods/mantle/todo/dropped/`. Beides wird nicht kompiliert. Vorgehen je Paket: nach `src/main/java` verschieben, kompilieren,
+`mods/mantle/todo-27k/` (Bauwerk-Vorschau der Bücher), gestrichene Klassen in `mods/mantle/todo/dropped/`. Beides wird nicht kompiliert. Vorgehen je Paket: nach `src/main/java` verschieben, kompilieren,
 `python3 tools/fix_by_errors.py <log>` laufen lassen, Rest von Hand (Skill `tinkers3-263`, Abschnitt „Port-Werkzeuge“).
 
 ## Fertig (src/main)
@@ -62,8 +62,7 @@ Stand: Kern (27b) und Client (27c) portiert und bauen (`mods/mantle/src/main`). 
 - **Bauwerk-Vorschau in Büchern** (`ContentStructure`, `StructureElement`, `client/book/structure`, in `todo-27k/`):
   braucht einen eigenen Picture-in-Picture-Renderer (`RegisterPictureInPictureRenderersEvent`) mit einer Template-Welt;
   bis dahin zeigt `mantle:structure` Titel und Text. Tinkers nutzt es auf 2 Seiten (Schmelzerei, Gießerei).
-- **Extra-Herzen** (`ExtraHeartRenderHandler`, in `todo-27k/`): nur in Integrated zeichnen (Legacy hat die Herzen von
-  Tinkers 1.4.3), Vanilla-Herz-Sprites `hud/heart/*` statt `icons.png`. Bis dahin zeichnet Vanilla.
+- **Extra-Herzen:** erledigt (27k-Rest), `client/ExtraHeartRenderHandler` über `RenderGuiLayerEvent.Pre` (`player_health`), nur Integrated.
 - **Item-Modelle**: 26.3 braucht `assets/<ns>/items/<id>.json`. Für Tische mit Holztextur (`mantle:retextured` am
   Item), `mantle:nbt_key` (Varianten über `minecraft:select` auf einer Komponente) und alle Tinkers-Items legen 27f–27h
   die Item-Definitionen an; die Modell-Lader backen bis dahin das Standard-Aussehen.

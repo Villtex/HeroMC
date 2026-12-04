@@ -73,8 +73,7 @@ Stand nach 27i (Schmelzerei und Gießerei). Ausführlich: Skill `tinkers3-263`, 
 ## Teil 27j
 
 Offen aus 27j (Hauptsession):
-- **Händler:** alte Werkzeuge beim fahrenden Händler (1.20.1 `WandererTradesEvent`, `AncientToolItemListing`) fehlen; Handel
-  ist in 26.3 Daten (`trade_set`/`villager_trade`) und braucht eine Item-Funktion „zufälliges altes Werkzeug“.
+- **Händler:** erledigt (27k-Rest), siehe unten.
 - **EFLN:** Explosion bricht nicht mehr alle Blöcke in einer Kugel (Block-Teil von `ServerExplosion` privat), Vanilla-Form
   mit EFLN-Schaden; gilt auch für `ProjectileExplosionModule` (TODO dort).
 - **Paket** `EntityMovementChangePacket` (TinkerNetwork, TODO 27j) nicht registriert; Kuchen-Tooltips fehlen.
@@ -135,10 +134,36 @@ Offen / vereinfacht:
   Mantles `RetexturableRecipeExtension` (Fokus-Verknüpfung Textur ↔ Ergebnis fehlt), `ClickableIngredient`,
   `IRecipeTooltipReplacement`, `PotionSubtypeInterpreter` (Trank-Subtypen über `POTION_CONTENTS`), `ImmersiveEngineering`,
   `craftingtweaks`, `jsonthings`, `DietPlugin`.
-- **Log beim Start:** „Failed to create display recipes for Tool Casting … slime_skull/*, slimelytra, plate_shield: no
-  fluid casting matches conditions“ (Daten/MaterialCastingLookup prüfen).
+- **Werkzeug-Gießen in JEI:** erledigt (27k-Rest), siehe unten.
 - Nicht im Bild geprüft: Modifikatoren, Abtrennen, Entity-Schmelzen, Gießerei, Brennstoff, Teilebauer, Arbeitstisch,
   Werkbank-Erweiterungen (Materials/Overslime/Reparatur), Transfer-Knöpfe, Tank-Klick in Schmelzerei-Bildschirmen,
   Hexxit Legacy (alles tconstruct3 ausgeblendet?).
 - `SlotIngredientRenderer`: Slot-Symbole fest aus `models/item/creative_slot.json` übernommen (keine Overrides mehr).
 - Entity-Darstellung (`EntityIngredientRenderer`) und das halbtransparente Werkzeug in „Werkzeugbau“ nur kurz gesehen.
+
+## 27k-Rest (erledigt)
+
+- **Werkzeug-Gießen in JEI:** Ursache war, dass `tconstruct3:data` (Material-Flüssigkeiten `material_fluid`, Modifikator-
+  Bergung) nicht zum Client ging → `MaterialCastingLookup` im Client leer, alle `ToolCastingRecipe`-Anzeigen leer (nicht
+  nur slime_skull/slimelytra/plate_shield). Jetzt in `TinkerSmeltery` mitgeschickt; Caches werden beim Abmelden geleert
+  (`ClientPlayerNetworkEvent.LoggingOut` → `RecipeCacheInvalidator.reload(true)`). Becken-Gießen ohne Gussform
+  (`fake_storage_block_casting`) darf in der Anzeige keine Gussform haben (`DisplayCastingRecipe.Builder.build`).
+- **Trank-Flüssigkeit:** Farbe je Stapel über `FluidTextureManager.setStackTint` (`FluidClientEvents`), Trank-Eimer mit
+  Tint-Quelle `minecraft:potion` (ImportTagAssets). Im Client geprüft (JEI: Schnelligkeit hellblau).
+- **Buch-Symbole:** altes NBT im Buch (`Material`, `tic_materials`, `tic_display`, `Damage`) → Komponenten
+  (`TinkerBook.legacyBookStack` als `IngredientData.nbtStackFactory`). Im Client geprüft.
+- **Händler-Werkzeuge:** `villager_trade` `tconstruct3:wandering_trader/ancient_*` (5 alte Werkzeuge, Zufallsmaterialien
+  über `tconstruct3:add_tool_data`, 32 Smaragde, nur Integrated) im Tag `minecraft:wandering_trader/uncommon`; etwa jeder
+  zweite Händler. Preis frei gewählt (Original nicht zur Hand), `Config.wandererAncientToolWeight` ungenutzt.
+- **Trim-Materialien:** 16 × `trim_material` im 26.3-Format (`palette_id` `tconstruct3:trim/<name>`, Konverter), Paletten
+  nach `textures/palettes/trim/` und Atlanten auf `minecraft:trim_base` (ImportTagAssets), `provides_trim_material` an den
+  Barren/Kristallen (`TinkerMaterials.addTrimMaterials`). Am Server geprüft (Kobaltbarren → `tconstruct3:cobalt`).
+  Offen: Vanilla-Rüstungs-Icons haben keine Fälle für fremde Trim-Materialien (Item-Symbol ohne Trim, Rüstung am Körper ok?),
+  Sichtprüfung im Client.
+- **verifyTagAfterLoad:** Werkzeuge und Teile im Inventar und in der Endertruhe beim Einloggen und nach Daten-Reload
+  (`ToolEvents.verifyTools`); Stapel in Kisten erst beim Benutzen.
+- **Config.toolTweaks:** entfällt (Feuer-/Explosionsschutz-Slots sind in 26.3 Verzauberungsdaten).
+- **Extra-Herzen** (Mantle): portiert, im Client geprüft (60 Leben = eine gelbe Reihe, Absorption darüber).
+
+Noch offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer mit Vorlagen-Welt),
+Befehle `generate …` (Datagen-Hilfen für Pack-Autoren, in `todo/java`).
