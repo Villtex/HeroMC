@@ -109,6 +109,12 @@ public class ModifierEvents {
   /** Volatile data int for making a modifier on a shield grant reflecting */
   public static final Identifier REFLECTING = TConstruct.getResource("reflecting");
 
+  /** Port 26.3: punch on vanilla arrows */
+  @SubscribeEvent
+  static void onArrowHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+    slimeknights.tconstruct.tools.modules.ranged.common.PunchModule.onArrowHurt(event);
+  }
+
   @SuppressWarnings("removal")
   @SubscribeEvent
   static void onKnockback(LivingKnockBackEvent event) {
@@ -519,14 +525,7 @@ public class ModifierEvents {
             target.setArrowCount(target.getArrowCount() + 1);
           }
 
-          // knockback from punch
-          int knockback = 0; // Port 26.3: punch is an enchantment effect of the weapon, applied by vanilla knockback
-          if (knockback > 0) {
-            Vec3 knockbackVec = arrow.getDeltaMovement().multiply(1.0D, 0.0D, 1.0D).normalize().scale(knockback * 0.6D);
-            if (knockbackVec.lengthSqr() > 0.0D) {
-              target.push(knockbackVec.x, 0.1D, knockbackVec.z);
-            }
-          }
+          // knockback from punch: PunchModule.onArrowHurt (LivingDamageEvent.Post, the arrow is the direct entity)
 
           if (!level.isClientSide() && livingOwner != null) {
             EnchantmentHelper.doPostAttackEffects((net.minecraft.server.level.ServerLevel) level, target, damageSource);

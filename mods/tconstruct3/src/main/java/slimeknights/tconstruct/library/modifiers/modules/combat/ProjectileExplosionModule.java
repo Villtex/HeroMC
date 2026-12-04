@@ -119,10 +119,9 @@ public record ProjectileExplosionModule(LevelingValue radius, float eflnBonus, L
         // controlled by persistent data so another modifier can set this, we use fins
         CustomExplosion explosion;
         if (persistentData.getBoolean(EFLN)) {
-          // TODO 27j: EFLNExplosion (spherical block pattern, gadgets); until then a normal explosion with the bonus
-          explosion = new CustomExplosion(
-            world, location, radius + eflnBonus, projectile, null,
-            power, damageSource, knockback.computeForScale(level), null,
+          explosion = new slimeknights.tconstruct.gadgets.entity.EFLNExplosion(
+            world, location, radius + eflnBonus, projectile,
+            power, damageSource, knockback.computeForScale(level),
             placeFire, blockInteraction
           );
         } else {

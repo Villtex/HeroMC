@@ -85,6 +85,14 @@ public final class TinkerGadgets extends TinkerModule {
   // foods
   public static final EnumObject<FoliageType,FoodCakeBlock> cake;
   public static final ItemObject<FoodCakeBlock> magmaCake;
+  /** Cake items with the effect tooltip of the block (26.3: blocks have no tooltip) */
+  private static final java.util.function.Function<FoodCakeBlock, net.minecraft.world.item.BlockItem> CAKE_ITEM = block -> new slimeknights.mantle.item.BlockTooltipItem(block, UNSTACKABLE_PROPS) {
+    @Override
+    public void appendHoverText(net.minecraft.world.item.ItemStack stack, @javax.annotation.Nullable net.minecraft.world.level.Level level, java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+      block.appendHoverText(tooltip);
+      super.appendHoverText(stack, level, tooltip, flag);
+    }
+  };
   static {
     BlockBehaviour.Properties CAKE = builder(SoundType.WOOL).forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED);
     cake = BLOCKS.registerEnum(FoliageType.values(), "cake", type -> {
@@ -92,8 +100,8 @@ public final class TinkerGadgets extends TinkerModule {
         return new InvertedCakeBlock(CAKE, TinkerFood.ICHOR_CAKE, EffectCombination.BLOCK);
       }
       return new FoodCakeBlock(CAKE, TinkerFood.getCake(type), type == FoliageType.ENDER ? EffectCombination.ADD : EffectCombination.BLOCK);
-    }, UNSTACKABLE_BLOCK_ITEM);
-    magmaCake = BLOCKS.register("magma_cake", () -> new FoodCakeBlock(CAKE, TinkerFood.MAGMA_CAKE, EffectCombination.BLOCK), UNSTACKABLE_BLOCK_ITEM);
+    }, CAKE_ITEM);
+    magmaCake = BLOCKS.register("magma_cake", () -> new FoodCakeBlock(CAKE, TinkerFood.MAGMA_CAKE, EffectCombination.BLOCK), CAKE_ITEM);
   }
 
   // Shurikens

@@ -518,15 +518,6 @@ public class ToolInventoryCapability extends InventoryModifierHookIterator<Modif
   }
 
 
-  /** Factory of the tool inventory menu (Teil 27h: {@code ToolContainerMenu::new}) */
-  @FunctionalInterface
-  public interface MenuFactory {
-    net.minecraft.world.inventory.AbstractContainerMenu create(int id, Inventory inventory, ItemStack stack, IItemHandler handler, int slotIndex);
-  }
-  /** Set by the tool menu, null until then */
-  @Nullable
-  public static MenuFactory menuFactory = null;
-
   /** Opens the tool inventory container if an inventory is present on the given tool */
   public static InteractionResult tryOpenContainer(ItemStack stack, IToolStackView tool, Player player, EquipmentSlot slotType) {
     return tryOpenContainer(stack, tool, tool.getDefinition(), player, slotType);
@@ -551,11 +542,8 @@ public class ToolInventoryCapability extends InventoryModifierHookIterator<Modif
     // open if we have any slots or we have a crafting table
     if (handler.getSlots() > 0 || ModifierUtil.checkVolatileFlag(stack, CRAFTING_TABLE) || ModifierUtil.checkVolatileFlag(stack, INVENTORY_CRAFTING)) {
       if (player instanceof ServerPlayer serverPlayer) {
-        if (menuFactory == null) {
-          return InteractionResult.PASS; // TODO 27h: ToolContainerMenu sets the factory
-        }
         serverPlayer.openMenu(new SimpleMenuProvider(
-          (id, inventory, p) -> menuFactory.create(id, inventory, stack, handler, slotIndex),
+          (id, inventory, p) -> new slimeknights.tconstruct.tools.menu.ToolContainerMenu(id, inventory, stack, handler, slotIndex),
           ToolNameHook.getName(definition, stack, tool)
         ), buf -> {
           buf.writeVarInt(slotIndex);

@@ -135,7 +135,7 @@ public final class TinkerToolParts extends TinkerModule {
     accept(output, ribcage);
     accept(output, shell);
     accept(output, laces);
-    // TODO 27h: ModifierCrystalItem.addVariants(output);
+    slimeknights.tconstruct.tools.item.ModifierCrystalItem.addVariants(output);
   }
 
   /** Adds a tool part to the tab */

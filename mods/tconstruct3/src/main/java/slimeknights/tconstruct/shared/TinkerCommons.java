@@ -244,7 +244,7 @@ public final class TinkerCommons extends TinkerModule {
 
     // slimeballs are in world
     slimeknights.tconstruct.gadgets.TinkerGadgets.addTabItems(itemDisplayParameters, output);
-    // TODO 27h: TinkerModifiers.addTabItems
+    slimeknights.tconstruct.tools.TinkerModifiers.addTabItems(itemDisplayParameters, output);
     TinkerMaterials.addTabItems(itemDisplayParameters, output);
   }
 }

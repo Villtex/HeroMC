@@ -25,12 +25,35 @@ Erledigt und im Client geprüft (T3): Block-Lader `tank` (`TankModel`, auch Item
 zählt Quads, `slimy_mud_*` (Item-Definitionen ohne Modell übersprungen), Soul-Glass-Overlay, `ToolStack.fromRendering` ohne Warnung.
 Abweichung: `Config.tankFluidModel` wirkt nicht mehr, Tanks zeichnen die Flüssigkeit immer im Block-Renderer (nur Laternen im Modell).
 
-- `ToolInventoryCapability.menuFactory` wird nie gesetzt (`ToolContainerMenu::new`, TODO 27h): Werkzeug-Inventar öffnet nicht (T5).
-- `TinkerModifiers.addTabItems` (`TinkerCommons`) und `ModifierCrystalItem.addVariants` (`TinkerToolParts`) fehlen im Kreativ-Tab (TODO 27h, T5).
-- EFLN-Explosion, `EntityMovementChangePacket`, Kuchen-Tooltip, Huckepack-Symbole, Geoden-Klänge, Features geode/ore/tree,
-  Punch-Knockback, Trims an Vanilla-Rüstungs-Icons, Befehle `generate …`, `wandererAncientToolWeight` (T5).
+- Trims an den Vanilla-Rüstungs-Icons (T5 entschieden: Abweichung, siehe Abschnitt T5). Sichtprüfung der Rüstung am Körper in T12.
 - `GeneratePartTexturesPacket`/Sprite-Transformer: nur für Addon-Materialien, bewusste Abweichung (nicht portiert).
 - Bauwerk-Vorschau im Buch (T6). Client-Sichtprüfung der Bildschirme, Modelle, JEI-Kategorien (T12).
+
+## T5 (Gameplay-Reste)
+
+- **EFLN-Explosion:** wieder Kugel-Form. `CustomExplosion.calculateHitBlocks` ersetzt die Blockliste der Vanilla-
+  `ServerExplosion` über `ExplosionEvent.Detonate` (NeoForge ruft es mit genau der Liste auf, die danach zerstört und
+  angezündet wird); `EFLNExplosion` rechnet die Kugel wie 1.20.1 (Widerstand über den Rechner der Explosion). Gilt auch
+  für `ProjectileExplosionModule` (EFLN-Markierung).
+- `EntityMovementChangePacket` registriert (wird auch im Original nirgends verschickt).
+- `EnderSlimeTeleportEvent`: Ender-Schleim löst es über `TeleportHelper` aus, Abbrechen wirkt; Listener gibt es auch
+  im Original keine.
+- **Kuchen:** Effekt-Tooltip über ein eigenes BlockItem (`TinkerGadgets.CAKE_ITEM` → `FoodCakeBlock.appendHoverText`).
+- **Huckepack:** Symbol je Stufe über `gadgets/client/CarryEffectClientExtension` (`IClientMobEffectExtensions`,
+  Sprites `tconstruct3:mob_effect/carry*` im GUI-Atlas).
+- **Geoden-Klänge** und **Features geode/ore/tree:** waren schon portiert (`Sounds.makeClusterSounds` je Knospengröße);
+  Feature-JSON wie Vanilla 26.3, am Server mit `place feature` geprüft.
+- **Punch an Vanilla-Pfeilen:** Stärke als Entity-Daten `tconstruct3:punch` am Pfeil (`PunchModule`), Rückstoß wie
+  Vanilla `doKnockback` in `LivingDamageEvent.Post` (deckt auch Enderference ab).
+- **Werkzeug-Inventar** öffnet wieder (`ToolContainerMenu` direkt wie im Original, `menuFactory` entfernt).
+- **Kreativ-Tab:** `TinkerModifiers.addTabItems` und `ModifierCrystalItem.addVariants` eingehängt.
+- **Abweichung `generate …`-Befehle:** gestrichen (Datagen-Hilfen für Pack-Autoren), Quellen aus `todo/java` gelöscht.
+- **Abweichung `wandererAncientToolWeight`:** Option entfernt; der Händler-Handel ist in 26.3 reine Daten
+  (`villager_trade` im Tag `minecraft:wandering_trader/uncommon`) und kennt kein Gewicht.
+- **Abweichung Trims an Vanilla-Rüstungs-Icons:** Die Item-Definitionen der Vanilla-Rüstungen wählen das Trim-Modell
+  über feste `minecraft:select`-Fälle; Tinkers-Materialien ließen sich nur einhängen, wenn wir alle Vanilla-Rüstungs-
+  Definitionen überschreiben (Konflikt mit Ressourcenpaketen und anderen Mods). Das Item-Symbol zeigt deshalb keinen
+  Tinkers-Trim; am Körper kommt der Trim über die Ausrüstungs-Schicht.
 
 ## T4 (Daten-Ausschlüsse, Lader ohne ItemStacks)
 
@@ -61,9 +84,7 @@ Brennofen-Fortschritte verweisen auf das echte Rezept (Original nennt ein nicht 
 
 Offen aus 27j (Hauptsession):
 - **Händler:** erledigt (27k-Rest), siehe unten.
-- **EFLN:** Explosion bricht nicht mehr alle Blöcke in einer Kugel (Block-Teil von `ServerExplosion` privat), Vanilla-Form
-  mit EFLN-Schaden; gilt auch für `ProjectileExplosionModule` (TODO dort).
-- **Paket** `EntityMovementChangePacket` (TinkerNetwork, TODO 27j) nicht registriert; Kuchen-Tooltips fehlen.
+- ~~**EFLN**-Kugel, Paket `EntityMovementChangePacket`, Kuchen-Tooltips~~ erledigt (T5).
 - ~~Blockmodelle `slimy_mud_*`~~ erledigt (T3: Item-Definitionen ohne Modell werden beim Import übersprungen).
 - Kein `expect.sh`-Lauf für Legacy (Legacy-Generatoren nur um den Tag-Filter `worldgen152:integrated_only` ergänzt;
   Legacy-Server ohne 3.12.1-Inseln, -Kobalt, -Geoden geprüft).
@@ -71,9 +92,7 @@ Offen aus 27j (Hauptsession):
 Beim Kompilieren von `wip/java` (world, gadgets) vereinfacht oder weggefallen:
 - **Enderman-Kopf** (`EndermanHeadItem`): `isEnderMask` gibt es nicht mehr; Endermen prüfen den Item-Tag
   `minecraft:gaze_disguise_equipment` → `tconstruct3:enderman_head` steht per Daten in diesem Tag (`src/main/resources`).
-- **Kuchen** (`FoodCakeBlock`): Effekt-Tooltip des Kuchen-Items fehlt (Blöcke haben keinen Tooltip mehr).
-- **Huckepack-Effekt** (`PiggyBackPackItem.CarryPotionEffect`): Symbol je Stufe (carry, carry_2, carry_3) braucht
-  einen Client-Effekt-Renderer; Effekt-Tick läuft in 26.3 nur am Server.
+- ~~**Kuchen**-Tooltip, **Huckepack**-Symbole~~ erledigt (T5); Effekt-Tick läuft in 26.3 nur am Server.
 - **Fallschienen-Schiene** (`DropperRailBlock`): `onMinecartPass` fehlt in NeoForge 26.3 → über `entityInside` der Schiene.
 - **Gepanzerte Schleime** (`ArmoredSlimeEntity`): Teilen läuft über Vanillas `convertTo` (Hooks `getSplitCount` /
   `setUpSplitCube`) statt eigener `remove`-Kopie; Plünderung über `EnchantmentHelper.processEquipmentDropChance`.
@@ -141,16 +160,14 @@ Offen / vereinfacht:
   (`TinkerBook.legacyBookStack` als `IngredientData.nbtStackFactory`). Im Client geprüft.
 - **Händler-Werkzeuge:** `villager_trade` `tconstruct3:wandering_trader/ancient_*` (5 alte Werkzeuge, Zufallsmaterialien
   über `tconstruct3:add_tool_data`, 32 Smaragde, nur Integrated) im Tag `minecraft:wandering_trader/uncommon`; etwa jeder
-  zweite Händler. Preis frei gewählt (Original nicht zur Hand), `Config.wandererAncientToolWeight` ungenutzt.
+  zweite Händler. Preis frei gewählt (Original nicht zur Hand), `Config.wandererAncientToolWeight` in T5 entfernt.
 - **Trim-Materialien:** 16 × `trim_material` im 26.3-Format (`palette_id` `tconstruct3:trim/<name>`, Konverter), Paletten
   nach `textures/palettes/trim/` und Atlanten auf `minecraft:trim_base` (ImportTagAssets), `provides_trim_material` an den
   Barren/Kristallen (`TinkerMaterials.addTrimMaterials`). Am Server geprüft (Kobaltbarren → `tconstruct3:cobalt`).
-  Offen: Vanilla-Rüstungs-Icons haben keine Fälle für fremde Trim-Materialien (Item-Symbol ohne Trim, Rüstung am Körper ok?),
-  Sichtprüfung im Client.
+  Vanilla-Rüstungs-Icons ohne Tinkers-Trims: Abweichung (T5). Sichtprüfung am Körper in T12.
 - **verifyTagAfterLoad:** Werkzeuge und Teile im Inventar und in der Endertruhe beim Einloggen und nach Daten-Reload
   (`ToolEvents.verifyTools`); Stapel in Kisten erst beim Benutzen.
 - **Config.toolTweaks:** entfällt (Feuer-/Explosionsschutz-Slots sind in 26.3 Verzauberungsdaten).
 - **Extra-Herzen** (Mantle): portiert, im Client geprüft (60 Leben = eine gelbe Reihe, Absorption darüber).
 
-Noch offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer mit Vorlagen-Welt),
-Befehle `generate …` (Datagen-Hilfen für Pack-Autoren, in `todo/java`).
+Noch offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer mit Vorlagen-Welt, T6).

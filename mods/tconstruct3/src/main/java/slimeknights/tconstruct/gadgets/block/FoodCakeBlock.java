@@ -39,7 +39,20 @@ public class FoodCakeBlock extends CakeBlock {
     this(properties, food, EffectCombination.BLOCK);
   }
 
-  // 26.3: blocks have no tooltip; the effect tooltip of the cake item is missing (see TODO.md)
+  /** 26.3: blocks have no tooltip, the cake item ({@link slimeknights.tconstruct.gadgets.TinkerGadgets}) calls this */
+  public void appendHoverText(List<Component> tooltip) {
+    // add effects to the tooltip, code based on potion items (1.20.1 ContainerFoodItem.addEffectTooltip)
+    for (MobEffectInstance effect : food.effects()) {
+      net.minecraft.network.chat.MutableComponent mutable = Component.translatable(effect.getDescriptionId());
+      if (effect.getAmplifier() > 0) {
+        mutable = Component.translatable("potion.withAmplifier", mutable, Component.translatable("potion.potency." + effect.getAmplifier()));
+      }
+      if (effect.getDuration() > 20) {
+        mutable = Component.translatable("potion.withDuration", mutable, net.minecraft.world.effect.MobEffectUtil.formatDuration(effect, 1.0f, 20f));
+      }
+      tooltip.add(mutable.withStyle(effect.getEffect().value().getCategory().getTooltipFormatting()));
+    }
+  }
 
   @Override
   protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {

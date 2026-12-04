@@ -71,7 +71,7 @@ public class TinkerNetwork extends NetworkWrapper {
     instance.registerPacket(SyncPersistentDataPacket.class, SyncPersistentDataPacket::new, NetworkDirection.PLAY_TO_CLIENT);
 
     // gadgets
-    // TODO 27j: instance.registerPacket(EntityMovementChangePacket.class, EntityMovementChangePacket::new, NetworkDirection.PLAY_TO_CLIENT);
+    instance.registerPacket(slimeknights.tconstruct.tools.network.EntityMovementChangePacket.class, slimeknights.tconstruct.tools.network.EntityMovementChangePacket::new, NetworkDirection.PLAY_TO_CLIENT); // never sent, also not in 3.12.1
 
     // tables
     instance.registerPacket(slimeknights.tconstruct.tables.network.StationTabPacket.class, slimeknights.tconstruct.tables.network.StationTabPacket::new, NetworkDirection.PLAY_TO_SERVER);

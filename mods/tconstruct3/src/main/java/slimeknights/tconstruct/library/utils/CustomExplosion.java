@@ -18,9 +18,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 import javax.annotation.Nullable;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -32,6 +36,8 @@ import java.util.function.Predicate;
  * time come in through an {@link ExplosionDamageCalculator}, which the vanilla explosion asks for each entity.
  * Differences to 1.20.1: damage is computed from the vanilla exposure (same formula with {@link #damage} instead of
  * {@code 7 * 2 * radius}); explosions only run on the server.
+ * <p>T5: subclasses can replace the exploded blocks with {@link #calculateHitBlocks}; the list comes in through
+ * NeoForge's {@link ExplosionEvent.Detonate}, which the vanilla explosion fires with the very list it destroys.
  */
 public class CustomExplosion {
   /** Default predicate for which entities to match */
@@ -76,6 +82,42 @@ public class CustomExplosion {
     this(level, location, radius, sourceEntity, entityPredicate, damage, damageSource, knockback, damageCalculator, placeFire, blockInteraction, false);
   }
 
+  /** Explosion currently running in {@link #handleServer()}, explosions run synchronously on the server thread */
+  @Nullable
+  private static ServerExplosion running;
+  @Nullable
+  private static CustomExplosion runningCustom;
+  static {
+    NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CustomExplosion::onDetonate);
+  }
+
+  /** Replaces the vanilla block list if the explosion wants its own */
+  private static void onDetonate(ExplosionEvent.Detonate event) {
+    if (running != null && runningCustom != null && event.getExplosion() == running) {
+      List<BlockPos> blocks = event.getAffectedBlocks();
+      List<BlockPos> custom = runningCustom.calculateHitBlocks(running, blocks);
+      if (custom != blocks) {
+        blocks.clear();
+        blocks.addAll(custom);
+      }
+    }
+  }
+
+  /**
+   * Calculates the blocks this explosion hits, also used for placing fire.
+   * @param explosion  Vanilla explosion doing the work
+   * @param vanilla    Blocks the vanilla ray casts found
+   * @return  Blocks to explode, return {@code vanilla} to keep them
+   */
+  protected List<BlockPos> calculateHitBlocks(ServerExplosion explosion, List<BlockPos> vanilla) {
+    return vanilla;
+  }
+
+  /** Damage calculator of the running explosion, for subclasses checking block resistance */
+  protected ExplosionDamageCalculator blockCalculator() {
+    return new Calculator();
+  }
+
   /** Runs the logic on the server, syncing to the client. Based on {@link ServerLevel#explode} */
   public void handleServer() {
     if (!(level instanceof ServerLevel server)) {
@@ -86,7 +128,17 @@ public class CustomExplosion {
     if (EventHooks.onExplosionStart(level, explosion)) {
       return;
     }
-    int blockCount = explosion.explode();
+    int blockCount;
+    ServerExplosion previous = running;
+    CustomExplosion previousCustom = runningCustom;
+    running = explosion;
+    runningCustom = this;
+    try {
+      blockCount = explosion.explode();
+    } finally {
+      running = previous;
+      runningCustom = previousCustom;
+    }
     boolean large = radius >= 2 && blockInteraction != BlockInteraction.KEEP;
     for (ServerPlayer player : server.players()) {
       if (player.distanceToSqr(location) < 4096) {

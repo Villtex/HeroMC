@@ -183,6 +183,6 @@ public class PiggyBackPackItem extends TooltipItem {
       return true;
     }
 
-    // 26.3: the icon per amplifier (carry, carry_2, carry_3) needs a client effect renderer, see TODO.md
+    // 26.3: the icon per amplifier (carry, carry_2, carry_3) is gadgets.client.CarryEffectClientExtension
   }
 }

@@ -19,6 +19,8 @@ public final class GadgetClientEvents {
   public static void init(IEventBus modBus) {
     modBus.addListener(ModelEvent.RegisterStandalone.class, FancyItemFrameRenderer::registerModels);
     modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, GadgetClientEvents::registerRenderers);
+    modBus.addListener(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.class,
+                       event -> event.registerMobEffect(new slimeknights.tconstruct.gadgets.client.CarryEffectClientExtension(), TinkerGadgets.carryEffect.get()));
   }
 
   private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

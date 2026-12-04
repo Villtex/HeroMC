@@ -42,7 +42,6 @@ public class Config {
     // loot
     public final BooleanValue slimyLootChests;
     public final BooleanValue dropDragonScales;
-    public final IntValue wandererAncientToolWeight;
 
     public final OreRate melterOreRate;
     public final OreRate smelteryOreRate;
@@ -169,9 +168,6 @@ public class Config {
       dropDragonScales = builder
         .comment("If true, ender dragons will drop scales when damaged by explosions")
         .define("drop_dragon_Scales", true);
-      wandererAncientToolWeight = builder
-        .comment("Weight of the ancient tool trade for the wandering trader. All traders randomly choose 1 rare trade, so this is roughly the chance the trade occurs compared to the vanilla options (of which there are 6).")
-        .defineInRange("wanderer_ancient_tool_weight", 6, 0, 100);
 
       builder.pop();
 
