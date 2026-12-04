@@ -669,6 +669,8 @@ def loot_modifier(o, where):
 
 
 # ------------------------------------------------------------------------------------------------ advancements
+BROKEN_RECIPE_REFS = {'seared_brick': 'smeltery/seared/seared_brick_kiln', 'scorched_brick': 'smeltery/scorched/scorched_brick_kiln'}
+
 def advancement(o, where):
     o = dict(o)
     d = o.get('display')
@@ -676,6 +678,13 @@ def advancement(o, where):
         d = dict(d)
         if 'icon' in d:
             d['icon'] = stack(d['icon'], where)
+            comps = d['icon'].get('components') if isinstance(d['icon'], dict) else None
+            if isinstance(comps, dict) and NS_NEW + ':tank' in comps:
+                # FluidStack cannot be made while advancements load (26.3): icon without fluid
+                del comps[NS_NEW + ':tank']
+                if not comps:
+                    del d['icon']['components']
+                note('advancement icon: tank component dropped (FluidStack while loading)', where)
         if 'background' in d:
             bg = d['background']
             m = re.match(r'^([a-z0-9_.\-]+):textures/(.+)\.png$', bg)
@@ -691,6 +700,14 @@ def advancement(o, where):
             cond['player'] = entity_predicate(cond['player'], where)
         if trig == 'minecraft:inventory_changed' and 'items' in cond:
             cond['items'] = [item_predicate(i, where) for i in cond['items']]
+            # the tank component holds a FluidStack, which cannot be made while advancements load (26.3): match the item only
+            for i in cond['items']:
+                comps = i.get('components') if isinstance(i, dict) else None
+                if isinstance(comps, dict) and NS_NEW + ':tank' in comps:
+                    del comps[NS_NEW + ':tank']
+                    if not comps:
+                        del i['components']
+                    note('advancement item predicate: tank component dropped (FluidStack while loading)', where)
         elif trig == 'minecraft:recipe_unlocked' and 'recipe' in cond:
             cond['recipes'] = cond.pop('recipe')
         elif trig == 'minecraft:placed_block':
@@ -912,8 +929,10 @@ def convert_file(src, out_base, ns, rest, counts):
         return
     with open(src, encoding='utf-8') as f:
         o = json.load(f)
-    if isinstance(o, dict) and o.get('type') == 'forge:conditional':
-        alts = o['recipes']
+    # forge:conditional recipes, and conditional advancements of 1.20.1 ({"advancements": [{"advancement", "conditions"}]})
+    adv_alts = isinstance(o, dict) and cat == 'advancement' and 'advancements' in o and 'criteria' not in o
+    if isinstance(o, dict) and (o.get('type') == 'forge:conditional' or adv_alts):
+        alts = [{'conditions': a.get('conditions', []), 'recipe': a['advancement']} for a in o['advancements']] if adv_alts else o['recipes']
         prev = []
         for i, alt in enumerate(alts):
             conds = [rename_all(c, where) for c in alt.get('conditions', [])]
@@ -921,6 +940,14 @@ def convert_file(src, out_base, ns, rest, counts):
             mine = conds + [{'type': 'neoforge:not', 'value': p} for p in prev]
             prev.append(conds[0] if len(conds) == 1 else {'type': 'neoforge:and', 'values': conds}) if conds else None
             r = convert(alt['recipe'], cat, orest, where)
+            if adv_alts:
+                # 3.12.1 advancements of the kiln recipes name recipes that do not exist (1.20.1 ignored that, 26.3 does
+                # not load): point them at the recipe of the same alternative
+                for bad, good in BROKEN_RECIPE_REFS.items():
+                    txt = json.dumps(r)
+                    if f'"{NS_NEW}:{bad}"' in txt:
+                        r = json.loads(txt.replace(f'"{NS_NEW}:{bad}"', f'"{NS_NEW}:{good}{"" if i == 0 else f"_alt{i}"}"'))
+                        note('advancement: missing recipe reference fixed', f'{bad} -> {good}')
             r = {'conditions': mine, **r} if mine else r
             r = with_world_condition(r, where) if gated(cat, orest) else r
             path = dst if i == 0 else dst[:-5] + f'_alt{i}.json'

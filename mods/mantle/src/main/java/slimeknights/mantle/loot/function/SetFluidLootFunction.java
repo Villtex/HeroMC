@@ -21,13 +21,13 @@ import java.util.List;
  */
 public class SetFluidLootFunction extends LootItemConditionalFunction {
   public static final MapCodec<SetFluidLootFunction> CODEC = RecordCodecBuilder.mapCodec(inst -> commonFields(inst).and(
-    new slimeknights.mantle.data.loadable.LoadableCodec<>(slimeknights.mantle.data.loadable.common.FluidStackLoadable.REQUIRED_STACK_NBT).fieldOf("fluid").forGetter(f -> f.fluid)
+    new slimeknights.mantle.data.loadable.LoadableCodec<>(slimeknights.mantle.recipe.helper.FluidOutput.Loadable.REQUIRED).fieldOf("fluid").forGetter(f -> f.fluid)
   ).apply(inst, SetFluidLootFunction::new));
 
-  /** Fluid to add to the item */
-  private final FluidStack fluid;
+  /** Fluid to add to the item; port 26.3: built on first use, fluid stacks cannot be made while loot tables load */
+  private final slimeknights.mantle.recipe.helper.FluidOutput fluid;
 
-  protected SetFluidLootFunction(Optional<Holder<LootItemCondition>> conditions, FluidStack fluid) {
+  protected SetFluidLootFunction(Optional<Holder<LootItemCondition>> conditions, slimeknights.mantle.recipe.helper.FluidOutput fluid) {
     super(conditions);
     this.fluid = fluid;
   }
@@ -36,7 +36,7 @@ public class SetFluidLootFunction extends LootItemConditionalFunction {
   protected ItemStack run(ItemStack stack, LootContext context) {
     IFluidHandlerItem fluidHandler = slimeknights.mantle.fluid.compat.FluidHandlers.getItemHandler(stack).orElse(null);
     if (fluidHandler != null) {
-      fluidHandler.fill(fluid.copy(), FluidAction.EXECUTE);
+      fluidHandler.fill(fluid.get().copy(), FluidAction.EXECUTE);
       return fluidHandler.getContainer();
     }
     return stack;
@@ -53,6 +53,6 @@ public class SetFluidLootFunction extends LootItemConditionalFunction {
    * @return  Builder instance
    */
   public static Builder<?> builder(FluidStack fluid) {
-    return simpleBuilder(conditions -> new SetFluidLootFunction(conditions, fluid));
+    return simpleBuilder(conditions -> new SetFluidLootFunction(conditions, slimeknights.mantle.recipe.helper.FluidOutput.fromStack(fluid)));
   }
 }

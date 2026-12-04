@@ -74,6 +74,23 @@ public final class HexxitWorldType {
         EXCLUSIVE.put(namespace, legacy);
     }
 
+    /**
+     * T4: Hexxit Legacy for data loaded with these registries (they hold the dimensions while reloadable data such as
+     * loot tables loads); false if they have no overworld.
+     */
+    public static boolean isLegacy(net.minecraft.core.HolderGetter.Provider registries) {
+        return registries.lookup(net.minecraft.core.registries.Registries.LEVEL_STEM)
+                .flatMap(stems -> stems.get(net.minecraft.world.level.dimension.LevelStem.OVERWORLD))
+                .map(holder -> holder.value().generator() instanceof OldChunkGenerator)
+                .orElse(false);
+    }
+
+    /** Whether content of this namespace is left out in the given world type (see {@link #exclusiveNamespace}). */
+    public static boolean excluded(String namespace, boolean legacy) {
+        Boolean only = EXCLUSIVE.get(namespace);
+        return only != null && only != legacy;
+    }
+
     /** Client side: whether content of this namespace is hidden in the world the player is in. */
     public static boolean hiddenOnClient(String namespace) {
         Boolean legacy = EXCLUSIVE.get(namespace);

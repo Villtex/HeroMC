@@ -28,6 +28,14 @@ import java.util.List;
  * @param condition Other conditions that you might want to condition the providing on, such as only happening on certain tool types.
  */
 public record BlockItemProviderModule(slimeknights.mantle.recipe.helper.ItemOutput itemOutput, int damage, ModifierCondition<IToolStackView> condition) implements ModifierModule, BlockItemProviderModifierHook, ModifierCondition.ConditionalModule<IToolStackView> {
+  /** As in the original, only block items may be provided; checked on the item, the stack cannot be made while data loads */
+  public BlockItemProviderModule {
+    Item item = itemOutput.getItem();
+    if (item != null && !(item instanceof BlockItem)) {
+      throw new IllegalArgumentException("Item must be a BlockItem, got " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item));
+    }
+  }
+
   /** Port (Teil 27e): the stack is made on first use, 26.3 has no item components while data loads */
   public ItemStack item() {
     return itemOutput.get();

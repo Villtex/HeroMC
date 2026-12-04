@@ -29,7 +29,8 @@ public record TagPredicate(@Nullable CompoundTag tag) implements Predicate<Compo
 
   /**
    * NBT of a fluid in the form of 1.20.1 for the predicates in the data: {@code minecraft:custom_data} at the root,
-   * the potion as {@code Potion}. TODO 27g: the bottle type of potion fluids ({@code Bottle}) once the fluids exist.
+   * the potion as {@code Potion}, the bottle type of Create's potion fluid as {@code Bottle} ({@code REGULAR},
+   * {@code SPLASH}, {@code LINGERING}). Tinkers' own potion fluid has no bottle type.
    */
   public static CompoundTag legacyTag(FluidStack fluid) {
     CompoundTag nbt = new CompoundTag();
@@ -41,6 +42,41 @@ public record TagPredicate(@Nullable CompoundTag tag) implements Predicate<Compo
     if (potion != null) {
       potion.potion().flatMap(net.minecraft.core.Holder::unwrapKey).ifPresent(key -> nbt.putString("Potion", key.identifier().toString()));
     }
+    String bottle = bottleType(fluid);
+    if (bottle != null) {
+      nbt.putString("Bottle", bottle);
+    }
     return nbt;
+  }
+
+  /** Create's bottle type component, looked up by ID so Create is not needed at compile time */
+  private static final net.minecraft.resources.Identifier CREATE_BOTTLE_TYPE = net.minecraft.resources.Identifier.fromNamespaceAndPath("create", "potion_fluid_bottle_type");
+
+  /** Bottle type of the fluid in the 1.20.1 form, or null if it has none */
+  @Nullable
+  private static String bottleType(FluidStack fluid) {
+    net.minecraft.core.component.DataComponentType<?> type = net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(CREATE_BOTTLE_TYPE);
+    if (type == null) {
+      return null;
+    }
+    return encodeName(type, fluid);
+  }
+
+  private static <T> String encodeName(net.minecraft.core.component.DataComponentType<T> type, FluidStack fluid) {
+    T value = fluid.get(type);
+    if (value == null) {
+      return null;
+    }
+    if (value instanceof Enum<?> e) {
+      return e.name().toUpperCase(java.util.Locale.ROOT);
+    }
+    com.mojang.serialization.Codec<T> codec = type.codec();
+    if (codec == null) {
+      return null;
+    }
+    return codec.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, value).result()
+      .filter(tag -> tag instanceof net.minecraft.nbt.StringTag)
+      .map(tag -> ((net.minecraft.nbt.StringTag) tag).value().toUpperCase(java.util.Locale.ROOT))
+      .orElse(null);
   }
 }

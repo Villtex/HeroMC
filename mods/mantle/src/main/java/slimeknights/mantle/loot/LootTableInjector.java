@@ -15,8 +15,6 @@ import slimeknights.mantle.loot.LootTableInjection.LootPoolInjection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /** Class handling injecting additional entries into loot tables */
 public enum LootTableInjector implements BakeCallback<LootTableInjection> {
@@ -33,8 +31,8 @@ public enum LootTableInjector implements BakeCallback<LootTableInjection> {
     NeoForge.EVENT_BUS.addListener(LootTableLoadEvent.class, INSTANCE::lootTableLoad);
   }
 
-  /** Map of injections to use on loot table load */
-  private Map<Identifier,LootTableInjection> injections = Collections.emptyMap();
+  /** Map of injections to use on loot table load, per namespace of the injector files */
+  private Map<Identifier,Map<String,LootTableInjection>> injections = Collections.emptyMap();
 
   /**
    * Called to register the injector as a data registry
@@ -48,31 +46,46 @@ public enum LootTableInjector implements BakeCallback<LootTableInjection> {
   @Override
   public void onBake(Registry<LootTableInjection> registry) {
     long time = System.nanoTime();
-    Map<Identifier,LootTableInjection.Builder> builders = new HashMap<>();
+    // Port (T4): grouped by the namespace of the file, world registries see no dimensions, so the world type condition
+    // (worldgen152:world_type) cannot work here; namespaces of the other world type are skipped when the table loads
+    Map<Identifier,Map<String,LootTableInjection.Builder>> builders = new HashMap<>();
     int loaded = 0;
-    for (LootTableInjection injection : registry) {
-      LootTableInjection.Builder builder = builders.computeIfAbsent(injection.name(), id -> new LootTableInjection.Builder());
+    for (Map.Entry<ResourceKey<LootTableInjection>,LootTableInjection> entry : registry.entrySet()) {
+      LootTableInjection injection = entry.getValue();
+      LootTableInjection.Builder builder = builders.computeIfAbsent(injection.name(), id -> new HashMap<>())
+        .computeIfAbsent(entry.getKey().identifier().getNamespace(), ns -> new LootTableInjection.Builder());
       for (LootPoolInjection pool : injection.pools()) {
         builder.addToPool(pool);
       }
       loaded++;
     }
     // build final map
-    injections = builders.entrySet().stream().map(entry -> entry.getValue().build(entry.getKey()))
-      .collect(Collectors.toUnmodifiableMap(LootTableInjection::name, Function.identity()));
+    Map<Identifier,Map<String,LootTableInjection>> built = new HashMap<>();
+    builders.forEach((table, byNamespace) -> {
+      Map<String,LootTableInjection> map = new HashMap<>();
+      byNamespace.forEach((ns, builder) -> map.put(ns, builder.build(table)));
+      built.put(table, Map.copyOf(map));
+    });
+    injections = Map.copyOf(built);
     // log timer
     Mantle.logger.info("Loaded {} loot table injectors injecting into {} tables in {} ms", loaded, injections.size(), (System.nanoTime() - time) / 1000000f);
   }
 
   /** Called on loot table load to handle the actual injection */
   private void lootTableLoad(LootTableLoadEvent event) {
-    LootTableInjection injection = injections.get(event.getName());
-    if (injection != null) {
-      Mantle.logger.debug("Injecting into {} pools in the table {}", injection.pools().size(), injection.name());
+    Map<String,LootTableInjection> byNamespace = injections.get(event.getName());
+    if (byNamespace != null) {
+      boolean legacy = hexxit.worldgen152.HexxitWorldType.isLegacy(event.getRegistries());
       LootTable table = event.getTable();
-      for (LootPoolInjection pool : injection.pools()) {
-        pool.inject(table);
-      }
+      byNamespace.forEach((namespace, injection) -> {
+        if (hexxit.worldgen152.HexxitWorldType.excluded(namespace, legacy)) {
+          return;
+        }
+        Mantle.logger.debug("Injecting into {} pools in the table {}", injection.pools().size(), injection.name());
+        for (LootPoolInjection pool : injection.pools()) {
+          pool.inject(table);
+        }
+      });
     }
   }
 }

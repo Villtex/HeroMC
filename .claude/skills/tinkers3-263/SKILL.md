@@ -424,3 +424,20 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
 - Item im Block-Renderer tönen/durchscheinend: Quads in `ItemStackRenderState.layers[i].quads` (AT) mit neuem `MaterialInfo`
   (Transparency.TRANSLUCENT) und `BakedColors` ersetzen (`CastingBlockEntityRenderer.applyCooling`).
 - Client-Test eines Blocks: Block nicht im selben Tick ersetzen (Client behält sonst die alte Block-Entity); neue Stelle nehmen.
+
+## 26.3-Muster aus T4 (Fortschritte, Beute-Injektionen, Brauen)
+
+- **Brauen** ist in 26.3 Daten je Flaschenart: `minecraft:brewing` mit `input` (`item` + `potion_contents.potions`),
+  `reagent`, `output` (`id` + `components`). Für eigene Tränke je Grundrezept drei Dateien (Trank/Wurf/Verweil) plus
+  Umwandlungen Schießpulver/Drachenatem je Variante (Vorbild Vanilla `data/minecraft/recipe/brewing`, Tinkers
+  `tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing`). Prüfen: Braustand per `data merge` mit `Fuel`.
+- **Mantle-Beute-Injektionen** (`mantle/loot_injectors`) sind eine Welt-Registry: `worldgen152:world_type` sieht dort
+  keine Dimensionen → der Injektor lässt Namensräume der anderen Welt beim Laden der Tabelle weg
+  (`HexxitWorldType.excluded(ns, isLegacy(event.getRegistries()))`). Pool `main` gibt es in NeoForge 26.3 nur bei
+  Tabellen mit einem Pool, sonst heißen unbenannte Pools `pool0`, `pool1` … (Rückfall in `LootTableInjection`).
+- **Kein `FluidStack` in Daten-Registries** (Beute, Fortschritte): `mantle:set_fluid` hält `FluidOutput`; Item-Prädikate/
+  Symbole mit `tconstruct3:tank` lässt der Konverter in Fortschritten weg. Bedingte Fortschritte (`{"advancements":[…]}`)
+  teilt der Konverter wie `forge:conditional` in `_alt<n>`. Fortschritte, die auf fehlende Rezepte verweisen, brechen
+  in 26.3 das Laden ab („Unbound values in registry … recipe“) → `BROKEN_RECIPE_REFS` im Konverter.
+- `ItemOutput.getItem()` kennt auch faule Stapel (Item beim Laden geprüft) → Prüfungen auf die Item-Klasse beim Laden
+  ohne Stapel möglich (`BlockItemProviderModule`).

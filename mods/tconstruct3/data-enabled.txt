@@ -56,3 +56,12 @@ data/tconstruct3/tinkering/mob_equipment/
 !data/tconstruct3/recipe/tables/recycling/twilightforest/yeti_chestplate.json
 !data/tconstruct3/recipe/tables/recycling/twilightforest/yeti_helmet.json
 !data/tconstruct3/recipe/tables/recycling/twilightforest/yeti_leggings.json
+# T4: advancements (recipe unlocks, progress), loot injections of Mantle (ancient tools, slimy foliage in chests),
+# compat recipes (only with the other mod loaded), starting book, data for Mantle's remove_recipes command and the
+# functions that grant vanilla advancements after it
+data/tconstruct3/advancement/
+data/tconstruct3/mantle/loot_injectors/
+data/tconstruct3/mantle/remove_recipes/
+data/tconstruct3/recipe/compat/
+data/tconstruct3/loot_table/gameplay/
+data/tconstruct3/function/

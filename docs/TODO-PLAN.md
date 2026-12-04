@@ -31,7 +31,7 @@ Aufgaben.
 | T2 | Mantle/Tinkers 3: Holz-Daten (Brennwert, Entrinden, Blumentöpfe) | Sonnet 5.5, mittel | erledigt |
 | T2b | Tinkers 3: tote Datenkarten (Lohenblut-Eimer als Brennstoff, Kompostierbares) | Sonnet 5.5, mittel | erledigt |
 | T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | erledigt |
-| T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | offen |
+| T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | erledigt |
 | T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | offen |
 | T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | offen |
 | T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | offen |
@@ -190,6 +190,11 @@ Quelle: `mods/tconstruct3/TODO.md` (27e, 27g).
 - `TinkerModifiers`/`TinkerTables`: Abgleich mit dem Original, ob Registrierungen fehlen.
 
 Prüfung: Testserver Integrated bis `Done` ohne `Registry loading errors`. Rezepte über RCON/Crafter. Skill `tinkers3-263`.
+
+**Status: erledigt.** Modifikator-Daten/-Tags, Gießrezepte, `LayoutIcon`, `mob_equipment` waren schon an (27e–27j). Neu:
+Bottle-Typ, BlockItem-Prüfung, 59 Brau-Rezepte, Abgleich ohne Lücken; dazu Fortschritte, Beute-Injektionen (Welttyp im
+Injektor), Compat-Rezepte, Startbuch eingeschaltet. Am Testserver geprüft (Integrated und Legacy, Braustand, Truhen).
+Details: `mods/tconstruct3/TODO.md`, Abschnitt T4.
 
 ## T5 – Tinkers 3: Gameplay-Reste
 

@@ -201,11 +201,21 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
   private static class OfLazy extends ItemOutput {
     private final Supplier<ItemStack> factory;
     private final int count;
+    /** item checked while loading, {@code null} if the JSON had no plain ID */
+    @Nullable
+    private final Item item;
     private ItemStack cachedStack;
 
-    private OfLazy(Supplier<ItemStack> factory, int count) {
+    private OfLazy(Supplier<ItemStack> factory, int count, @Nullable Item item) {
       this.factory = factory;
       this.count = count;
+      this.item = item;
+    }
+
+    @Nullable
+    @Override
+    public Item getItem() {
+      return item;
     }
 
     @Override
@@ -364,15 +374,17 @@ public abstract class ItemOutput implements Supplier<ItemStack> {
           key = id.getAsString();
         }
       }
+      Item item = null;
       if (key != null) {
         net.minecraft.resources.Identifier location = net.minecraft.resources.Identifier.tryParse(key);
         if (location == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(location)) {
           throw new com.google.gson.JsonSyntaxException("Unable to parse item as registry minecraft:item does not contain ID " + key);
         }
+        item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(location);
       }
       JsonElement copy = element.deepCopy();
       int count = readCount && copy.isJsonObject() ? GsonHelper.getAsInt(copy.getAsJsonObject(), "count", 1) : 1;
-      return new OfLazy(() -> copy.isJsonPrimitive() ? stack.convert(copy, "result", context) : stack.deserialize(copy.getAsJsonObject(), context), count);
+      return new OfLazy(() -> copy.isJsonPrimitive() ? stack.convert(copy, "result", context) : stack.deserialize(copy.getAsJsonObject(), context), count, item);
     }
 
     @Override

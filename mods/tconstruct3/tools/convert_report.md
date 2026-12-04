@@ -20,6 +20,21 @@ umsetzen können oder nur vorläufig umgesetzt; die Teile 27b–27k arbeiten die
 - trim_material: 16
 - worldgen: 31
 
+## advancement icon: tank component dropped (FluidStack while loading) (2)
+
+- `tconstruct/advancements/foundry/blaze.json`
+- `tconstruct/advancements/foundry/manyullyn_lanterns.json`
+
+## advancement item predicate: tank component dropped (FluidStack while loading) (10)
+
+- 8× `tconstruct/advancements/foundry/blaze.json`
+- 2× `tconstruct/advancements/foundry/manyullyn_lanterns.json`
+
+## advancement: missing recipe reference fixed (4)
+
+- 2× `scorched_brick -> smeltery/scorched/scorched_brick_kiln`
+- 2× `seared_brick -> smeltery/seared/seared_brick_kiln`
+
 ## c: tags neither NeoForge nor Tinkers define (fine when other mods fill them) (462)
 
 - `c:acetaldehyde`
@@ -103,10 +118,11 @@ umsetzen können oder nur vorläufig umgesetzt; die Teile 27b–27k arbeiten die
 
 - `forge/loot_modifiers/global_loot_modifiers.json`
 
-## forge:conditional recipes split into one file per alternative (66)
+## forge:conditional recipes split into one file per alternative (69)
 
-- 62× `2 alternatives`
+- 64× `2 alternatives`
 - 3× `3 alternatives`
+- `1 alternatives`
 - `4 alternatives`
 
 ## item NBT tank converted to provisional component tconstruct3:tank (27i decides) (12)

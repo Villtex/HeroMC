@@ -26,14 +26,26 @@ zählt Quads, `slimy_mud_*` (Item-Definitionen ohne Modell übersprungen), Soul-
 Abweichung: `Config.tankFluidModel` wirkt nicht mehr, Tanks zeichnen die Flüssigkeit immer im Block-Renderer (nur Laternen im Modell).
 
 - `ToolInventoryCapability.menuFactory` wird nie gesetzt (`ToolContainerMenu::new`, TODO 27h): Werkzeug-Inventar öffnet nicht (T5).
-- Bottle-Typ der Trank-Flüssigkeiten in `TagPredicate.legacyTag` (TODO 27g, T4).
 - `TinkerModifiers.addTabItems` (`TinkerCommons`) und `ModifierCrystalItem.addVariants` (`TinkerToolParts`) fehlen im Kreativ-Tab (TODO 27h, T5).
-- `LayoutIcon` baut beim Laden einen `ItemStack`; Gießrezepte `encyclopedia`/`mighty_smelting`; Modifikator-Daten und -Rezepte,
-  die `data-enabled.txt` mit `!` ausschließt; `tinkering/tags/modifiers/`; Brau-Rezepte mit Schleimblöcken (T4).
 - EFLN-Explosion, `EntityMovementChangePacket`, Kuchen-Tooltip, Huckepack-Symbole, Geoden-Klänge, Features geode/ore/tree,
   Punch-Knockback, Trims an Vanilla-Rüstungs-Icons, Befehle `generate …`, `wandererAncientToolWeight` (T5).
 - `GeneratePartTexturesPacket`/Sprite-Transformer: nur für Addon-Materialien, bewusste Abweichung (nicht portiert).
 - Bauwerk-Vorschau im Buch (T6). Client-Sichtprüfung der Bildschirme, Modelle, JEI-Kategorien (T12).
+
+## T4 (Daten-Ausschlüsse, Lader ohne ItemStacks)
+
+Erledigt: Modifikator-Daten, `tinkering/tags/modifiers/`, Gießrezepte `encyclopedia`/`mighty_smelting`, `LayoutIcon`,
+`mob_equipment` waren schon in 27e–27j an. Neu: Bottle-Typ (`Bottle`) in `TagPredicate.legacyTag` aus Creates Komponente
+`create:potion_fluid_bottle_type` (nur mit Create, per Registry-ID), BlockItem-Prüfung in `BlockItemProviderModule` (über
+`ItemOutput.getItem()`, das Mantle jetzt auch für faule Stapel kennt), Brau-Rezepte (Schleimflaschen, Trank des Erfahrenen/
+Abprallens/Schwebens/der Enderstörung mit Lang/Stark und Wurf-/Verweiltrank) als `recipe/brewing` in `src/main/resources`.
+Abgleich `TinkerModifiers`/`TinkerTables` mit dem Original: gleiche Registrierungen.
+Zusätzlich eingeschaltet: Fortschritte, `mantle/loot_injectors` (alte Werkzeuge u. a. in Truhen, nur Integrated: der Injektor
+lässt Namensräume der anderen Welt weg, `HexxitWorldType.excluded`), `recipe/compat`, Startbuch, `mantle/remove_recipes`,
+`function/`. Am Testserver geprüft (Integrated/Legacy, Braustand, Truhen-Beute, Swasher mit Lava).
+Abweichungen: Fortschritte prüfen Tanks/Laternen ohne Flüssigkeit (Tank-Komponente baut beim Laden einen `FluidStack`), die
+Brennofen-Fortschritte verweisen auf das echte Rezept (Original nennt ein nicht vorhandenes). Nicht an: `command/` (Befehle
+`generate …`, nicht portiert).
 
 ## In 27d gestrichen (in 3.12.1 veraltet oder doppelt)
 

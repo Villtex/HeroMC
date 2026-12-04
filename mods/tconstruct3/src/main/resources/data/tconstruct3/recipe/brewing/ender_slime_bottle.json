@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "worldgen152:world_type",
+      "legacy": false
+    }
+  ],
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:glass_bottle"
+  },
+  "reagent": {
+    "item": "tconstruct3:ender_congealed_slime"
+  },
+  "output": {
+    "id": "tconstruct3:ender_slime_bottle"
+  }
+}

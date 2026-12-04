@@ -30,7 +30,7 @@ import java.util.UUID;
 
 /**
  * Handles registration for all status effects and potions in the mod.
- * Teil 27h: the effects of the modifiers (bleeding, magnetic, self destructing, repulsive) are registered here again; brewing needs the congealed slime of Teil 27j (TODO 27j).
+ * Teil 27h: the effects of the modifiers (bleeding, magnetic, self destructing, repulsive) are registered here again; brewing recipes are data (recipe/brewing, T4).
  */
 public final class TinkerEffects extends TinkerModule {
   private static final PotionDeferredRegister POTIONS = new PotionDeferredRegister(TConstruct.MOD_ID);

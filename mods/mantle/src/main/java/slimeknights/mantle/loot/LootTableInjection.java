@@ -38,6 +38,10 @@ public record LootTableInjection(Identifier name, List<LootPoolInjection> pools)
     /** Injects this into the given loot pool */
     public void inject(LootTable table) {
       LootPool pool = table.getPool(name);
+      // Port 26.3: NeoForge names the first unnamed pool "main" only if the table has one pool, else "pool0" (Forge 1.20.1: always "main")
+      if (pool == null && "main".equals(name)) {
+        pool = table.getPool("pool0");
+      }
       if (pool != null) {
         // Port: LootPool#entries is private final in 26.3, set it by reflection (Mojang names at runtime)
         try {
