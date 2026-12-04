@@ -15,6 +15,7 @@ Projektüberblick und Bauen/Starten stehen in `README.md`.
 
 - Die Arbeit ist in Teile aufgeteilt: `docs/PLAN.md`. Sagt der Nutzer „starte Teil N“, den Abschnitt „Regeln für jeden Teil“ und den Abschnitt von Teil N lesen und genau diesen Teil abarbeiten. Am Ende den Status in `docs/PLAN.md` und `README.md` eintragen, committen, pushen.
 - Restarbeiten nach dem Port stehen in `docs/TODO-PLAN.md` (Teile T1–T14). Sagt der Nutzer „starte T<n>“, dort die Regeln und den Abschnitt T<n> lesen und abarbeiten; Status dort eintragen.
+- **Empfohlenes Modell aus dem Plan:** Nennt `docs/PLAN.md` oder `docs/TODO-PLAN.md` für einen Teil ein kleineres Modell oder einen niedrigeren Aufwand als den der Hauptsession, die Arbeit nicht selbst machen, sondern einem Subagent mit genau diesem Modell und Aufwand geben (Abschnitt des Teils, Regeln und bisherige Erkenntnisse in den Prompt). Am Ende selbst nachprüfen: Diff lesen, Stichproben im Code und in den Daten, Build (`CI=true ./gradlew pack`) und Status-Einträge kontrollieren, Fehler selbst beheben oder nachbessern lassen. Erst danach committen und pushen.
 
 ## Branches
 
