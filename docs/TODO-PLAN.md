@@ -32,7 +32,7 @@ Aufgaben.
 | T2b | Tinkers 3: tote Datenkarten (Lohenblut-Eimer als Brennstoff, Kompostierbares) | Sonnet 5.5, mittel | erledigt |
 | T3 | Tinkers 3: Client-Modelle und Modell-Lader | Opus 5.5, hoch | erledigt |
 | T4 | Tinkers 3: Daten-Ausschlüsse und Lader ohne ItemStacks | Opus 5.5, mittel | erledigt |
-| T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | offen |
+| T5 | Tinkers 3: Gameplay-Reste | Opus 5.5, mittel | erledigt |
 | T6 | Mantle: Bauwerk-Vorschau im Buch (Bild-im-Bild) | Fable 5.2, hoch | offen |
 | T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | offen |
 | T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | offen |
@@ -218,6 +218,13 @@ Quelle: `mods/tconstruct3/TODO.md` (27h, 27j, 27k-Rest).
 - `wandererAncientToolWeight` für die Händler-Werkzeuge nutzen oder streichen.
 
 Prüfung: Testserver mit FakePlayer-Befehl (EFLN, Pfeile), Client für Tooltip, Symbole und Trims.
+
+**Status: erledigt.** EFLN-Kugel (auch `ProjectileExplosionModule`), Punch an Vanilla-Pfeilen, Kuchen-Tooltip,
+Huckepack-Symbole, Werkzeug-Inventar, Kreativ-Tab, `EntityMovementChangePacket` portiert. Geoden-Klänge, Features und
+`EnderSlimeTeleportEvent` waren schon fertig. Gestrichen und als Abweichung notiert: `generate …`-Befehle,
+`wandererAncientToolWeight`, Tinkers-Trims an Vanilla-Rüstungs-Icons. Am Testserver geprüft (Integrated): EFLN sprengt
+genau die Kugel (34 Blöcke), `place feature` für Geode/Kobalt/Schleimbaum, Pfeil mit Punch 3 stößt 5,2 statt 2,0 Blöcke.
+Tooltip, Symbole, Tab und Werkzeug-Inventar nur im Code geprüft (Client-Sicht in T12). Details: `mods/tconstruct3/TODO.md`, Abschnitt T5.
 
 ## T6 – Mantle: Bauwerk-Vorschau im Buch
 

@@ -441,3 +441,16 @@ Mantle-Ersatz für weggefallene 26.3-APIs (Tinkers benutzt diese):
   in 26.3 das Laden ab („Unbound values in registry … recipe“) → `BROKEN_RECIPE_REFS` im Konverter.
 - `ItemOutput.getItem()` kennt auch faule Stapel (Item beim Laden geprüft) → Prüfungen auf die Item-Klasse beim Laden
   ohne Stapel möglich (`BlockItemProviderModule`).
+
+## 26.3-Muster aus T5 (Explosionen, Pfeile, Effekt-Symbole)
+
+- **Eigene Blockliste einer Explosion:** `ServerExplosion` hält die Berechnung privat, ruft aber in `hurtEntities`
+  `ExplosionEvent.Detonate` mit genau der Liste auf, die danach zerstört/angezündet wird. `CustomExplosion` merkt sich die
+  laufende Explosion und ersetzt die Liste über `calculateHitBlocks(explosion, vanilla)` (Vorbild `EFLNExplosion`).
+- **Pfeil-Rückstoß** (`setKnockback` gibt es nicht mehr, Punch ist ein Verzauberungs-Effekt der Waffe): Wert als
+  `arrow.getPersistentData()` und in `LivingDamageEvent.Post` wie Vanilla `doKnockback` schieben (`PunchModule`).
+  Testen: `summon arrow … {Motion:[…],NeoForgeData:{"tconstruct3:punch":3}}` auf Zombie mit `movement_speed` 0 (NoAI-Mobs
+  bewegen sich auch bei Rückstoß nicht).
+- **Effekt-Symbol je Stufe:** `IClientMobEffectExtensions.extractHudIcon/extractInventoryIcon` bekommt das Rechteck des
+  Symbols; Sprite `<ns>:mob_effect/<name>` im GUI-Atlas (`RegisterClientExtensionsEvent.registerMobEffect`).
+- **Tooltip eines Blocks:** Blöcke haben keinen Tooltip mehr → eigenes `BlockTooltipItem` je Block (`TinkerGadgets.CAKE_ITEM`).
