@@ -70,9 +70,9 @@ Geprüft mit einem Skript (Schlüsselname im Mod gesucht) und für alle Treffer 
 - `forge.cfg`, `forgeChunkLoading.cfg`, `mod_bspkrsCore.bsprop.cfg` (Update-Prüfung, Prüfsumme), `eplus.cfg`
   [version], `cofh/Capes.cfg`, `cofh/Skins.cfg`: Laufzeit-Einstellungen von Forge 1.5.2 oder Online-Dienste ohne
   Gegenstück in 26.3.
-- `immibis.cfg`, `immibis-microblocks.cfg`: Teil 21 (Immibis's Microblocks) ist noch nicht portiert.
+- `immibis.cfg`, `immibis-microblocks.cfg`: Teil 21 (Immibis's Microblocks) entfällt auf Wunsch des Nutzers.
 - `DimDoors_Custom_schematics/`: nur eine Anleitung, keine eigenen Vorlagen im Pack.
 
 ## Abweichungen
 
-Keine gefunden. Offen bleibt nur, was an Teil 21 hängt (Mikroblöcke).
+Keine gefunden.

@@ -1,5 +1,7 @@
 # HeroMC – TODO-Plan (Restarbeiten nach Teil 27)
 
+**Alle Teile T1–T14 sind erledigt, das Projekt ist abgeschlossen** (Teil 21, Immibis, entfällt).
+
 Der eigentliche Port (Teile 1–27 in `docs/PLAN.md`) ist abgeschlossen. Dieser Plan sammelt alles, was in den
 `mods/*/TODO.md` und in den Offen-Notizen von `docs/PLAN.md` noch offen ist, und teilt es in Teile T1–T14 auf, die
 je in eine Session passen. Sagt der Nutzer „starte T<n>“, die Regeln unten und den Abschnitt T<n> lesen und genau

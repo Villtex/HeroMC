@@ -100,8 +100,12 @@ Jeder Mod wird deshalb gegen das dekompilierte Original als Referenz **neu gesch
 
 ## Arbeitsplan
 
-Der Port ist in Teile aufgeteilt, die je in eine Session passen: [`docs/PLAN.md`](docs/PLAN.md). Teil 23 (Gesamttest und Modpack) ist erledigt: Pakete mit `python3 tools/make_pack.py`, Prüfliste für den Client in [`docs/CLIENT-PRUEFLISTE.md`](docs/CLIENT-PRUEFLISTE.md), Abgleich der Pack-Konfiguration in [`docs/CONFIGS.md`](docs/CONFIGS.md). Restarbeiten (alle offenen
-TODO-Punkte) stehen in [`docs/TODO-PLAN.md`](docs/TODO-PLAN.md), Teile T1–T14 („starte T<n>“).
+**Das Projekt ist abgeschlossen.** Alle Teile aus [`docs/PLAN.md`](docs/PLAN.md) und alle Restarbeiten T1–T14 aus
+[`docs/TODO-PLAN.md`](docs/TODO-PLAN.md) sind erledigt. Nicht portiert sind nur Immibis Core und Immibis's Microblocks
+(Teil 21, auf Wunsch des Nutzers ausgelassen) sowie NEI, NEI Plugins, CodeChickenCore (durch JEI ersetzt) und Lumy Skin Patch.
+
+Der Port war in Teile aufgeteilt, die je in eine Session passen: [`docs/PLAN.md`](docs/PLAN.md). Teil 23 (Gesamttest und Modpack) ist erledigt: Pakete mit `python3 tools/make_pack.py`, Prüfliste für den Client in [`docs/CLIENT-PRUEFLISTE.md`](docs/CLIENT-PRUEFLISTE.md), Abgleich der Pack-Konfiguration in [`docs/CONFIGS.md`](docs/CONFIGS.md). Die Restarbeiten
+standen in [`docs/TODO-PLAN.md`](docs/TODO-PLAN.md), Teile T1–T14, alle erledigt.
 
 ## Aufbau
 
@@ -260,6 +264,8 @@ Prüfen: `tools/expect.sh 1234 nether structures 60 > expect.txt`, dann `verify_
 
 47 Mods im Original. Zu portieren sind rund 348.000 Zeilen dekompilierter Referenzcode
 (ohne Twilight Forest, Tinkers' Construct, NEI, NEI Plugins und CodeChickenCore).
+Alle Mods außer Immibis Core und Immibis's Microblocks sind portiert. „Client-Prüfung offen“ heißt: Server-Seite
+geprüft, das Bild im echten Client prüft der Nutzer mit [`docs/CLIENT-PRUEFLISTE.md`](docs/CLIENT-PRUEFLISTE.md).
 
 | Mod | Archiv, Version | Autor (Original) | Zeilen | Status |
 |---|---|---|---:|---|
@@ -285,22 +291,22 @@ Prüfen: `tools/expect.sh 1234 nether structures 60 > expect.txt`, dann `verify_
 | Custom LAN Ports | `customport` 1.5.2 | CptHunter | 4.521 | ✅ portiert (nur integrierter Server; Client-Prüfung offen) |
 | qCraft | `qcraft` 1.0.1 | Daniel Ratcliffe, TeacherGaming | 5.221 | ✅ Teil 17 (qBlocks, Quantencomputer, Erz/Staub, Essenzen, Brille; Weltgenerierung wie im Pack aus; Client-Prüfung offen) |
 | MapWriter | `mapwriter` 2.0.5 | — | 5.356 | ✅ Teil 22 (Minikarte, Vollbildkarte mit Markern und Gruppen, Spur, Kartenbilder je Welt; im Client geprüft) |
-| Secret Rooms | `secretrooms` 4.6.0.283 | AbrarSyed | 5.692 | ✅ Teil 20 (Tarnblöcke mit dem Modell des Nachbarn, Geheimtüren und -falltür, Truhen, Redstone, Platten, Einwegglas, feste Luft, Fackelhebel; Client-Prüfung offen) |
+| Secret Rooms | `secretrooms` 4.6.0.283 | AbrarSyed | 5.692 | ✅ Teil 20 (Tarnblöcke mit dem Modell des Nachbarn, Geheimtüren und -falltür, Truhen, Redstone, Platten, Einwegglas, feste Luft, Fackelhebel; im Client geprüft) |
 | Inventory Tweaks | `inventorytweaks` 1.54b | Jimeo Wan, Kobata | 6.626 | ✅ portiert (reiner Client-Mod; Client-Prüfung offen) |
 | Damage Indicators | `damageindicators` 2.7.0.1 | rich1051414 | 6.783 | ✅ Teil 22 (Portrait mit Lebensbalken, Effekten und Mob-Vorschau, Schadenszahlen; im Client geprüft) |
-| Falling Meteors | `meteorsmod` 2.10.2a | AlexDGr8r | 6.957 | ✅ Teil 19 (Meteoriten mit Kratern, Schild, Timer, Detektoren, Beschwörer, Werkzeuge, Rüstungen, Alien Creeper, Kometenkatze, Meteoritenerz in der Welt; Client-Prüfung offen) |
-| Infernal Mobs | `infernalmobs` 1.5.2 | AtomicStryker | 7.089 | ✅ Teil 18 (Rare/Ultra/Infernal mit 26 Modifikatoren, Leben, Beute, HUD; Client-Prüfung offen) |
-| BetterStorage | `betterstorage` 0.6.2.23.h2 | copygirl, copyboy | 9.015 | ✅ Teil 17 (Kisten-Stapel, verstärkte Truhen mit Schloss/Schlüssel, Spind, Rüstungsständer, Rucksäcke, Frienderman; Client-Prüfung offen) |
+| Falling Meteors | `meteorsmod` 2.10.2a | AlexDGr8r | 6.957 | ✅ Teil 19 (Meteoriten mit Kratern, Schild, Timer, Detektoren, Beschwörer, Werkzeuge, Rüstungen, Alien Creeper, Kometenkatze, Meteoritenerz in der Welt; im Client geprüft) |
+| Infernal Mobs | `infernalmobs` 1.5.2 | AtomicStryker | 7.089 | ✅ Teil 18 (Rare/Ultra/Infernal mit 26 Modifikatoren, Leben, Beute, HUD; im Client geprüft) |
+| BetterStorage | `betterstorage` 0.6.2.23.h2 | copygirl, copyboy | 9.015 | ✅ Teil 17 (Kisten-Stapel, verstärkte Truhen mit Schloss/Schlüssel, Spind, Rüstungsständer, Rucksäcke, Frienderman; im Client geprüft) |
 | ChocoCraft | `chococraft` 2.8.8 | Torojima | 9.331 | ✅ Teil 18 (Chocobos in neun Farben, Zucht, Reiten, Taschen, Chocopedia, Gysahl-Pflanzen in der Welt; Client-Prüfung offen) |
 | Dimensional Doors | `dimensional-doors` 1.4.1.194 | StevenRS11, SenseiKiwi | 10.746 | ✅ Teil 15 (Taschen, Dungeons, Limbo, Rifts; Client-Prüfung offen) |
 | ExtrabiomesXL | `ebxl` 3.13.4 | ScottKillen u. a. | 10.762 | ✅ portiert, am Server verifiziert, in Integrated über TerraBlender (Teil 26d; Client-Prüfung offen) |
 | (Vanilla 1.5.2) Weltgenerierung | `worldgen152` | Mojang | – | Gelände, Dekoration, Strukturen und Spawnpunkt ✅ gegen Spiel und gegen Original-Welten verifiziert; Nether ✅ (Teil 7b) |
-| LegendGear | `legendgear` 1.5.2 | NMcCoy | 11.590 | ✅ Teil 19 (Medaillons, Amulette, Bumerang, Enterhaken, Bomben, Köcher, Zauberspiegel, Sternschnuppen, Sockel, Sternenstrahl-Fackeln, mystische Sträucher und Bombenblumen in der Welt; Client-Prüfung offen) |
+| LegendGear | `legendgear` 1.5.2 | NMcCoy | 11.590 | ✅ Teil 19 (Medaillons, Amulette, Bumerang, Enterhaken, Bomben, Köcher, Zauberspiegel, Sternschnuppen, Sockel, Sternenstrahl-Fackeln, mystische Sträucher und Bombenblumen in der Welt; im Client geprüft) |
 | NEI Plugins | `nei-plugins` 1.0.9.3 | mistaqur | 11.790 | entfällt, stattdessen JEI |
-| Xeno's Reliquary | `xreliquary` 1.0.6d | x3n0ph0b3 | 11.868 | ✅ Teil 20 (Pistole mit neun Kugeln, Seren und Elixiere, Alkahestrie mit JEI-Erklärung, Relikte, Altar des Lichts; Client-Prüfung offen) |
+| Xeno's Reliquary | `xreliquary` 1.0.6d | x3n0ph0b3 | 11.868 | ✅ Teil 20 (Pistole mit neun Kugeln, Seren und Elixiere, Alkahestrie mit JEI-Erklärung, Relikte, Altar des Lichts; im Client geprüft) |
 | CoFHCore | `cofhcore` 1.5.2.5 | KingLemmingCoFH, Cynycal, Zeldo | 12.302 | ✅ Teil 8 (Erz-Ersatz, flaches Grundgestein, Köpfe, `/cofh tps`) |
-| Immibis Core | `immibiscore` 55.1.6 | immibis | 12.512 | offen |
-| Immibis's Microblocks | `immibismicroblocks` 55.0.7 | immibis | 13.474 | offen |
+| Immibis Core | `immibiscore` 55.1.6 | immibis | 12.512 | entfällt (nur Bibliothek für die Mikroblöcke) |
+| Immibis's Microblocks | `immibismicroblocks` 55.0.7 | immibis | 13.474 | entfällt (Entscheidung des Nutzers, Teil 21) |
 | Artifice | `artifice` 1.1.2.182 | Shukaro | 14.781 | ✅ Teil 8 |
 | CodeChickenCore | `codechickencore` 0.8.7.3 | ChickenBones | 14.969 | entfällt (Bibliothek von NEI) |
 | Not Enough Items | `nei` 1.5.2.28 | ChickenBones | 16.239 | entfällt, stattdessen JEI |
@@ -309,8 +315,8 @@ Prüfen: `tools/expect.sh 1234 nether structures 60 > expect.txt`, dann `verify_
 | Harken Scythe | `harkenscythe` 2.1.6 | Jade Knightblazer | 27.284 | ✅ Teil 9 (Seelen/Blut, Altäre, 26 Mobs; Client-Prüfung offen) |
 | Better Dungeons (Chocolate Quest) | `betterdungeons` 1.09b | Chocolatin | 36.118 | ✅ Teil 12 und 13 (Client-Prüfung offen) |
 | Project Zulu | `projectzulu` 1.0.3.8 | — | 42.845 | ✅ Teil 10 Kreaturen, Teil 11 Blöcke, Items, Tränke, Strukturen (Client-Prüfung offen) |
-| The Twilight Forest | `twilightforest` 1.18.1 | Benimatic | 50.329 | Teil 24a–24f erledigt (Dimension, Gelände, Portal, Blöcke, Bäume, Dekoration, Mobs, Strukturen A und B mit Turm-Geräten, Bosse, Ausrüstung, Karten, Entwerkbank, Fortschritte) |
-| Tinkers' Construct | `tconstruct` 1.4.3 | mDiyo | 59.808 | aufgeteilt in Teil 25a–25f; ✅ 25a (Werkzeug-Kern: Materialien, Teile, Muster, Tische, Zusammenbau, Modifikatoren anbringen; Client-Prüfung offen), ✅ 25b (Fähigkeiten, Modifikator-Effekte, Bogen/Pfeile, Dolch, Bratpfanne, Werkzeugmodelle in Schichten; Client-Prüfung offen), ✅ 25c (Schmelzerei, 24 Flüssigkeiten, Gießen, Legierungen, Trockengestell, Erze/Metallblöcke; Client-Prüfung offen), ✅ 25d (Erze, Erzbeeren, Schleiminseln, blauer Schleim, Werkzeugschmiede/Schmelzerei im Dorf, Tüftler; Client-Prüfung offen), ✅ 25e (Rüstungs-Inventar mit Tabs, Rucksack, Herzkanister, Handbücher, Essen, Essenzkristall, Schleim-Eier, Spieler-Regeln, Mob-Drops; Client-Prüfung offen), ✅ 25f (klares/gefärbtes Glas, Ziegel, Brownstone, Wollstufen, Steinfackel, Punji, Barrikaden, Landmine, Zugbrücke, Feueranzünder, Essenz-Extraktor, Natura-Saguaro, JEI-Meißel; Client-Prüfung offen) |
+| The Twilight Forest | `twilightforest` 1.18.1 | Benimatic | 50.329 | Teil 24a–24f erledigt (Dimension, Gelände, Portal, Blöcke, Bäume, Dekoration, Mobs, Strukturen A und B mit Turm-Geräten, Bosse, Ausrüstung, Karten, Entwerkbank, Fortschritte; im Client geprüft) |
+| Tinkers' Construct | `tconstruct` 1.4.3 | mDiyo | 59.808 | aufgeteilt in Teil 25a–25f; ✅ 25a (Werkzeug-Kern: Materialien, Teile, Muster, Tische, Zusammenbau, Modifikatoren anbringen; im Client geprüft), ✅ 25b (Fähigkeiten, Modifikator-Effekte, Bogen/Pfeile, Dolch, Bratpfanne, Werkzeugmodelle in Schichten; im Client geprüft), ✅ 25c (Schmelzerei, 24 Flüssigkeiten, Gießen, Legierungen, Trockengestell, Erze/Metallblöcke; im Client geprüft), ✅ 25d (Erze, Erzbeeren, Schleiminseln, blauer Schleim, Werkzeugschmiede/Schmelzerei im Dorf, Tüftler; im Client geprüft), ✅ 25e (Rüstungs-Inventar mit Tabs, Rucksack, Herzkanister, Handbücher, Essen, Essenzkristall, Schleim-Eier, Spieler-Regeln, Mob-Drops; im Client geprüft), ✅ 25f (klares/gefärbtes Glas, Ziegel, Brownstone, Wollstufen, Steinfackel, Punji, Barrikaden, Landmine, Zugbrücke, Feueranzünder, Essenz-Extraktor, Natura-Saguaro, JEI-Meißel; im Client geprüft) |
 | Tinkers' Construct 3 (nur Hexxit Integrated) + Mantle | `tconstruct3` 3.12.1.231, `mantle` 1.11.117 (1.20.1, MIT) | SlimeKnights | 244.000 | 27a erledigt (Gerüst, Konverter, Welttyp-Schalter), 27b erledigt (Mantle-Kern), 27c erledigt (Mantle-Client), 27d erledigt (Werkzeug-Datenmodell, Teile), 27e erledigt (Modifikator-System), 27f erledigt (Rezept-Typen), 27f2 erledigt (Client der Bibliothek), 27g erledigt (Tische, gemeinsame Inhalte, Flüssigkeiten), 27g2 erledigt (Client der Tische), 27h erledigt (Werkzeuge, Server), 27h2 erledigt (Client der Werkzeuge), 27i erledigt (Schmelzerei, Gießerei), 27j erledigt (Welt, Gadgets), 27k erledigt (JEI, Handbücher, Umschalten, Gesamtprüfung) |
 
 Weitere Archive des Packs, die kein eigener Mod sind:

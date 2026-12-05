@@ -58,7 +58,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 18 | ChocoCraft, Infernal Mobs | ~16.000 | 1, 3 | Opus 5.5, mittel | ✅ erledigt |
 | 19 | LegendGear, Falling Meteors | ~19.000 | 1, 3 | Opus 5.5, mittel | ✅ erledigt |
 | 20 | Xeno's Reliquary, Secret Rooms | ~18.000 | 3 | Opus 5.5, mittel | ✅ erledigt |
-| 21 | Immibis Core, Immibis's Microblocks | ~26.000 | 3 | Fable 5.2, extra hoch | offen |
+| 21 | Immibis Core, Immibis's Microblocks | ~26.000 | 3 | Fable 5.2, extra hoch | entfällt |
 | 22 | Client-Mods: Damage Indicators, MapWriter | ~12.000 | – | Sonnet 5.5, niedrig | ✅ erledigt |
 | 23 | Gesamttest und Modpack-Export | – | alle | Opus 5.5, mittel | ✅ erledigt |
 | 24a | Twilight Forest A: Dimension, Gelände, Biome, Portal, Struktur-Raster | ~8.000 | 2 | Fable 5.2, extra hoch | ✅ erledigt |
@@ -1378,6 +1378,11 @@ Client-Prüfung offen (Tarn-Modelle, Tönung).
 
 Mikroblöcke sind der schwierigste technische Teil. Sie brauchen Teilblock-Kollision, eigenes Rendering und die Säge.
 
+**Status: entfällt.** Auf Wunsch des Nutzers nicht portiert. Immibis Core ist nur die Bibliothek der Mikroblöcke und
+entfällt mit. Kein anderer portierter Mod hängt davon ab. Die Mikroblöcke melden keinen Weltgenerator an (kein
+`IWorldGenerator` in den Quellen), die Legacy-Welt bleibt also bitgenau (`expect.sh` in Teil 23 mit 0 Abweichungen).
+Damit ist der Port abgeschlossen.
+
 ## Teil 22 – Client-Mods
 
 - Damage Indicators: Lebensanzeige über Mobs.
@@ -1443,7 +1448,7 @@ simulate movement` ab; Schwerkraft und `move` laufen jetzt nur auf dem Server.
 - **Konfiguration:** `docs/CONFIGS.md` hakt alle Dateien aus `z-hexxit-configs` ab (Skript sucht jeden Schlüssel im Mod,
   der Rest von Hand im Code). Weltgenerierung ist zusätzlich durch den Abgleich mit Welten des Original-Servers gedeckt.
   Keine Abweichung gefunden; nicht übernommen sind nur NEI/CodeChickenCore, Forge-1.5.2-Laufzeitwerte, CoFH-Umhänge und
-  Immibis (Teil 21).
+  Immibis (Teil 21, entfällt).
 - **Modpack:** `python3 tools/make_pack.py` baut nach `build/modpack/`: Server-Paket (Mods, NeoForge-Installer,
   `install.sh`/`.bat`, `user_jvm_args.txt` mit 6 GB, `LIESMICH.txt`), Instanz für Prism Launcher/MultiMC
   (`instance.cfg`, `mmc-pack.json` mit Minecraft 26.3 und NeoForge 26.3.0.102), Profil für die CurseForge-App
