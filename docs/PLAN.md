@@ -60,7 +60,7 @@ Was sich nur im Client prüfen lässt (Modelle, GUIs, Render), wird als „Clien
 | 20 | Xeno's Reliquary, Secret Rooms | ~18.000 | 3 | Opus 5.5, mittel | ✅ erledigt |
 | 21 | Immibis Core, Immibis's Microblocks | ~26.000 | 3 | Fable 5.2, extra hoch | offen |
 | 22 | Client-Mods: Damage Indicators, MapWriter | ~12.000 | – | Sonnet 5.5, niedrig | ✅ erledigt |
-| 23 | Gesamttest und Modpack-Export | – | alle | Opus 5.5, mittel | offen |
+| 23 | Gesamttest und Modpack-Export | – | alle | Opus 5.5, mittel | ✅ erledigt |
 | 24a | Twilight Forest A: Dimension, Gelände, Biome, Portal, Struktur-Raster | ~8.000 | 2 | Fable 5.2, extra hoch | ✅ erledigt |
 | 24b | Twilight Forest B: Blöcke, Holz, Pflanzen, Kleintiere-Blöcke, Biom-Dekoration, magische Bäume | ~9.000 | 24a | Fable 5.2, hoch | ✅ erledigt |
 | 24c | Twilight Forest C: normale Mobs mit Modellen, Spawns je Biom, Spawn-Eier | ~11.000 | 24a | Opus 5.5, hoch | ✅ erledigt |
@@ -1435,6 +1435,41 @@ simulate movement` ab; Schwerkraft und `move` laufen jetzt nur auf dem Server.
   - Import für den CurseForge- oder Prism-Launcher
   - Hinweis: Die Jars enthalten Original-Assets, nur für den eigenen Gebrauch.
 - Client-Prüfliste für den Nutzer.
+
+### Teil 23 – Stand
+
+**Status: erledigt.**
+
+- **Konfiguration:** `docs/CONFIGS.md` hakt alle Dateien aus `z-hexxit-configs` ab (Skript sucht jeden Schlüssel im Mod,
+  der Rest von Hand im Code). Weltgenerierung ist zusätzlich durch den Abgleich mit Welten des Original-Servers gedeckt.
+  Keine Abweichung gefunden; nicht übernommen sind nur NEI/CodeChickenCore, Forge-1.5.2-Laufzeitwerte, CoFH-Umhänge und
+  Immibis (Teil 21).
+- **Modpack:** `python3 tools/make_pack.py` baut nach `build/modpack/`: Server-Paket (Mods, NeoForge-Installer,
+  `install.sh`/`.bat`, `user_jvm_args.txt` mit 6 GB, `LIESMICH.txt`), Instanz für Prism Launcher/MultiMC
+  (`instance.cfg`, `mmc-pack.json` mit Minecraft 26.3 und NeoForge 26.3.0.102), Profil für die CurseForge-App
+  (`manifest.json`, Jars unter `overrides/mods`) und `.mrpack` (Sodium unter `client-overrides`). Alle mit den Pack-Mods,
+  TerraBlender, JEI, C2ME, Lithium, ScalableLux; Sodium nur in den Client-Paketen. Hinweis zu den Original-Assets in
+  jeder `LIESMICH.txt`. JEI holt `make_zip.py` jetzt bei Bedarf aus dem JEI-Maven (der Gradle-Cache hat es nur nach einem
+  Testlauf).
+- **Gesamttest mit dem installierten Server-Paket** (Java 25, `install.sh`, Seed 1234, Legacy, mit den Leistungs-Mods):
+  `expect.sh 1234 find 260` 296.293 Blöcke, `structures 40` 66.800, `towers 3` 72.234, `dungeons 40` 479.669 – alle
+  **0 Abweichungen**, Biome 1.984/0, Spawner/Truhen/Entities 573/0. Integrated: Start ohne Fehler, Turm bei −2016/−960
+  (wie Teil 26f), `#hexxit:structures` und EBXL-Biome per `locate`, Mobs der Mods beschwörbar. Log: nur C2MEs bekannte
+  Hinweise auf Client-Klassen.
+- **Gefunden und behoben (nur im installierten Spiel):** Ruins verlor 1010 von 1856 Vorlagen – alle Biom-Ordner mit
+  Leerzeichen („extreme hills“, „ice plains“ …), weil der Klassenlader eines Jars aus `mods/` daraus eine ungültige
+  `jar:`-URI baut. Die andere Ruinen-Wahl verschob den gemeinsamen Zufall der 1.5.2-Population (Erze, Marmor,
+  Wild-Caves-Deko: 750 bis 2.300 Abweichungen je Prüfmenge). `runServer` und `expect.sh` lesen aus Ordnern und zeigten es
+  nie. `RuinsFiles` liest jetzt das eigene Jar mit `ZipFile`. Gefunden über `compare_worlds.py` (Dev- gegen Paket-Welt)
+  und einen vorübergehenden Zähler der Zufallszüge je Generator. Skills `templates-152` und `server-tests-263` ergänzt.
+  Nebenbei: `verify_blocks.py` zeigt mit `VERIFY_SHOW=n` mehr als 20 Abweichungen.
+- **Stolperfalle Testserver:** ohne `pause-when-empty-seconds=-1` pausiert der 26.3-Server nach 60 s ohne Spieler und
+  lädt keine erzwungenen Chunks mehr (steht schon in den Skills; `verify_blocks.py` wartet dann ewig).
+- **Client-Prüfliste:** `docs/CLIENT-PRUEFLISTE.md` (Start, Tasten, Kampf, Mobs, Maschinen, Anzeigen) für das erste
+  Spielen im echten Client.
+
+**Offen:** Die Client-Pakete (Prism, CurseForge, Modrinth) sind nur im Aufbau geprüft, nicht im echten Launcher
+importiert (kein Launcher im Container). Die Client-Prüfliste muss der Nutzer abarbeiten.
 
 ## Teil 24 – Twilight Forest (24a–24f)
 

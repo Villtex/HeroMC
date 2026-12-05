@@ -100,7 +100,7 @@ Jeder Mod wird deshalb gegen das dekompilierte Original als Referenz **neu gesch
 
 ## Arbeitsplan
 
-Der Port ist in Teile aufgeteilt, die je in eine Session passen: [`docs/PLAN.md`](docs/PLAN.md). Restarbeiten (alle offenen
+Der Port ist in Teile aufgeteilt, die je in eine Session passen: [`docs/PLAN.md`](docs/PLAN.md). Teil 23 (Gesamttest und Modpack) ist erledigt: Pakete mit `python3 tools/make_pack.py`, Prüfliste für den Client in [`docs/CLIENT-PRUEFLISTE.md`](docs/CLIENT-PRUEFLISTE.md), Abgleich der Pack-Konfiguration in [`docs/CONFIGS.md`](docs/CONFIGS.md). Restarbeiten (alle offenen
 TODO-Punkte) stehen in [`docs/TODO-PLAN.md`](docs/TODO-PLAN.md), Teile T1–T14 („starte T<n>“).
 
 ## Aufbau
