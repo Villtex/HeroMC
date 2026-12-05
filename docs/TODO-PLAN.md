@@ -38,7 +38,7 @@ Aufgaben.
 | T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | erledigt (Editor → T8b) |
 | T8b | Project Zulu: Editor des Limited Mob Spawners | Opus 5.5, hoch | erledigt |
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | erledigt |
-| T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | offen |
+| T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | erledigt |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | offen |
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | offen |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
@@ -357,6 +357,16 @@ Quellen: `mods/betterstorage`, `xreliquary`, `damageindicators`, `mapwriter` (je
 - **MapWriter:**
   - Untergrundkarte (im Pack aus, niedrige Priorität: streichen oder nachbauen).
   - Spur (`playerTrailEnabled`) kurz im Client prüfen.
+
+**Status: erledigt.**
+- BetterStorage: Slot-Hervorhebung am Rüstungsständer (`client/ArmorStandHighlight`, im Client geprüft), Tooltips des
+  getragenen (Ender-)Rucksacks (`BSClient.onTooltip`, nur im Code geprüft: Hover geht im Client ohne Bildschirm nicht),
+  Inventory Tweaks gestrichen (kein 26.3-Port, nicht im Pack), Frienderman nimmt die Endertruhe am Testserver von selbst.
+- Reliquary: Blinzeln über die Item-Modell-Eigenschaft `xreliquary:eye_blink`, im Client geprüft.
+- Damage Indicators: bewusst nur die Haut „Default“; `RepositionScreen` (Taste `.`) mit Schaltern, Maßstab und
+  Verschieben, im Client geprüft; Teile von Mehrteiler-Mobs zählen für den Mob (Enderdrache im Client geprüft).
+- MapWriter: Untergrundkarte gestrichen; Spur im Code ans Original angeglichen (immer sammeln, nur eingeschaltet
+  zeichnen, Deckkraft wie `Trail.addMarker`), im Client nicht angesehen (im Pack aus).
 
 ## T11 – Twilight Forest: Mobs und Abgleich
 

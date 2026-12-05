@@ -104,3 +104,13 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
 - Nur den Client beenden: Java-Prozess mit Arbeitsverzeichnis `run/client` killen
   (`for p in $(pgrep java); do [ "$(readlink /proc/$p/cwd)" = "$PWD/run/client" ] && kill $p; done`), der Server läuft weiter.
 - Bei schwarzem Bild: `run/client/crash-reports/` ansehen; ein Absturz in einem Bildschirm beendet den Client.
+
+## Erfahrungen aus T10 (Maus in Bildschirmen)
+
+- Unter Xvfb kommt **keine Mausbewegung** im Spiel an: `mouseX/mouseY` in `extractRenderState` bleiben auf der
+  Fenstermitte (bei 854×480 und GUI-Maßstab 2: 200,150). Klicks (`mousedown`/`mouseup`) tragen aber die richtige
+  Position im `MouseButtonEvent`. Hover-Tooltips lassen sich deshalb nicht prüfen („nur im Code geprüft“ notieren).
+- Ziehen im eigenen Bildschirm prüfbar machen: Position in `mouseDragged` **und** `mouseReleased` aus `event.x()/y()`
+  übernehmen (nicht nur aus der Mausposition beim Zeichnen); dann `mousedown 1` am Start, `mousemove`, `mouseup 1`.
+- Item-Animationen (Overlays nach Spielzeit): Bildserie der Hotbar (`import -crop 50x24+X+Y` in einer Schleife,
+  dann `montage … -tile 8x5 -scale 300%`) und mit Read ansehen.

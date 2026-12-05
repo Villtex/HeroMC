@@ -23,7 +23,7 @@ public final class DamageIndicatorsMod {
 
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
     // popoffs.behavior
-    public static final ModConfigSpec.BooleanValue POPOFFS = B.comment("Damage pop-offs on or off (key '.' in game)").define("popoffs_enabled", true);
+    public static final ModConfigSpec.BooleanValue POPOFFS = B.comment("Damage pop-offs on or off (settings on key '.' in game)").define("popoffs_enabled", true);
     public static final ModConfigSpec.DoubleValue BOUNCE = B.defineInRange("bounce_strength", 1.5, 0.0, 100.0);
     public static final ModConfigSpec.DoubleValue GRAVITY = B.defineInRange("gravity", 1.6, 0.0, 100.0);
     public static final ModConfigSpec.IntValue LIFESPAN = B.comment("Ticks the numbers last").defineInRange("lifespan", 12, 1, 1000);

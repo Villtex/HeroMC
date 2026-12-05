@@ -20,6 +20,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.entity.player.Player;
+import betterstorage.item.BackpackItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -29,6 +32,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -81,6 +85,8 @@ public final class BSClient {
                     }
                 }));
         NeoForge.EVENT_BUS.addListener(BSClient::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(BSClient::onTooltip);
+        NeoForge.EVENT_BUS.addListener(ArmorStandHighlight::onHighlight);
     }
 
     /** The lid of a worn backpack moves on the client too (the original did it on both sides). */
@@ -92,6 +98,33 @@ public final class BSClient {
         BackpackData data = Backpacks.data(entity);
         data.prevLidAngle = data.lidAngle;
         data.lidAngle = Backpacks.isOpen(entity) ? Math.min(1.0F, data.lidAngle + 0.2F) : Math.max(0.0F, data.lidAngle - 0.2F);
+    }
+
+    /** addInformation of ItemBackpack and ItemEnderBackpack: only for the very stack the player wears. */
+    private static void onTooltip(ItemTooltipEvent event) {
+        Player player = event.getEntity();
+        ItemStack stack = event.getItemStack();
+        if (player == null || !(stack.getItem() instanceof BackpackItem item) || Backpacks.getBackpack(player) != stack) {
+            return;
+        }
+        boolean open = Backpacks.isOpen(player);
+        String line1;
+        String line2;
+        if (item.ender) {
+            line1 = open ? "tooltip.betterstorage.ender_backpack.bound" : "tooltip.betterstorage.ender_backpack.bound_unequip";
+            line2 = open ? "tooltip.betterstorage.backpack.in_use" : "tooltip.betterstorage.backpack.unequip";
+        } else if (!Backpacks.state(player).hasItems()) {
+            line1 = null;
+            line2 = open ? "tooltip.betterstorage.backpack.in_use" : null;
+        } else {
+            line1 = open ? "tooltip.betterstorage.backpack.contains" : "tooltip.betterstorage.backpack.contains_unequip";
+            line2 = open ? "tooltip.betterstorage.backpack.in_use" : "tooltip.betterstorage.backpack.unequip";
+        }
+        for (String key : new String[] {line1, line2}) {
+            if (key != null) {
+                event.getToolTip().add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
+            }
+        }
     }
 
     /** handleBackpackTeleport: 128 portal particles along the way. */

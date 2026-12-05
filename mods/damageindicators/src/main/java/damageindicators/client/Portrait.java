@@ -27,6 +27,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import net.neoforged.neoforge.entity.PartEntity;
+
 import java.util.Optional;
 
 /**
@@ -71,7 +73,10 @@ final class Portrait {
         tick = 0;
     }
 
-    /** isTargetingEntity: the closest living entity whose box the line of sight hits. */
+    /**
+     * isTargetingEntity: the closest living entity whose box the line of sight hits. A part of a multipart mob counts
+     * for the mob itself, as EntityDragonPart did in the original (here every PartEntity: dragon, hydra, naga).
+     */
     private static LivingEntity pick(Minecraft mc, double range) {
         Entity view = mc.getCameraEntity();
         if (view == null) {
@@ -83,11 +88,15 @@ final class Portrait {
         AABB search = view.getBoundingBox().expandTowards(look.scale(range)).inflate(0.5);
         LivingEntity best = null;
         double closest = range;
-        for (LivingEntity e : mc.level.getEntitiesOfClass(LivingEntity.class, search, x -> x != view && !(x instanceof ArmorStand))) {
+        for (Entity e : mc.level.getEntities(view, search, x -> x instanceof LivingEntity || x instanceof PartEntity<?>)) {
+            LivingEntity target = e instanceof PartEntity<?> part ? part.getParent() instanceof LivingEntity parent ? parent : null : (LivingEntity) e;
+            if (target == null || target == view || target instanceof ArmorStand) {
+                continue;
+            }
             Optional<Vec3> hit = e.getBoundingBox().inflate(e.getPickRadius()).clip(eye, end);
             double d = view.distanceTo(e);
             if (hit.isPresent() && d < closest) {
-                best = e;
+                best = target;
                 closest = d;
             }
         }
@@ -159,7 +168,7 @@ final class Portrait {
         return 1;
     }
 
-    private static void draw(GuiGraphicsExtractor g, Minecraft mc, LivingEntity el) {
+    static void draw(GuiGraphicsExtractor g, Minecraft mc, LivingEntity el) {
         int sw = g.guiWidth();
         int sh = g.guiHeight();
         float scale = DamageIndicatorsMod.GUI_SCALE.get().floatValue();

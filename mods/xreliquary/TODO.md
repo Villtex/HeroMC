@@ -5,9 +5,9 @@ Nur im Code geprüft: Kugel- und Wurf-Billboards (`BillboardRenderer`, Eiskugel 
 (Pistole nach geladener Kugel über Custom Model Data, Kugeln/Magazine, schimmernde Seren und Umhang über die eigene
 Tint-Quelle `xreliquary:time`), Kelch/Münze mit zweitem Symbol, Partikel, Altar-Leuchten, JEI-Seiten.
 
-## Nicht portiert
-- Die vier Blinzel-Bilder von Salamander- und Gespensterauge (Overlay 0–3 alle 80 Ticks): die Texturen sind im Jar,
-  das Item zeigt nur das Grundbild.
+## Erledigt in T10
+- Blinzel-Bilder von Salamander- und Gespensterauge: Item-Modell-Eigenschaft `xreliquary:eye_blink` (`client/EyeBlink`,
+  Zeit von `TimeTint`, Overlay 0, 1, 2, 3, 2, 1, 0 wenn Zeit % 80 < 7), Modelle `*_eye_blink0..3`. Im Client geprüft.
 
 ## Bewusste Abweichungen
 - Kugeln, Magazine, Pistolenteile und kondensierte Tränke hatten Damage-Werte; jeder ist ein eigenes Item (alte IDs mit

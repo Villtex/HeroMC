@@ -1,6 +1,40 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "xreliquary:item/wraith_eye"
+    "type": "minecraft:range_dispatch",
+    "property": "xreliquary:eye_blink",
+    "entries": [
+      {
+        "threshold": 0,
+        "model": {
+          "type": "minecraft:model",
+          "model": "xreliquary:item/wraith_eye_blink0"
+        }
+      },
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "xreliquary:item/wraith_eye_blink1"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "xreliquary:item/wraith_eye_blink2"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "xreliquary:item/wraith_eye_blink3"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "xreliquary:item/wraith_eye"
+    }
   }
 }

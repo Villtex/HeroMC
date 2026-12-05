@@ -4,6 +4,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import xreliquary.Reliquary;
 import xreliquary.XREntities;
@@ -19,6 +20,7 @@ public final class XRClient {
             e.registerEntityRenderer(XREntities.THROWN.get(), ctx -> new ThrownRenderer(ctx));
         });
         modBus.addListener(RegisterColorHandlersEvent.ItemTintSources.class, e -> e.register(Reliquary.id("time"), TimeTint.MAP_CODEC));
+        modBus.addListener(RegisterRangeSelectItemModelPropertyEvent.class, e -> e.register(Reliquary.id("eye_blink"), EyeBlink.MAP_CODEC));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> TimeTint.tick());
     }
 

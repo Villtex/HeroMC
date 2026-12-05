@@ -36,5 +36,11 @@
   "itemGroup.betterstorage": "BetterStorage",
   "jei.betterstorage.backpack": "Worn in the chest slot. Sneak and right click the ground with an empty hand to set it down; others can open it from behind.",
   "jei.betterstorage.crate": "Storage crates next to each other form a pile with one shared inventory.",
-  "jei.betterstorage.key": "A key opens the lock made from it. Craft a key together with another key to copy it; a key alone with an iron ingot is iron plated, with dyes it is coloured. Sneak and right click a locked chest with the key to take the lock off."
+  "jei.betterstorage.key": "A key opens the lock made from it. Craft a key together with another key to copy it; a key alone with an iron ingot is iron plated, with dyes it is coloured. Sneak and right click a locked chest with the key to take the lock off.",
+  "tooltip.betterstorage.backpack.contains": "Contains items.",
+  "tooltip.betterstorage.backpack.contains_unequip": "Contains items. Sneak and right click",
+  "tooltip.betterstorage.backpack.in_use": "Currently being used by a player.",
+  "tooltip.betterstorage.backpack.unequip": "ground with empty hand to unequip.",
+  "tooltip.betterstorage.ender_backpack.bound": "Bound backpack.",
+  "tooltip.betterstorage.ender_backpack.bound_unequip": "Bound backpack. Sneak and right click"
 }

@@ -18,8 +18,8 @@ import java.util.Map;
 
 /** ClientProxy / DITicker: key, client tick and the two HUD parts (portrait and pop-off numbers). */
 public final class DIClient {
-    /** KeyBindingReposition opened the settings with '.' (key 52 of LWJGL 2); here it switches the pop-offs on and off. */
-    public static final KeyMapping TOGGLE_POPOFFS = new KeyMapping("key.damageindicatorsmod.popoffs",
+    /** KeyBindingReposition: '.' (key 52 of LWJGL 2) opens the settings with the portrait to drag around. */
+    public static final KeyMapping REPOSITION = new KeyMapping("key.damageindicatorsmod.reposition",
             InputConstants.KEY_PERIOD, KeyMapping.Category.MISC);
 
     /** The effects the server last sent for each entity (DIEntityWatcher), counted down between packets. */
@@ -40,7 +40,7 @@ public final class DIClient {
     }
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(RegisterKeyMappingsEvent.class, e -> e.register(TOGGLE_POPOFFS));
+        modBus.addListener(RegisterKeyMappingsEvent.class, e -> e.register(REPOSITION));
         modBus.addListener(RegisterGuiLayersEvent.class, e -> {
             e.registerAbove(VanillaGuiLayers.HOTBAR, Identifier.fromNamespaceAndPath(DamageIndicatorsMod.MOD_ID, "portrait"), Portrait::render);
             e.registerAbove(VanillaGuiLayers.HOTBAR, Identifier.fromNamespaceAndPath(DamageIndicatorsMod.MOD_ID, "popoffs"), Popoffs::render);
@@ -57,10 +57,10 @@ public final class DIClient {
             return;
         }
         countDownEffects();
-        while (TOGGLE_POPOFFS.consumeClick()) {
-            boolean on = !DamageIndicatorsMod.POPOFFS.get();
-            DamageIndicatorsMod.POPOFFS.set(on);
-            mc.player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Damage Indicators: " + (on ? "on" : "off")));
+        while (REPOSITION.consumeClick()) {
+            if (mc.gui.screen() == null) {
+                mc.gui.setScreen(new RepositionScreen());
+            }
         }
         Popoffs.tick(mc);
     }

@@ -52,7 +52,7 @@ final class MapPainter {
         double playerX = mw.playerX * scaleFrom;
         double playerZ = mw.playerZ * scaleFrom;
         int key = Objects.hash(view.x, view.z, view.zoomLevel(), view.dimension, mode.w, mode.h, s, rot, store.version, mw.markers.version,
-                mw.markers.selected, mw.trail.version, playerX, playerZ, mw.playerHeading, mode.circular(), mode.cfg.alphaPercent.get(),
+                mw.markers.selected, mw.trail.version, MapWriterMod.TRAIL.get(), playerX, playerZ, mw.playerHeading, mode.circular(), mode.cfg.alphaPercent.get(),
                 mode.cfg.borderWidth.get(), mode.cfg.markerSize.get(), mode.cfg.playerArrowSize.get(), mode.cfg.playerArrowColour.get());
         if (texture == null || w != tw || h != th) {
             close();
@@ -164,9 +164,9 @@ final class MapPainter {
         double cx = tw / 2.0;
         double cy = th / 2.0;
         // trail
-        int n = mw.trail.points.size();
+        int n = MapWriterMod.TRAIL.get() ? mw.trail.points.size() : 0;
         int index = 0;
-        for (Trail.Point p : mw.trail.points) {
+        for (Trail.Point p : n == 0 ? java.util.List.<Trail.Point>of() : mw.trail.points) {
             index++;
             if (!p.dimension().equals(view.dimension)) {
                 continue;
@@ -176,7 +176,9 @@ final class MapPainter {
             if (Math.abs(pos[0]) > mode.w / 2.0 || Math.abs(pos[1]) > mode.h / 2.0 || circular && Math.hypot(pos[0], pos[1]) > mode.h / 2.0) {
                 continue;
             }
-            int a = 255 * index / Math.max(1, n);
+            // Trail.addMarker: alphaPercent (maxLength - size + k) * 100 / maxLength, the newest just below 100 %
+            int max = Math.max(n, MapWriterMod.TRAIL_LENGTH.get());
+            int a = 255 * ((max - n + index - 1) * 100 / max) / 100;
             double len = Math.max(1, mode.cfg.markerSize.get() - 1) * s;
             arrow(cx + pos[0] * s, cy + pos[1] * s, p.heading() + rot, len, a << 24);
             arrow(cx + pos[0] * s, cy + pos[1] * s, p.heading() + rot, len - s, a << 24 | 0x00FFFF);
