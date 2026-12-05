@@ -44,7 +44,7 @@ Aufgaben.
 | T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | erledigt (Rest → T12c) |
 | T12c | Tinkers-Reste im Bild: Schleiminsel, Kanal 1.4.3 mit Flüssigkeit, JEI-Kategorien 1.4.3 | Sonnet 5.5, niedrig | erledigt |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | erledigt (Rest → T13b) |
-| T13b | Twilight-Forest-Reste im Bild: Lich-Klone, Hydra-Tod/Mörser, Turm-Geräte mit Spieler | Sonnet 5.5, mittel | offen |
+| T13b | Twilight-Forest-Reste im Bild: Lich-Klone, Hydra-Tod/Mörser, Turm-Geräte mit Spieler | Sonnet 5.5, mittel | erledigt |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
 
 Reihenfolge: T1 zuerst, weil es die Listen der anderen Teile verkürzt. Danach ist die Reihenfolge frei. Die
@@ -499,6 +499,11 @@ Quelle: `mods/twilightforest/TODO.md`, „T13 – nicht im Bild“. Skill `headl
 - Hydra im Kampf (ohne `NoAI`, Spieler mit Resistenz): sterbender Kopf kippt, Explosionen am Hals, Mörser, Kopf-Treffer
   mit offenem Maul, Pfeile auf Teile.
 - Karminit-Baumeister und Turmschlüssel mit Spieler, Bilderrahmen in der Turmschmiede, Funken.
+
+**Stand T13b (erledigt):** Alles Genannte im Bild geprüft (Einzelheiten in `mods/twilightforest/TODO.md`, „T13b“).
+Behoben: Lich-Bombe ließ den Server mit `StackOverflowError` abstürzen (Explosion traf die eigene Bombe, `hurtServer`
+rief wieder `explode`), `LichBomb` entfernt sich jetzt vor der Explosion. Nur im Code geprüft: Mörser-Größe beim
+Anschwellen, Amulett der Bewahrung I/II, Hover-Tooltips.
 
 ## T14 – Client-Sichtprüfung: übrige Mods
 

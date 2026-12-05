@@ -67,6 +67,9 @@ public class LichBomb extends TFThrowable {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.isRemoved()) {
+            return false;
+        }
         this.markHurt();
         if (source.getEntity() != null) {
             this.explode(level);
@@ -76,8 +79,12 @@ public class LichBomb extends TFThrowable {
     }
 
     private void explode(ServerLevel level) {
-        level.explode(this, this.getX(), this.getY(), this.getZ(), 2.0F, false, Level.ExplosionInteraction.NONE);
+        if (this.isRemoved()) {
+            return;
+        }
+        // remove first: the explosion's damage source names this bomb as its entity and would hit it again
         this.discard();
+        level.explode(this, this.getX(), this.getY(), this.getZ(), 2.0F, false, Level.ExplosionInteraction.NONE);
     }
 
     @Override

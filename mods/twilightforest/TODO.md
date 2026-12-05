@@ -1,6 +1,6 @@
 # Twilight Forest – offen und Abweichungen
 
-Stand nach T13 (Client-Sichtprüfung, Abschnitt „T13“ unten). Offen: die Reste unter „T13 – nicht im Bild“ (T13b).
+Stand nach T13 (Client-Sichtprüfung, Abschnitt „T13“ unten). Die Reste (T13b) sind unten unter „T13b – Rest im Bild geprüft“ erledigt.
 
 ## Einhängepunkte
 
@@ -390,8 +390,31 @@ Bauwerks-Symbole, Schicht).
 - Lich-Diener und treuer Zombie ohne Stärke brennen im Zwielichtwald (Himmelslicht 13 = Tag, wie 1.5.2).
 - Magisches Laub ohne Stamm zerfällt (normale Blatt-Logik); zum Ansehen `[persistent=true]`.
 
-### T13 – nicht im Bild (→ T13b)
+### T13b – Rest im Bild geprüft
 
-- Lich-Klone (grau, durchsichtig) und Lich-Bomben, Amulett-Effekt (Charm), Magnet/Mondwurm-Königin beim Benutzen.
-- Hydra: sterbender Kopf kippt, Explosionen am Hals, Mörser, Kopf-Treffer mit offenem Maul, Pfeile auf Teile.
-- Karminit-Baumeister und Turmschlüssel mit einem Spieler, Bilderrahmen in der Turmschmiede, Funken (`sparkle`).
+Headless-Client, Testplattform bei 1100..1140 / y200 im Zwielichtwald, Spieler `Dev` mit Resistenz/Feuerresistenz.
+
+**Behoben:**
+- Lich-Bombe: Server stürzte mit `StackOverflowError` ab, sobald eine Bombe explodierte. Die Explosion nennt die Bombe als
+  Quelle und trifft sie selbst, `hurtServer` rief wieder `explode` auf. Jetzt wird die Bombe zuerst entfernt und
+  `explode`/`hurtServer` kehren bei einer entfernten Bombe zurück (`LichBomb`). Mit Gegenprobe (`damage … by Dev` auf eine
+  Bombe) ohne Absturz.
+
+**Im Bild geprüft, in Ordnung:**
+- Lich im Kampf (Spieler im Überlebensmodus, Kreativ zieht die KI nicht an): Klone (nackter Zweibeiner ohne Kragen und
+  Umhang, grau), echter Lich mit Schildgürtel, Diener (grün), Bolzen, Feuer; eine Boss-Leiste (Klone zeigen keine).
+- Amulett des Lebens (goldene Teile kreisen um den Spieler, Lichtstrahlen); Amulett der Bewahrung III (Server-Log, Inventar
+  samt Hotbar nach dem Respawn zurück, Amulett verbraucht).
+- Erzmagnet (Halten > 10 Ticks, Ader wandert zum ersten Stein, Symbol wechselt beim Halten); Mondwurm-Königin (schießt
+  Mondwurm, Symbol wechselt zwischen zwei Modellen).
+- Hydra im Kampf: sieben Köpfe, Flammenatem, Mörser fliegen; sterbende Köpfe werden rot, kippen zur Seite und lösen sich in
+  Rauch auf, Explosionswolken am Hals; Kopf-Treffer: 16 Schaden = 2 bei geschlossenem, 16 bei offenem Maul (Messung
+  über die Hydra-Leben, 70 Proben); Pfeile auf Körper/Hals treffen (1 Schaden je Pfeil); Mörser brennt, blitzt weiß, explodiert.
+- Karminit-Baumeister (Redstone daneben, Spieler schaut in eine Richtung: Reihe aus durchsichtigen Baublöcken wächst in
+  10-Tick-Schritten, verschwindet wieder, Baumeister läuft ab), Turmschlüssel (Schloss-Vanishing-Block wird grün),
+  Vanishing-/Reappearing-Block (Spur), Funken (rote Partikel auf den Flächen), Bilderrahmen auf Turmholz
+  (Karminit, Schlüssel, Diamant).
+- `/kill` trifft den Lich nicht (Schild wie 1.5.2, kein Fehler); zum Entfernen im Test `data merge entity @s {Health:0f}`.
+
+**Nur im Code geprüft:** Mörser-Anschwellen in den letzten 10 Ticks (Weißblitz war im Bild, die Größe nicht messbar);
+Amulett der Bewahrung I/II (gleiche Logik wie III); Hover-Tooltips.

@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796493808.6709585,
-    "seen": 1796494043.6292489,
+    "mtime": 1796495593.6670222,
+    "seen": 1796495760.7742696,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -20148,9 +20148,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/headless-client/SKILL.md": {
-    "mtime": 1796493855.29896,
-    "seen": 1796494043.7068398,
-    "ast_hash": "ca0aaaeac626e16e5800f0052f913492",
+    "mtime": 1796495606.5790226,
+    "seen": 1796495760.8192134,
+    "ast_hash": "ff4eb1a72ac4c47d5d63d0a658e377fa",
     "semantic_hash": ""
   },
   "mods/asgardshield-addons/src/main/java/asaddons/ASAddons.java": {
@@ -67416,9 +67416,9 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/TODO.md": {
-    "mtime": 1796493836.6963513,
-    "seen": 1796494043.70709,
-    "ast_hash": "e41ca1fc89ae904d728099a534f8c61f",
+    "mtime": 1796495598.7178702,
+    "seen": 1796495760.819401,
+    "ast_hash": "2b62ee784d3f3031b57348e73ccd41ba",
     "semantic_hash": ""
   },
   "mods/twilightforest/original-assets.txt": {
@@ -91710,9 +91710,9 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/java/twilightforest/entity/boss/LichBomb.java": {
-    "mtime": 1796399524.001184,
-    "seen": 1796468242.811248,
-    "ast_hash": "2322d434796c6de029b81e828501838f",
+    "mtime": 1796494520.1151998,
+    "seen": 1796495760.8153565,
+    "ast_hash": "681415dd5ed08bd50ffa85614f95a038",
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/java/twilightforest/entity/boss/LichMinion.java": {
@@ -142122,9 +142122,9 @@
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796493848.6492424,
-    "seen": 1796494043.7069116,
-    "ast_hash": "6344437b1903418f49cc9babe8e46a39",
+    "mtime": 1796495598.7184591,
+    "seen": 1796495760.819264,
+    "ast_hash": "bc3746d1e3f4c2a19ec03809a713f075",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {

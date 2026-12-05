@@ -179,3 +179,22 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
   Treffertest ohne `NoAI` und mit `effect give Dev minecraft:resistance 1000 4 true`.
 - Laub ohne Stamm zerfällt in der Szene: `[persistent=true]` setzen.
 - Weißer Rand um ein Modell = Umrissfarbe `-1` in `submitModel` (Skill `client-render-263`).
+
+## Erfahrungen aus T13b (Kämpfe, Reichweite, Messen)
+
+- **Spieler im Spectator oder Kreativ löst die KI von Bossen nicht aus** (Lich, Hydra stehen still): für Kämpfe
+  `gamemode survival Dev` plus `effect give Dev minecraft:resistance 1000 4 true` / `regeneration` / `fire_resistance`.
+- **Block-Klicks scheitern still, wenn der Block weiter als 4,5 Blöcke vom Auge weg ist** (Auge = y+1,62). Auch dann kommt
+  nichts im Log. `tp` auf 2–3 Blöcke Abstand und Neigung ausrechnen (Fadenkreuz auf die Blockfläche), erst dann ist
+  „geht nicht“ ein Befund. `click 3` kam an; `mousedown 3; sleep 0.3; mouseup 3` ist sicherer.
+- Kamera in einer Reihe mit einer Blockreihe (gleiche z wie ein Baumeister-Strang) zeigt nur den ersten Block: von der
+  Seite schauen.
+- Schnelle Bildserien (Todesanimation, Funken): `for i in 1..16; do import -window root -crop 854x480+213+120 +repage f$i.png; done`
+  ohne `sleep` (~10 Bilder/s), dann `montage … -tile 4x2 -geometry 420x236+2+2`.
+- Trefferarten messen statt raten: Skript, das Leben vor und nach `damage <teil> 16 minecraft:generic` liest (RCON,
+  `execute in <dim> run …`), z. B. Hydra-Kopf mit offenem/geschlossenem Maul (16 gegen 2). Unverwundbarkeitszeit beachten
+  (`sleep 0.9` zwischen den Schlägen).
+- Entities, die `/kill` nicht trifft (Lich mit Schild): `data merge entity @s {Health:0f}`. Mehrteil-Bosse beim Aufräumen
+  nicht per `tp` in die Leere schicken (bleiben leben).
+- Ein Server-Absturz beendet RCON stumm („Connection refused“): `run/server/crash-reports/` ansehen (Beispiel T13b:
+  `StackOverflowError` in `LichBomb`). `./gradlew --stop` beendet auch den Client.
