@@ -1,9 +1,12 @@
 # SecretRoomsMod – offen und bewusste Abweichungen
 
-## Client-Prüfung offen
-Nur im Code geprüft: das Tarn-Modell (`client/CamoModel`: Modell des kopierten Blocks, Einwegglas mit Glas auf den
-anderen Seiten, Türen/Falltür mit auf die Platte zugeschnittenen Flächen des kopierten Blocks), die Tönung des kopierten
-Blocks (Gras, Laub), `/srm-show` (Neuzeichnen im Umkreis 20), die Einweg-Taste (Backslash) mit Chatmeldung.
+## Client-Prüfung (T14, im Bild)
+Tarn-Modell: Geisterblock in Steinziegel-, Gras-, Bretter- und Laubwand nicht zu erkennen (Gras und Laub mit der Tönung
+des Nachbarn), Einwegglas (`facing=north` zeigt Glas von Süden und den kopierten Block von Norden, wie im Code), geheime
+Tür, Falltür (Platte in der Wand, Rest durchsichtig, weil ein Falltür-Block dünn ist), Treppe; `/srm-show` („Camo blocks
+made obvious“) zeigt Tür, Hebel, Knopf, Glas, Truhe mit eigenem Modell; Einweg-Taste schaltet auf „OneWayBlock facing set
+to Away“ (die Belegung in `options.txt` stand auf Ziffernblock 4, Vorgabe ist Backslash; per `xdotool` kam KP_4 an).
+Nur im Code geprüft: Tür im geöffneten Zustand.
 
 ## Bewusste Abweichungen
 - Es wird nur der Blockzustand kopiert, nicht die Block-Entity-Daten (copyTE). Kopiert werden volle Würfel mit Modell

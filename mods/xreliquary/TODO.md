@@ -1,9 +1,12 @@
 # Xeno's Reliquary – offen und bewusste Abweichungen
 
-## Client-Prüfung offen
-Nur im Code geprüft: Kugel- und Wurf-Billboards (`BillboardRenderer`, Eiskugel als Schneeball-Textur), Item-Tönungen
-(Pistole nach geladener Kugel über Custom Model Data, Kugeln/Magazine, schimmernde Seren und Umhang über die eigene
-Tint-Quelle `xreliquary:time`), Kelch/Münze mit zweitem Symbol, Partikel, Altar-Leuchten, JEI-Seiten.
+## Client-Prüfung (T14, im Bild)
+Billboards: Kugel (Flammenkugel rot mit Flamme und Rauch, Enderkugel lila), Heilige Handgranate fliegt als goldene Kugel mit
+Kreuz und explodiert in Rauchringen. Item-Tönungen: Pistole zeigt den Ladestrich in der Farbe der Kugel (neutral/Flamme/
+Ender/Sturm; Voraussetzung `minecraft:damage` > 0 und Custom Model Data), Magazine und Kugeln farbig, schimmernde Seren,
+Umhang, Kelch (wechselnde Farben), Münze. Altar: Ruhe und aktiv (Glühen) unterscheidbar, Wraith-Knoten, Seerose. JEI:
+Rezeptseite des Tomes und Info-Reiter. Nur im Code geprüft: Eiskugel als Schneeball-Textur, Münze mit zweitem Symbol,
+Altar-Leuchten bei Nacht/Tag (Zeit wechselt nicht im Test), weitere Wurfdinge.
 
 ## Erledigt in T10
 - Blinzel-Bilder von Salamander- und Gespensterauge: Item-Modell-Eigenschaft `xreliquary:eye_blink` (`client/EyeBlink`,

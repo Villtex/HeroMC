@@ -1,11 +1,16 @@
 # LegendGear – offen und bewusste Abweichungen
 
-## Client-Prüfung offen
+## Client-Prüfung (T9 und T14)
 Im Client gesehen (T9): Sockel mit Schwert, Himmelsstrahl, Sternenstein-Hülle, Enderbomben-Ring, Regenbogen-Kugeln,
-Ziffern auf Köcher/Bombentasche, Bombe. Nur im Code geprüft: Hakenkette und Widerhaken, Sternenstrahl-Stern
-(GrindStar), Portal-Verzerrung von Spiegel/Ender-Rückruf, Luftsteuerung der Wirbelwindstiefel, Blinken der Bombe,
-Partikel (Runen, Funken, Flammenwirbel), Spiegel-/Enterhaken-Modelle, Krug-Modell, Sternenstrahl-Fackel, Stirnband
-und Stiefel am Spieler, Spezialrezepte in JEI.
+Ziffern auf Köcher/Bombentasche, Bombe.
+Im Client gesehen (T14): Enterhaken schießt (vierzackiger Haken mit Kette zur Hand), Bombe blinkt (dunkel/braun im
+Wechsel, Rauch), Portal-Verzerrung und Runen-Partikel beim Halten des Spiegels (Spiegel drinnen, Position vorher draußen
+gemerkt), Spiegel-/Enterhaken-/Bomben-Modelle in der Hand, Stirnband und Wirbelwindstiefel am Spieler, Krug,
+Sternenstrahl-Fackel, Sockel, Himmelsstrahl, Sternenstein, Kettenblock, Zucker, Krähenfüße, Enderbomben-Ring, Wirbel-/Beben-
+Effekte, Flammenwirbel und Bomben-Funken (Partikel), JEI-Rezepte (Bombentasche).
+Nur im Code geprüft: Sternenstrahl-Stern (`GrindStarEntity` ohne Werfer sofort weg, im Bild nichts), Luftsteuerung der
+Wirbelwindstiefel, Spezialrezepte (leere Tasche, Medaillon-Schwert) in JEI (LegendGear hat kein JEI-Plugin, Spezialrezepte
+zeigt JEI wie bei Vanilla nicht).
 
 ## Nicht portiert (Client)
 - ~~Schwert im Sockel, Himmelsstrahl, Sternenstein-Hülle~~ (T9: `PedestalRenderer`, `SkybeamRenderer`,

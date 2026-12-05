@@ -112,8 +112,15 @@ public class FallingMeteor extends Entity {
         this.zo = this.getZ();
         Vec3 motion = this.getDeltaMovement().add(0.0, -0.04F, 0.0);
         this.setDeltaMovement(motion);
-        this.move(MoverType.SELF, motion);
-        this.setDeltaMovement(this.getDeltaMovement().scale(0.98F));
+        if (level.isClientSide()) {
+            // 26.3 does not let the client move a server-controlled entity (move() throws); the client only follows the
+            // synced motion and the server's position updates
+            this.setPos(this.getX() + motion.x, this.getY() + motion.y, this.getZ() + motion.z);
+            this.setDeltaMovement(motion.scale(0.98F));
+        } else {
+            this.move(MoverType.SELF, motion);
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.98F));
+        }
         if (this.onGround()) {
             this.discard();
             if (level instanceof ServerLevel server) {

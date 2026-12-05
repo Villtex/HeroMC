@@ -198,3 +198,21 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
   nicht per `tp` in die Leere schicken (bleiben leben).
 - Ein Server-Absturz beendet RCON stumm („Connection refused“): `run/server/crash-reports/` ansehen (Beispiel T13b:
   `StackOverflowError` in `LichBomb`). `./gradlew --stop` beendet auch den Client.
+
+## Erfahrungen aus T14 (viele Mods in einem Lauf)
+
+- Server (`run/server/server.properties` mit RCON, `level-type=hexxit\:legacy`) und Client (`--quickPlayMultiplayer localhost
+  --username Dev`) laufen nebeneinander; Befehle per `tools/rcon.py` statt Chat-Tippen. Hilfsfunktionen im Scratchpad:
+  `r` (rcon), `shot` (`import -crop 854x480+213+120`), `look x y z yaw pitch` (`tp Dev`), Pfade absolut (nach `cd` bricht ein relatives `tools/rcon.py`).
+- Plattform bei y=199 aus `smooth_stone` (`fill` höchstens 32768 Blöcke), `forceload add` um die Szene, `gamemode spectator` für Ansichten.
+- Ein Absturz des Clients zeigt sich als schwarzes Bild: `run/client/crash-reports/` ansehen. `Entity.move()` auf dem Client wirft
+  `IllegalStateException` (Beispiel `FallingMeteor`); neu starten dauert mit warmem Gradle-Daemon nur ~2 Minuten.
+- `Escape`-Zählung gerät leicht durcheinander (Pausenmenü statt Schließen): vor Klicks Screenshot, `key Escape` nur bei offenem Bildschirm.
+- Mod-Konfiguration zur Laufzeit ändern (Infernal Mobs `entitiesAlwaysInfernal` in `run/server/config/*.toml`) wird ohne Neustart übernommen.
+- Items mit Zustandsmodell (Reliquary-Pistole: `minecraft:damaged`, Tönung aus Custom Model Data) per
+  `item replace … with <id>[minecraft:damage=3,minecraft:custom_model_data={colors:[…]}]` erzeugen, sonst zeigt `give` den Ruhezustand.
+- JEI-Treffer in einer Kreativ-Ansicht liegen hinter dem „Move with W,A,S,D“-Hinweis: erster Treffer bei 893,243 (E-Inventar, Suchfeld 945,567),
+  Info-Reiter nach dem Öffnen bei 516,192. Wirkungen (`effect clear Dev`) verdecken die Liste sonst.
+- Schnell fliegende Dinge (Haken, Kugeln, Granaten) mit einer Bildserie ohne `sleep` aufnehmen und per `montage` ansehen.
+- Tastenbelegungen stehen in `run/client/options.txt`; eine alte Belegung (SecretRooms: Ziffernblock 4) lässt die Vorgabetaste ins Leere laufen.
+

@@ -45,7 +45,7 @@ Aufgaben.
 | T12c | Tinkers-Reste im Bild: Schleiminsel, Kanal 1.4.3 mit Flüssigkeit, JEI-Kategorien 1.4.3 | Sonnet 5.5, niedrig | erledigt |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | erledigt (Rest → T13b) |
 | T13b | Twilight-Forest-Reste im Bild: Lich-Klone, Hydra-Tod/Mörser, Turm-Geräte mit Spieler | Sonnet 5.5, mittel | erledigt |
-| T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
+| T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | erledigt |
 
 Reihenfolge: T1 zuerst, weil es die Listen der anderen Teile verkürzt. Danach ist die Reihenfolge frei. Die
 Sichtprüfungen T12–T14 am besten nach den Teilen, die dieselben Mods ändern (T3/T5/T7 vor T12, T11 vor T13, T9/T10
@@ -516,3 +516,10 @@ Quellen: „Client-Prüfung offen“ in `betterstorage`, `infernalmobs`, `legend
 - **Falling Meteors:** Meteor-Modell, Alien Creeper, Kometenkatze, Detektor-Nadeln, Rüstungen.
 - **SecretRooms:** Tarn-Modell, Tönung, `/srm-show`, Einweg-Taste.
 - **Reliquary:** Billboards, Item-Tönungen, Kelch/Münze, Altar-Leuchten, JEI-Seiten.
+
+**Stand T14 (erledigt):** Alle sechs Mods im Bild geprüft (Einzelheiten in den TODO.md von `betterstorage`, `infernalmobs`,
+`legendgear`, `meteorsmod`, `secretrooms`, `xreliquary`). Behoben: Falling Meteors ließ den Client abstürzen, sobald ein
+Meteor in Sichtweite fiel (`FallingMeteor.tick` rief auf dem Client `move()`, 26.3 wirft dort `IllegalStateException`);
+der Client setzt die Position jetzt mit `setPos`. Nur im Code geprüft: Sternenstrahl-Stern (`GrindStarEntity` ohne Werfer),
+Luftsteuerung der Wirbelwindstiefel, Schlüsselring-Screen, Spezialrezepte von LegendGear in JEI, Eiskugel-Textur und
+Altar-Leuchten nach Tageszeit bei Reliquary, geöffnete Geheimtür, Hover-Tooltips.

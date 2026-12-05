@@ -1,7 +1,6 @@
 # Infernal Mobs – offen
 
-- **Client-Prüfung offen:** HUD (Name, Lebensleiste, Modifikator-Zeilen) und die Zauber-Partikel um Rare-Mobs nur
-  im Code geprüft, nicht im laufenden Client.
+- **Client-Prüfung erledigt (T14, im Bild):** Zombie mit `entitiesAlwaysInfernal` (Konfiguration wird zur Laufzeit neu geladen): Name „Ultra Fireballsy Zombie of First Aid“ oben in Gold, darunter die Modifikator-Zeilen (Ghastly Regen Ender Weakness Webber Sapper), Lebensleiste 120/120 im Pack-HUD, schwarze Zauber-Wirbel (`entity_effect`) um den Mob.
 
 ## Bewusste Abweichungen vom Original
 
