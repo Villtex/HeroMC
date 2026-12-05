@@ -55,3 +55,18 @@ wegschieben (dann ist es kein Teilprojekt mehr), `run/server/mods/<x>*` löschen
   `execute as @e[type=item] run data get entity @s Item`.
 - Rezepte mit `c:`-Tags, die im Pack evtl. niemand füllt, brauchen `"neoforge:conditions":[{"type":"neoforge:not","value":{"type":"neoforge:tag_empty","tag":"..."}}]`,
   sonst bricht das Laden der Registries den Start ab.
+
+## Mit dem installierten Server-Paket prüfen (Teil 23)
+
+`runServer` lädt Klassen und Ressourcen aus Ordnern, ein echter Server aus Jars. Was nur dort scheitert (Ressourcen mit
+Leerzeichen, Ladereihenfolge), sieht man erst am Paket:
+```
+python3 tools/make_pack.py && S=<scratchpad>/server && mkdir -p $S && cd $S
+unzip -q -o <repo>/build/modpack/HeroMC-*-server.zip && PATH=/opt/jdks/jdk25/bin:$PATH sh install.sh
+echo eula=true > eula.txt   # server.properties wie oben, dazu level-seed=1234, level-type=hexxit\:legacy
+PATH=/opt/jdks/jdk25/bin:$PATH nohup sh run.sh nogui > console.log 2>&1 &
+```
+Danach `expect.sh` + `verify_blocks.py` wie gewohnt (RCON-Port gleich). Ein einzelnes Jar tauschen geht ohne neues
+Paket: `./gradlew :<mod>:jar`, nach `$S/mods/` kopieren, Welt löschen, neu starten. Weicht nur das Paket ab, mit
+`compare_worlds.py <dev-welt> <paket-welt>` die Chunks finden und den Zufall je Generator vergleichen
+(`expect.sh`-Lauf gegen Server, Zähler um `OldPopulator`s `modRandom`).

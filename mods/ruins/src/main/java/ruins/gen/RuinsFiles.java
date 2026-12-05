@@ -6,8 +6,14 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.CodeSource;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
 /**
  * The files of the original installation Ruins read: mods/resources/ruins (templates and rotation mappings, from the
@@ -18,11 +24,44 @@ public final class RuinsFiles {
     static final String ROOT = "ruins-original/";
     private static volatile List<String> index;
 
+    private static volatile Optional<ZipFile> jar;
+
     private RuinsFiles() {
     }
 
+    /** The jar this class was loaded from, or none (classes from a folder: dev runs and tools/expect.sh). */
+    private static ZipFile jar() {
+        Optional<ZipFile> found = jar;
+        if (found == null) {
+            ZipFile zip = null;
+            try {
+                CodeSource source = RuinsFiles.class.getProtectionDomain().getCodeSource();
+                if (source != null && source.getLocation() != null) {
+                    Path file = Path.of(source.getLocation().toURI());
+                    if (Files.isRegularFile(file)) {
+                        zip = new ZipFile(file.toFile());
+                    }
+                }
+            } catch (Exception e) {
+                zip = null;
+            }
+            jar = found = Optional.ofNullable(zip);
+        }
+        return found.orElse(null);
+    }
+
     static InputStream open(String path) throws IOException {
-        InputStream in = RuinsFiles.class.getClassLoader().getResourceAsStream(ROOT + path);
+        // In the installed game the class loader turns the name into a jar: URI and fails on the spaces of the biome
+        // folders ("extreme hills/..."): those biomes lost all their templates. Read the own jar directly instead.
+        ZipFile jar = jar();
+        InputStream in = null;
+        if (jar != null) {
+            ZipEntry entry = jar.getEntry(ROOT + path);
+            in = entry == null ? null : jar.getInputStream(entry);
+        }
+        if (in == null) {
+            in = RuinsFiles.class.getClassLoader().getResourceAsStream(ROOT + path);
+        }
         if (in == null) {
             in = RuinsFiles.class.getResourceAsStream("/" + ROOT + path);
         }

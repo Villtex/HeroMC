@@ -39,6 +39,11 @@ Chocolate/ -> betterdungeons-original/Chocolate/
 - Bugs des Originals beim Einlesen mitnehmen (Better Dungeons: Schleife mit `stkn.countTokens()` liest nur die
   erste Hälfte einer Biom-Liste).
 - `new Random()` ohne Seed im Original: Ersatz aus Welt-Seed und Position (`BuilderHelper.positionRandom`).
+- **Dateinamen mit Leerzeichen** (Ruins: „extreme hills/…“): Im installierten Spiel (Jar in `mods/`) wirft
+  `getClassLoader().getResourceAsStream` dafür `IllegalArgumentException: Illegal character in opaque part`, auch
+  `getModule().getResourceAsStream`. `runServer` und `expect.sh` lesen aus Ordnern und merken nichts. Lösung: das eigene
+  Jar über die CodeSource mit `ZipFile` lesen, Klassenlader nur als Rückfall (`ruins/gen/RuinsFiles.open`). Prüfen
+  mit dem Server-Paket (`tools/make_pack.py`, Teil 23), nicht nur mit `runServer`.
 
 ## 3. In die Welt setzen (`OldWorld`)
 
