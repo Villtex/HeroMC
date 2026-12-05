@@ -119,6 +119,8 @@ TODO-Punkte) stehen in [`docs/TODO-PLAN.md`](docs/TODO-PLAN.md), Teile T1–T14 
 | `tools/integrated_tags.py` | Biom-Tags der EBXL-Biome und Mob-Spawns über Biom-Tags für Hexxit Integrated (Teil 26d) |
 | `tools/extra_mods.py` | fremde NeoForge-26.3-Mods für den Kompatibilitätstest nach `run/mods-extra/` laden (`--install` kopiert sie nach `run/server/mods`, `--uninstall` entfernt sie; Teil 26f; `--set perf` = C2ME, Lithium, ScalableLux, `--set all` = beide) |
 | `tools/compat_tags.py` | `c:`-/`minecraft:`-Tags aller Mods und Rezepte über Tags (Teil 26e); nach jedem `gen.py` erneut laufen lassen |
+| `tools/make_pack.py` | Modpack-Pakete nach `build/modpack/` (Teil 23): Server-Paket mit NeoForge-Installer, Instanz für Prism Launcher/MultiMC, Profil für die CurseForge-App, `.mrpack` (Modrinth App, ATLauncher); Sodium nur in den Client-Paketen. `tools/make_zip.py` = nur der `mods/`-Ordner |
+| `docs/CONFIGS.md`, `docs/CLIENT-PRUEFLISTE.md` | Abgleich der Pack-Konfiguration mit dem Port; Prüfliste für das erste Spielen im echten Client (Teil 23) |
 | `tools/rcon.py` | kleiner RCON-Client für Verhaltenstests am laufenden Testserver |
 | `tools/bench_chunks.py`, `tools/jfr_top.py`, `tools/compare_worlds.py` | Weltgenerierung messen (Zeit für ein Chunk-Gebiet per RCON), JFR-Profil zusammenfassen, Blöcke zweier 26.3-Welten vergleichen |
 | `tools/modelbase_to_layer.py` | überträgt die Geometrie eines 1.5.2-`ModelBase` (Boxen, Hierarchie, Texturversätze) in 26.3-`createBodyLayer`-Zeilen |
@@ -150,6 +152,9 @@ Voraussetzung ist nur ein JDK; das passende JDK 25 lädt Gradle bei Bedarf selbs
 ./gradlew runServer    # Testserver mit allen portierten Mods (run/server)
 ./gradlew runClient    # Testclient mit allen portierten Mods und Sodium (run/client); -Psodium_iris=false ohne
 ```
+
+Modpack zum Installieren: `python3 tools/make_pack.py` (Server-Paket, Prism Launcher, CurseForge, Modrinth;
+Anleitung in `build/modpack/LIESMICH.txt`). Die Pakete enthalten Original-Assets: nur für den eigenen Gebrauch.
 
 ## Referenzquellen des Originals
 

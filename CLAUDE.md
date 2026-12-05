@@ -52,3 +52,4 @@ Rules:
 Fragt der Nutzer nach einer Zip (mit den Mods): `python3 tools/make_zip.py` (schreibt `build/HeroMC-mods.zip`) und diese
 Datei schicken. Sie enthält immer die Pack-Mods, JEI und die Leistungs-Mods (C2ME, Lithium, ScalableLux) und Sodium,
 alle in einem Ordner `mods/`. `build/` ist von Git ausgenommen; aus dem Scratchpad lässt sich die Zip in der App nicht laden.
+Fragt er nach einem Modpack (Launcher-Import, Server-Paket): `python3 tools/make_pack.py` (schreibt nach `build/modpack/`).

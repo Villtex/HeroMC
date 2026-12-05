@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -25,9 +26,18 @@ def jei_jar():
     version = re.search(r'^jei_version=(\S+)', (ROOT / 'gradle.properties').read_text(), re.M).group(1)
     cache = Path.home() / '.gradle' / 'caches' / 'modules-2' / 'files-2.1' / 'mezz.jei' / 'jei-26.3-neoforge' / version
     jars = [p for p in cache.glob(f'*/jei-26.3-neoforge-{version}.jar')]
-    if not jars:
-        sys.exit(f'JEI {version} not in the Gradle cache: run ./gradlew pack first')
-    return jars[0]
+    if jars:
+        return jars[0]
+    # not resolved yet (only the runs use JEI): fetch it from the JEI Maven
+    target = ROOT / '.cache' / 'jei' / f'jei-26.3-neoforge-{version}.jar'
+    if not target.exists():
+        url = (f'https://maven.blamejared.com/mezz/jei/jei-26.3-neoforge/{version}/'
+               f'jei-26.3-neoforge-{version}.jar')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(url, headers={'User-Agent': 'heromc-pack'})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            target.write_bytes(r.read())
+    return target
 
 
 def main():
