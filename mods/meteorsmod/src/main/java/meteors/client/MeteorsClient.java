@@ -14,15 +14,13 @@ import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyE
 
 /**
  * ClientProxy.registerRenderers: the falling meteor, the alien creeper (creeper model, meteorcreeper.png, always charged)
- * and the comet kitty (cat model with cometKitty.png; the space helmet of ModelCometKitty is left out), the thrown
- * summoner as its item; the dust and shield particles and the detector needles.
+ * and the comet kitty (cat model with cometKitty.png and the space helmet of ModelCometKitty), the thrown summoner as
+ * its item, the shield ray and beam and the timer model ({@link MeteorsRenderers}); the dust and shield particles
+ * ({@link ShieldParticle}, from particles.png) and the detector needles.
  */
 public final class MeteorsClient {
     private static final Identifier CREEPER = MeteorsMod.id("textures/entity/meteorcreeper.png");
     private static final Identifier KITTY = MeteorsMod.id("textures/entity/comet_kitty.png");
-    /** Colours of the shield particles per meteor type (row of particles.png) and for the mixed row 5. */
-    private static final float[][] SHIELD = {{0.6F, 0.25F, 0.1F}, {0.3F, 0.9F, 1.0F}, {1.0F, 0.4F, 0.0F}, {0.6F, 0.2F, 0.9F}, {1.0F, 0.6F, 0.8F},
-            {1.0F, 1.0F, 1.0F}};
 
     private MeteorsClient() {
     }
@@ -38,18 +36,24 @@ public final class MeteorsClient {
                 }
             });
             e.registerEntityRenderer(MeteorsMod.COMET_KITTY.get(), c -> new CatRenderer(c) {
+                {
+                    this.addLayer(new MeteorsRenderers.KittyHelmet(this));
+                }
+
                 @Override
                 public Identifier getTextureLocation(CatRenderState state) {
                     return KITTY;
                 }
             });
+            e.registerBlockEntityRenderer(MeteorsMod.METEOR_SHIELD_ENTITY.get(), MeteorsRenderers.Shield::new);
+            e.registerBlockEntityRenderer(MeteorsMod.METEOR_TIMER_ENTITY.get(), MeteorsRenderers.Timer::new);
         });
         modBus.addListener(RegisterParticleProvidersEvent.class, e -> {
             e.registerSpriteSet(MeteorsMod.METEOR_DUST.get(), s -> new MeteorDustParticle.Provider(s, 0.09F, 0.09F, 0.09F));
             e.registerSpriteSet(MeteorsMod.FREZA_DUST.get(), s -> new MeteorDustParticle.Provider(s, 0.2F, 1.0F, 0.8F));
             for (int i = 0; i < MeteorsMod.SHIELD_PARTICLES.size(); i++) {
-                float[] c = SHIELD[i];
-                e.registerSpriteSet(MeteorsMod.SHIELD_PARTICLES.get(i).get(), s -> new MeteorDustParticle.Provider(s, c[0], c[1], c[2]));
+                int row = i < 5 ? i : -1;
+                e.registerSpriteSet(MeteorsMod.SHIELD_PARTICLES.get(i).get(), s -> new ShieldParticle.Provider(s, row));
             }
         });
         modBus.addListener(RegisterRangeSelectItemModelPropertyEvent.class, e -> e.register(MeteorsMod.id("detector"), DetectorAngle.MAP_CODEC));

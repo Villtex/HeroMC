@@ -67,5 +67,13 @@ meteor/textures/unknownMeteor.png -> assets/meteors/textures/entity/unknown_mete
 meteor/textures/kitty.png -> assets/meteors/textures/entity/kitty.png
 meteor/textures/meteorcreeper.png -> assets/meteors/textures/entity/meteorcreeper.png
 meteor/textures/cometKitty.png -> assets/meteors/textures/entity/comet_kitty.png
+meteor/textures/metTimer.png -> assets/meteors/textures/entity/meteor_timer.png
+meteor/textures/shieldRay.png -> assets/meteors/textures/entity/shield_ray.png
+meteor/textures/particles.png -> assets/meteors/textures/entity/shield_particles.png
+meteor/textures/metbeam.png -> assets/meteors/textures/entity/metbeam.png
+meteor/textures/frezabeam.png -> assets/meteors/textures/entity/frezabeam.png
+meteor/textures/kreknobeam.png -> assets/meteors/textures/entity/kreknobeam.png
+meteor/textures/unkbeam.png -> assets/meteors/textures/entity/unkbeam.png
+meteor/textures/kittybeam.png -> assets/meteors/textures/entity/kittybeam.png
 meteor/sound/meteor/crash.wav -> assets/meteors/sounds/meteor/crash.ogg
 meteor/sound/shield/powerup.wav -> assets/meteors/sounds/shield/powerup.ogg

@@ -95,6 +95,16 @@ public class GrindStarEntity extends Entity {
         return best;
     }
 
+    /** The centre of the torch the star comes from (fromX/Y/Z of 1.5.2, drawn by RenderGrindStar). */
+    public Vec3 fromNode() {
+        return node(this.entityData.get(FROM));
+    }
+
+    /** The centre of the torch the star goes to (toX/Y/Z). */
+    public Vec3 toNode() {
+        return node(this.entityData.get(TO));
+    }
+
     public Vec3 getLineDirection() {
         return node(this.entityData.get(TO)).subtract(node(this.entityData.get(FROM))).normalize();
     }

@@ -4,13 +4,12 @@ Port begonnen von einem Subagenten (Kern, Blöcke, Items, Entities, Krater, Erei
 fertiggestellt (Netzwerk, Client, Ressourcen, Prüfung, Fallgeschwindigkeit des Meteoriten).
 
 ## Client-Prüfung offen
-Meteor-Modell (ModelMeteor als 1/8/14 Würfel), Alien Creeper (Creeper-Modell mit meteorcreeper.png, immer geladen),
-Kometenkatze (Katzenmodell mit cometKitty.png), Detektor-Nadeln (32 Bilder des Streifens über die Eigenschaft
-`meteors:detector`), Partikel, Rüstungen am Spieler.
+Im Client gesehen (T9): Schildstrahl, Beacon-Strahl des Schilds auf Stufe 5, Schild-Partikel, Timer-Modell,
+Raumhelm der Kometenkatze. Weiter nur im Code: Meteor-Modell, Alien Creeper, Detektor-Nadeln, Rüstungen am Spieler.
 
 ## Nicht portiert (Client)
-Schildstrahl (TileEntityMeteorShieldRayRenderer), Raumhelm der Kometenkatze, Meteor-Timer-Modell (als halbe Stufe),
-Partikelbilder aus particles.png (getönte Vanilla-Puffs).
+~~Schildstrahl, Raumhelm der Kometenkatze, Meteor-Timer-Modell, Partikelbilder aus particles.png~~ (T9:
+`MeteorsRenderers`, `ShieldParticle`).
 
 ## Bewusste Abweichungen
 - Konfiguration als STARTUP-Config mit den Pack-Werten (`MeteorsConfig`).

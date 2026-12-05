@@ -37,7 +37,7 @@ Aufgaben.
 | T7 | Tinkers 1.4.3: Reste (Herzen, Hunger, Tooltips, Fluid-Capability) | Opus 5.5, mittel | erledigt |
 | T8 | Project Zulu: Structure Placer, Spawner-Editor, Befehle | Opus 5.5, hoch | erledigt (Editor → T8b) |
 | T8b | Project Zulu: Editor des Limited Mob Spawners | Opus 5.5, hoch | erledigt |
-| T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | offen |
+| T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | erledigt |
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | offen |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | offen |
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | offen |
@@ -329,6 +329,15 @@ Quellen: `mods/legendgear/TODO.md`, `mods/meteorsmod/TODO.md`. Skill `client-ren
 - **Wirbelwindstiefel:** Die doppelte Luftsteuerung nachrüsten, wenn einfach.
 
 Prüfung: Client-Screenshots. Danach die Punkte aus „Client-Prüfung offen“ beider Mods gleich mit ansehen.
+
+**Status: erledigt.** LegendGear: Block-Entity-Renderer für Sockel (Schwert schräg, wie 1.5.2 gespiegelt),
+Himmelsstrahl und Sternenstein-Hülle; eigene additive Pipeline (`LGRenderTypes`) auch für die Sternschnuppe samt
+Einschlagstrahl; Entity-Renderer für Bombe (blinkt über Custom Model Data), Enderbomben-Ring, GrindStar-Strahl,
+Enterhaken mit Kette; Regenbogen-Kugeln (Config `PRISMATIC_XP`); Ziffern auf Köcher/Bombentasche als Item-Modell
+(`legendgear:ammo_digit`, Eigenschaft + Tönung); Portal-Verzerrung über `portalEffectIntensity`; Luftsteuerung der
+Wirbelwindstiefel. Der mystische Samen hat im Original keine sichtbare Gewitter-Wirkung. Meteors: Schildstrahl und
+Beacon-Strahl (Stufe 5), Timer-Modell mit drehenden Splittern, Raumhelm als Katzen-Layer, Schild-Partikel aus
+`particles.png`. Im Client gesehen bis auf Hakenkette, GrindStar und Portal-Verzerrung (nur Code).
 
 ## T10 – Kleine Client-Reste
 

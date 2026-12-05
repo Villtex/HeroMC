@@ -3,7 +3,9 @@ package legendgear.entity;
 import legendgear.LGEntities;
 import legendgear.LGFx;
 import legendgear.LGItems;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,6 +21,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -73,7 +76,12 @@ public class BombEntity extends Entity implements net.minecraft.world.entity.pro
 
     @Override
     public ItemStack getItem() {
-        return new ItemStack(LGItems.BOMB.get());
+        ItemStack stack = new ItemStack(LGItems.BOMB.get());
+        // RenderBomb: icon_flash every other pulse (custom model data flag 0)
+        if ((int) this.pulse % 2 == 1) {
+            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(true), List.of(), List.of()));
+        }
+        return stack;
     }
 
     public void heading(double x, double y, double z, float speed, float inaccuracy) {

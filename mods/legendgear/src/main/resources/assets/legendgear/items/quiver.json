@@ -1,6 +1,431 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "legendgear:item/quiver"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "legendgear:item/quiver"
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "legendgear:ammo_digit",
+        "place": 0,
+        "entries": [
+          {
+            "threshold": 0,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/00",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/01",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/02",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/03",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/04",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/05",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 6,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/06",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 7,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/07",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 8,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/08",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 9,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/09",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 0
+                }
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "legendgear:ammo_digit",
+        "place": 1,
+        "entries": [
+          {
+            "threshold": 0,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/10",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/11",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/12",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/13",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/14",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/15",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 6,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/16",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 7,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/17",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 8,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/18",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 9,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/19",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 1
+                }
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "legendgear:ammo_digit",
+        "place": 2,
+        "entries": [
+          {
+            "threshold": 0,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/20",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/21",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/22",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/23",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/24",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/25",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 6,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/26",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 7,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/27",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 8,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/28",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          },
+          {
+            "threshold": 9,
+            "model": {
+              "type": "minecraft:model",
+              "model": "legendgear:item/digits/29",
+              "tints": [
+                {
+                  "type": "legendgear:ammo_digit",
+                  "place": 2
+                }
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
   }
 }

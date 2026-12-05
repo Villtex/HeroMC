@@ -36,9 +36,26 @@ public class MeteorShieldBlockEntity extends BlockEntity {
     public float rayXMod;
     public float rayZMod;
     public boolean renderRay;
+    private float beamModifier;
+    private long beamTime;
 
     public MeteorShieldBlockEntity(BlockPos pos, BlockState state) {
         super(MeteorsMod.METEOR_SHIELD_ENTITY.get(), pos, state);
+    }
+
+    /**
+     * getBeaconModifier: the height share (0..1) of the beam of a fully charged shield; grows by 0.025 per frame it is
+     * drawn and shrinks by 1/40 per tick it was not (client only, called by the renderer).
+     */
+    public float beaconModifier() {
+        long now = this.level == null ? 0L : this.level.getGameTime();
+        int gap = (int) (now - this.beamTime);
+        this.beamTime = now;
+        if (gap > 1) {
+            this.beamModifier = Math.max(0.0F, this.beamModifier - gap / 40.0F);
+        }
+        this.beamModifier = Math.min(1.0F, this.beamModifier + 0.025F);
+        return this.beamModifier;
     }
 
     public String getOwner() {

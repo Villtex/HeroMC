@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generates the assets/data JSON of the Falling Meteors port (mods/meteorsmod/src/main/resources), the language files
 (from the original en_US/de_DE.lang in .reference/meteorsmod) and original-assets.txt. Everything under
-resources/assets and resources/data is overwritten."""
+resources/assets and resources/data is overwritten.
+WARNING: resources/data also holds hand-written files (compat tags, biome modifiers from part 26e). After running this
+script restore them with `git checkout -- src/main/resources/data` (in this mod folder) before committing."""
 import json, os, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -214,7 +216,10 @@ name(f'block.{NS}.wall_protected_land_tester', 'tile.ProtectedLandTester.name')
 
 # ---------------------------------------------------------------- entities, particles, sounds
 for t, file in (('falling_meteor', 'fallingMeteor'), ('freza_meteor', 'frezaMeteor'), ('krekno_meteor', 'kreknoMeteor'),
-                ('unknown_meteor', 'unknownMeteor'), ('kitty', 'kitty'), ('meteorcreeper', 'meteorcreeper'), ('comet_kitty', 'cometKitty')):
+                ('unknown_meteor', 'unknownMeteor'), ('kitty', 'kitty'), ('meteorcreeper', 'meteorcreeper'), ('comet_kitty', 'cometKitty'),
+                ('meteor_timer', 'metTimer'), ('shield_ray', 'shieldRay'), ('shield_particles', 'particles'),
+                ('metbeam', 'metbeam'), ('frezabeam', 'frezabeam'), ('kreknobeam', 'kreknobeam'), ('unkbeam', 'unkbeam'),
+                ('kittybeam', 'kittybeam')):
     assets.append((f'meteor/textures/{file}.png', f'assets/{NS}/textures/entity/{t}.png'))
 for e, english, german in (('falling_meteor', 'Falling Meteor', 'Fallender Meteorit'), ('meteor_summoner', 'Meteor Summoner', 'Meteorbeschwörer')):
     raw(f'entity.{NS}.{e}', english, german)

@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796427470.0816202,
-    "seen": 1796427551.7061532,
+    "mtime": 1796429005.4897115,
+    "seen": 1796429168.850317,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -648,9 +648,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796417124.043974,
-    "seen": 1796424317.968784,
-    "ast_hash": "1ba4c43f51bcbab8fcecbfba752aa0f3",
+    "mtime": 1796428969.8332727,
+    "seen": 1796429168.9109113,
+    "ast_hash": "445e8169d7e1dc51f82c6b841666d378",
     "semantic_hash": ""
   },
   "mods/ebxl/original-assets.txt": {
@@ -3780,9 +3780,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/client-render-263/SKILL.md": {
-    "mtime": 1796423391.41604,
-    "seen": 1796424317.9687505,
-    "ast_hash": "bfc2b777a9d3152555dbaea37a2d244a",
+    "mtime": 1796428967.2224736,
+    "seen": 1796429168.9108694,
+    "ast_hash": "c7a7a6946be75378865fa61a1c3d78be",
     "semantic_hash": ""
   },
   "mods/armorbar/original-assets.txt": {
@@ -38868,9 +38868,9 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/LGEvents.java": {
-    "mtime": 1796417125.9587896,
-    "seen": 1796424317.9320865,
-    "ast_hash": "b8497447aa2039f6869c4a61f4492952",
+    "mtime": 1796427934.5456479,
+    "seen": 1796429168.863831,
+    "ast_hash": "b729b710d11a1490f4b7a4177d80a8e8",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/LGFx.java": {
@@ -38994,20 +38994,20 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/FallingStarRenderer.java": {
-    "mtime": 1796417125.9593272,
-    "seen": 1796424317.9321194,
-    "ast_hash": "9f43e7d598acb94123ea7027f20f202f",
+    "mtime": 1796428168.2863414,
+    "seen": 1796429168.863891,
+    "ast_hash": "089be6e5209f13a5fe96d7cdc581c61a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/LGClient.java": {
-    "mtime": 1796417125.9598873,
-    "seen": 1796424317.932121,
-    "ast_hash": "64a64a6d8272bf4d7c4ae6f586b3a3d7",
+    "mtime": 1796428173.512096,
+    "seen": 1796429168.8638945,
+    "ast_hash": "a0844e919b1389703daf8473cb7ae401",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/LGParticle.java": {
-    "mtime": 1796417125.9598873,
-    "seen": 1796424317.9321227,
+    "mtime": 1796428168.2876058,
+    "seen": 1796429168.8639002,
     "ast_hash": "0ba915fcfee7acf5a74216d22e8aa66e",
     "semantic_hash": ""
   },
@@ -39024,9 +39024,9 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/entity/BombEntity.java": {
-    "mtime": 1796417125.960031,
-    "seen": 1796424317.9321277,
-    "ast_hash": "8632988713b9b06e6eea762d5bbb909f",
+    "mtime": 1796427950.5546005,
+    "seen": 1796429168.8639207,
+    "ast_hash": "a45298bb8945fe13e198b4543f21126f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/entity/EnderBombEntity.java": {
@@ -39048,9 +39048,9 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/entity/GrindStarEntity.java": {
-    "mtime": 1796417125.960031,
-    "seen": 1796424317.9321346,
-    "ast_hash": "af2e0d88cf216f02a4f54c94902f96dc",
+    "mtime": 1796428113.3411207,
+    "seen": 1796429168.8639295,
+    "ast_hash": "1803d63400d77047e5e3edc590fdb0e1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/entity/HookshotHookEntity.java": {
@@ -39102,9 +39102,9 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/item/AmmoBagItem.java": {
-    "mtime": 1796417125.960031,
-    "seen": 1796424317.9321485,
-    "ast_hash": "40b025c1a44dea5c36b3bd1137ddd5df",
+    "mtime": 1796427938.360798,
+    "seen": 1796429168.8639514,
+    "ast_hash": "0a928ffca03989fb67fe84a564277050",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/item/AmuletItem.java": {
@@ -39222,1155 +39222,1155 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/bomb_flower.json": {
-    "mtime": 1796417125.9614534,
-    "seen": 1796424317.9321785,
+    "mtime": 1796428154.4781568,
+    "seen": 1796429168.8639944,
     "ast_hash": "0501207519116324ef6a3a3e05591bed",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/caltrops.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321802,
+    "mtime": 1796428154.4782848,
+    "seen": 1796429168.8639972,
     "ast_hash": "42964d2a79293365f90e0b20a8f9d09c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/chained_block.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321818,
+    "mtime": 1796428154.478521,
+    "seen": 1796429168.8639996,
     "ast_hash": "b46114c5eb659f70090e507eb13bf52b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/clay_jar.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321842,
+    "mtime": 1796428154.478907,
+    "seen": 1796429168.8640018,
     "ast_hash": "0d866706e2811a3ea38ffaf40e4e0146",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/mystic_shrub.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321854,
+    "mtime": 1796428154.4779015,
+    "seen": 1796429168.8640044,
     "ast_hash": "8564424e8a044cec6fff4344a7afed8b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/skybeam.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.932187,
+    "mtime": 1796428154.4790566,
+    "seen": 1796429168.8640072,
     "ast_hash": "87eb8639686ee76067606395cb6587a1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/starbeam_torch.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321887,
+    "mtime": 1796428154.479627,
+    "seen": 1796429168.8640108,
     "ast_hash": "6800c415943f86ae6c103fc1d3a61145",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/starbeam_wall_torch.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321902,
+    "mtime": 1796428154.4796708,
+    "seen": 1796429168.864014,
     "ast_hash": "2c9c1eab4b54df9b592449d7ec17b5b9",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/starstone.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321914,
+    "mtime": 1796428154.4791455,
+    "seen": 1796429168.8640163,
     "ast_hash": "7e925ddb0b8066a42821a91a57d7112f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/sugar_cube.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321928,
+    "mtime": 1796428154.4789977,
+    "seen": 1796429168.8640187,
     "ast_hash": "92ae606beba63397e74e154317653bd4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/sword_pedestal.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321945,
+    "mtime": 1796428154.4794505,
+    "seen": 1796429168.864022,
     "ast_hash": "f8181bca42a360cbd910863453730a07",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/blockstates/sword_pedestal_technical.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.9321961,
+    "mtime": 1796428154.4795413,
+    "seen": 1796429168.8640242,
     "ast_hash": "e01b6f2a14adfe91d95c4bc5ee66fc2e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/equipment/headband.json": {
-    "mtime": 1796417125.9614906,
-    "seen": 1796424317.932197,
+    "mtime": 1796428154.4798105,
+    "seen": 1796429168.8640268,
     "ast_hash": "292aa372e296fd36dbdfe54b5224b1f1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/equipment/wind_boots.json": {
-    "mtime": 1796417125.9616904,
-    "seen": 1796424317.9321988,
+    "mtime": 1796428154.4798434,
+    "seen": 1796429168.8640296,
     "ast_hash": "2ea9e3883d81a9d66e6edeed89271632",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/aero_amulet.json": {
-    "mtime": 1796417125.9616904,
-    "seen": 1796424317.9322,
+    "mtime": 1796428154.4733126,
+    "seen": 1796429168.8640325,
     "ast_hash": "e4bde41b58c62c2aeebfdc585068ffb7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/bomb.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322016,
-    "ast_hash": "1a0291021e3158ce2acd736db34f1855",
+    "mtime": 1796428154.4753585,
+    "seen": 1796429168.8640351,
+    "ast_hash": "1397d4fc2497912eb6383d45107e4ec4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/bomb_bag.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932203,
-    "ast_hash": "58a7349a4a41da4a444785b1bcd6c3bb",
+    "mtime": 1796428154.4776022,
+    "seen": 1796429168.8640375,
+    "ast_hash": "19ed40086991b80a3b9471484415f349",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/bomb_flower.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322045,
+    "mtime": 1796428154.4782195,
+    "seen": 1796429168.8640406,
     "ast_hash": "0662d9fc9f97583074f6461b0046d57e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/caltrops.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932206,
+    "mtime": 1796428154.478341,
+    "seen": 1796429168.8640435,
     "ast_hash": "66ad05d3522b196ffa1f47e7aa992c8f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/chained_block.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322076,
+    "mtime": 1796428154.4785504,
+    "seen": 1796429168.864046,
     "ast_hash": "578a5d0594b3e356c2a796e5adbc7aba",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/clay_jar.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322095,
+    "mtime": 1796428154.4789348,
+    "seen": 1796429168.8640492,
     "ast_hash": "98324105008550cb898cb4e84dcb2e76",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/diamond_key.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932211,
+    "mtime": 1796428154.4745827,
+    "seen": 1796429168.8640523,
     "ast_hash": "0dc07510dfccca1855ef7f88c83b23c3",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/diamond_lock.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322126,
+    "mtime": 1796428154.4786298,
+    "seen": 1796429168.8640552,
     "ast_hash": "58f6215070451f234f229b45bf6c508e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/diamond_rock_candy.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932214,
+    "mtime": 1796428154.4742277,
+    "seen": 1796429168.8640587,
     "ast_hash": "a75851dc603a9044ff99fd9fe2b01c70",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/earth_medallion.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932215,
+    "mtime": 1796428154.4729786,
+    "seen": 1796429168.864061,
     "ast_hash": "9abd4e2ded9b794a1ae0ad1dfdc9d520",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/emerald_piece.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322166,
+    "mtime": 1796428154.4726093,
+    "seen": 1796429168.8640645,
     "ast_hash": "4c71da9be82d73060089c8eec04b042d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/emerald_rock_candy.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322178,
+    "mtime": 1796428154.4741678,
+    "seen": 1796429168.8640668,
     "ast_hash": "428d8bf96266e89c058d69946b6af7a4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/emerald_shard.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322195,
+    "mtime": 1796428154.4725523,
+    "seen": 1796429168.8640692,
     "ast_hash": "64df34d467d506b5ddf4325f03ff678d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/ender_medallion.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322207,
+    "mtime": 1796428154.4732175,
+    "seen": 1796429168.864072,
     "ast_hash": "5f308af058bc9d858613821aa2b9b397",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/energized_mystic_shrub.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322221,
+    "mtime": 1796428154.4780273,
+    "seen": 1796429168.864075,
     "ast_hash": "33c1331e21791274f50ba0a697969287",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/fire_medallion.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322236,
+    "mtime": 1796428154.4731534,
+    "seen": 1796429168.8640773,
     "ast_hash": "36a9e59f383d12d16f7201915778bfa2",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/geo_amulet.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322252,
+    "mtime": 1796428154.4734075,
+    "seen": 1796429168.8640802,
     "ast_hash": "787446242d7dd0b1fc3d9ff7955e7ed3",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/gold_key.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932227,
+    "mtime": 1796428154.474429,
+    "seen": 1796429168.8640826,
     "ast_hash": "2b57d95209b7651f4844f3ca706441ee",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/gold_lock.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322283,
+    "mtime": 1796428154.4786031,
+    "seen": 1796429168.8640854,
     "ast_hash": "f33a85c9e5be3ec9a0a050866c6bca44",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/headband.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.93223,
+    "mtime": 1796428154.4724054,
+    "seen": 1796429168.8640878,
     "ast_hash": "f71e4bd36c6b3d848a0559e77b3a03e6",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/heart.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322321,
+    "mtime": 1796428154.4727924,
+    "seen": 1796429168.8640907,
     "ast_hash": "cfc8dbfe79ab718e9ba8386d85c3198c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/hookshot.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322336,
+    "mtime": 1796428154.4752822,
+    "seen": 1796429168.864093,
     "ast_hash": "1b3a59f67790fc445f745a0930f07b68",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/iron_key.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322355,
+    "mtime": 1796428154.4743738,
+    "seen": 1796429168.8640962,
     "ast_hash": "331d999c20545eeabfa262abc0eb6dae",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/iron_lock.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932237,
+    "mtime": 1796428154.4785779,
+    "seen": 1796429168.8640993,
     "ast_hash": "afdc19478074c92bcd8cd290fbfa5bd2",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/lapis_rock_candy.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322388,
+    "mtime": 1796428154.4740615,
+    "seen": 1796429168.8641024,
     "ast_hash": "579e10e8b1fdd3aa17129399520da75a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/magic_boomerang.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322398,
+    "mtime": 1796428154.4735715,
+    "seen": 1796429168.8641047,
     "ast_hash": "769a16eb09ae2a9a930fd4ad2b6c2306",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/magic_mirror.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322412,
+    "mtime": 1796428154.4751816,
+    "seen": 1796429168.8641074,
     "ast_hash": "d256c0bc12fae5a120dee74bb04e1a0a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/magic_powder.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322424,
+    "mtime": 1796428154.4747865,
+    "seen": 1796429168.8641095,
     "ast_hash": "dcd6070530a1ab82705f9ac4102c2d4f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/milk_chocolate.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322443,
+    "mtime": 1796428154.4743128,
+    "seen": 1796429168.8641124,
     "ast_hash": "58c09f16073f8872b14f94fb353f7a1a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/mystic_seed.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322455,
+    "mtime": 1796428154.4728546,
+    "seen": 1796429168.8641145,
     "ast_hash": "9c691c3dbac04f20abc17942ef71b8b6",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/mystic_shrub.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932247,
+    "mtime": 1796428154.4779966,
+    "seen": 1796429168.8641167,
     "ast_hash": "ecbe5bc2eff1e6f52c2568d5e84a5a42",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/phoenix_feather.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322486,
+    "mtime": 1796428154.472915,
+    "seen": 1796429168.864119,
     "ast_hash": "04c57a508fb73b9889678f7560bf0b40",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/pyro_amulet.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322507,
+    "mtime": 1796428154.4734626,
+    "seen": 1796429168.8641217,
     "ast_hash": "9593d7e98f2d2b17bfad277ba40b43f5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/quiver.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932252,
-    "ast_hash": "943ec8be130c9b74bffebbccef1b99e9",
+    "mtime": 1796428154.4770913,
+    "seen": 1796429168.8641238,
+    "ast_hash": "c132e028ea82d3c307d19e4ac02916c6",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/redstone_rock_candy.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322536,
+    "mtime": 1796428154.4740045,
+    "seen": 1796429168.8641264,
     "ast_hash": "179c5fb93635b6bee64b59ef2e700b6d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/reed_pipes.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322553,
+    "mtime": 1796428154.4748468,
+    "seen": 1796429168.8641288,
     "ast_hash": "07ec301fac8df5ba08865bd008e8318b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/skybeam.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932257,
+    "mtime": 1796428154.4792082,
+    "seen": 1796429168.8641322,
     "ast_hash": "07f9fea671ae54bdb4431496a28412c8",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/slime_sword.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932259,
+    "mtime": 1796428154.4748988,
+    "seen": 1796429168.864135,
     "ast_hash": "5f9f9441615164ddf85b0a22f2bbc687",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/star_piece.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322612,
+    "mtime": 1796428154.4747255,
+    "seen": 1796429168.864137,
     "ast_hash": "030f26bc3e05054202ccafb8a8a6e204",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/starbeam_torch.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322627,
+    "mtime": 1796428154.4797254,
+    "seen": 1796429168.8641396,
     "ast_hash": "3d1e690e47f0c67714e964edb8fdfab3",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/stardust.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322639,
+    "mtime": 1796428154.4746459,
+    "seen": 1796429168.8641424,
     "ast_hash": "ad12975ef06add65d61f617e68d89cb1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/starstone.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322653,
+    "mtime": 1796428154.4792638,
+    "seen": 1796429168.8641448,
     "ast_hash": "fb72f0a541899d0a1ff4f9b4d79aef2c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/sugar_cube.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322665,
+    "mtime": 1796428154.4791808,
+    "seen": 1796429168.8641472,
     "ast_hash": "f2a0bb762f31a276823f706a6d4d6cbf",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/sword_pedestal.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322677,
+    "mtime": 1796428154.47948,
+    "seen": 1796429168.864149,
     "ast_hash": "c00e829cdf564fa5e7c77711a3cb06ff",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/titan_band.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322696,
+    "mtime": 1796428154.4735203,
+    "seen": 1796429168.8641605,
     "ast_hash": "13932fa22011273411784e687c19707b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/wind_boots.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932271,
+    "mtime": 1796428154.4724853,
+    "seen": 1796429168.8641639,
     "ast_hash": "30e311d70f6171d5c4eac930ff98c816",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/wind_medallion.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.932273,
+    "mtime": 1796428154.4730494,
+    "seen": 1796429168.8641663,
     "ast_hash": "d346c05343efd1ad8003a4687ff0ab63",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/lang/de_de.json": {
-    "mtime": 1796417125.9617412,
-    "seen": 1796424317.9322746,
+    "mtime": 1796428154.4831543,
+    "seen": 1796429168.8641686,
     "ast_hash": "3373110133b56488fb630b23a15b1fc5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/lang/en_us.json": {
-    "mtime": 1796417125.962572,
-    "seen": 1796424317.9322765,
+    "mtime": 1796428154.4830053,
+    "seen": 1796429168.8641717,
     "ast_hash": "9ca0a5f2b75082a8e29f4a5642dc16a6",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/bomb_flower.json": {
-    "mtime": 1796417125.9626255,
-    "seen": 1796424317.9322777,
+    "mtime": 1796428154.4780562,
+    "seen": 1796429168.8641746,
     "ast_hash": "cdc137286ad0fffa4879aefe3300a825",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/bomb_flower_cut.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322796,
+    "mtime": 1796428154.4781148,
+    "seen": 1796429168.864177,
     "ast_hash": "6d968bbb7a7e03a72fed107b7ea29281",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/caltrops.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322813,
+    "mtime": 1796428154.4782512,
+    "seen": 1796429168.8641798,
     "ast_hash": "0cd9d5f93be1c27a72feb2bd12c9d7e7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/chained_block_0.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322834,
+    "mtime": 1796428154.4783726,
+    "seen": 1796429168.8641822,
     "ast_hash": "143a5633bcb030fa10f0cb079a5cd7a0",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/chained_block_1.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.932285,
+    "mtime": 1796428154.478402,
+    "seen": 1796429168.8641841,
     "ast_hash": "b6bd023010371bb0dae07574832427e7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/chained_block_2.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322867,
+    "mtime": 1796428154.47843,
+    "seen": 1796429168.8641858,
     "ast_hash": "2a0777c433b282eb0a86b6d85a6e5040",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/chained_block_3.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322884,
+    "mtime": 1796428154.4784553,
+    "seen": 1796429168.864188,
     "ast_hash": "2086c84d67da57c9e84a86ad14a013d9",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/chained_block_4.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322903,
+    "mtime": 1796428154.4784794,
+    "seen": 1796429168.8641899,
     "ast_hash": "bb17883a245c684211819bbdd3cef712",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/clay_jar.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.932292,
+    "mtime": 1796428154.4788709,
+    "seen": 1796429168.8641922,
     "ast_hash": "ba301bc2a93d88ee44ab26660f506940",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/mystic_shrub_0.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322937,
+    "mtime": 1796428154.477787,
+    "seen": 1796429168.8641949,
     "ast_hash": "04418738c966aad303dd1eafd44d7add",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/mystic_shrub_1.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.932295,
+    "mtime": 1796428154.4778225,
+    "seen": 1796429168.8641968,
     "ast_hash": "9d4972c0a5d89da3d441a56d02211a44",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/mystic_shrub_2.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322968,
+    "mtime": 1796428154.477852,
+    "seen": 1796429168.864199,
     "ast_hash": "fe6551cd8a855939d4341c1ba6bee258",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/skybeam.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.932298,
+    "mtime": 1796428154.4790308,
+    "seen": 1796429168.864201,
     "ast_hash": "bdc2e36125b03a7c51d1749fb2d07b8f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/starbeam_torch.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9322994,
+    "mtime": 1796428154.4795704,
+    "seen": 1796429168.8642032,
     "ast_hash": "fcceb034ebdf0dbd047f845b6bb3903b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/starbeam_wall_torch.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9323006,
+    "mtime": 1796428154.4795976,
+    "seen": 1796429168.8642282,
     "ast_hash": "47c2234f0674a57e730e2a1d3bd566e4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/starstone.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.932302,
+    "mtime": 1796428154.4791138,
+    "seen": 1796429168.8642328,
     "ast_hash": "bd972ddb519f0f4cb5e235058502ea6c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/sugar_cube.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9323034,
+    "mtime": 1796428154.478963,
+    "seen": 1796429168.8642366,
     "ast_hash": "136a063ccfb2fdec3431d1404f0b7bd0",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/sword_pedestal_technical.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9323046,
+    "mtime": 1796428154.4795096,
+    "seen": 1796429168.8642397,
     "ast_hash": "ddde7863fdd0334f8e05c2d002abff1a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/sword_pedestal_x.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9323056,
+    "mtime": 1796428154.4794044,
+    "seen": 1796429168.864242,
     "ast_hash": "ec18878af457c8c76a16f2588c19c1a5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/block/sword_pedestal_z.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9323072,
+    "mtime": 1796428154.4793363,
+    "seen": 1796429168.8642447,
     "ast_hash": "974c180646870285fc21a1da967a0342",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/aero_amulet.json": {
-    "mtime": 1796417125.9626489,
-    "seen": 1796424317.9323082,
+    "mtime": 1796428154.4732819,
+    "seen": 1796429168.8642478,
     "ast_hash": "f1a1990415de3f204a52ec5ca8315353",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/bomb.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323094,
+    "mtime": 1796428154.473602,
+    "seen": 1796429168.8642502,
     "ast_hash": "ecf238a5d5eff6369187b05b82690d87",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/bomb_bag.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932311,
+    "mtime": 1796428154.4736545,
+    "seen": 1796429168.864252,
     "ast_hash": "33609851b4ae212ffcf0b384e98dbaff",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/bomb_flower.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323132,
+    "mtime": 1796428154.4781866,
+    "seen": 1796429168.864258,
     "ast_hash": "ba678996636ba010118373f9b09f3625",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/caltrops.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323149,
+    "mtime": 1796428154.478313,
+    "seen": 1796429168.8642612,
     "ast_hash": "a89e60d2c90ec93ae4cc5ea080d927da",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/diamond_key.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323158,
+    "mtime": 1796428154.4745064,
+    "seen": 1796429168.8642628,
     "ast_hash": "af239924d4d50905ef16eac609775dfd",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/diamond_rock_candy.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323175,
+    "mtime": 1796428154.4741995,
+    "seen": 1796429168.864265,
     "ast_hash": "8513b3da2414ed7c526c5739c9670a2e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/earth_medallion.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323194,
+    "mtime": 1796428154.4729517,
+    "seen": 1796429168.8643754,
     "ast_hash": "91cc2a4bb2b9a826de17d873e64eba2e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/emerald_piece.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323213,
+    "mtime": 1796428154.4725828,
+    "seen": 1796429168.864379,
     "ast_hash": "4ae1f5ba50753552016ba5bf142b6994",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/emerald_rock_candy.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323227,
+    "mtime": 1796428154.4741356,
+    "seen": 1796429168.864382,
     "ast_hash": "2b0d520871f0f297f5805b90f1aa14e9",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/emerald_shard.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323246,
+    "mtime": 1796428154.4725182,
+    "seen": 1796429168.864386,
     "ast_hash": "1433acea0bae5781c0cd5cc6ec3ddb66",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/ender_medallion.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323263,
+    "mtime": 1796428154.473184,
+    "seen": 1796429168.8643892,
     "ast_hash": "a7d53bedf022f2d13c47dc5cfbd10737",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/energized_mystic_shrub.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323282,
+    "mtime": 1796428154.4779584,
+    "seen": 1796429168.864392,
     "ast_hash": "ec085444de237ba104a3f03ae28c8de1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/fire_medallion.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323297,
+    "mtime": 1796428154.4731143,
+    "seen": 1796429168.8643942,
     "ast_hash": "39f66e14979732bbca977b94f3d91ad1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/geo_amulet.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323316,
+    "mtime": 1796428154.473379,
+    "seen": 1796429168.8643966,
     "ast_hash": "6ef4444e023256c36f69354c94687de5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/gold_key.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323332,
+    "mtime": 1796428154.4744027,
+    "seen": 1796429168.8643985,
     "ast_hash": "e9144399b3a1aef235be7f032bca0ca8",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/headband.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323347,
+    "mtime": 1796428154.4723206,
+    "seen": 1796429168.8644013,
     "ast_hash": "b57632534645c44d4ca1decf7edfb33c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/heart.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323359,
+    "mtime": 1796428154.4727592,
+    "seen": 1796429168.8644037,
     "ast_hash": "bc8d38935e3904252e6656774a271458",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/hookshot.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323375,
+    "mtime": 1796428154.4752195,
+    "seen": 1796429168.8644068,
     "ast_hash": "67537ba6702a19c8dd836f06e4e630a3",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/hookshot_fired.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323394,
+    "mtime": 1796428154.475247,
+    "seen": 1796429168.8644087,
     "ast_hash": "d9edd9e52bc79b080ea9eb27a6ae0cc5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/iron_key.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323413,
+    "mtime": 1796428154.4743476,
+    "seen": 1796429168.8644114,
     "ast_hash": "9b23e80fd04cb2879c093013bc0d35b2",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/lapis_rock_candy.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323432,
+    "mtime": 1796428154.4740355,
+    "seen": 1796429168.864414,
     "ast_hash": "82d81afd92e0f75c9e25432c49a98d9f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/magic_boomerang.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932345,
+    "mtime": 1796428154.473546,
+    "seen": 1796429168.8644166,
     "ast_hash": "c2a3446107ebc797ddb1876e973f1076",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/magic_mirror.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323466,
+    "mtime": 1796428154.4750366,
+    "seen": 1796429168.8644185,
     "ast_hash": "204a411e850fb09e78ef98558a373992",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/magic_mirror_active.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932348,
+    "mtime": 1796428154.475128,
+    "seen": 1796429168.8644211,
     "ast_hash": "103307454fca4c8f66f5127038e1fb4a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/magic_mirror_lit.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323494,
+    "mtime": 1796428154.4750898,
+    "seen": 1796429168.8644233,
     "ast_hash": "ffb7be81d8ca27844f51b764f0f9c360",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/magic_powder.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323509,
+    "mtime": 1796428154.4747596,
+    "seen": 1796429168.8644254,
     "ast_hash": "25ecda42d988f5c364ca19fc35d01d84",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/milk_chocolate.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323528,
+    "mtime": 1796428154.474257,
+    "seen": 1796429168.8644283,
     "ast_hash": "58a7e4b5175c78f66413415924b3dbdf",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/mystic_seed.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932354,
+    "mtime": 1796428154.4728274,
+    "seen": 1796429168.8644311,
     "ast_hash": "db05fc9c1a6f7637fb4af787ba5da511",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/mystic_shrub.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323554,
+    "mtime": 1796428154.4779317,
+    "seen": 1796429168.864434,
     "ast_hash": "0d9a9a3071c9c4ddb1a287cd7434fd14",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/phoenix_feather.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323568,
+    "mtime": 1796428154.472885,
+    "seen": 1796429168.8644361,
     "ast_hash": "903f1a1269a0a3745f897ba9afa2dab4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/pyro_amulet.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932358,
+    "mtime": 1796428154.4734366,
+    "seen": 1796429168.8644388,
     "ast_hash": "802082e8b1de9e19b7e578aec991f9d9",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/quiver.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323595,
+    "mtime": 1796428154.4726703,
+    "seen": 1796429168.8644414,
     "ast_hash": "086bb06deea46aa1680239189c56a0ca",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/redstone_rock_candy.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932362,
+    "mtime": 1796428154.4739616,
+    "seen": 1796429168.864444,
     "ast_hash": "0a6757e32763c6f3857e017d90e6746e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/reed_pipes.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932364,
+    "mtime": 1796428154.4748175,
+    "seen": 1796429168.864447,
     "ast_hash": "9a06d0d3707662e2e5f20f3ce3c86606",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/slime_sword.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932366,
+    "mtime": 1796428154.4748735,
+    "seen": 1796429168.8644502,
     "ast_hash": "76ee7d3bf53638f1ae4517b211e687f8",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/star_piece.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323676,
+    "mtime": 1796428154.4746752,
+    "seen": 1796429168.8644528,
     "ast_hash": "f355a491fe0f4c804c1bcb089119fe63",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/starbeam_torch.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323695,
+    "mtime": 1796428154.4796994,
+    "seen": 1796429168.8644557,
     "ast_hash": "217615e69eacc07a968956a7d774dd9e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/stardust.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932371,
+    "mtime": 1796428154.474617,
+    "seen": 1796429168.864458,
     "ast_hash": "d8f4252ed6579c335c60bc8eb60e3ebe",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/starstone.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323726,
+    "mtime": 1796428154.4792356,
+    "seen": 1796429168.864461,
     "ast_hash": "1f51a6646e0e15faf3f2b1a7cfa08559",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/titan_band.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.932374,
+    "mtime": 1796428154.4734917,
+    "seen": 1796429168.8644645,
     "ast_hash": "c03ca5c26b30c66712b302c1405493b7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/wind_boots.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323757,
+    "mtime": 1796428154.4724517,
+    "seen": 1796429168.8644683,
     "ast_hash": "09fb4ef2a7753b957eb0b05ab258babc",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/wind_medallion.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323769,
+    "mtime": 1796428154.4730215,
+    "seen": 1796429168.8644714,
     "ast_hash": "5f0386d0cd94a3d1815f8c1fc5f6fe0a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/particles/flare.json": {
-    "mtime": 1796417125.962911,
-    "seen": 1796424317.9323783,
+    "mtime": 1796428154.4800391,
+    "seen": 1796429168.8644743,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/particles/rune.json": {
-    "mtime": 1796417125.9635444,
-    "seen": 1796424317.9323802,
+    "mtime": 1796428154.4799633,
+    "seen": 1796429168.8644772,
     "ast_hash": "71ff0db2f615bca1ad1e775d5d8c67d3",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/particles/scramble.json": {
-    "mtime": 1796417125.9635444,
-    "seen": 1796424317.9323816,
+    "mtime": 1796428154.480008,
+    "seen": 1796429168.8644793,
     "ast_hash": "71ff0db2f615bca1ad1e775d5d8c67d3",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/particles/sparkle.json": {
-    "mtime": 1796417125.9635444,
-    "seen": 1796424317.9323838,
+    "mtime": 1796428154.4800947,
+    "seen": 1796429168.8644817,
     "ast_hash": "a1796558e32db51d34b11f22f6dbea44",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/sounds.json": {
-    "mtime": 1796417125.9635444,
-    "seen": 1796424317.9323857,
+    "mtime": 1796428154.4805815,
+    "seen": 1796429168.8644838,
     "ast_hash": "965e23abcaacbdfb9ded08c9c51bd1b5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/damage_type/firestorm.json": {
-    "mtime": 1796417125.963906,
-    "seen": 1796424317.9323983,
+    "mtime": 1796428154.480852,
+    "seen": 1796429168.8645027,
     "ast_hash": "4af7212e54d207e844603d1446c6bb8a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/enchantment/focus.json": {
-    "mtime": 1796417125.963906,
-    "seen": 1796424317.9323995,
+    "mtime": 1796428154.480649,
+    "seen": 1796429168.864505,
     "ast_hash": "5200929d2370f99c74116d9255b05d22",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/enchantment/soul_tether.json": {
-    "mtime": 1796417125.9639785,
-    "seen": 1796424317.9324012,
+    "mtime": 1796428154.4806933,
+    "seen": 1796429168.8645072,
     "ast_hash": "9a0bd2952d2d665b84132e1c39bda3f5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/loot_table/blocks/caltrops.json": {
-    "mtime": 1796417125.9640195,
-    "seen": 1796424317.9324024,
+    "mtime": 1796428154.481004,
+    "seen": 1796429168.8645093,
     "ast_hash": "582db10cf025d1c7f6757d6c0ffd39e7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/loot_table/blocks/skybeam.json": {
-    "mtime": 1796417125.9640558,
-    "seen": 1796424317.9324043,
+    "mtime": 1796428154.481129,
+    "seen": 1796429168.8645122,
     "ast_hash": "8a345defa27f95f621be61baff956940",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/loot_table/blocks/starbeam_torch.json": {
-    "mtime": 1796417125.9640558,
-    "seen": 1796424317.9324064,
+    "mtime": 1796428154.4812186,
+    "seen": 1796429168.8645153,
     "ast_hash": "61636419e12fb5ca30e57eaa7f07571d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/loot_table/blocks/starstone.json": {
-    "mtime": 1796417125.9640558,
-    "seen": 1796424317.9324086,
+    "mtime": 1796428154.4811773,
+    "seen": 1796429168.8645184,
     "ast_hash": "01f9cc4c104f02ad89ac5733620e3b3a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/loot_table/blocks/sugar_cube.json": {
-    "mtime": 1796417125.9640558,
-    "seen": 1796424317.9324112,
+    "mtime": 1796428154.48127,
+    "seen": 1796429168.864521,
     "ast_hash": "abbcb3b4854fc6243bda187cc1acc118",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/loot_table/blocks/sword_pedestal.json": {
-    "mtime": 1796417125.9640558,
-    "seen": 1796424317.9324124,
+    "mtime": 1796428154.4810507,
+    "seen": 1796429168.8645234,
     "ast_hash": "bd1a64242798bde1c7e25c06a0fe2604",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/aero_amulet.json": {
-    "mtime": 1796417125.9642088,
-    "seen": 1796424317.9324174,
+    "mtime": 1796428154.4817603,
+    "seen": 1796429168.864531,
     "ast_hash": "f8fcd5b5b9d64c21d92f97c879b0ad29",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/bomb_bag.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324188,
+    "mtime": 1796428154.4821148,
+    "seen": 1796429168.8645337,
     "ast_hash": "7fae59f97d8f4cdbd3eed5103ac75830",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/caltrops.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324205,
+    "mtime": 1796428154.4824772,
+    "seen": 1796429168.8645365,
     "ast_hash": "44e5e859a4e290713fe60bb6653af36f",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/clay_jar.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324217,
+    "mtime": 1796428154.4824324,
+    "seen": 1796429168.8645387,
     "ast_hash": "af3659d1ffac3b6ec50f9225661d8c9e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/diamond_rock_candy.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932423,
+    "mtime": 1796428154.4823606,
+    "seen": 1796429168.8645403,
     "ast_hash": "afc74c3fa069c88d7318e600d1b4e041",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/earth_medallion.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932425,
+    "mtime": 1796428154.4816077,
+    "seen": 1796429168.864543,
     "ast_hash": "7d6ea5ad1c8b35d63611adff9d3b8d4b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/emerald_piece.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932427,
+    "mtime": 1796428154.4814613,
+    "seen": 1796429168.8645458,
     "ast_hash": "655166496817a89b402ba184d04559b2",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/emerald_rock_candy.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324288,
+    "mtime": 1796428154.482289,
+    "seen": 1796429168.864549,
     "ast_hash": "1d6d51de4108abaff8227f1d5d5162e1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/emerald_shard.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324312,
+    "mtime": 1796428154.4814963,
+    "seen": 1796429168.864551,
     "ast_hash": "0be9473b41afe984d0f06c801bf3ac31",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/empty_ammo_bag.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932433,
+    "mtime": 1796428154.482837,
+    "seen": 1796429168.8645535,
     "ast_hash": "fed933b4f2d183d4295fac79734f2609",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/ender_medallion.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324348,
+    "mtime": 1796428154.4817247,
+    "seen": 1796429168.8645556,
     "ast_hash": "4ea3b7a33dcaf69141c1a7e7ea6ac151",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/fire_medallion.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932436,
+    "mtime": 1796428154.481687,
+    "seen": 1796429168.8645573,
     "ast_hash": "0542a106cd823bae06dc0d22342b3cd0",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/geo_amulet.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324374,
+    "mtime": 1796428154.4817927,
+    "seen": 1796429168.8645592,
     "ast_hash": "759635f4c9591552c59cd67287e5419c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/headband.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932439,
+    "mtime": 1796428154.4818935,
+    "seen": 1796429168.8645616,
     "ast_hash": "17b5927300d8a191526b2dc939956343",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/hookshot.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932441,
+    "mtime": 1796428154.4820364,
+    "seen": 1796429168.8645644,
     "ast_hash": "53f0041e6e69a65d3561d75d18c8831c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/lapis_rock_candy.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932443,
+    "mtime": 1796428154.4823282,
+    "seen": 1796429168.864567,
     "ast_hash": "6959353a42a00a3560fc20d9f19ab411",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/magic_boomerang.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324448,
+    "mtime": 1796428154.4819546,
+    "seen": 1796429168.864569,
     "ast_hash": "c242c31f93a98d29f700abadbc425340",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/magic_boomerang_down.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324467,
+    "mtime": 1796428154.4819982,
+    "seen": 1796429168.8645718,
     "ast_hash": "923075e74d96c5f9213a3edbab799309",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/magic_mirror.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324481,
+    "mtime": 1796428154.4814236,
+    "seen": 1796429168.8645742,
     "ast_hash": "a4b8d6f459cebd086a342c7fa4e348ec",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/magic_powder.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.93245,
+    "mtime": 1796428298.8961678,
+    "seen": 1796429168.864577,
     "ast_hash": "4f8af004caff2a4cbdb784a721c92fe2",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/magic_powder_red.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324515,
+    "mtime": 1796428298.8961678,
+    "seen": 1796429168.864579,
     "ast_hash": "ce5838232cc26d359b9d38601df54960",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/medallion_sword.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324539,
+    "mtime": 1796428154.4828608,
+    "seen": 1796429168.8645813,
     "ast_hash": "5e9bb6317fe16b425a07546822eb5769",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/milk_chocolate.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324563,
+    "mtime": 1796428154.4823937,
+    "seen": 1796429168.8645833,
     "ast_hash": "1b74059ff59af6ab63c9e285c77aa488",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/phoenix_feather.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324577,
+    "mtime": 1796428154.4815686,
+    "seen": 1796429168.8645852,
     "ast_hash": "fbafc58ad30d1ee7798202dbc6a92e10",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/pyro_amulet.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324594,
+    "mtime": 1796428154.4818244,
+    "seen": 1796429168.8645873,
     "ast_hash": "6642fda0112a7d484fdeb17aa3a1cc02",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/quiver.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324613,
+    "mtime": 1796428154.4815338,
+    "seen": 1796429168.8645892,
     "ast_hash": "7ee447a6c05a590da8bf2b489da88c0e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/redstone_rock_candy.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324632,
+    "mtime": 1796428154.4822552,
+    "seen": 1796429168.8645916,
     "ast_hash": "f2702f9feeb38d3fb038156da6a94a21",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/reed_pipes.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324644,
+    "mtime": 1796428154.4827075,
+    "seen": 1796429168.864594,
     "ast_hash": "1e5fb0727eb0c6e8725f6132389cc7ad",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/skybeam.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932466,
+    "mtime": 1796428154.4827425,
+    "seen": 1796429168.8645957,
     "ast_hash": "05829dc3f6acb6b1ea6b0d2dc8ba8ff5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/slime_sword.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932467,
+    "mtime": 1796428154.482776,
+    "seen": 1796429168.8645976,
     "ast_hash": "91ee5811de536c2d4fcdb436a2f2bfaf",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/star_piece_from_starstone.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932469,
+    "mtime": 1796428154.482575,
+    "seen": 1796429168.8645995,
     "ast_hash": "67748031eeef8519434cdb625d0ceec4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/starbeam_torch.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324706,
+    "mtime": 1796428298.8961678,
+    "seen": 1796429168.8646014,
     "ast_hash": "1c252a65f41c0d47ee3f4eca2a92e647",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/stardust.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932472,
+    "mtime": 1796428154.4825435,
+    "seen": 1796429168.8646033,
     "ast_hash": "64a02a7c5b3bb158776117fa381bf847",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/starstone.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324737,
+    "mtime": 1796428154.482612,
+    "seen": 1796429168.8646054,
     "ast_hash": "d8d18ab327258baf4b5c4db3a66e62df",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/sugar_cube.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932476,
+    "mtime": 1796428154.4821806,
+    "seen": 1796429168.8646073,
     "ast_hash": "1689552c7be0fb65081b73f5cb4b3442",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/sugar_from_cube.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932478,
+    "mtime": 1796428154.4822168,
+    "seen": 1796429168.8646097,
     "ast_hash": "ff897ba5c718e62c82d6d594cffb6546",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/sword_pedestal.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324803,
+    "mtime": 1796428154.482512,
+    "seen": 1796429168.864612,
     "ast_hash": "e1b45efabff8611e6d411ca88ab0411a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/titan_band.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324813,
+    "mtime": 1796428154.4818585,
+    "seen": 1796429168.8646142,
     "ast_hash": "52426185440c3b294b3d11ce2375192d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/wind_boots.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.9324827,
+    "mtime": 1796428154.4819245,
+    "seen": 1796429168.864616,
     "ast_hash": "75c054af7ccb6ebaf554eabb46c890c7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/recipe/wind_medallion.json": {
-    "mtime": 1796417125.964264,
-    "seen": 1796424317.932484,
+    "mtime": 1796428154.481646,
+    "seen": 1796429168.8646178,
     "ast_hash": "ab1792430a68288e55007c98ce820324",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/tags/item/repairs/none.json": {
-    "mtime": 1796417125.9648342,
-    "seen": 1796424317.9324853,
+    "mtime": 1796428154.4799197,
+    "seen": 1796429168.86462,
     "ast_hash": "223ac8b96934402033de66b36f11f618",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json": {
-    "mtime": 1796417125.9649737,
-    "seen": 1796424317.9324963,
+    "mtime": 1796428154.4813197,
+    "seen": 1796429168.8646336,
     "ast_hash": "ca2ce463bb7f7d43b18ce54c41b4b82b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/block/needs_diamond_tool.json": {
-    "mtime": 1796417125.9649737,
-    "seen": 1796424317.932499,
+    "mtime": 1796428154.4813476,
+    "seen": 1796429168.8646364,
     "ast_hash": "0e02ef288233e0f93ba4ef7f0b652eee",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/block/wall_post_override.json": {
-    "mtime": 1796417125.9649737,
-    "seen": 1796424317.9325,
+    "mtime": 1796428154.4813786,
+    "seen": 1796429168.8646393,
     "ast_hash": "12ca002abd586cb86688a5ff92378452",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/damage_type/bypasses_armor.json": {
-    "mtime": 1796417125.9649737,
-    "seen": 1796424317.9325016,
+    "mtime": 1796428154.4808834,
+    "seen": 1796429168.8646421,
     "ast_hash": "70c2a5ed6d8c6b1c79ed2d99dbcbeedc",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/damage_type/is_fire.json": {
-    "mtime": 1796417125.9650445,
-    "seen": 1796424317.932503,
+    "mtime": 1796428154.4809098,
+    "seen": 1796429168.864645,
     "ast_hash": "70c2a5ed6d8c6b1c79ed2d99dbcbeedc",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/damage_type/witch_resistant_to.json": {
-    "mtime": 1796417125.9650445,
-    "seen": 1796424317.9325056,
+    "mtime": 1796428154.480934,
+    "seen": 1796429168.8646488,
     "ast_hash": "70c2a5ed6d8c6b1c79ed2d99dbcbeedc",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/enchantment/in_enchanting_table.json": {
-    "mtime": 1796417125.9650445,
-    "seen": 1796424317.9325082,
+    "mtime": 1796428154.4807575,
+    "seen": 1796429168.864652,
     "ast_hash": "2285f39029164503868637529ed25143",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/enchantment/non_treasure.json": {
-    "mtime": 1796417125.9650872,
-    "seen": 1796424317.93251,
+    "mtime": 1796428154.4807856,
+    "seen": 1796429168.8646545,
     "ast_hash": "2285f39029164503868637529ed25143",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/enchantment/tradeable.json": {
-    "mtime": 1796417125.9650872,
-    "seen": 1796424317.9325125,
+    "mtime": 1796428154.4808116,
+    "seen": 1796429168.8646579,
     "ast_hash": "2285f39029164503868637529ed25143",
     "semantic_hash": ""
   },
   "mods/legendgear/tools/gen.py": {
-    "mtime": 1796417125.9650872,
-    "seen": 1796424317.9325166,
-    "ast_hash": "f4c5da2b571e14b441783079449d007c",
+    "mtime": 1796428967.2216506,
+    "seen": 1796429168.8646636,
+    "ast_hash": "dd3005b73cd85a302b356c691cfc6d86",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/Craters.java": {
@@ -40440,9 +40440,9 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/block/MeteorShieldBlockEntity.java": {
-    "mtime": 1796417125.9894063,
-    "seen": 1796424317.9339757,
-    "ast_hash": "6440ec2bdc79c0c373fda35a1433aada",
+    "mtime": 1796428316.5313056,
+    "seen": 1796429168.866137,
+    "ast_hash": "e3a06622ab2c5929e6aa7f5316d32355",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/block/MeteorTimerBlock.java": {
@@ -40488,9 +40488,9 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/client/MeteorsClient.java": {
-    "mtime": 1796417125.9897254,
-    "seen": 1796424317.9339879,
-    "ast_hash": "57c1a4ae3b4c3f1b8b8bf4e156e844d6",
+    "mtime": 1796428392.9759796,
+    "seen": 1796429168.8661578,
+    "ast_hash": "fd7a29869df80bf94f817e9cb546f3c2",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/entity/AlienCreeper.java": {
@@ -40548,1767 +40548,1767 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/fallen_meteor.json": {
-    "mtime": 1796417125.990223,
-    "seen": 1796424317.9340043,
+    "mtime": 1796428290.602926,
+    "seen": 1796429168.8661857,
     "ast_hash": "f0e06bf9c6c2e7e5c38fc217ce767c2a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/frezarite.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.934006,
+    "mtime": 1796428290.603306,
+    "seen": 1796429168.866188,
     "ast_hash": "c496250a2e94d5a0b238f7d70628a98c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/kreknorite.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340081,
+    "mtime": 1796428290.6034212,
+    "seen": 1796429168.8661897,
     "ast_hash": "db77c28d0d5cae544965881140fee3e6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/meteor_ore.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340096,
+    "mtime": 1796428290.6035094,
+    "seen": 1796429168.8661923,
     "ast_hash": "c212a922567ceff6bd18f5b086d4b5d9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/meteor_shield.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340115,
+    "mtime": 1796428290.6038673,
+    "seen": 1796429168.8661942,
     "ast_hash": "870a43b3358c0a87ca2efc891bd13c80",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/meteor_timer.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340131,
+    "mtime": 1796428290.604001,
+    "seen": 1796429168.866196,
     "ast_hash": "9ebcc0a4077a5c42a65600a93fb9e87e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/protected_land_tester.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340148,
+    "mtime": 1796428290.6043727,
+    "seen": 1796429168.8661973,
     "ast_hash": "785a3ed702feabe6b7e50751d56ab9f6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/rare_fallen_meteor.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340165,
+    "mtime": 1796428290.6031678,
+    "seen": 1796429168.8661997,
     "ast_hash": "6f6d68b72e5cc56abdf21f382281f9a7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/red_meteor_gem_block.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340184,
+    "mtime": 1796428290.6035936,
+    "seen": 1796429168.866202,
     "ast_hash": "61e4d42385416c1cbc3e3f1aa209f639",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/blockstates/wall_protected_land_tester.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.93402,
+    "mtime": 1796428290.604479,
+    "seen": 1796429168.8662233,
     "ast_hash": "3d274c1886c928d1b55a358fa4ef5e60",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/equipment/frezarite.json": {
-    "mtime": 1796417125.9902608,
-    "seen": 1796424317.9340215,
+    "mtime": 1796428290.5887613,
+    "seen": 1796429168.8662286,
     "ast_hash": "1b783506ba494630e0c68a18f03cc691",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/equipment/kreknorite.json": {
-    "mtime": 1796417125.9904838,
-    "seen": 1796424317.9340224,
+    "mtime": 1796428290.58903,
+    "seen": 1796429168.8662322,
     "ast_hash": "4f2cb0394d7edb018c99d537f84d0b98",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/equipment/meteorite.json": {
-    "mtime": 1796417125.9904838,
-    "seen": 1796424317.9340239,
+    "mtime": 1796428290.5879974,
+    "seen": 1796429168.8662343,
     "ast_hash": "975faefb65afa38216e2184b8e85977b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/alien_creeper_spawn_egg.json": {
-    "mtime": 1796417125.9904838,
-    "seen": 1796424317.9340255,
+    "mtime": 1796428290.6027057,
+    "seen": 1796429168.8662372,
     "ast_hash": "a50bc435c2734b856839d285b5a32308",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/chocolate_ice_cream.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340274,
+    "mtime": 1796428290.5873458,
+    "seen": 1796429168.8662398,
     "ast_hash": "71b9363552caa8e5526c164b942474e2",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/comet_kitty_spawn_egg.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934029,
+    "mtime": 1796428290.6027467,
+    "seen": 1796429168.8662424,
     "ast_hash": "e4b7ce153fe8ca77ea15b2ceb5be0dce",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/fallen_meteor.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934031,
+    "mtime": 1796428290.6029685,
+    "seen": 1796429168.8662457,
     "ast_hash": "332eb55f4c2fe0e9121a07fcd26db801",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340324,
+    "mtime": 1796428290.6033444,
+    "seen": 1796429168.8662488,
     "ast_hash": "b099d02f3728aa81bb9336d16d9f9893",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_axe.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340343,
+    "mtime": 1796428290.589482,
+    "seen": 1796429168.8662512,
     "ast_hash": "4ff9cac14827a99e83db93eef9df95d3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_boots.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934037,
+    "mtime": 1796428290.5887136,
+    "seen": 1796429168.8662548,
     "ast_hash": "ce09d239b0a82ba87200b9b438dff0b5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_chestplate.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340394,
+    "mtime": 1796428290.5885496,
+    "seen": 1796429168.8662581,
     "ast_hash": "cb4bb896254ea1a08e47bc9f28b5eee5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_crystal.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340405,
+    "mtime": 1796428290.5871673,
+    "seen": 1796429168.8662612,
     "ast_hash": "5dd0c2841d3c80033b91aefd5c889f04",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_helmet.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340427,
+    "mtime": 1796428290.5880706,
+    "seen": 1796429168.8662643,
     "ast_hash": "ba67607cbc666003e9c730f7203b2b50",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_hoe.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934044,
+    "mtime": 1796428290.5896933,
+    "seen": 1796429168.8662672,
     "ast_hash": "e5b36142d7d5ce54f35be2f9c330b27c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_leggings.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340456,
+    "mtime": 1796428290.588655,
+    "seen": 1796429168.8662694,
     "ast_hash": "136d1790e4fa4b8fab8b5036c769f97a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_meteor_summoner.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934047,
+    "mtime": 1796428290.5875285,
+    "seen": 1796429168.8662727,
     "ast_hash": "76250f46e4239d9e8409de07715a71b5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_pickaxe.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340487,
+    "mtime": 1796428290.5896428,
+    "seen": 1796429168.8662753,
     "ast_hash": "1cf1c6472c165b3952b96a541198b72b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_shovel.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340508,
+    "mtime": 1796428290.5895407,
+    "seen": 1796429168.8662786,
     "ast_hash": "858923aeebafaf0aee8d49b2197b5e59",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/frezarite_sword.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340527,
+    "mtime": 1796428290.589593,
+    "seen": 1796429168.866281,
     "ast_hash": "0cbbf8e00115668c4983ecf786326b07",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kitty_comet_summoner.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934054,
+    "mtime": 1796428290.587703,
+    "seen": 1796429168.8662841,
     "ast_hash": "2a30d7933caad9ea7d9fcd8ed05add87",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340553,
+    "mtime": 1796428290.6034472,
+    "seen": 1796429168.8662865,
     "ast_hash": "78c569232b6658da0816539fe57e1ea7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_boots.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934057,
+    "mtime": 1796428290.5889804,
+    "seen": 1796429168.8662894,
     "ast_hash": "cbdab6018fba661b3f4fbd058403dafe",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_chestplate.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934058,
+    "mtime": 1796428290.5888758,
+    "seen": 1796429168.8662913,
     "ast_hash": "1f1a1d2f50dd1d7ceb2c0fefaa8f0228",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_chip.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340599,
+    "mtime": 1796428290.5872333,
+    "seen": 1796429168.8662937,
     "ast_hash": "03198dd5f7d83c3ad645d04bc28eab1f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_helmet.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340618,
+    "mtime": 1796428290.58882,
+    "seen": 1796429168.8662956,
     "ast_hash": "cedf31afe83c6253c279d62a1b2a6c42",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_leggings.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340637,
+    "mtime": 1796428290.5889273,
+    "seen": 1796429168.866298,
     "ast_hash": "17526386b3da187057c2d6a4fc94b2a7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_meteor_summoner.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340653,
+    "mtime": 1796428290.5875823,
+    "seen": 1796429168.8663,
     "ast_hash": "f7d8f5c82b1c700ddf685f7b223f19c2",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/kreknorite_sword.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934067,
+    "mtime": 1796428290.5897636,
+    "seen": 1796429168.8663032,
     "ast_hash": "7c8b617190494c2ac9fcfd266f3e4bad",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_chips.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340684,
+    "mtime": 1796428290.5869575,
+    "seen": 1796429168.8663054,
     "ast_hash": "227c7fb7b05c49577295205964090dd9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_crash_detector.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.93407,
+    "mtime": 1796428290.6026313,
+    "seen": 1796429168.8663075,
     "ast_hash": "59a7a74cfc91f83b4b4ba72083e6391d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_ore.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340713,
+    "mtime": 1796428290.6035378,
+    "seen": 1796429168.8663094,
     "ast_hash": "fe8cb86c68b93096bc9031860a9d9ebc",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_proximity_detector.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340727,
+    "mtime": 1796428290.5978572,
+    "seen": 1796429168.8663125,
     "ast_hash": "f26e1e443391a0c473c9484186d2ff50",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_shield.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340742,
+    "mtime": 1796428290.6038964,
+    "seen": 1796429168.8663142,
     "ast_hash": "207604fe3c19caf745239e97670e5b93",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_summoner.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340758,
+    "mtime": 1796428290.5874097,
+    "seen": 1796429168.8663166,
     "ast_hash": "99d2a1e2a87899b85f736b04ed76cb7f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_time_detector.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340773,
+    "mtime": 1796428290.5941403,
+    "seen": 1796429168.8663187,
     "ast_hash": "d54481af8d81987d5e12f880af81f011",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteor_timer.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340785,
+    "mtime": 1796428290.6040428,
+    "seen": 1796429168.8663213,
     "ast_hash": "c2168bb4e2b31d60adf242c130986908",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_axe.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340794,
+    "mtime": 1796428290.5891404,
+    "seen": 1796429168.8663237,
     "ast_hash": "2d99b1ee29af395e6246796cfa0bee00",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_boots.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934081,
+    "mtime": 1796428290.587937,
+    "seen": 1796429168.866326,
     "ast_hash": "94aff7c1f91061414c8a2ed859aec14f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_chestplate.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934083,
+    "mtime": 1796428290.5878234,
+    "seen": 1796429168.8663282,
     "ast_hash": "a880e3f88051e8fc85c4da6b566223c6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_helmet.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934085,
+    "mtime": 1796428290.5877638,
+    "seen": 1796429168.8663325,
     "ast_hash": "b73cab42e061d5bf1c98d32151f6d14b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_hoe.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340868,
+    "mtime": 1796428290.589424,
+    "seen": 1796429168.8663344,
     "ast_hash": "6dbb69d2311b935d70e32979a7a10afd",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_leggings.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340882,
+    "mtime": 1796428290.587877,
+    "seen": 1796429168.8663373,
     "ast_hash": "1ed44d553cd76808d1d6a4e92924b166",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_meteor_summoner.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.93409,
+    "mtime": 1796428290.5874684,
+    "seen": 1796429168.86634,
     "ast_hash": "9f8d1f6df7a35e9cea9fbb0696bea7c9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_pickaxe.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340916,
+    "mtime": 1796428290.5893674,
+    "seen": 1796429168.8663425,
     "ast_hash": "9c91d2641ffe144cc75397c1db72f6c1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_shovel.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934093,
+    "mtime": 1796428290.5892148,
+    "seen": 1796429168.866345,
     "ast_hash": "fd96cc9c034d9b75aa5f80128495e4ab",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/meteorite_sword.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340947,
+    "mtime": 1796428290.5893073,
+    "seen": 1796429168.8663476,
     "ast_hash": "616b15b33faa5cd4658f7ad82fe053e0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/protected_land_tester.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340956,
+    "mtime": 1796428290.6045594,
+    "seen": 1796429168.86635,
     "ast_hash": "6ea5962249d8d3f885d7514a12d9a96e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/rare_fallen_meteor.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340973,
+    "mtime": 1796428290.6032112,
+    "seen": 1796429168.8663526,
     "ast_hash": "7facd1fe4f2d612e1e5ce7724172ee54",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/red_meteor_gem.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9340992,
+    "mtime": 1796428290.5870562,
+    "seen": 1796429168.8663542,
     "ast_hash": "ea909bd9ffe51bc1e3a0062d27f0a5a1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/red_meteor_gem_block.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9341006,
+    "mtime": 1796428290.6036196,
+    "seen": 1796429168.8663568,
     "ast_hash": "07326be708b87e0f0696ba253e7d1c65",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/unknown_meteor_summoner.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9341023,
+    "mtime": 1796428290.5876431,
+    "seen": 1796429168.8663583,
     "ast_hash": "d7a2d12151350b5bf827382f06f7dfa3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/items/vanilla_ice_cream.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.934104,
+    "mtime": 1796428290.5872889,
+    "seen": 1796429168.866361,
     "ast_hash": "5a33557cf046bb4449763041b8aeedf7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/lang/de_de.json": {
-    "mtime": 1796417125.990546,
-    "seen": 1796424317.9341059,
+    "mtime": 1796428290.6103694,
+    "seen": 1796429168.866363,
     "ast_hash": "72f5bc672a4f8e0c910955cd918eecad",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/lang/en_us.json": {
-    "mtime": 1796417125.9915094,
-    "seen": 1796424317.9341073,
+    "mtime": 1796428290.6101542,
+    "seen": 1796429168.8663654,
     "ast_hash": "6fdad26d8cc0d4e0be2a5d33f3df68da",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/fallen_meteor.json": {
-    "mtime": 1796417125.991604,
-    "seen": 1796424317.934109,
+    "mtime": 1796428290.6028202,
+    "seen": 1796429168.8663678,
     "ast_hash": "968c8738319f6067a48404263adf4b39",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/fallen_meteor_hot.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341109,
+    "mtime": 1796428290.6028583,
+    "seen": 1796429168.8663712,
     "ast_hash": "4547282c5a876ade2dcf193bd990b334",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/frezarite.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341133,
+    "mtime": 1796428290.6032531,
+    "seen": 1796429168.8663745,
     "ast_hash": "6a3c84853b315ae45882991570b026d6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/kreknorite.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.934115,
+    "mtime": 1796428290.6033826,
+    "seen": 1796429168.8663766,
     "ast_hash": "fc212972136154a3bb2e15751d7ad021",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_ore.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341164,
+    "mtime": 1796428290.603476,
+    "seen": 1796429168.866379,
     "ast_hash": "10aea1dd0ad92bb7738748c4365f0158",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_shield_0.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.934118,
+    "mtime": 1796428290.6036637,
+    "seen": 1796429168.866382,
     "ast_hash": "5e9cfc4b443d0efc01a6ccf92a0a9219",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_shield_1.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341204,
+    "mtime": 1796428290.6036963,
+    "seen": 1796429168.8663843,
     "ast_hash": "bdfdbf0a518de02ab4a71c62af9a4141",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_shield_2.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341223,
+    "mtime": 1796428290.6037261,
+    "seen": 1796429168.8663867,
     "ast_hash": "3e7944f28fb57a60ed15e42d73a408ff",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_shield_3.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341238,
+    "mtime": 1796428290.6037552,
+    "seen": 1796429168.8663888,
     "ast_hash": "8cf40e61ee4252862cdf3d77a3ef0ecb",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_shield_4.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341269,
+    "mtime": 1796428290.6037917,
+    "seen": 1796429168.8663924,
     "ast_hash": "64ed5f18f7d2744039e01ba62fd67217",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_shield_5.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.934129,
+    "mtime": 1796428290.6038234,
+    "seen": 1796429168.8663957,
     "ast_hash": "6463dd501bcd04534d7f1f4eeceeeea3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/meteor_timer.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341302,
+    "mtime": 1796428290.6039302,
+    "seen": 1796429168.8663986,
     "ast_hash": "9cd70bcb4949a470b61e507c9da15627",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/protected_land_tester.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341319,
+    "mtime": 1796428290.6041205,
+    "seen": 1796429168.8664005,
     "ast_hash": "8f3ad7703781cfd029602e4ce26098b3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/protected_land_tester_active.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.934134,
+    "mtime": 1796428290.604207,
+    "seen": 1796429168.8664029,
     "ast_hash": "030e1fd0dedc7b9a3d8234794ae08f28",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/rare_fallen_meteor.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341354,
+    "mtime": 1796428290.6030087,
+    "seen": 1796429168.8664043,
     "ast_hash": "d23349ce5a9403e8c448bbf03b141179",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/rare_fallen_meteor_hot.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341369,
+    "mtime": 1796428290.6030617,
+    "seen": 1796429168.8664067,
     "ast_hash": "4547282c5a876ade2dcf193bd990b334",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/red_meteor_gem_block.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341383,
+    "mtime": 1796428290.6035664,
+    "seen": 1796429168.866408,
     "ast_hash": "c29bfa05152de7faadca7a7818692041",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/wall_protected_land_tester.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341404,
+    "mtime": 1796428290.60417,
+    "seen": 1796429168.8664103,
     "ast_hash": "4a26b8fd7ef13f1c8ed985cd729de0ec",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/block/wall_protected_land_tester_active.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.9341424,
+    "mtime": 1796428290.6042364,
+    "seen": 1796429168.8664124,
     "ast_hash": "8ce6bdb85e1d848473a65c027e5912c7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/chocolate_ice_cream.json": {
-    "mtime": 1796417125.9916344,
-    "seen": 1796424317.934144,
+    "mtime": 1796428290.5873177,
+    "seen": 1796429168.8664145,
     "ast_hash": "a6f474af6453faf6ae4ad15de1e37fab",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_axe.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934145,
+    "mtime": 1796428290.589456,
+    "seen": 1796429168.8664162,
     "ast_hash": "706d70d0a939301c811067ef394179f3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_boots.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341464,
+    "mtime": 1796428290.5886858,
+    "seen": 1796429168.8664184,
     "ast_hash": "00ac00fb176cc010fc2c9af1ca71244a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_chestplate.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934148,
+    "mtime": 1796428290.5881436,
+    "seen": 1796429168.8664203,
     "ast_hash": "75afeee30164a8c341fc5b58b402cdd3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_crystal.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341497,
+    "mtime": 1796428290.5871303,
+    "seen": 1796429168.8664224,
     "ast_hash": "a773a9badfe751d2d3199bb9eddc2a8b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_helmet.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341514,
+    "mtime": 1796428290.588039,
+    "seen": 1796429168.866425,
     "ast_hash": "af6d9a3ca86ccf2a487005ba57aef52b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_hoe.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341526,
+    "mtime": 1796428290.5896692,
+    "seen": 1796429168.8664277,
     "ast_hash": "d76a04e66bd05f367ebabaa9866100c2",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_leggings.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341543,
+    "mtime": 1796428290.5886223,
+    "seen": 1796429168.866429,
     "ast_hash": "f094bb69400cb7526bbe4ee5973df1ea",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_meteor_summoner.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341557,
+    "mtime": 1796428290.5875018,
+    "seen": 1796429168.8664315,
     "ast_hash": "f74b11495cda1c6644eeea01cad87a10",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_pickaxe.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341578,
+    "mtime": 1796428290.589619,
+    "seen": 1796429168.8664336,
     "ast_hash": "6c486d65532f325f23588c83f9e6801b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_shovel.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341593,
+    "mtime": 1796428290.5895135,
+    "seen": 1796429168.866436,
     "ast_hash": "fa30d12712e97e31a368fb092a836ca7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/frezarite_sword.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341612,
+    "mtime": 1796428290.5895689,
+    "seen": 1796429168.8664382,
     "ast_hash": "b7aedc3ef00fb63590c1db7327aa1050",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kitty_comet_summoner.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341624,
+    "mtime": 1796428290.587673,
+    "seen": 1796429168.8664403,
     "ast_hash": "600b9f4a87f904f1b73cb3a989ceeb57",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_boots.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341638,
+    "mtime": 1796428290.5889564,
+    "seen": 1796429168.8664422,
     "ast_hash": "2796c8ecb5237e192c5861554e888252",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_chestplate.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341652,
+    "mtime": 1796428290.5888488,
+    "seen": 1796429168.8664443,
     "ast_hash": "bcf68f65902456cd879cf222aff3ba3a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_chip.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341667,
+    "mtime": 1796428290.5872023,
+    "seen": 1796429168.8664465,
     "ast_hash": "022fb11682690f30f0a09db2245106ce",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_helmet.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341693,
+    "mtime": 1796428290.588793,
+    "seen": 1796429168.866449,
     "ast_hash": "b19e1e15da1827f77b200d097bd8963b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_leggings.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934171,
+    "mtime": 1796428290.588904,
+    "seen": 1796429168.8664513,
     "ast_hash": "b637cb81220b885b91c5f4fd0f7b9844",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_meteor_summoner.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341724,
+    "mtime": 1796428290.587557,
+    "seen": 1796429168.8664534,
     "ast_hash": "488cf0648cc5dd5574df76eaf021a527",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/kreknorite_sword.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341745,
+    "mtime": 1796428290.5897222,
+    "seen": 1796429168.8664558,
     "ast_hash": "ba9d65e5c9f7297ec7e0d6337bc6fe34",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_chips.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341762,
+    "mtime": 1796428290.586895,
+    "seen": 1796429168.866458,
     "ast_hash": "dd04a34a23d52005476c7e25848bb8d5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_00.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934178,
+    "mtime": 1796428290.5979834,
+    "seen": 1796429168.8664598,
     "ast_hash": "70f003d80de688080ca480607c82f7ce",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_01.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.93418,
+    "mtime": 1796428290.5981367,
+    "seen": 1796429168.866462,
     "ast_hash": "292015185e7c9cc7756156a81a50455d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_02.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341822,
+    "mtime": 1796428290.59825,
+    "seen": 1796429168.8664637,
     "ast_hash": "6c4555a500b06504f1228495c7e2943d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_03.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341838,
+    "mtime": 1796428290.5983508,
+    "seen": 1796429168.8664658,
     "ast_hash": "46730ddf6901def8beffab317f692dd9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_04.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341853,
+    "mtime": 1796428290.5984535,
+    "seen": 1796429168.8664675,
     "ast_hash": "476bf776d30ac7fe2b1286e7536e1dd6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_05.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341867,
+    "mtime": 1796428290.5985525,
+    "seen": 1796429168.86647,
     "ast_hash": "77fa346c9ddd3ec8af01308e83ad2b9a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_06.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341884,
+    "mtime": 1796428290.598658,
+    "seen": 1796429168.8664722,
     "ast_hash": "ade00fb3b92bccdb23cfd93fcad3ff94",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_07.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341898,
+    "mtime": 1796428290.5987563,
+    "seen": 1796429168.866474,
     "ast_hash": "1dd43675372bed2530a994cc3b85d5aa",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_08.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341917,
+    "mtime": 1796428290.5988557,
+    "seen": 1796429168.866476,
     "ast_hash": "80d67dceb4bc233544f903eddbc9ed79",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_09.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341931,
+    "mtime": 1796428290.5989916,
+    "seen": 1796429168.866478,
     "ast_hash": "5b1b74471a6092c626a7d544bd027684",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_10.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341948,
+    "mtime": 1796428290.5991335,
+    "seen": 1796429168.8664804,
     "ast_hash": "df4a1aa1de76dcca8391ce9d564189b1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_11.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341958,
+    "mtime": 1796428290.5992446,
+    "seen": 1796429168.8664827,
     "ast_hash": "c0a90292304f2200e3775bd91cb354af",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_12.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341967,
+    "mtime": 1796428290.5993485,
+    "seen": 1796429168.8664849,
     "ast_hash": "dd21730dc3f39e7528c54656bbf3aad1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_13.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934198,
+    "mtime": 1796428290.5994513,
+    "seen": 1796429168.866487,
     "ast_hash": "eae8c1f0cee5023c242f7390f539cc10",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_14.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9341993,
+    "mtime": 1796428290.599549,
+    "seen": 1796429168.8664892,
     "ast_hash": "6c87dd00f6628a63b0ff0a18f787211d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_15.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342003,
+    "mtime": 1796428290.599647,
+    "seen": 1796429168.8664908,
     "ast_hash": "6d566a94621b245740bf3acd4ac6c306",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_16.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342017,
+    "mtime": 1796428290.5997448,
+    "seen": 1796429168.866493,
     "ast_hash": "5c45c15e152ed71cc080687224b58dc0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_17.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934203,
+    "mtime": 1796428290.5998397,
+    "seen": 1796429168.8664951,
     "ast_hash": "06d8e9ad3db3ea45fc50858658732def",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_18.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342058,
+    "mtime": 1796428290.5999393,
+    "seen": 1796429168.8664978,
     "ast_hash": "4a99464f688aba6396ebfe2efcfad81c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_19.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342074,
+    "mtime": 1796428290.6000507,
+    "seen": 1796429168.8665001,
     "ast_hash": "d436b8fa712192ddbd623ec38f498638",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_20.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342098,
+    "mtime": 1796428290.6002114,
+    "seen": 1796429168.8665016,
     "ast_hash": "c8ccc84116607db50e0f92f0857baa9d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_21.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342108,
+    "mtime": 1796428290.600385,
+    "seen": 1796429168.8665035,
     "ast_hash": "ec3f37a3462fed95cc353922c49329e8",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_22.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342124,
+    "mtime": 1796428290.6005409,
+    "seen": 1796429168.8665047,
     "ast_hash": "4706df56bcab528bc317693d8ffa652f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_23.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342136,
+    "mtime": 1796428290.600676,
+    "seen": 1796429168.8665066,
     "ast_hash": "12cbe415fee896c05106084660e1f48a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_24.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934215,
+    "mtime": 1796428290.600817,
+    "seen": 1796429168.866508,
     "ast_hash": "b98bba00000e44074cf64c0ff6d32df3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_25.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342172,
+    "mtime": 1796428290.6009634,
+    "seen": 1796429168.8665106,
     "ast_hash": "0cb9883df9650a1e6f9eb81fcfba6a46",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_26.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342191,
+    "mtime": 1796428290.6014304,
+    "seen": 1796429168.8665123,
     "ast_hash": "e0e41355ae15ac37004b0930c5fcee0c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_27.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342203,
+    "mtime": 1796428290.6016505,
+    "seen": 1796429168.866515,
     "ast_hash": "2af4118d2b6dbbf8f1f634e4c5c876c0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_28.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934222,
+    "mtime": 1796428290.6018183,
+    "seen": 1796429168.866517,
     "ast_hash": "92c4cf2f7239bb471b7936529b3d16d6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_29.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342241,
+    "mtime": 1796428290.601967,
+    "seen": 1796429168.8665192,
     "ast_hash": "28a27accded18c201c942fdd644acbf8",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_30.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342256,
+    "mtime": 1796428290.6021633,
+    "seen": 1796429168.866521,
     "ast_hash": "c08936a305d829c67e9c10a2ed49f7c1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_crash_detector_31.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342275,
+    "mtime": 1796428290.6023264,
+    "seen": 1796429168.8665223,
     "ast_hash": "267ae63e65f9b10ecc2dfce14f8a6c56",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_00.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342287,
+    "mtime": 1796428290.5942793,
+    "seen": 1796429168.8665237,
     "ast_hash": "fff9fefade3cbe63decf24ef45efe91c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_01.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342308,
+    "mtime": 1796428290.5943825,
+    "seen": 1796429168.8665257,
     "ast_hash": "13e15110834cb4b8d292311e6a537757",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_02.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934233,
+    "mtime": 1796428290.594491,
+    "seen": 1796429168.8665273,
     "ast_hash": "61d68721b6759c771851f11a6c018a95",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_03.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342344,
+    "mtime": 1796428290.594595,
+    "seen": 1796429168.8665292,
     "ast_hash": "6ce4cd73c1ab66e599119b62d9525a3c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_04.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934236,
+    "mtime": 1796428290.594695,
+    "seen": 1796429168.8665323,
     "ast_hash": "e13e4d3964dc1efb4e2d2db53e46b91a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_05.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342377,
+    "mtime": 1796428290.5947943,
+    "seen": 1796429168.8665357,
     "ast_hash": "b6a31239a0f551ffffbce7883efd5582",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_06.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342394,
+    "mtime": 1796428290.5948927,
+    "seen": 1796429168.8665385,
     "ast_hash": "28d68e9816d911bb78973dc3e4bb0380",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_07.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342408,
+    "mtime": 1796428290.5949895,
+    "seen": 1796429168.8665416,
     "ast_hash": "b80ed134a739d7e986a72b9e9b45f039",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_08.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934242,
+    "mtime": 1796428290.5951264,
+    "seen": 1796429168.8665442,
     "ast_hash": "742a02d5d707680c014fc3bf3ec85754",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_09.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934243,
+    "mtime": 1796428290.5952342,
+    "seen": 1796429168.8665464,
     "ast_hash": "109f369b1ba34c5d24536b84d9f5dbac",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_10.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.934245,
+    "mtime": 1796428290.5953357,
+    "seen": 1796429168.8665483,
     "ast_hash": "c1ba1c2f46c3a143dae378ac3f1cdc59",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_11.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342465,
+    "mtime": 1796428290.5954354,
+    "seen": 1796429168.866551,
     "ast_hash": "a594888acd105e6a9e254cb14fef45b0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_12.json": {
-    "mtime": 1796417125.9919727,
-    "seen": 1796424317.9342482,
+    "mtime": 1796428290.595536,
+    "seen": 1796429168.8665533,
     "ast_hash": "9f846ff39b2de075b802e01e9ce77cbe",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_13.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342499,
+    "mtime": 1796428290.5956352,
+    "seen": 1796429168.8665564,
     "ast_hash": "1761bce436dd763cb0be6a121e2347c3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_14.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342518,
+    "mtime": 1796428290.5957403,
+    "seen": 1796429168.8665595,
     "ast_hash": "146b965180c616c662cee952c41d655e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_15.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342532,
+    "mtime": 1796428290.5958421,
+    "seen": 1796429168.8665624,
     "ast_hash": "f6070715d08bbdcd585dff541047f5fb",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_16.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342554,
+    "mtime": 1796428290.5959415,
+    "seen": 1796429168.8665645,
     "ast_hash": "f57e92e870aede706abe39e653a12d5c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_17.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342573,
+    "mtime": 1796428290.5960495,
+    "seen": 1796429168.8665676,
     "ast_hash": "f32ccaa5e8213ca9030381424bf7fa97",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_18.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934259,
+    "mtime": 1796428290.5961785,
+    "seen": 1796429168.8665695,
     "ast_hash": "a6c1243e0d7d9a4f656a41074d0afcf0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_19.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342604,
+    "mtime": 1796428290.5963337,
+    "seen": 1796429168.8665729,
     "ast_hash": "9e82e2d9716e7d46f963e3dea2f79246",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_20.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342625,
+    "mtime": 1796428290.5964444,
+    "seen": 1796429168.866575,
     "ast_hash": "c96ffb48a3fc2b0c44dc67744ada41da",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_21.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342644,
+    "mtime": 1796428290.5965447,
+    "seen": 1796429168.8665783,
     "ast_hash": "913b80a51a86db4ed6370514b8d9125d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_22.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342663,
+    "mtime": 1796428290.5966444,
+    "seen": 1796429168.866581,
     "ast_hash": "bfd5664b107d3284edeea5a4674d25bc",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_23.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342678,
+    "mtime": 1796428290.5967438,
+    "seen": 1796429168.866584,
     "ast_hash": "bc4e6ffcb509c5ec2253f56f69dee3c7",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_24.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342692,
+    "mtime": 1796428290.5968435,
+    "seen": 1796429168.8665867,
     "ast_hash": "c56380f318af73a7166574b08be05be0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_25.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342706,
+    "mtime": 1796428290.596942,
+    "seen": 1796429168.86659,
     "ast_hash": "9faad2d17d314201d5dce091f07e75ca",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_26.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342725,
+    "mtime": 1796428290.5970528,
+    "seen": 1796429168.866593,
     "ast_hash": "4f3503af9337683bbfb15384715088e4",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_27.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934274,
+    "mtime": 1796428290.597184,
+    "seen": 1796429168.866596,
     "ast_hash": "7c1f584edc347e045ed121afc6da0155",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_28.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342756,
+    "mtime": 1796428290.5972896,
+    "seen": 1796429168.8665988,
     "ast_hash": "12e09f374a7130318c8947ed60d5016e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_29.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342773,
+    "mtime": 1796428290.5973907,
+    "seen": 1796429168.866602,
     "ast_hash": "ed22c494cbcda605c7401367a07473b9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_30.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934279,
+    "mtime": 1796428290.597494,
+    "seen": 1796429168.8666053,
     "ast_hash": "2fb8bd2cc71cb8cc8ba646e05606047b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_proximity_detector_31.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342806,
+    "mtime": 1796428290.5975916,
+    "seen": 1796429168.8666089,
     "ast_hash": "54604151a9feb98cfb090482c38a5708",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_summoner.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342823,
+    "mtime": 1796428290.5873806,
+    "seen": 1796429168.8666115,
     "ast_hash": "82f2514791ef963437969211e536ed22",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_00.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342835,
+    "mtime": 1796428290.5900073,
+    "seen": 1796429168.8666139,
     "ast_hash": "d7b10954c68a32871c5bc72f8ebc7e33",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_01.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342852,
+    "mtime": 1796428290.5901859,
+    "seen": 1796429168.8666162,
     "ast_hash": "50021998afc7b2c0e25f6fbbb86a3f55",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_02.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342864,
+    "mtime": 1796428290.5903223,
+    "seen": 1796429168.8666193,
     "ast_hash": "92fc9e56da46f55724fd9615f4b9083d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_03.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934288,
+    "mtime": 1796428290.5904274,
+    "seen": 1796429168.8666222,
     "ast_hash": "a9726b4f9f6b4d43c0064b450c986fb3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_04.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342897,
+    "mtime": 1796428290.5905962,
+    "seen": 1796429168.8666253,
     "ast_hash": "011e3971cce1444eed792edf928cfbfe",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_05.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342911,
+    "mtime": 1796428290.590712,
+    "seen": 1796429168.866628,
     "ast_hash": "9e1ea90908d734a567e6465b4f482b3f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_06.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342926,
+    "mtime": 1796428290.5908177,
+    "seen": 1796429168.8666306,
     "ast_hash": "6ed56346e07e0d20730e0a6026a93dff",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_07.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342937,
+    "mtime": 1796428290.5909197,
+    "seen": 1796429168.866633,
     "ast_hash": "6a1601f7d2c391a7c4ba6326a36f3e3a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_08.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342952,
+    "mtime": 1796428290.5910323,
+    "seen": 1796429168.8666353,
     "ast_hash": "eb42c93d3f02912e5293675b103471ed",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_09.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934297,
+    "mtime": 1796428290.5911646,
+    "seen": 1796429168.8666382,
     "ast_hash": "0f9523bf38ec9054d6c4f88ee87b483c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_10.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9342983,
+    "mtime": 1796428290.591273,
+    "seen": 1796429168.8666406,
     "ast_hash": "9618fd244c475702d80d065baf39c12f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_11.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343004,
+    "mtime": 1796428290.5913825,
+    "seen": 1796429168.866644,
     "ast_hash": "38fbdff60b84437d7b7cbc80b2cf3b59",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_12.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343019,
+    "mtime": 1796428290.59148,
+    "seen": 1796429168.8666477,
     "ast_hash": "5bf238938af56044694695aa5cde38ab",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_13.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934304,
+    "mtime": 1796428290.5915852,
+    "seen": 1796429168.8666506,
     "ast_hash": "e59ed35c015d72a878ff5cb19edd35e1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_14.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343054,
+    "mtime": 1796428290.5916882,
+    "seen": 1796429168.8666532,
     "ast_hash": "8d62c2c86bd77fd8260d45d61ff8fe6d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_15.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934307,
+    "mtime": 1796428290.5917919,
+    "seen": 1796429168.8666563,
     "ast_hash": "3fd32c8e25ba25aac337c63ab73c6890",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_16.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343085,
+    "mtime": 1796428290.5918918,
+    "seen": 1796429168.8666592,
     "ast_hash": "7b70db24670fa54861f15c529fb55592",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_17.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343104,
+    "mtime": 1796428290.5919957,
+    "seen": 1796429168.8666615,
     "ast_hash": "264c7f7ca7389451874f2af675592959",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_18.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343114,
+    "mtime": 1796428290.5921342,
+    "seen": 1796429168.8666642,
     "ast_hash": "9ebd4c8f253b7816c918ebf1557372c8",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_19.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934313,
+    "mtime": 1796428290.5922422,
+    "seen": 1796429168.8666668,
     "ast_hash": "2593692bd746977c7fd536094b67ebca",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_20.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343147,
+    "mtime": 1796428290.5923927,
+    "seen": 1796429168.8666697,
     "ast_hash": "23607c2ea9550cdf68b4b8627709b2f0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_21.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343166,
+    "mtime": 1796428290.5925283,
+    "seen": 1796429168.8666723,
     "ast_hash": "1db6374b0e03e5400695acf757ffdbf5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_22.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934318,
+    "mtime": 1796428290.592634,
+    "seen": 1796429168.8666751,
     "ast_hash": "96b4e52c176ded082eac1c847e604cee",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_23.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343197,
+    "mtime": 1796428290.5927336,
+    "seen": 1796429168.8666778,
     "ast_hash": "37d829041573b0f0bb512a37a927b4fb",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_24.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343214,
+    "mtime": 1796428290.5928364,
+    "seen": 1796429168.8666806,
     "ast_hash": "13a7646d452d489dfc9a3b3bd8eed3d3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_25.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343233,
+    "mtime": 1796428290.5931866,
+    "seen": 1796429168.8666837,
     "ast_hash": "81dcd85f31eee4aa1447d776bcca3b01",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_26.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343243,
+    "mtime": 1796428290.59331,
+    "seen": 1796429168.8666866,
     "ast_hash": "49ffb3562d3c473803b06ce3e83ac239",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_27.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343255,
+    "mtime": 1796428290.593418,
+    "seen": 1796429168.8666885,
     "ast_hash": "83f0cbfe799893cbd5493ee98bd69f3e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_28.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343271,
+    "mtime": 1796428290.5935185,
+    "seen": 1796429168.8666914,
     "ast_hash": "8d03e08fb3137d255a9c2ab0f6f4a855",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_29.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343283,
+    "mtime": 1796428290.5936184,
+    "seen": 1796429168.8666942,
     "ast_hash": "6eeaec824c1e468669a319026a65ffc6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_30.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343297,
+    "mtime": 1796428290.5937161,
+    "seen": 1796429168.8666966,
     "ast_hash": "3d9feef63b8c7fbe78a42c3821328074",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteor_time_detector_31.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934331,
+    "mtime": 1796428290.593827,
+    "seen": 1796429168.8666997,
     "ast_hash": "bea81a75ba2f864b386957935f074d16",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_axe.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343326,
+    "mtime": 1796428290.5890658,
+    "seen": 1796429168.8667033,
     "ast_hash": "49626541b80c8b490959fa2db1e33496",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_boots.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343348,
+    "mtime": 1796428290.587908,
+    "seen": 1796429168.8667066,
     "ast_hash": "b3a78298a6d5dee549324cb2e913758b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_chestplate.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343362,
+    "mtime": 1796428290.587795,
+    "seen": 1796429168.8667092,
     "ast_hash": "fef50c7cbdcd385b4e9686f00116a27d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_helmet.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343379,
+    "mtime": 1796428290.5877368,
+    "seen": 1796429168.8667114,
     "ast_hash": "0ab5caf35a151c28e863663b0365b188",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_hoe.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934339,
+    "mtime": 1796428290.5893965,
+    "seen": 1796429168.8667133,
     "ast_hash": "f87f70cd88978e5c3912e1ac92c2280c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_leggings.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934341,
+    "mtime": 1796428290.5878525,
+    "seen": 1796429168.8667152,
     "ast_hash": "712b7796d166f24e7d29f3b5e5bf6105",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_meteor_summoner.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343421,
+    "mtime": 1796428290.5874412,
+    "seen": 1796429168.866717,
     "ast_hash": "4e1dbe2640697397fabeebe280bb8c4c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_pickaxe.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343436,
+    "mtime": 1796428290.5893419,
+    "seen": 1796429168.8667192,
     "ast_hash": "f450f6544fdb0988b09220f1d5dd0611",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_shovel.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343452,
+    "mtime": 1796428290.589178,
+    "seen": 1796429168.8667214,
     "ast_hash": "bfed896eeb172c0ec77d7193f6771b34",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/meteorite_sword.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343467,
+    "mtime": 1796428290.5892456,
+    "seen": 1796429168.8667235,
     "ast_hash": "6af24faed567f4f7db2cbcdad2b54ea1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/protected_land_tester.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343479,
+    "mtime": 1796428290.6045253,
+    "seen": 1796429168.866726,
     "ast_hash": "af76a9363273555e53894c42dbe97549",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/red_meteor_gem.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934349,
+    "mtime": 1796428290.587006,
+    "seen": 1796429168.8667276,
     "ast_hash": "68770f9757952afb231548df43cef8f9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/unknown_meteor_summoner.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343503,
+    "mtime": 1796428290.5876167,
+    "seen": 1796429168.8667436,
     "ast_hash": "64d9e37131611187e49ef1f3512e57b5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/models/item/vanilla_ice_cream.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.9343514,
+    "mtime": 1796428290.5872617,
+    "seen": 1796429168.8667462,
     "ast_hash": "d86bf2d9fa887618ba0dfd041fc8c16d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/freza_dust.json": {
-    "mtime": 1796417125.991974,
-    "seen": 1796424317.934353,
+    "mtime": 1796428290.6046638,
+    "seen": 1796429168.8667488,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_dust.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343557,
+    "mtime": 1796428290.6046329,
+    "seen": 1796429168.8667514,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_shield_0.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343584,
+    "mtime": 1796428290.6046896,
+    "seen": 1796429168.8667548,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_shield_1.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343598,
+    "mtime": 1796428290.6047153,
+    "seen": 1796429168.8667574,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_shield_2.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.934361,
+    "mtime": 1796428290.6047442,
+    "seen": 1796429168.8667603,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_shield_3.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343622,
+    "mtime": 1796428290.60477,
+    "seen": 1796429168.8667634,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_shield_4.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343638,
+    "mtime": 1796428290.6047964,
+    "seen": 1796429168.8667655,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/particles/meteor_shield_5.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343657,
+    "mtime": 1796428290.604831,
+    "seen": 1796429168.8667681,
     "ast_hash": "488ca0e55aca900c5bfabd86c5466719",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/assets/meteors/sounds.json": {
-    "mtime": 1796417125.994349,
-    "seen": 1796424317.9343674,
+    "mtime": 1796428290.6048696,
+    "seen": 1796429168.8667712,
     "ast_hash": "80d77deabd147c1420ddeba33483a3c0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/attracted_drop.json": {
-    "mtime": 1796417125.994827,
-    "seen": 1796424317.9344015,
+    "mtime": 1796428290.6053286,
+    "seen": 1796429168.8668303,
     "ast_hash": "84ed1fd88a37e361a02400bfa9c1e107",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/comet_kitty_event.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344032,
+    "mtime": 1796428290.6058648,
+    "seen": 1796429168.8668327,
     "ast_hash": "e19e5652995f506811092e60487d91cc",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/crafted_detector.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344049,
+    "mtime": 1796428290.6054444,
+    "seen": 1796429168.8668354,
     "ast_hash": "e41f934faef66fe75001d0032ddd643e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/crafted_krekno_sword.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.934406,
+    "mtime": 1796428290.6053827,
+    "seen": 1796429168.8668377,
     "ast_hash": "3ace947e3e5541e0d82787ea3f23dcb9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/crafted_meteor_timer.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344077,
+    "mtime": 1796428290.6057699,
+    "seen": 1796429168.86684,
     "ast_hash": "545ddc2010013568260189208c9938d5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/found_meteor.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344094,
+    "mtime": 1796428290.6054893,
+    "seen": 1796429168.8668425,
     "ast_hash": "9eecfd0bef17fa981488d62a0865cac4",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/kitty_tame.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344118,
+    "mtime": 1796428290.6059184,
+    "seen": 1796429168.866845,
     "ast_hash": "a0dc5c97cc3a3fbaf413e4af42611973",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/material_gather.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344137,
+    "mtime": 1796428290.6050608,
+    "seen": 1796429168.866848,
     "ast_hash": "4262025c10a98b901a6b0e52346e7809",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/meteor_blocked.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.934415,
+    "mtime": 1796428290.605286,
+    "seen": 1796429168.866851,
     "ast_hash": "107c09e602c9158e5331c5edf4e21a43",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/shield_crafted.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344172,
+    "mtime": 1796428290.6051838,
+    "seen": 1796429168.866854,
     "ast_hash": "d467a995d6dea15f7d9fdf0c7c66f258",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/shield_fully_upgraded.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344192,
+    "mtime": 1796428290.6052384,
+    "seen": 1796429168.8668563,
     "ast_hash": "3569a384aa9d39b27aba9f1805d0f9c3",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/advancement/summon_meteor.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344206,
+    "mtime": 1796428290.6058185,
+    "seen": 1796429168.866859,
     "ast_hash": "dc3cae5f3fc3d4ae35a2911abc1064b1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/enchantment/cold_touch.json": {
-    "mtime": 1796417125.994851,
-    "seen": 1796424317.9344223,
+    "mtime": 1796428290.604993,
+    "seen": 1796429168.8668618,
     "ast_hash": "38ea6a409cf6f4c27599e7bd79f8680b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/enchantment/magnetization.json": {
-    "mtime": 1796417125.9950576,
-    "seen": 1796424317.9344242,
+    "mtime": 1796428290.6049507,
+    "seen": 1796429168.8668654,
     "ast_hash": "b7b35c43ee2803a67bb62b4fae7ce86b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/fallen_meteor.json": {
-    "mtime": 1796417125.9950874,
-    "seen": 1796424317.9344258,
+    "mtime": 1796428290.606238,
+    "seen": 1796429168.8668685,
     "ast_hash": "21b88ac779bb4a7bcbc817f28ed7e2a6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/frezarite.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.934427,
+    "mtime": 1796428290.6068058,
+    "seen": 1796429168.8668714,
     "ast_hash": "9e6c14de2f0fbf3c970b592a2fe84811",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/kreknorite.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.9344285,
+    "mtime": 1796428290.6065192,
+    "seen": 1796429168.8668745,
     "ast_hash": "ab1c2618e35f5e9581573200a031726f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/meteor_ore.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.9344294,
+    "mtime": 1796428290.6071253,
+    "seen": 1796429168.8668776,
     "ast_hash": "4b13824580d359763466744c381168ac",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/meteor_shield.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.9344308,
+    "mtime": 1796428290.6072142,
+    "seen": 1796429168.8668804,
     "ast_hash": "a61a6d176c91afef837c83889f14e7a9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/meteor_timer.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.934432,
+    "mtime": 1796428290.6072714,
+    "seen": 1796429168.866883,
     "ast_hash": "d099c43ebcac8352bccc84ba155b1329",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/rare_fallen_meteor.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.9344335,
+    "mtime": 1796428290.6069965,
+    "seen": 1796429168.8668861,
     "ast_hash": "287a8a4926476234a5826a2d11586c86",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/blocks/red_meteor_gem_block.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.9344356,
+    "mtime": 1796428290.6073246,
+    "seen": 1796429168.8668888,
     "ast_hash": "fd9026e69dee96febceef27430b007e5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/entities/alien_creeper.json": {
-    "mtime": 1796417125.9951198,
-    "seen": 1796424317.9344375,
+    "mtime": 1796428290.607447,
+    "seen": 1796429168.8668923,
     "ast_hash": "ebc1b6ce3db7c11f03c5e26162178ba2",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/loot_table/entities/comet_kitty.json": {
-    "mtime": 1796417125.995244,
-    "seen": 1796424317.934439,
+    "mtime": 1796428290.6075275,
+    "seen": 1796429168.866895,
     "ast_hash": "340d4dd8b61a6cd58afa266caa4d0ba4",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/chocolate_ice_cream.json": {
-    "mtime": 1796417125.9952908,
-    "seen": 1796424317.9344423,
+    "mtime": 1796428290.6093602,
+    "seen": 1796429168.866901,
     "ast_hash": "ab9991a6bdfa0b458a5d82871bd6a90a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_axe.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344437,
+    "mtime": 1796428290.6087804,
+    "seen": 1796429168.8669043,
     "ast_hash": "5d2d5119e19565c666278d49fa4a52c9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_boots.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344459,
+    "mtime": 1796428290.6082406,
+    "seen": 1796429168.8669074,
     "ast_hash": "52662acb230d9e09c7927517006b9974",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_chestplate.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344475,
+    "mtime": 1796428290.6081538,
+    "seen": 1796429168.8669116,
     "ast_hash": "5b7fcd2efef840e763645edbcd7a12b1",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_helmet.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344492,
+    "mtime": 1796428290.6080685,
+    "seen": 1796429168.8669143,
     "ast_hash": "059b95bd991dcf164cecbde04f0f1446",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_hoe.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344504,
+    "mtime": 1796428290.6089666,
+    "seen": 1796429168.8669174,
     "ast_hash": "c77ec6cf9015b0bcfd65b92de9d4709e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_leggings.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344523,
+    "mtime": 1796428290.6081977,
+    "seen": 1796429168.86692,
     "ast_hash": "d505dc7fd6350b231a963d2387b10416",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_meteor_summoner.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934454,
+    "mtime": 1796428290.6097658,
+    "seen": 1796429168.8669229,
     "ast_hash": "472a9ab0c282554080d1ad5149785913",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_pickaxe.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344556,
+    "mtime": 1796428290.6089218,
+    "seen": 1796429168.866925,
     "ast_hash": "e7df9e3abc42cde34ff309090887f61f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_shovel.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344578,
+    "mtime": 1796428290.608827,
+    "seen": 1796429168.8669274,
     "ast_hash": "eb6305df363b7f6e0da744394ff30018",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/frezarite_sword.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344594,
+    "mtime": 1796428290.6088746,
+    "seen": 1796429168.8669293,
     "ast_hash": "d9aaea92f8c71d02c2a11e72e360b758",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/ice_from_frezarite.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344609,
+    "mtime": 1796428290.6092267,
+    "seen": 1796429168.866932,
     "ast_hash": "6f69d2f93d9ba83d91833e4e6f6d51f0",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kitty_comet_summoner.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344628,
+    "mtime": 1796428290.609903,
+    "seen": 1796429168.8669338,
     "ast_hash": "bc8d603b4e7debac69b1654184acaed6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kreknorite_boots.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934465,
+    "mtime": 1796428290.608494,
+    "seen": 1796429168.8669372,
     "ast_hash": "42fe3e2ee4f8cbfe0f9f4bdb133ffeca",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kreknorite_chestplate.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344673,
+    "mtime": 1796428290.6083999,
+    "seen": 1796429168.86694,
     "ast_hash": "5acbee9bf0775b189dd2809289ee4fca",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kreknorite_helmet.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344685,
+    "mtime": 1796428290.6083367,
+    "seen": 1796429168.8669426,
     "ast_hash": "a258425f9b6e6046f20541287ebb036d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kreknorite_leggings.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344702,
+    "mtime": 1796428290.6084514,
+    "seen": 1796429168.8669453,
     "ast_hash": "ab96db87ad4dce8dbb3c6a9a16867af6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kreknorite_meteor_summoner.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344716,
+    "mtime": 1796428290.6098087,
+    "seen": 1796429168.866948,
     "ast_hash": "690d92e8b4a7c88c775d483558b63bee",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/kreknorite_sword.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344735,
+    "mtime": 1796428290.6092732,
+    "seen": 1796429168.86695,
     "ast_hash": "09d3c3b336e4620b3d997cf97d26ce20",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_crash_detector.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934475,
+    "mtime": 1796428290.609625,
+    "seen": 1796429168.8669531,
     "ast_hash": "efe58f9f596e61ae7acf831b9514103c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_ore.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344766,
+    "mtime": 1796428290.6090121,
+    "seen": 1796429168.8669562,
     "ast_hash": "7f7ca3841c0101d1eac41c272589a89f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_proximity_detector.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344783,
+    "mtime": 1796428290.6095386,
+    "seen": 1796429168.866959,
     "ast_hash": "a01a414dab76f153131e2865a61ec3ba",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_shield.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344802,
+    "mtime": 1796428290.6091752,
+    "seen": 1796429168.8669624,
     "ast_hash": "0b68cc2dc7dbc57e1c2b8337ead00afb",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_summoner.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344819,
+    "mtime": 1796428290.609672,
+    "seen": 1796429168.8669653,
     "ast_hash": "3ed3d1bbb6c963b25e2e332c1126839b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_time_detector.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344833,
+    "mtime": 1796428290.6095815,
+    "seen": 1796429168.8669672,
     "ast_hash": "2a153456c6fa62b26c371e914bcec93d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteor_timer.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344847,
+    "mtime": 1796428290.6094098,
+    "seen": 1796429168.8669703,
     "ast_hash": "2155d009fdc0e9bc3816996f4d54b90e",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_axe.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934486,
+    "mtime": 1796428290.608544,
+    "seen": 1796429168.866973,
     "ast_hash": "0e588e663eecb42626a90dceebefa81c",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_boots.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344873,
+    "mtime": 1796428290.608007,
+    "seen": 1796429168.8669758,
     "ast_hash": "44f10ea1edd04c2f60057e85488a690f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_chestplate.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934489,
+    "mtime": 1796428290.6079195,
+    "seen": 1796429168.8669784,
     "ast_hash": "868fbbff19b5bb6f1dfcf2258d9a5745",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_helmet.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934491,
+    "mtime": 1796428290.6078703,
+    "seen": 1796429168.8669817,
     "ast_hash": "cd1cd251e7e6c92ee77e8717bad88550",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_hoe.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344926,
+    "mtime": 1796428290.6087396,
+    "seen": 1796429168.8669848,
     "ast_hash": "95ba0eadaa3136bf76960451ec7573cc",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_leggings.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934494,
+    "mtime": 1796428290.607964,
+    "seen": 1796429168.8669877,
     "ast_hash": "83844a20725bb2e2dbb22cd5cc7140a2",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_meteor_summoner.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344954,
+    "mtime": 1796428290.6097195,
+    "seen": 1796429168.8669903,
     "ast_hash": "1a3eca2383fe417b4c198b9d6f80c08f",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_pickaxe.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9344974,
+    "mtime": 1796428290.608697,
+    "seen": 1796429168.8669937,
     "ast_hash": "ce69b6c801742d46ca0018275e62ecb9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_shovel.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9345005,
+    "mtime": 1796428290.6085918,
+    "seen": 1796429168.866997,
     "ast_hash": "93d7f3fbe8ec0c505a76d8aa74d1986b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/meteorite_sword.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9345016,
+    "mtime": 1796428290.6086495,
+    "seen": 1796429168.867,
     "ast_hash": "4ebdef7915be7dca5099d3b9dac92555",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/protected_land_tester.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9345033,
+    "mtime": 1796428290.6091008,
+    "seen": 1796429168.8670027,
     "ast_hash": "b8feca6129eb1cdc90129cf4189c0d29",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/red_meteor_gem.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934505,
+    "mtime": 1796428290.6094952,
+    "seen": 1796429168.8670053,
     "ast_hash": "bf75ef947c5c7ca2871616ee3d808ec5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/red_meteor_gem_block.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.934507,
+    "mtime": 1796428290.609451,
+    "seen": 1796429168.8670082,
     "ast_hash": "8211ca7c7a455fe5b553e70bba2da2ba",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/unknown_meteor_summoner.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.9345083,
+    "mtime": 1796428290.6098547,
+    "seen": 1796429168.8670106,
     "ast_hash": "3f3ebf7445f33d70c88987767771f273",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/recipe/vanilla_ice_cream.json": {
-    "mtime": 1796417125.9953601,
-    "seen": 1796424317.93451,
+    "mtime": 1796428290.6093163,
+    "seen": 1796429168.8670132,
     "ast_hash": "94af9418ca0f58297ababf7c7d247642",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/tags/item/no_repair.json": {
-    "mtime": 1796417125.9958904,
-    "seen": 1796424317.934512,
+    "mtime": 1796428290.589856,
+    "seen": 1796429168.867016,
     "ast_hash": "223ac8b96934402033de66b36f11f618",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json": {
-    "mtime": 1796417125.9960852,
-    "seen": 1796424317.9345183,
+    "mtime": 1796428290.6076467,
+    "seen": 1796429168.8670237,
     "ast_hash": "072645c71fcbf531c6951a347ecdec9b",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/block/needs_iron_tool.json": {
-    "mtime": 1796417125.9960852,
-    "seen": 1796424317.9345217,
+    "mtime": 1796428290.6076915,
+    "seen": 1796429168.8670294,
     "ast_hash": "e2b96b6d89bb00bf4da7d07b8df9036a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/item/axes.json": {
-    "mtime": 1796417125.9960852,
-    "seen": 1796424317.9345255,
+    "mtime": 1796428290.6078067,
+    "seen": 1796429168.867035,
     "ast_hash": "4c0bed94fdd7bce3a93045ab41426a81",
     "semantic_hash": ""
   },
   "mods/meteorsmod/tools/gen.py": {
-    "mtime": 1796417125.9961772,
-    "seen": 1796424317.9345543,
-    "ast_hash": "e91a71b274e43bfc6c42e883405041ab",
+    "mtime": 1796428967.2224736,
+    "seen": 1796429168.8670504,
+    "ast_hash": "d2898cb95f76882db6f6128dace1d60f",
     "semantic_hash": ""
   },
   ".claude/skills/api-263-lookup/SKILL.md": {
@@ -42318,27 +42318,27 @@
     "semantic_hash": ""
   },
   "mods/legendgear/TODO.md": {
-    "mtime": 1796417125.957936,
-    "seen": 1796424317.9688334,
-    "ast_hash": "1f3ddc698d2d29dbad535e6533a3a4f7",
+    "mtime": 1796428951.5588565,
+    "seen": 1796429168.9109778,
+    "ast_hash": "a464ad6774b2d0d5108cc5db3df2f0a9",
     "semantic_hash": ""
   },
   "mods/legendgear/original-assets.txt": {
-    "mtime": 1796417125.9586422,
-    "seen": 1796424317.968835,
-    "ast_hash": "cd901bde2b690b7fe9858dd49bf0369a",
+    "mtime": 1796428154.4835882,
+    "seen": 1796429168.91098,
+    "ast_hash": "a9d89c71b9b4c5853eb7eba650fcc771",
     "semantic_hash": ""
   },
   "mods/meteorsmod/TODO.md": {
-    "mtime": 1796417125.9884543,
-    "seen": 1796424317.9688406,
-    "ast_hash": "6d3980492c6603ba4c46dc7dee01684b",
+    "mtime": 1796428951.5593975,
+    "seen": 1796429168.9109874,
+    "ast_hash": "379a885cdcc227e4fb765c4c1c2d5e36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/original-assets.txt": {
-    "mtime": 1796417125.988545,
-    "seen": 1796424317.9688432,
-    "ast_hash": "fec102a27e89a4f0c7c85253999cc9dd",
+    "mtime": 1796428290.6109447,
+    "seen": 1796429168.9109895,
+    "ast_hash": "7dba75095996712ca371d2f1c7d92600",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/block/gear/CampfireBlock.java": {
@@ -92562,38 +92562,38 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/worldgen/feature/bomb_flowers.json": {
-    "mtime": 1796417125.964877,
-    "seen": 1796424317.9324877,
+    "mtime": 1796428298.8977885,
+    "seen": 1796429168.8646233,
     "ast_hash": "766233d1bb493c4240bdf57d53e5321c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/worldgen/feature/shrubs.json": {
-    "mtime": 1796417125.964896,
-    "seen": 1796424317.9324906,
+    "mtime": 1796428298.8978248,
+    "seen": 1796429168.864626,
     "ast_hash": "5bb04308f7ef943c6cbcea05a1378a85",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/worldgen/placed_feature/bomb_flowers.json": {
-    "mtime": 1796417125.964896,
-    "seen": 1796424317.9324925,
+    "mtime": 1796428298.8978248,
+    "seen": 1796429168.8646286,
     "ast_hash": "61c12670f40c04eaa59726257c21442d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/worldgen/placed_feature/shrubs.json": {
-    "mtime": 1796417125.9649282,
-    "seen": 1796424317.9324944,
+    "mtime": 1796428298.8978717,
+    "seen": 1796429168.8646307,
     "ast_hash": "4fcec06bf720187549499a45f1b3906a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/worldgen/feature/meteors.json": {
-    "mtime": 1796417125.9959295,
-    "seen": 1796424317.9345148,
+    "mtime": 1796428294.6767137,
+    "seen": 1796429168.867019,
     "ast_hash": "886c7b1375222580eba4d5aae66f8cc5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/worldgen/placed_feature/meteors.json": {
-    "mtime": 1796417125.9959295,
-    "seen": 1796424317.9345167,
+    "mtime": 1796428294.6767137,
+    "seen": 1796429168.8670216,
     "ast_hash": "4bb3849afc9a643de208e1bb30713924",
     "semantic_hash": ""
   },
@@ -92808,8 +92808,8 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/meteors/neoforge/biome_modifier/meteors.json": {
-    "mtime": 1796417125.9952908,
-    "seen": 1796424317.9344406,
+    "mtime": 1796428294.676613,
+    "seen": 1796429168.8668985,
     "ast_hash": "d7df2d3c60cecbc0882194bde0d1028c",
     "semantic_hash": ""
   },
@@ -93108,14 +93108,14 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/neoforge/biome_modifier/bomb_flowers.json": {
-    "mtime": 1796417125.964181,
-    "seen": 1796424317.9324136,
+    "mtime": 1796428298.8960776,
+    "seen": 1796429168.864526,
     "ast_hash": "e2a27d31043ab308a2967de246481c0e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/legendgear/neoforge/biome_modifier/shrubs.json": {
-    "mtime": 1796417125.9642088,
-    "seen": 1796424317.932416,
+    "mtime": 1796428298.8961678,
+    "seen": 1796429168.8645287,
     "ast_hash": "97fba7a96e262d83e60cff1dc275ad88",
     "semantic_hash": ""
   },
@@ -93930,194 +93930,194 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/c/tags/item/dusts.json": {
-    "mtime": 1796417125.9637272,
-    "seen": 1796424317.9323876,
+    "mtime": 1796428298.8955302,
+    "seen": 1796429168.8644876,
     "ast_hash": "6a244446d0a0b81ced5c677d096606d4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/c/tags/item/dusts/stardust.json": {
-    "mtime": 1796417125.963766,
-    "seen": 1796424317.93239,
+    "mtime": 1796428298.8958373,
+    "seen": 1796429168.8644905,
     "ast_hash": "50634c3b0b3652cb9a0c9b5872e628c5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/c/tags/item/nuggets.json": {
-    "mtime": 1796417125.963766,
-    "seen": 1796424317.9323914,
+    "mtime": 1796428298.8958373,
+    "seen": 1796429168.8644931,
     "ast_hash": "0573dfd1b2f5f1bcd8abe7c7c22f2212",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/c/tags/item/nuggets/emerald.json": {
-    "mtime": 1796417125.963766,
-    "seen": 1796424317.9323933,
+    "mtime": 1796428298.8958373,
+    "seen": 1796429168.864495,
     "ast_hash": "030b8688152297112b43576bee4013d7",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/c/tags/item/tools.json": {
-    "mtime": 1796417125.963766,
-    "seen": 1796424317.932395,
+    "mtime": 1796428298.8958373,
+    "seen": 1796429168.864498,
     "ast_hash": "55b0450ef140a00a2ac9787d2f87cc99",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/c/tags/item/tools/melee_weapon.json": {
-    "mtime": 1796417125.963766,
-    "seen": 1796424317.9323971,
+    "mtime": 1796428298.8958373,
+    "seen": 1796429168.8645008,
     "ast_hash": "fc8be5584554ed015647d2252b2e04ca",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/data/minecraft/tags/item/swords.json": {
-    "mtime": 1796417125.9650872,
-    "seen": 1796424317.9325147,
+    "mtime": 1796428298.8978717,
+    "seen": 1796429168.8646603,
     "ast_hash": "fc8be5584554ed015647d2252b2e04ca",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/block/ore_rates/singular.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343693,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.8667746,
     "ast_hash": "df168b4f0e873bda42d1d71ca6951d36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/block/ores.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343712,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.8667777,
     "ast_hash": "1d64273429674bf50c9086b709d09ece",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/block/ores/meteorite.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343731,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.8667805,
     "ast_hash": "df168b4f0e873bda42d1d71ca6951d36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/block/ores_in_ground/stone.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343748,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.8667834,
     "ast_hash": "df168b4f0e873bda42d1d71ca6951d36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/block/storage_blocks.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343767,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.866786,
     "ast_hash": "5d8570ad5a8d6fb5b24c92905a423429",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/block/storage_blocks/red_meteor.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343784,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.8667886,
     "ast_hash": "5371eae6d61e2ec8adf9c62ed6005a2a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/gems.json": {
-    "mtime": 1796417125.9944878,
-    "seen": 1796424317.9343803,
+    "mtime": 1796428294.6757557,
+    "seen": 1796429168.866791,
     "ast_hash": "197697c50008b67099b6dad5e8fda3f8",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/gems/frezarite.json": {
-    "mtime": 1796417125.9946368,
-    "seen": 1796424317.9343824,
+    "mtime": 1796428294.6762362,
+    "seen": 1796429168.8667936,
     "ast_hash": "d3db6b0486fa30397919c0e498c957d6",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/gems/kreknorite.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.934384,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8667965,
     "ast_hash": "09511ac52e72f61d36c9ebeab1c8c54a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/gems/red_meteor.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343863,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8668003,
     "ast_hash": "6dec47b4ed22a9cbddef5961d845564a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/ore_rates/singular.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343877,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.866803,
     "ast_hash": "df168b4f0e873bda42d1d71ca6951d36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/ores.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343896,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8668063,
     "ast_hash": "1d64273429674bf50c9086b709d09ece",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/ores/meteorite.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.934391,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8668091,
     "ast_hash": "df168b4f0e873bda42d1d71ca6951d36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/ores_in_ground/stone.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343927,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.866813,
     "ast_hash": "df168b4f0e873bda42d1d71ca6951d36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/storage_blocks.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343944,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8668158,
     "ast_hash": "5d8570ad5a8d6fb5b24c92905a423429",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/storage_blocks/red_meteor.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343956,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8668191,
     "ast_hash": "5371eae6d61e2ec8adf9c62ed6005a2a",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/tools.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343972,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.866822,
     "ast_hash": "391130ee9b33f5685b8d9e799b7d6fde",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/tools/melee_weapon.json": {
-    "mtime": 1796417125.9946527,
-    "seen": 1796424317.9343987,
+    "mtime": 1796428294.6762621,
+    "seen": 1796429168.8668249,
     "ast_hash": "52dab86629399f35bbb5414eeb258610",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/c/tags/item/tools/mining_tool.json": {
-    "mtime": 1796417125.9947994,
-    "seen": 1796424317.9344006,
+    "mtime": 1796428294.676537,
+    "seen": 1796429168.8668275,
     "ast_hash": "b3a1215c62f8ce76e3fb71d0845c05d5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/block/needs_diamond_tool.json": {
-    "mtime": 1796417125.9960852,
-    "seen": 1796424317.9345195,
+    "mtime": 1796428290.6077654,
+    "seen": 1796429168.867027,
     "ast_hash": "21bb1bf9907d569a42d0ecffb27201ee",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/block/needs_stone_tool.json": {
-    "mtime": 1796417125.9960852,
-    "seen": 1796424317.9345233,
+    "mtime": 1796428290.607736,
+    "seen": 1796429168.8670325,
     "ast_hash": "557098cab4e97e94bb6b95fa21f313d9",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/item/hoes.json": {
-    "mtime": 1796417125.9961772,
-    "seen": 1796424317.9345422,
+    "mtime": 1796428294.6767137,
+    "seen": 1796429168.8670378,
     "ast_hash": "d61f56ced7ec5f324d43230d11fb5e39",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/item/pickaxes.json": {
-    "mtime": 1796417125.9961772,
-    "seen": 1796424317.9345458,
+    "mtime": 1796428294.6767137,
+    "seen": 1796429168.8670397,
     "ast_hash": "b3a1215c62f8ce76e3fb71d0845c05d5",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/item/shovels.json": {
-    "mtime": 1796417125.9961772,
-    "seen": 1796424317.9345493,
+    "mtime": 1796428294.6767137,
+    "seen": 1796429168.8670442,
     "ast_hash": "1943d2e608a0248008c05981e515a688",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/resources/data/minecraft/tags/item/swords.json": {
-    "mtime": 1796417125.9961772,
-    "seen": 1796424317.9345524,
+    "mtime": 1796428294.6767137,
+    "seen": 1796429168.867047,
     "ast_hash": "52dab86629399f35bbb5414eeb258610",
     "semantic_hash": ""
   },
@@ -142122,9 +142122,9 @@
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796426986.03074,
-    "seen": 1796427551.7431335,
-    "ast_hash": "8537cd7366fede180ffde5014dd14833",
+    "mtime": 1796428951.5599241,
+    "seen": 1796429168.9109216,
+    "ast_hash": "0ffdf92476517549ffa4338a774dea37",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
@@ -142629,6 +142629,240 @@
     "mtime": 1796425071.3851268,
     "seen": 1796427551.7201698,
     "ast_hash": "94fad26fea0bf70aa1f494eaddeb9382",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/java/legendgear/client/AmmoDigit.java": {
+    "mtime": 1796428168.2857318,
+    "seen": 1796429168.8638866,
+    "ast_hash": "305bccad842bde40e8cc86729beb7c91",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/java/legendgear/client/LGEntityRenderers.java": {
+    "mtime": 1796428168.287262,
+    "seen": 1796429168.8638966,
+    "ast_hash": "a513872a197201f0cac4ead7c7ce0528",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/java/legendgear/client/LGRenderTypes.java": {
+    "mtime": 1796428168.2878032,
+    "seen": 1796429168.863902,
+    "ast_hash": "1ed893cf1908bd86dec0da0d0e037ca0",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/java/legendgear/client/PedestalRenderer.java": {
+    "mtime": 1796428591.281102,
+    "seen": 1796429168.8639047,
+    "ast_hash": "cf341768d23d15e0045eceb7e119d6de",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/java/legendgear/client/SkybeamRenderer.java": {
+    "mtime": 1796428168.2881913,
+    "seen": 1796429168.863909,
+    "ast_hash": "ddd6b2d4496ae05bcb240c248b939e04",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/java/legendgear/client/StarstoneRenderer.java": {
+    "mtime": 1796428168.288384,
+    "seen": 1796429168.8639128,
+    "ast_hash": "ec522d4c06aaefa1b4f56997e26fc6ef",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/bomb_flash.json": {
+    "mtime": 1796428154.4753113,
+    "seen": 1796429168.8642552,
+    "ast_hash": "8c7178017bad96e10b03e9d60d09bee5",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/00.json": {
+    "mtime": 1796428154.475454,
+    "seen": 1796429168.8642664,
+    "ast_hash": "1510656cdcb85f506041a6367adc8988",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/01.json": {
+    "mtime": 1796428154.475489,
+    "seen": 1796429168.8642693,
+    "ast_hash": "4f456b91fa37332261f7174f5c4040ef",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/02.json": {
+    "mtime": 1796428154.475524,
+    "seen": 1796429168.864308,
+    "ast_hash": "ac1893bcb6254b91244223ff2511d076",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/03.json": {
+    "mtime": 1796428154.4755504,
+    "seen": 1796429168.8643126,
+    "ast_hash": "26cb05a32ce1a4a9e20b1f41937a6261",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/04.json": {
+    "mtime": 1796428154.4756029,
+    "seen": 1796429168.864316,
+    "ast_hash": "f98036bb14eba76801c2fe29656a438e",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/05.json": {
+    "mtime": 1796428154.4756355,
+    "seen": 1796429168.864319,
+    "ast_hash": "e772722bded7874a185a13ed2047f23e",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/06.json": {
+    "mtime": 1796428154.4756615,
+    "seen": 1796429168.8643208,
+    "ast_hash": "e4e9e485c71d035485381b9accb3da49",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/07.json": {
+    "mtime": 1796428154.4756887,
+    "seen": 1796429168.8643239,
+    "ast_hash": "5dab8acae187d7dc676ca810664bc374",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/08.json": {
+    "mtime": 1796428154.475714,
+    "seen": 1796429168.8643262,
+    "ast_hash": "62c75d836ddec3a228bff508bc40ab93",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/09.json": {
+    "mtime": 1796428154.4757416,
+    "seen": 1796429168.8643286,
+    "ast_hash": "6801bb2e1a5a58a2a2fb03c599930f72",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/10.json": {
+    "mtime": 1796428154.475772,
+    "seen": 1796429168.864331,
+    "ast_hash": "9e113afdc78e46a68ac66387dd0f2d9d",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/11.json": {
+    "mtime": 1796428154.4757993,
+    "seen": 1796429168.8643332,
+    "ast_hash": "abe1edbc2e14810c2f1de8d093fb03e0",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/12.json": {
+    "mtime": 1796428154.4758282,
+    "seen": 1796429168.8643355,
+    "ast_hash": "c5c1d51ac8deb9111776887a256d0367",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/13.json": {
+    "mtime": 1796428154.4758554,
+    "seen": 1796429168.8643377,
+    "ast_hash": "e8ea9d1405d1bc24c5883b02e572911d",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/14.json": {
+    "mtime": 1796428154.4758816,
+    "seen": 1796429168.8643394,
+    "ast_hash": "27743a099372c9637e75d3a967310dd2",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/15.json": {
+    "mtime": 1796428154.4759088,
+    "seen": 1796429168.8643417,
+    "ast_hash": "c3398fa27e6d35b7a190075a2723bdf5",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/16.json": {
+    "mtime": 1796428154.475937,
+    "seen": 1796429168.8643436,
+    "ast_hash": "82ffeceacb7b85d7ef7151b05eff43ec",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/17.json": {
+    "mtime": 1796428154.4759622,
+    "seen": 1796429168.864346,
+    "ast_hash": "5d52363a8b4de7606115012a5d7d105c",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/18.json": {
+    "mtime": 1796428154.4759984,
+    "seen": 1796429168.8643486,
+    "ast_hash": "65ed3bff45fbaf2f16d59b7cf9710e15",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/19.json": {
+    "mtime": 1796428154.476033,
+    "seen": 1796429168.8643506,
+    "ast_hash": "3464bc9e98289e940ca65192af1df232",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/20.json": {
+    "mtime": 1796428154.4760954,
+    "seen": 1796429168.8643522,
+    "ast_hash": "b0971adf8b488d8e7d72acded507435e",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/21.json": {
+    "mtime": 1796428154.4761374,
+    "seen": 1796429168.8643544,
+    "ast_hash": "3595fdee057e9eb93834324ba8fe8fe1",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/22.json": {
+    "mtime": 1796428154.4761744,
+    "seen": 1796429168.8643563,
+    "ast_hash": "c37690538b7f06b12f632d3d8aa092cc",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/23.json": {
+    "mtime": 1796428154.476205,
+    "seen": 1796429168.8643584,
+    "ast_hash": "2762b2f2f4c8dfa684606defea78013e",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/24.json": {
+    "mtime": 1796428154.4762313,
+    "seen": 1796429168.8643599,
+    "ast_hash": "f8ef3c9ada704d258cde5c0fded9b891",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/25.json": {
+    "mtime": 1796428154.4762585,
+    "seen": 1796429168.8643625,
+    "ast_hash": "a6d4f925dd858ab57df2832914b5ce73",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/26.json": {
+    "mtime": 1796428154.476359,
+    "seen": 1796429168.8643646,
+    "ast_hash": "3c3cb61753bfc3a398aa02e579015510",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/27.json": {
+    "mtime": 1796428154.4764013,
+    "seen": 1796429168.8643665,
+    "ast_hash": "d6f36929dac63013478337d8df9a6c7b",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/28.json": {
+    "mtime": 1796428154.4766247,
+    "seen": 1796429168.8643696,
+    "ast_hash": "24bbdff002e41cfacc28f7c68b10f89e",
+    "semantic_hash": ""
+  },
+  "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/29.json": {
+    "mtime": 1796428154.4766564,
+    "seen": 1796429168.864372,
+    "ast_hash": "8aad8cef156332a66808806b99c5adbb",
+    "semantic_hash": ""
+  },
+  "mods/meteorsmod/src/main/java/meteors/client/MeteorsRenderers.java": {
+    "mtime": 1796428845.8583648,
+    "seen": 1796429168.8661604,
+    "ast_hash": "24183a5f83ac71b60bbab8e455332e7d",
+    "semantic_hash": ""
+  },
+  "mods/meteorsmod/src/main/java/meteors/client/ShieldParticle.java": {
+    "mtime": 1796428392.9634597,
+    "seen": 1796429168.8661625,
+    "ast_hash": "201a05ca4463c0df497538b18c9e655d",
     "semantic_hash": ""
   }
 }

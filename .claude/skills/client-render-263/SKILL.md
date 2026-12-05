@@ -191,3 +191,29 @@ Blöcke oder Modelle direkt im Bildschirm zeichnen (alt: `PoseStack` + `MultiBuf
   (Muster: Vanilla `MovingBlockFeatureRenderer`). Licht: `instance.setLightCoords(0xF000F0)`.
 - `textureIsReadyToBlit(state)` mit `state.equals(lastState)` spart das Neuzeichnen, solange sich nichts ändert
   (Zustand nur aus Werten bauen, veränderliche Objekte wie `Quaternionf` kopieren).
+
+## Leuchtende Effekte, Ziffern, eigene Partikelbilder (T9: LegendGear, Falling Meteors)
+
+- Additiv (GL_ONE, alte `glBlendFunc(SRC_ALPHA, ONE)`): eigene `RenderPipeline` aus `ENTITY_NO_LIGHTMAP_SNIPPET` +
+  `EYES_SNIPPET`, `BlendFunction.LIGHTNING`, ohne Cull, `DepthTestFunction` GEQ ohne Tiefenschreiben, über
+  `RegisterRenderPipelinesEvent` anmelden; RenderType je Textur merken (`legendgear/client/LGRenderTypes`).
+- Linien (Ringe, Strahlen): `RenderTypes.lines()`, Vertex-Paare mit `setNormal` und `setLineWidth(gameRenderer
+  .gameRenderState().windowRenderState.appropriateLineWidth)` (`LGEntityRenderers.EnderBomb`).
+- Beacon-artiger Strahl: `BeaconRenderer.submitBeaconBeam(pose, collector, tex, 1, animTime, 0, height, color, .2F, .3F)`;
+  dazu `getRenderBoundingBox` vergrößern und `shouldRenderOffScreen` (`meteorsmod/client/MeteorsRenderers`).
+- BER-Modellteil im Inneren eines undurchsichtigen Blocks wird schwarz (Licht des Blocks = 0): volles Licht 0xF000F0.
+- Item in der Welt wie `renderItemIn2D` (Sockel): 1.5.2 zeichnete das Icon gespiegelt, also nach den Original-Drehungen
+  noch `Axis.YP.rotationDegrees(180)`; `ItemDisplayContext.NONE` zentriert schon.
+- Zahlen auf Items (Köcher-Zähler) ohne Dekorator: Item-Definition `minecraft:composite` aus Grundmodell und je Stelle
+  einem `range_dispatch` über eine eigene `RangeSelectItemModelProperty` (Ziffer, −1 = leer → `minecraft:empty`) mit
+  flachen Ziffern-Modellen; Farbe über eine `ItemTintSource`. Beides ein Record mit Codec, Anmeldung über
+  `RegisterRangeSelectItemModelPropertyEvent` und `RegisterColorHandlersEvent.ItemTintSources` (`legendgear/client/AmmoDigit`).
+- Blinkendes Item an einer Entity: in `getItem()` ein `CUSTOM_MODEL_DATA`-Flag setzen, Item-Definition mit Bedingung.
+- Partikel mit eigener Textur (Zelle aus einem Sheet): `new SingleQuadParticle.Layer(true, texId,
+  RenderPipelines.TRANSLUCENT_PARTICLE, RenderPipelines.OIT_PARTICLE)`, `getLayer()` liefert ihn, `getU0/U1/V0/V1`
+  überschreiben (`meteorsmod/client/ShieldParticle`).
+- Portal-Wackeln: `LocalPlayer.portalEffectIntensity` im `ClientTickEvent.Post` setzen.
+- Layer am Vanilla-Mob (Helm auf Katze): `addLayer` in der Renderer-Unterklasse, Kopf über
+  `getParentModel().root().getChild("head").translateAndRotate(pose)`.
+- Vorsicht: `tools/gen.py` von LegendGear/Meteors löscht `resources/data` samt Handdateien – danach
+  `git checkout -- src/main/resources/data`.

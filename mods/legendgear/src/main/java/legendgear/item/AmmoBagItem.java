@@ -103,21 +103,6 @@ public class AmmoBagItem extends Item {
     }
 
     @Override
-    public boolean isBarVisible(ItemStack stack) {
-        return ammo(stack) > 0;
-    }
-
-    @Override
-    public int getBarWidth(ItemStack stack) {
-        return Math.round(13.0F * Math.min(ammo(stack), this.capacity()) / this.capacity());
-    }
-
-    @Override
-    public int getBarColor(ItemStack stack) {
-        return ammo(stack) >= this.capacity() ? 0xFFFF55 : 0xAAAAAA;
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable(this.bombs ? "item.legendgear.bomb_bag.count" : "item.legendgear.quiver.count", ammo(stack),
                 this.capacity()));

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generates the assets/data JSON of the LegendGear port (mods/legendgear/src/main/resources), the language files and
-original-assets.txt. Everything under resources/assets and resources/data is overwritten."""
+original-assets.txt. Everything under resources/assets and resources/data is overwritten.
+WARNING: resources/data also holds hand-written files (compat tags, biome modifiers from part 26e). After running this
+script restore them with `git checkout -- src/main/resources/data` (in this mod folder) before committing."""
 import json, os, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -136,6 +138,23 @@ item_def('hookshot', {'type': 'minecraft:condition', 'property': 'minecraft:usin
                       'on_true': plain(n('item/hookshot_fired')), 'on_false': plain(n('item/hookshot'))})
 name(f'item.{NS}.hookshot', 'Hookshot', 'Enterhaken')
 
+# the lit bomb flashes (RenderBomb: icon_flash every other pulse, custom model data flag 0 of the entity's item)
+tex(ITEM_TEX + 'itemBomb_flash.png', 'item/itemBomb_flash')
+flat_model('bomb_flash', 'itemBomb_flash')
+item_def('bomb', {'type': 'minecraft:condition', 'property': 'minecraft:custom_model_data', 'index': 0,
+                  'on_true': plain(n('item/bomb_flash')), 'on_false': plain(n('item/bomb'))})
+# quiver and bomb bag: the count as digits over the icon (render passes 1-3 of the original: ones, tens, hundreds;
+# digits/00-09 are the ones, 10-19 the tens, 20-29 the hundreds), tinted grey when empty and yellow when full
+for i in range(30):
+    tex(ITEM_TEX + f'digits/{i:02d}.png', f'item/digits/{i:02d}')
+    flat_model(f'digits/{i:02d}', f'digits/{i:02d}')
+for bag in ('quiver', 'bomb_bag'):
+    item_def(bag, {'type': 'minecraft:composite', 'models': [plain(n(f'item/{bag}'))] + [
+        {'type': 'minecraft:range_dispatch', 'property': n('ammo_digit'), 'place': place,
+         'entries': [{'threshold': d, 'model': {'type': 'minecraft:model', 'model': n(f'item/digits/{place * 10 + d:02d}'),
+                                                 'tints': [{'type': n('ammo_digit'), 'place': place}]}} for d in range(10)],
+         'fallback': {'type': 'minecraft:empty'}} for place in range(3)]})
+
 name(f'item.{NS}.quiver.count', 'Arrows: %s / %s', 'Pfeile: %s / %s')
 name(f'item.{NS}.bomb_bag.count', 'Bombs: %s / %s', 'Bomben: %s / %s')
 name(f'item.{NS}.augment', 'Augment: %s', 'Verstärkung: %s')
@@ -269,6 +288,8 @@ for e, english, german in (('medallion', 'Medallion', 'Medaillon'), ('quake', 'Q
     name(f'entity.{NS}.{e}', english, german)
 assets.append(('nmccoy/legendgear/assets/star.png', f'assets/{NS}/textures/entity/star.png'))
 assets.append(('nmccoy/legendgear/assets/beam.png', f'assets/{NS}/textures/entity/beam.png'))
+assets.append(('nmccoy/legendgear/assets/chaosrainbow2.png', f'assets/{NS}/textures/entity/chaosrainbow2.png'))
+assets.append(('nmccoy/legendgear/assets/xporb.png', f'assets/{NS}/textures/entity/xporb.png'))
 assets.append(('nmccoy/legendgear/assets/red_headband.png', f'assets/{NS}/textures/entity/equipment/humanoid/headband.png'))
 assets.append(('nmccoy/legendgear/assets/windboots.png', f'assets/{NS}/textures/entity/equipment/humanoid/wind_boots.png'))
 write(f'assets/{NS}/equipment/headband.json', {'layers': {'humanoid': [{'texture': n('headband')}]}})

@@ -586,6 +586,10 @@ public final class LGEvents {
             return;
         }
         int dash = data.getIntOr("dashTicks", 0);
+        // jumpMovementFactor *= 2: the air control of the local player once more (Player.getFlyingSpeed while sprinting)
+        if (!player.onGround() && !player.getAbilities().flying && player.level().isClientSide() && player.canSimulateMovement()) {
+            player.moveRelative(0.025999999F, new Vec3(player.xxa, 0.0, player.zza));
+        }
         BlockPos below = BlockPos.containing(player.getX(), player.getY() - 0.0625, player.getZ());
         Vec3 m = player.getDeltaMovement();
         if (!player.onGround() && !player.level().getFluidState(below).isEmpty() && m.y <= 0.0 && m.y >= -0.2) {
