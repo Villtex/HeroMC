@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796478376.880328,
-    "seen": 1796478590.4081724,
+    "mtime": 1796479857.5632768,
+    "seen": 1796479941.9905562,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -129384,9 +129384,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/TODO.md": {
-    "mtime": 1796478405.6003537,
-    "seen": 1796478590.4751825,
-    "ast_hash": "cd5396ca45f8df398a83200333f72de6",
+    "mtime": 1796479867.1044006,
+    "seen": 1796479942.0570219,
+    "ast_hash": "a241ccb9e2d049d3295d318b56c26f56",
     "semantic_hash": ""
   },
   "mods/tconstruct3/data-enabled.txt": {
@@ -132390,9 +132390,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/common/network/TinkerNetwork.java": {
-    "mtime": 1796475446.5721538,
-    "seen": 1796478590.4654686,
-    "ast_hash": "8acf32e6a58805033f79d2796837790f",
+    "mtime": 1796479603.59248,
+    "seen": 1796479942.046499,
+    "ast_hash": "2b13a29b47bc59bbe7cb0df0d55d5bb8",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/common/network/UpdateNeighborsPacket.java": {
@@ -137010,9 +137010,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/TinkerSmeltery.java": {
-    "mtime": 1796399523.9733586,
-    "seen": 1796468242.8097906,
-    "ast_hash": "33b372945d34adb37158f2fbab3b1402",
+    "mtime": 1796479603.5919037,
+    "seen": 1796479942.0493133,
+    "ast_hash": "5615d5ae9d709f9eca53d5d4318166f9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tables/recipe/CraftingTableRepairKitRecipe.java": {
@@ -140322,9 +140322,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/utils/FuelHelper.java": {
-    "mtime": 1796399523.9684415,
-    "seen": 1796468242.80964,
-    "ast_hash": "62f92a8d54efb0314f9a1f22cc7fc70a",
+    "mtime": 1796479603.5929122,
+    "seen": 1796479942.0490322,
+    "ast_hash": "f8ee0f904ee8e63e44c122e58a565729",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/SmelteryClientEvents.java": {
@@ -142122,9 +142122,9 @@
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796478420.1339984,
-    "seen": 1796478590.475056,
-    "ast_hash": "67eebad6b2b1037317972cb4f49e966f",
+    "mtime": 1796479867.102961,
+    "seen": 1796479942.0568845,
+    "ast_hash": "2d95d65b5224af98945939e9afae5a38",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
@@ -142941,6 +142941,12 @@
     "mtime": 1796475446.5881538,
     "seen": 1796478590.474974,
     "ast_hash": "228308614ca562b38930c6015a07a9da",
+    "semantic_hash": ""
+  },
+  "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/network/SyncFuelDurationsPacket.java": {
+    "mtime": 1796479603.5716538,
+    "seen": 1796479942.049692,
+    "ast_hash": "b395eb6af0c3cbda53c99adbaefca3c6",
     "semantic_hash": ""
   }
 }

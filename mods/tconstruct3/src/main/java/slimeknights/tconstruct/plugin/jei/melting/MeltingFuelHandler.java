@@ -112,8 +112,9 @@ public class MeltingFuelHandler {
 
   /** Gets the duration of the given item stack */
   public static int getFuelDuration(ItemStack stack) {
-    if (itemHelper != null) {
-      return fuelDurations.getOrDefault(itemHelper.getUid(stack, UidContext.Ingredient), 0);
+    if (itemHelper != null && fuelDurations.containsKey(itemHelper.getUid(stack, UidContext.Ingredient))) {
+      // Port 26.3: resolved now, the burn times from the server may arrive after JEI loaded
+      return slimeknights.tconstruct.library.utils.FuelHelper.getBurnTime(stack, net.minecraft.client.Minecraft.getInstance().level, null);
     }
     return 0;
   }

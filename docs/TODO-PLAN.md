@@ -422,8 +422,8 @@ Jeden gefundenen Fehler sofort beheben, wenn klein. Sonst als neuen Unterteil hi
 `mods/mantle/TODO.md`. Behoben: Absturz beim Öffnen des Kreativinventars (Tinkers-3-Muster doppelt im Reiter
 „General“), Schmelzerei-Bildschirm von Tinkers 3 (Abdunklung, Lage von Fenster/Flüssigkeiten), unübersetzte
 Flüssigkeits-Einheiten (ImportTagAssets benennt Lang-Schlüssel in JSON-Assets um), Tinkers-1.4.3-Pfeile um 90° verdreht,
-JEI über den Seitenpanels von Werkzeugstation, Teilbauer und Schablonentisch. Offen als Abweichung: JEI-Brennstoffdauer
-fester Brennstoffe (Client kennt den Brennwert nicht). Rest → T12b.
+JEI über den Seitenpanels von Werkzeugstation, Teilbauer und Schablonentisch. Nachgezogen: JEI-Brennstoffdauer
+fester Brennstoffe (Server schickt die Brennwerte, `SyncFuelDurationsPacket`; Holzkohle 80 s). Rest → T12b.
 
 ## T12b – Client-Sichtprüfung: Tinkers-Reste
 

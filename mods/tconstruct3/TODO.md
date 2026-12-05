@@ -144,9 +144,10 @@ Offen / vereinfacht:
 - T12 im Bild geprüft: Werkzeugbau, Teile-Tausch, Legieren, Entity-Schmelzen, Gießerei, Brennstoff, Schmelzen,
   Modifikatoren, Block-Tags; Hexxit Legacy blendet alles `tconstruct3` aus (JEI-Suche `@tconstruct3` leer).
   Noch nicht im Bild: Abtrennen, Teilebauer, Arbeitstisch, Werkbank-Erweiterungen, Transfer-Knöpfe, Tank-Klick.
-- **Abweichung Brennstoff-Dauer (T12):** JEI zeigt für feste Brennstoffe am Client pauschal 10 s (Kohle im Original 80 s).
-  Der Brennwert ist in 26.3 ein `context_int_provider` der Server-Registry (kontextabhängig, nicht zum Client
-  synchronisiert); `FuelHelper` nimmt ohne `ServerLevel` 200 Ticks. Abhilfe wäre, die Dauern vom Server mitzuschicken.
+- **Brennstoff-Dauer am Client (T12, erledigt):** Der Brennwert ist in 26.3 ein `context_int_provider` der
+  Server-Registry und am Client nicht auflösbar. `smeltery/network/SyncFuelDurationsPacket` rechnet ihn beim Login und
+  bei `/reload` (OnDatapackSyncEvent) für alle Items mit `cooking_fuel` in einem Heizer (ohne Schnellkochen) aus und
+  schickt ihn; `FuelHelper` nimmt am Client diese Werte (sonst 200 Ticks). JEI „Smeltery Fuel“ zeigt Holzkohle 80 s.
 - `SlotIngredientRenderer`: Slot-Symbole fest aus `models/item/creative_slot.json` übernommen (keine Overrides mehr).
 - Entity-Darstellung (`EntityIngredientRenderer`) und das halbtransparente Werkzeug in „Werkzeugbau“ nur kurz gesehen.
 

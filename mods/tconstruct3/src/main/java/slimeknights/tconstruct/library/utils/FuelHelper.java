@@ -24,13 +24,24 @@ import java.util.Optional;
 public final class FuelHelper {
   private FuelHelper() {}
 
-  /** Burn time in ticks, 0 if the item is no fuel. Without a server level, items with the component count as 200 ticks */
+  /** Burn times the server sent (SyncFuelDurationsPacket), the client cannot resolve the loot providers itself */
+  private static it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.world.item.Item> clientBurnTimes = it.unimi.dsi.fastutil.objects.Object2IntMaps.emptyMap();
+
+  /** Sets the burn times received from the server */
+  public static void setClientBurnTimes(it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.world.item.Item> burnTimes) {
+    clientBurnTimes = burnTimes;
+  }
+
+  /**
+   * Burn time in ticks, 0 if the item is no fuel. Without a server level or block entity, the time the server sent is used,
+   * 200 ticks if it sent none.
+   */
   public static int getBurnTime(ItemStack stack, @Nullable Level level, @Nullable BlockEntity be) {
     if (stack.isEmpty() || !stack.has(DataComponents.COOKING_FUEL)) {
       return 0;
     }
     if (!(level instanceof ServerLevel server) || be == null) {
-      return 200;
+      return clientBurnTimes.getOrDefault(stack.getItem(), 200);
     }
     LootContext context = new LootContext.Builder(new LootParams.Builder(server)
       .withParameter(LootContextParams.BLOCK_STATE, be.getBlockState())

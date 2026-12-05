@@ -472,6 +472,8 @@ public final class TinkerSmeltery extends TinkerModule {
       TinkerRecipeTypes.FUEL.get(), TinkerRecipeTypes.ALLOYING.get(), TinkerRecipeTypes.SEVERING.get(),
       // material fluids (MaterialCastingLookup: tool and part casting in JEI, casting prediction) and modifier salvage
       TinkerRecipeTypes.DATA.get()));
+    // Port 26.3: burn times of solid fuels for JEI
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.OnDatapackSyncEvent.class, slimeknights.tconstruct.smeltery.network.SyncFuelDurationsPacket::onDatapackSync);
   }
 
   /** Loads the class from code that runs before the registers (27f placeholder name) */
