@@ -39,7 +39,7 @@ Aufgaben.
 | T8b | Project Zulu: Editor des Limited Mob Spawners | Opus 5.5, hoch | erledigt |
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | erledigt |
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | erledigt |
-| T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | offen |
+| T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | erledigt |
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | offen |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
@@ -384,6 +384,16 @@ Quelle: `mods/twilightforest/TODO.md`. Skill `twilight-forest-263`, `mobs-263`.
   - 7 Köpfe, Speichern/Laden,
   - Kopf töten und Nachwachsen,
   - `loot spawn` mit Trophäe.
+
+**Status: erledigt.** Boggard („[NYI]“, nie gespawnt) bleibt unportiert, ohne Platzhalter: 1.5.2-Welten lassen sich
+in 26.3 nicht laden. Einen Turm-Schneemann gibt es in Twilight Forest 1.18.1 nicht. `/twilightforest locate [art
+[zellen]]` (`TFCommand`). Gras-/Laubfarben von Dunklem Wald, Sumpf und Feuersumpf wie im Original (Verzauberter
+Wald: Zufallsfarben ohne Gegenstück). Kern gegen Original erstmals möglich: Hilfsmod `tools/original/TFGenMod.java`
+erzeugt im 1.5.2-Server Chunks von Dim 7 (`tools/original_twilight.sh`); Biome 100 %, Hohlhügel mit allen Spawnern
+und Truhen bitgenau. Dabei gefunden: Artifice, ChocoCraft, LegendGear und WildCaves 3 generierten im Port nur in
+Dim 0, im Original auch im Zwielichtwald, behoben. Rest wie in der Oberwelt (Generator-Reihenfolge des
+`HashSet`), Einzelheiten in `mods/twilightforest/TODO.md`. Hydra am Server geprüft (Köpfe, Nachwachsen,
+Speichern/Laden, Beute).
 
 ## T12 – Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3
 

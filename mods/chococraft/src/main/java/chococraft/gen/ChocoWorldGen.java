@@ -42,11 +42,12 @@ public final class ChocoWorldGen {
     }
 
     /**
-     * WorldGenGysahls.generate: in the overworld 161 of 1000 chunks get a WorldGenFlowers patch of gysahl greens. The
+     * WorldGenGysahls.generate: in every surface world (isSurfaceWorld: not the Nether or the End, so also the Twilight
+     * Forest) 161 of 1000 chunks get a WorldGenFlowers patch of gysahl greens. The
      * original asked the height at (x, x) instead of (x, z): the patch starts at the surface height of another column.
      */
     static void gysahls(Random random, int chunkX, int chunkZ, OldWorld world) {
-        if (world.dimension() != 0 || random.nextInt(1000) > GYSAHL_WORLD_GEN_RATE) {
+        if (world.dimension() == -1 || world.dimension() == 1 || random.nextInt(1000) > GYSAHL_WORLD_GEN_RATE) {
             return;
         }
         int x = chunkX * 16 + random.nextInt(16);

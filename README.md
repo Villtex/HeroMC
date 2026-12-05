@@ -115,6 +115,7 @@ TODO-Punkte) stehen in [`docs/TODO-PLAN.md`](docs/TODO-PLAN.md), Teile T1–T14 
 | `tools/reference.py` | lädt das Original und erzeugt lesbare Referenzquellen (lokal, wird nicht eingecheckt) |
 | `tools/biomes.py` | erzeugt die Biom-Daten (Klima, Farben aus den 1.5.2-Farbkarten, Mob-Spawns) |
 | `tools/original_server.sh`, `tools/original_spawn.py`, `tools/compare_original.py` | Original-Server 1.5.2 (Vanilla oder Hexxit) einmal laufen lassen und seine Welt mit dem Kern vergleichen |
+| `tools/original_twilight.sh`, `tools/original/TFGenMod.java` | Im Original-Server ein Chunk-Rechteck des Zwielichtwalds (Dim 7) ohne Spieler erzeugen (`compare_original.py … twilight`) |
 | `tools/integrated_tags.py` | Biom-Tags der EBXL-Biome und Mob-Spawns über Biom-Tags für Hexxit Integrated (Teil 26d) |
 | `tools/extra_mods.py` | fremde NeoForge-26.3-Mods für den Kompatibilitätstest nach `run/mods-extra/` laden (`--install` kopiert sie nach `run/server/mods`, `--uninstall` entfernt sie; Teil 26f; `--set perf` = C2ME, Lithium, ScalableLux, `--set all` = beide) |
 | `tools/compat_tags.py` | `c:`-/`minecraft:`-Tags aller Mods und Rezepte über Tags (Teil 26e); nach jedem `gen.py` erneut laufen lassen |

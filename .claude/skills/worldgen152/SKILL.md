@@ -177,6 +177,13 @@ Das prüft Kern gegen Spiel. Kern gegen Original prüft `python3 tools/compare_o
 .cache/original/hexxit/world 1234`: Es liest die Region-Dateien einer Welt des echten Hexxit-Servers und zählt
 die Abweichungen je Block-ID. Nach dem Port eines Mod-Generators müssen dessen IDs dort aus der Liste fallen.
 Welt erzeugen: `tools/original_server.sh hexxit 420` (Einrichtung in `docs/PLAN.md`, Teil 2).
+Andere Dimensionen erzeugt der 1.5.2-Server nur um Spieler. `tools/original_twilight.sh 540 x0 z0 x1 z1` baut den
+Hilfsmod `tools/original/TFGenMod.java` (Standardpaket, obfuskierte Namen: `iz` WorldServer, `iy.c` loadChunk) ins
+Pack, der 100 Ticks nach dem Start ein Chunk-Rechteck von Dim 7 lädt und speichert (`-Dtfgen.dim` für andere
+Dimensionen, z. B. −1); Vergleich mit `compare_original.py <welt> 1234 twilight`.
+**Dimension prüfen:** `GameRegistry.generateWorld` lief in jeder Dimension. Ein Generator, der im Original nur 1 und
+−1 ausnimmt (Blacklist, `isSurfaceWorld`, `canRespawnHere`), läuft auch im Zwielichtwald: im Port dann
+`dimension() == 1 || dimension() == -1` statt `!= 0`, sonst verschiebt sich die gemeinsame Zufallsfolge dort.
 
 **Original-Abgleich und Reihenfolge:** Forge 1.5.2 hielt die Generatoren in einem `HashSet`, ihre Reihenfolge
 wechselte von Start zu Start. Gegen eine Original-Welt stimmen deshalb nur Generatoren ohne die gemeinsame

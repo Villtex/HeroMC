@@ -90,8 +90,8 @@ public final class WildCavesGen {
     }
 
     static void caves(Random random, int chunkX, int chunkZ, OldWorld world, int times, int maxHeight) {
-        if (world.dimension() != 0) {
-            return;   // "Dimension Blacklist" of the pack: -1 and 1
+        if (world.dimension() == -1 || world.dimension() == 1) {
+            return;   // "Dimension Blacklist" of the pack: -1 and 1 (so the Twilight Forest has them too)
         }
         Random choices = choices(world, chunkX, chunkZ);
         int blockX = chunkX * 16;

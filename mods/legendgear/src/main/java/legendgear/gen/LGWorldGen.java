@@ -35,9 +35,12 @@ public final class LGWorldGen {
 
     // ---------------------------------------------------------------- mystic shrubs
 
-    /** ShrubGenerator: in the overworld (canRespawnHere) 1 in 8 chunks, not in the disabled biomes. */
+    /**
+     * ShrubGenerator: where canRespawnHere (every dimension but the Nether and the End, so also the Twilight Forest)
+     * 1 in 8 chunks, not in the disabled biomes.
+     */
     static void shrubs(Random random, int chunkX, int chunkZ, OldWorld world) {
-        if (world.dimension() != 0 || random.nextInt(SHRUB_RARITY) != 0) {
+        if (world.dimension() == -1 || world.dimension() == 1 || random.nextInt(SHRUB_RARITY) != 0) {
             return;
         }
         int x = chunkX * 16 + random.nextInt(16);

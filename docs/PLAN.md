@@ -1483,7 +1483,8 @@ Offenes für 24b–24f in `mods/twilightforest/TODO.md`, Muster im Skill `worldg
 - Geprüft: Kern gegen Spiel (`tools/expect.sh 1234 twilight find 120`, 39 Chunks mit allen Biomen und je einem
   Bauwerks-Chunk jeder Art) 92.193 Blöcke und 640 Biome, 0 Abweichungen; Portal am Testserver (temporärer Befehl):
   Becken wird Portal, Schwein reist hin (neues Portal bei y 36) und zurück (neues Portal am Boden der Oberwelt).
-- Offen: Kern gegen Original (der 1.5.2-Server erzeugt ohne Spieler keine Chunks der Dimension 7); Bauwerke ziehen im
+- Offen: Kern gegen Original (der 1.5.2-Server erzeugt ohne Spieler keine Chunks der Dimension 7; erledigt in T11,
+  `docs/TODO-PLAN.md`); Bauwerke ziehen im
   Original als Erstes Zufallszahlen der Population, bis 24d liegen Seen/Dungeons in Bauwerks-Chunks anders; Biom-
   Dekoration 24b, Mobs 24c; Client-Prüfung (Himmel, Nebel, Licht, Portalmodell, Wasserfarben).
 
@@ -1572,7 +1573,7 @@ Offenes in `mods/twilightforest/TODO.md` (Abschnitt „Teil 24d – Strukturen A
   120` (je ein Bauwerk jeder Art, 261 Chunks): 1.016.339 Blöcke gleich, 182 Spawner/Truhen/Entities gleich; 2 Pilzblöcke
   an einer Chunk-Grenze mit verbundenen Seitenflächen (26.3-Formupdate) und 2 Biome an Biomgrenzen (Zufallsversatz von
   `BiomeManager` bei `if biome`).
-- Offen: Kern gegen Original (keine Original-Chunks der Dimension 7); Hydra-Höhle, Dunkler Turm, Ritter-Festung mit 24e;
+- Offen: Kern gegen Original (keine Original-Chunks der Dimension 7; erledigt in T11); Hydra-Höhle, Dunkler Turm, Ritter-Festung mit 24e;
   Bosse, Minoshroom und die Beute-Items von 24f (bis dahin lässt der Chunk-Writer sie weg); Client-Prüfung (Bilder,
   Platzhalter-Spawner).
 
@@ -1600,7 +1601,7 @@ Offenes in `mods/twilightforest/TODO.md` (Abschnitt „Teil 24e – Strukturen B
   (2 Pilzblöcke an einer Chunk-Grenze, 2 Biome an Biomgrenzen). Per RCON: Ketten verschwindender Blöcke, Rückkehr der
   wiederkehrenden, Schloss in der Nähe, Reaktor (Start mit 6 Redstone-Blöcken, Explosion, Mini-Ghasts), Ghast-Falle
   (Aufladen, Start, Abschalten nach 120 Ticks).
-- Offen: Kern gegen Original (keine Original-Chunks der Dimension 7); Turm-Boss (Ur-Ghast) und Boss-Spawner mit 24f;
+- Offen: Kern gegen Original (keine Original-Chunks der Dimension 7; erledigt in T11); Turm-Boss (Ur-Ghast) und Boss-Spawner mit 24f;
   Baumeister und Schlüssel nur im Code geprüft (brauchen einen Spieler); Client-Prüfung (Modelle, Durchsichtigkeit, Partikel).
 
 ### Teil 24f – Bosse und Ausrüstung

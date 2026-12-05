@@ -31,7 +31,18 @@ Erledigt (geprüft in T1): Strukturen in `TFPopulator.populate`, `TFFeature.stru
 ## Prüfung
 
 - Kern gegen Spiel: `tools/expect.sh 1234 twilight find 120` + `verify_blocks.py`: 0 Abweichungen.
-- Kern gegen Original: offen. Der 1.5.2-Server erzeugt ohne Spieler keine Chunks der Dimension 7.
+- Kern gegen Original (T11): `tools/original_twilight.sh 540 -12 -12 28 12` (Hilfsmod im 1.5.2-Server erzeugt
+  1025 Chunks von Dim 7), `compare_original.py .cache/original/hexxit/world 1234 twilight`: 612 Chunks, Biome
+  156.672 von 156.672 gleich, Grundgestein 100 %, Geländehöhe 91 %; der Große Hohlhügel bei Chunk 0/0 mit allen 16
+  Spawnern und 7 Truhen an derselben Stelle. Gefunden und behoben: Artifice, ChocoCraft (Gysahl), LegendGear
+  (Sträucher) und WildCaves 3 (Höhlen) generierten im Port nur in Dim 0, im Original überall außer 1/−1.
+  Bleibende Abweichung (6,4 % der Blöcke) wie in der Oberwelt (7,1 %): Forge 1.5.2 hielt die Generatoren in einem
+  `HashSet`, ihre Reihenfolge wechselte je Start. CoFH-Erze, Marmor, Blumen liegen deshalb woanders (Mengen
+  symmetrisch), und das Gelände, das die TF-Dekoration danach liest, ändert sich: Bäume und Hohlbäume mit
+  Spinnen-Spawnern ziehen dann andere Zufallszahlen. Schleiminseln (nicht seed-fest) und Battle Towers (das Original
+  teilte die Turmliste mit der Oberwelt) können nicht gleich liegen.
+- Kern gegen Spiel nach T11: `expect.sh 1234 twilight find 120` + `verify_blocks.py`: 237.497 Blöcke, 640
+  Biom-Proben, 106 Spawner/Truhen gleich; ein WildCaves-Schädel, den Höhlenwasser im Spiel wegspült.
 - Client-Prüfung offen: Himmel, Nebel, Sterne, Helligkeit; Portalmodell und Partikel; Wasserfarben der Sümpfe; die
   Graskolorierung (siehe oben, Verzauberter Wald ohne Zufallsfarben).
 
@@ -293,10 +304,12 @@ Erledigt (geprüft in T1): `TAB_ITEMS`, `registerOld`, `setHomeTo`, `hydra_troph
 
 #### Ohne Spieler zu prüfen (Server)
 
-- `/summon twilightforest:hydra` → 7 Köpfe `hydra_head` erscheinen, 3 aktiv; Speichern/Laden findet die Köpfe wieder
-  (`NumHeads`, `SpawnHeads`).
-- Kopf töten (> 120 Schaden) → stirbt 70 Ticks, wächst nach 100 Ticks mit einem zweiten nach.
-- `loot spawn … kill @e[type=twilightforest:hydra,limit=1]` (erst, wenn `hydra_trophy` existiert).
+Geprüft in T11 (Testserver, RCON):
+- `/summon twilightforest:hydra` → 7 Köpfe `hydra_head` (head0–head6), `NumHeads` 3, `SpawnHeads` danach 0. Nach
+  Neustart weiter genau 7 Köpfe, `NumHeads` und Leben erhalten, Köpfe an der Hydra, Schaden wirkt weiter.
+- Kopf head0 mit 1000 Schaden (geschlossenes Maul: 1000 / 8 = 125 > 120): Hydra 360 → 235, aktive Köpfe 3 → 2,
+  nach dem Sterben wächst er nach und ein zweiter kommt dazu (2 → 3 → 4).
+- `loot spawn … kill @e[type=twilightforest:hydra,limit=1]`: Hydra-Koteletts, Feuerblut, Hydra-Trophäe.
 
 ### Karten
 
