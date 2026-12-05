@@ -564,7 +564,7 @@ def main():
 
         def report(*what):
             nonlocal shown
-            if shown < 20:
+            if shown < int(os.environ.get("VERIFY_SHOW", 20)):
                 shown += 1
                 print(*what)
 
