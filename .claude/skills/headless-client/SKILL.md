@@ -166,5 +166,5 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
   dann die Reiter oben anklicken (468, 516, 564, 612 bei y 192). Vor dem nächsten Suchen `Escape`, `ctrl+a` im Suchfeld.
 - Foundry/Tank/Kanal-Inhalt per `data merge block` (Foundry: `tank:{fluids:[{id,amount}]}`), danach Controller neu setzen.
 - Nebenhand-Anzeige: `attackIndicator` in `options.txt` ist wegen combat152 OFF; Test mit `integratedCombat152 = false` in Server-
-  und Client-Config und Attack Indicator in den Optionen (Sodium, Videoeinstellungen) einschalten.
+  und Client-Config; combat152 schaltet den Attack Indicator dann selbst wieder ein (vorheriger Wert, sonst „Crosshair“).
 - Im Überlebensmodus aus der Luft fallen = tot (Bildschirm „You Died“, Respawn 638,403). Zum Testen `gamemode creative`.

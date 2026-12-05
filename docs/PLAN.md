@@ -105,7 +105,7 @@ einen Apfel wie in 1.5.2 (`data/minecraft/recipe/enchanted_golden_apple.json`), 
 **Außerhalb der Teile – Nahkampf wie 1.5.2** (`mods/combat152`, ✅ erledigt), nach `EntityPlayer`/`EntityMob`/
 `EnchantmentHelper` von 1.5.2:
 - keine Angriffs-Abklingzeit (Grund-Angriffsgeschwindigkeit des Spielers 1024, Basis-Tempo der Waffen entfernt),
-  Abklingzeit-Anzeige im Client fest auf „Aus“, kein Schwungangriff, keine `entity.player.attack.*`-Geräusche;
+  Abklingzeit-Anzeige im Client fest auf „Aus“ (bei Kampf 26.3 wieder der vorherige Wert), kein Schwungangriff, keine `entity.player.attack.*`-Geräusche;
 - Kritische Treffer auch beim Sprinten, `+rand(i/2+2)` statt ×1,5; Äxte 3 + Material, Schaufeln 1 + Material;
 - Stärke `+(3 << Stufe)`, Schwäche `−(2 << Stufe)` (Korrektur-Modifikator auf `attack_damage` aller Lebewesen);
 - Schärfe/Bann/Nemesis der Gliederfüßer: `1 + rand(Summe)` mit `floor(2,75·L)` bzw. `floor(4,5·L)`, für Spieler und

@@ -526,6 +526,11 @@ public final class Combat152 {
     }
 
     private static final class Client {
+        /** The attack indicator the player had before the 1.5.2 combat switched it off. */
+        private static AttackIndicatorStatus hiddenIndicator;
+        /** Set once the indicator was given back, so a player who switches it off under 26.3 combat keeps it off. */
+        private static boolean indicatorRestored;
+
         /**
          * "World Options" of the pause menu (single player): a switch for the 1.5.2 melee combat, top left (Custom LAN
          * has the top right corner). In Hexxit Legacy it is shown switched on and cannot be changed.
@@ -554,8 +559,20 @@ public final class Combat152 {
                     e -> clientActive = true);
             NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> {
                 var option = Minecraft.getInstance().options.attackIndicator();
-                if (clientActive && option.get() != AttackIndicatorStatus.OFF) {
-                    option.set(AttackIndicatorStatus.OFF);
+                if (clientActive) {
+                    if (option.get() != AttackIndicatorStatus.OFF) {
+                        hiddenIndicator = option.get();
+                        option.set(AttackIndicatorStatus.OFF);
+                    }
+                } else if (hiddenIndicator != null || option.get() == AttackIndicatorStatus.OFF && !indicatorRestored) {
+                    // 26.3 melee combat: give back the indicator the 1.5.2 combat hid (also the off-hand cooldown of
+                    // Mantle); after a restart the hidden value is lost, so OFF becomes the vanilla default once
+                    option.set(hiddenIndicator != null ? hiddenIndicator : AttackIndicatorStatus.CROSSHAIR);
+                    hiddenIndicator = null;
+                    indicatorRestored = true;
+                }
+                if (clientActive) {
+                    indicatorRestored = false;
                 }
             });
         }

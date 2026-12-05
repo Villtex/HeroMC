@@ -97,7 +97,7 @@ Nebenhand, Rechtsklick ins Leere; die Leiste erscheint für die Dauer der Abklin
 1. `combat152` (Kampf 1.5.2, in Integrated Standard `integratedCombat152 = true`) addiert +1024 Angriffsgeschwindigkeit, die
    Nebenhand-Abklingzeit ist dann 0 und die Anzeige erscheint nie. Zum Prüfen `integratedCombat152 = false` in
    `run/server/config` und `run/client/config` (combat152-startup.toml).
-2. `combat152` schaltet „Attack Indicator“ auf OFF und stellt ihn nicht wieder her (`Combat152.Client.init`, ClientTick). Nach
-   Kampf 26.3 muss der Spieler ihn in den Optionen wieder einschalten (Sodium-Videoeinstellungen, „Attack Indicator“).
-Das ist so gewollt (1.5.2-Kampf hat keine Abklingzeit), kein Mantle-Fehler. Offen (klein): Anzeige beim Wechsel auf Kampf 26.3
-automatisch wieder auf den früheren Wert setzen (Combat152, nicht Mantle).
+2. `combat152` schaltet „Attack Indicator“ unter Kampf 1.5.2 auf OFF. ~~Stellt ihn nicht wieder her~~ – erledigt nach T12c:
+   `Combat152.Client` merkt sich den Wert und setzt ihn bei Kampf 26.3 zurück (nach einem Neustart ohne gemerkten Wert
+   einmal auf „Crosshair“, danach bleibt die Wahl des Spielers).
+Das ist so gewollt (1.5.2-Kampf hat keine Abklingzeit), kein Mantle-Fehler.

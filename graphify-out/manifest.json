@@ -684,9 +684,9 @@
     "semantic_hash": ""
   },
   "docs/PLAN.md": {
-    "mtime": 1796488996.9863272,
-    "seen": 1796491823.2103248,
-    "ast_hash": "2b4954c2ea2d29dad890d21e5176277b",
+    "mtime": 1796491913.7562847,
+    "seen": 1796491962.3121228,
+    "ast_hash": "d6297e302c171bd366e76cc6de90e5ed",
     "semantic_hash": ""
   },
   ".mcp.json": {
@@ -20148,9 +20148,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/headless-client/SKILL.md": {
-    "mtime": 1796491752.758426,
-    "seen": 1796491823.2102945,
-    "ast_hash": "484dfc3414a677f02b5e31b74aedc27f",
+    "mtime": 1796491909.722324,
+    "seen": 1796491962.312093,
+    "ast_hash": "0f69f25a77293bbc2eb7663247ea7fde",
     "semantic_hash": ""
   },
   "mods/asgardshield-addons/src/main/java/asaddons/ASAddons.java": {
@@ -31578,9 +31578,9 @@
     "semantic_hash": ""
   },
   "mods/combat152/src/main/java/hexxit/combat152/Combat152.java": {
-    "mtime": 1796399523.6766841,
-    "seen": 1796468242.7806535,
-    "ast_hash": "4f644b42f7340e4a8573d7dc2d42af1e",
+    "mtime": 1796491897.5831573,
+    "seen": 1796491962.259827,
+    "ast_hash": "f9acddc735397cd877987aa67a1eb6c7",
     "semantic_hash": ""
   },
   "mods/combat152/src/main/resources/data/minecraft/enchantment/bane_of_arthropods.json": {
@@ -130932,9 +130932,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/TODO.md": {
-    "mtime": 1796491747.0218546,
-    "seen": 1796491823.2103682,
-    "ast_hash": "388c751c0d1e759e994311736a3a8a41",
+    "mtime": 1796491909.721818,
+    "seen": 1796491962.3121612,
+    "ast_hash": "a423896a7cb908d7054aa33a34ded7b9",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/GaugeBlock.java": {
