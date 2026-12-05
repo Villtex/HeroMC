@@ -218,7 +218,7 @@ public final class TFEntityRenderers {
                 @Override
                 public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light,
                         net.minecraft.client.renderer.entity.state.HumanoidRenderState state, float yRot, float xRot) {
-                    collector.submitModel(glow, state, poseStack, RenderTypes.eyes(ghost), light, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1);
+                    collector.submitModel(glow, state, poseStack, RenderTypes.eyes(ghost), light, LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.outlineColor);
                 }
             });
             return r;
@@ -266,7 +266,7 @@ public final class TFEntityRenderers {
                 public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, LivingEntityRenderState state, float yRot, float xRot) {
                     if (!state.isInvisible) {
                         collector.submitModel(cube, state, poseStack, RenderTypes.entityTranslucent(texture), light,
-                                LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1);
+                                LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.outlineColor);
                     }
                 }
             });
@@ -425,7 +425,7 @@ public final class TFEntityRenderers {
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, TFRenderStates.QuestRam state, float yRot, float xRot) {
             poseStack.pushPose();
             poseStack.scale(1.025F, 1.025F, 1.025F);
-            collector.submitModel(this.model, state, poseStack, RenderTypes.eyes(LINES), 0xF000F0, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1);
+            collector.submitModel(this.model, state, poseStack, RenderTypes.eyes(LINES), 0xF000F0, LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.outlineColor);
             poseStack.popPose();
         }
     }

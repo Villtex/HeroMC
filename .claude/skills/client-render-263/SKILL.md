@@ -123,6 +123,10 @@ Logik nur `!level.isClientSide()`. Entitäten: `PlayerInteractEvent.EntityIntera
   Render-Data, die `HumanoidModel.setupAnim` liest. `render(0.05F)` des Originals: `PartPose.ZERO.withScale(...)` am Kind-Teil.
 - Deckel-/Türwinkel nie an einer geteilten `ModelPart` setzen und dann `submitModelPart` aufrufen (Darstellung kommt
   verzögert, alle Blöcke zeigen den letzten Winkel): eigenes `Model<Float>` mit `setupAnim`, `collector.submitModel(model, angle, …)`.
+- **`submitModel(model, state, pose, renderType, light, overlay, X)`: X ist die Umrissfarbe, nicht die Tönung.** `-1` zeichnet
+  einen weißen Glüh-Umriss um die Silhouette (T13: TF-Trophäen, Mondwurm, Schleimkäfer). Block-Entities `0`, Entity-Layer
+  `state.outlineColor`. Bei `submitModelPart(…, uv, X)` ist X dagegen die Tönung (`-1` = weiß, richtig). Prüfen:
+  Skript `scan.py`-Art (7 Argumente, letztes `-1`) oder `grep -rn "submitModel(" | grep -- "-1);"`.
 
 - `MobEffectInstance` klemmt Stufen auf 0..255: negative Stufen (Sprungkraft −2) → Attribut-Modifikator (`Attributes.JUMP_STRENGTH`).
 - `PushReaction.DESTROY` heißt `POPPED`. `BaseEntityBlock` braucht keinen `codec()` mehr.
@@ -132,7 +136,8 @@ Logik nur `!level.isClientSide()`. Entitäten: `PlayerInteractEvent.EntityIntera
 
 Hatte das Original eine eigene Texturdatei je Farbe (`getArmorTexture` mit Metadaten/NBT), in 26.3
 `IClientItemExtensions.getArmorTexture` überschreiben (Vorbild Soulweave/Bloodweave in `mods/harkenscythe`).
-`original-assets.txt` nimmt pro Quelldatei nur ein Ziel: mehrfach gebrauchte Texturen im Modell referenzieren.
+`original-assets.txt` darf seit T13 eine Quelldatei mehrfach nennen (mehrere Ziele, z. B. Partikel- und Entity-Textur);
+vorher galt still nur die letzte Zeile.
 
 ## Block mit TileEntitySpecialRenderer und IItemRenderer (Vorlage `mods/bibliocraft`)
 

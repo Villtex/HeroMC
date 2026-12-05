@@ -65,7 +65,13 @@ abstract class ImportOriginalAssets extends DefaultTask {
             if (parts.length != 2) {
                 throw new GradleException("${mapping.get().asFile}: expected 'source -> target', got: ${line}")
             }
-            sections[current][parts[0].endsWith('/') ? 1 : 0][parts[0]] = parts[1]
+            if (parts[0].endsWith('/')) {
+                sections[current][1][parts[0]] = parts[1]
+            } else {
+                // one source file may go to several targets (TF: firefly-tiny.png as particle and entity texture)
+                def targets = sections[current][0][parts[0]]
+                sections[current][0][parts[0]] = targets == null ? parts[1] : targets + '\n' + parts[1]
+            }
         }
 
         File out = outputDir.get().asFile
@@ -102,13 +108,13 @@ abstract class ImportOriginalAssets extends DefaultTask {
                     indexes.computeIfAbsent(folder.value) { new TreeSet<String>() } << name.substring(folder.key.length())
                 }
             }
-            if (target != null) {
-                File file = new File(out, target)
+            if (target != null) target.split('\n').each { String one ->
+                File file = new File(out, one)
                 if (!file.canonicalPath.startsWith(out.canonicalPath + File.separator)) {
-                    throw new GradleException("Target escapes the output directory: ${target}")
+                    throw new GradleException("Target escapes the output directory: ${one}")
                 }
                 file.parentFile.mkdirs()
-                if (name.toLowerCase().endsWith('.wav') && target.endsWith('.ogg')) {
+                if (name.toLowerCase().endsWith('.wav') && one.endsWith('.ogg')) {
                     // 26.3 only plays Ogg Vorbis: 1.5.2 sound packs (Falling Meteors) shipped WAV, converted with ffmpeg
                     File wav = File.createTempFile('original', '.wav')
                     wav.bytes = data

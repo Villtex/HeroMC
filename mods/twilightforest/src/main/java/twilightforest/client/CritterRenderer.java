@@ -171,7 +171,7 @@ public class CritterRenderer implements BlockEntityRenderer<CritterBlockEntity, 
             }
             case CICADA -> collector.submitModelPart(this.cicada, pose, RenderTypes.entityCutout(CICADA_TEXTURE), light, OverlayTexture.NO_OVERLAY, null);
             case MOONWORM -> collector.submitModel(this.moonworm, state, pose, RenderTypes.entityCutout(MOONWORM_TEXTURE), light,
-                    OverlayTexture.NO_OVERLAY, -1);
+                    OverlayTexture.NO_OVERLAY, 0);
         }
         pose.popPose();
     }

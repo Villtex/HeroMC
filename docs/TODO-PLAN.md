@@ -43,7 +43,8 @@ Aufgaben.
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | erledigt (Rest → T12b) |
 | T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | erledigt (Rest → T12c) |
 | T12c | Tinkers-Reste im Bild: Schleiminsel, Kanal 1.4.3 mit Flüssigkeit, JEI-Kategorien 1.4.3 | Sonnet 5.5, niedrig | erledigt |
-| T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
+| T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | erledigt (Rest → T13b) |
+| T13b | Twilight-Forest-Reste im Bild: Lich-Klone, Hydra-Tod/Mörser, Turm-Geräte mit Spieler | Sonnet 5.5, mittel | offen |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
 
 Reihenfolge: T1 zuerst, weil es die Listen der anderen Teile verkürzt. Danach ist die Reihenfolge frei. Die
@@ -481,6 +482,23 @@ Quelle: `mods/twilightforest/TODO.md`, alle Abschnitte „Client-Prüfung offen�
   - Turm-Ghast.
   - Bosse: Naga, Lich, Minoshroom, Ur-Ghast, Hydra (Hälse, Kiefer, Treffer der Teile).
 - **Ausrüstung:** Rüstungen, Item-Modelle, Trophäen, Entwerkbank-GUI, Karten (Zauber-, Labyrinth-, Erzkarte).
+
+**Stand T13 (erledigt, Rest → T13b):** Im Bild geprüft, Einzelheiten in `mods/twilightforest/TODO.md` („T13“). Dimension,
+Blöcke, alle Mobs und Bosse, Trophäen, Items, Rüstungen, Entwerkbank, alle drei Karten (Hand und Rahmen) in Ordnung.
+Behoben: Glühwürmchen (Block, Partikel, Glas) mit Fehltextur – `ImportOriginalAssets` schrieb bei mehrfach genannter
+Quelldatei nur das letzte Ziel; weißer Glüh-Umriss an Trophäen, Mondwurm, Schleimkäfer, Geist, Fragewidder
+(`submitModel` mit Umrissfarbe `-1`, Stolperfalle im Skill `client-render-263`); Sonne und Morgenrot am Himmel (das
+Original zeichnete nur Sterne, die sich mit der Zeit drehen; `TFClient.sky`).
+
+## T13b – Twilight-Forest-Reste im Bild
+
+Quelle: `mods/twilightforest/TODO.md`, „T13 – nicht im Bild“. Skill `headless-client` (Szene im Zwielichtwald:
+`execute in twilightforest:twilight_forest run …`, Plattform hoch in der Luft, `forceload`).
+
+- Lich im Kampf: Klone (grau, durchsichtig), Bomben, Diener; Amulett-Effekt; Magnet und Mondwurm-Königin beim Benutzen.
+- Hydra im Kampf (ohne `NoAI`, Spieler mit Resistenz): sterbender Kopf kippt, Explosionen am Hals, Mörser, Kopf-Treffer
+  mit offenem Maul, Pfeile auf Teile.
+- Karminit-Baumeister und Turmschlüssel mit Spieler, Bilderrahmen in der Turmschmiede, Funken.
 
 ## T14 – Client-Sichtprüfung: übrige Mods
 

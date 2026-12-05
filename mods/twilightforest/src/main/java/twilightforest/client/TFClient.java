@@ -113,7 +113,34 @@ public final class TFClient {
         event.register(List.of(BlockTintSources.grass()), TFBlocks.MAYAPPLE.get(), TFBlocks.CLOVER_PATCH.get(), TFBlocks.FIDDLEHEAD.get());
     }
 
+    /**
+     * TFSkyRenderer: the twilight sky has no sun, no moon and no sunrise glow, only the sky colour and the stars, which
+     * turn with the world time (getRealCelestialAngle, the overworld formula). The dimension has a fixed time in 26.3,
+     * so the game time stands in for the world time.
+     */
+    private static void sky(net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent event) {
+        if (event.getLevel().dimension() != twilightforest.TwilightForest.DIMENSION) {
+            return;
+        }
+        net.minecraft.client.renderer.state.level.SkyRenderState sky = event.getRenderState().skyRenderState;
+        sky.rainBrightness = 0.0F; // alpha of sun and moon
+        sky.sunriseAndSunsetColor = new org.joml.Vector4f(0.0F);
+        float partial = event.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        float angle = ((int) (event.getLevel().getGameTime() % 24000L) + partial) / 24000.0F - 0.25F;
+        if (angle < 0.0F) {
+            angle++;
+        }
+        if (angle > 1.0F) {
+            angle--;
+        }
+        float plain = angle;
+        angle = 1.0F - (float) ((Math.cos(angle * Math.PI) + 1.0) / 2.0);
+        angle = plain + (angle - plain) / 3.0F;
+        sky.starAngle = angle * (float) (Math.PI * 2.0);
+    }
+
     public static void register(IEventBus modBus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(TFClient::sky);
         twilightforest.client.entity.TFEntityRenderers.register(modBus);
         twilightforest.client.entity.hydra.HydraRenderers.register(modBus);
         twilightforest.client.entity.BossRenderers.register(modBus);

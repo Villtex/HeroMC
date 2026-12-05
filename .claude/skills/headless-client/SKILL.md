@@ -168,3 +168,14 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
 - Nebenhand-Anzeige: `attackIndicator` in `options.txt` ist wegen combat152 OFF; Test mit `integratedCombat152 = false` in Server-
   und Client-Config; combat152 schaltet den Attack Indicator dann selbst wieder ein (vorheriger Wert, sonst „Crosshair“).
 - Im Überlebensmodus aus der Luft fallen = tot (Bildschirm „You Died“, Respawn 638,403). Zum Testen `gamemode creative`.
+
+## Erfahrungen aus T13 (Szenen in einer Mod-Dimension)
+
+- Alles mit `execute in <dim> run …` (tp, fill, summon, forceload, weather). `execute in <dim> run tp Dev ~ ~ ~` nimmt die
+  Konsolen-Position und landet in der Oberwelt: immer feste Koordinaten. `time set` geht in Dimensionen ohne Uhr nicht.
+- Mobs reihenweise: `summon … {NoAI:1b,NoGravity:1b,PersistenceRequired:1b}` mit 3 Blöcken Abstand, Kamera 8 Blöcke davor;
+  `kill @e[type=!player,…]` lässt Beute fallen, die später als „schwebende Klümpchen“ im Bild liegt (kein Renderfehler).
+- Mehrteilige Bosse (PartEntity) mit `NoAI` stellen ihre Teile serverseitig nicht nach: Treffer gehen ins Leere. Zum
+  Treffertest ohne `NoAI` und mit `effect give Dev minecraft:resistance 1000 4 true`.
+- Laub ohne Stamm zerfällt in der Szene: `[persistent=true]` setzen.
+- Weißer Rand um ein Modell = Umrissfarbe `-1` in `submitModel` (Skill `client-render-263`).

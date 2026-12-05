@@ -41,7 +41,7 @@ public final class HydraRenderers {
                 state.mouthOpen = onGround ? 0.0F : 0.25F;
                 state.lightCoords = light;
                 collector.submitModel(model, state, pose, net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(HydraRenderer.TEXTURE), light,
-                        net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, -1);
+                        net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
             };
         };
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions.class, event -> {

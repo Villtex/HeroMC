@@ -125,7 +125,7 @@ public class TrophyRenderer implements BlockEntityRenderer<TrophyBlockEntity, Tr
                 pose.rotateDegrees(Axis.YP, 180.0F);
                 pose.translate(0.0F, 1.0F, 0.0F);
                 this.urGhast.setupAnim(state.ghast);
-                collector.submitModel(this.urGhast, state.ghast, pose, RenderTypes.entityCutout(UR_GHAST), light, OverlayTexture.NO_OVERLAY, -1);
+                collector.submitModel(this.urGhast, state.ghast, pose, RenderTypes.entityCutout(UR_GHAST), light, OverlayTexture.NO_OVERLAY, 0);
             }
         }
         pose.popPose();

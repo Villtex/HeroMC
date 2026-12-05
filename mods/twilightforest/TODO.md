@@ -1,7 +1,6 @@
 # Twilight Forest – offen und Abweichungen
 
-Stand nach T11 (Boggard, Turm-Schneemann, `/twilightforest locate`, Graskolorierung, Abgleich mit dem Original,
-Hydra am Server). Offen: alle „Client-Prüfung offen“-Punkte (T13).
+Stand nach T13 (Client-Sichtprüfung, Abschnitt „T13“ unten). Offen: die Reste unter „T13 – nicht im Bild“ (T13b).
 
 ## Einhängepunkte
 
@@ -14,6 +13,10 @@ Erledigt (geprüft in T1): Strukturen in `TFPopulator.populate`, `TFFeature.stru
   Abstand, nur y < 128).
 - Funken über dem Diamanten: Partikel `effect` statt „spell“.
 - Lichtwerte des Himmels (Sonnenwinkel 81°, Himmelslicht 13) nachgebildet, nicht verglichen.
+- Himmel (TFSkyRenderer): keine Sonne, kein Mond, kein Morgenrot (`TFClient.sky`, Render-Zustand nach dem Extrahieren).
+  Die Sterne drehen sich mit der **Spielzeit** statt der Weltzeit (die Dimension hat in 26.3 eine feste Zeit, ohne Uhr);
+  `/time set` dreht sie deshalb nicht mit.
+- Magisches Laub ohne die UV-Drehungen von `RenderBlockTFMagicLeaves` (Laub-Textur mit Tönung, Animation).
 - `CommandTFLocate` („tflocate“, schrieb die Monsterliste der Spielerstelle auf die Konsole) ist jetzt
   `/twilightforest locate` (OP 2, `TFCommand`): Biom, Bauwerk der Stelle (`getNearestFeature`), nächster
   Bauwerks-Chunk mit Art und die Monsterliste der Stelle im Chat; `/twilightforest locate <art> [zellen]` sucht den
@@ -43,8 +46,7 @@ Erledigt (geprüft in T1): Strukturen in `TFPopulator.populate`, `TFFeature.stru
   teilte die Turmliste mit der Oberwelt) können nicht gleich liegen.
 - Kern gegen Spiel nach T11: `expect.sh 1234 twilight find 120` + `verify_blocks.py`: 237.497 Blöcke, 640
   Biom-Proben, 106 Spawner/Truhen gleich; ein WildCaves-Schädel, den Höhlenwasser im Spiel wegspült.
-- Client-Prüfung offen: Himmel, Nebel, Sterne, Helligkeit; Portalmodell und Partikel; Wasserfarben der Sümpfe; die
-  Graskolorierung (siehe oben, Verzauberter Wald ohne Zufallsfarben).
+- Himmel, Nebel, Sterne, Helligkeit, Portal, Wasser- und Grasfarben: im Bild geprüft (T13).
 
 ## Teil 24b – Dekoration (Kern)
 
@@ -98,7 +100,7 @@ Erledigt (geprüft in T1): `TFBlocks.GROWER`, `TowerWoodBlock.TERMITE`, `Mazesto
   Platzieren und Nachbaränderung wie im Original (`determineOrientation` des Kolbens nachgebaut).
 - Laub fällt mit der Distanz von Vanilla (7) statt im Umkreis 4 von 1.5.2; Schere gibt das Laub.
 
-### Client-Prüfung offen (nur Code gelesen, kein Client gestartet)
+### Client-Prüfung (T13 erledigt, siehe Abschnitt „T13“)
 
 - UV-Drehungen der Nagastein-Seiten (uvRotate 1 → 90°, 2 → 270°, 3 → 180°, Seitenzuordnung East=Nord-, West=Süd-,
   North=West-, South=Ost-Fläche angenommen).
@@ -135,7 +137,7 @@ Fortschritte, Minoshroom, treuer Zombie, Lich-Diener. Boggard und Turm-Schneeman
 - Ruhm/Erfolge und Despawn-Zeiten der alten `entityAge`-Zähler: nachgebildet, wo einfach (Turm-Ghast altert außerhalb
   des Turms schneller).
 
-### Client-Prüfung offen (nur Code gelesen, kein Client gestartet)
+### Client-Prüfung (T13 erledigt, siehe Abschnitt „T13“)
 
 - Alle Modelle (Geometrie per Werkzeug, Animationen von Hand), besonders Fragewidder-Bänder/-Linien, Mückenschwarm
   (halbe Größe über Teil-Skalierung), Todesbuch, Schleimkäfer-Würfel (durchscheinend), Nebelwolf (Transparenz),
@@ -200,7 +202,7 @@ Erledigt (geprüft in T1): Ur-Ghast-Falle, Karminit-Rezepte, Fortschritte.
 - Rückbauer vergleicht wie 1.5.2 nur den Block (nicht die Zustände); die Bedingung „replaceBlockID == 4“ des Originals
   (Bruchstein statt Metadaten 4) ist beibehalten.
 
-### Client-Prüfung offen
+### Client-Prüfung (T13, Rest → T13b)
 
 - Modelle und Durchsichtigkeit der Turmblöcke, Ghast-Fallen-Deckel, Funken (`sparkle`), Partikel der Falle und des
   Rückbauers; Bilderrahmen in der Turmschmiede; Karminit-Baumeister und Turmschlüssel mit einem Spieler.
@@ -237,7 +239,7 @@ Amulette in `TFEventListener`, Feurige Aura in `TFEnchantment`, Daten in `tools/
 - Fortschritte: „Portal“ auch bei der Ankunft (BlockTFPortal vergab beide), Karten über „Rezept hergestellt“ oder
   „Karte im Inventar“, Jäger über ein Entity-Tag `#twilightforest:hunter_prey`.
 
-### Client-Prüfung offen
+### Client-Prüfung (T13, Rest → T13b)
 
 - Rüstungstexturen, Item-Modelle (Magnet/Mondwurm-Königin wechseln beim Benutzen), Modelle und Renderer von Naga
   (Kopf doppelt groß, Segmente), Lich (Kragen, Umhang, Schildgürtel, Klone grau-durchsichtig), Diener (grün),
@@ -292,7 +294,7 @@ Erledigt (geprüft in T1): `TAB_ITEMS`, `registerOld`, `setHomeTo`, `hydra_troph
 - Gegner-Suche wie 1.5.2 mit nächstem Spieler in 48 (auch Kreativ); Nebenziele: alle LivingEntity in 20 außer
   Zuschauern, Hydra und Köpfen.
 
-#### Im Client zu prüfen
+#### Im Client zu prüfen (T13: Modelle, Rot beim Tod, Flammen, Treffer geprüft; Rest → T13b)
 
 - Modelle (Körper, Kopf mit Kiefer/Krause, Hals, Mörser): Lage, Drehrichtung von Kopf-Gieren/-Nicken, Kiefer öffnet
   nach unten, Hälse verbinden Körper und Kopf ohne Lücken, Halsglieder drehen in die richtige Richtung.
@@ -348,7 +350,7 @@ Klassen: `TFMaps` (Register, Biomfarben, Kartendaten mit genauer Mitte), `item/T
   wird beim Benutzen vergeben (zusätzlich: Rezept hergestellt oder Karte im Inventar).
 - In der Hand: auch die Nebenhand zeichnet (wie Vanilla-Karten heute).
 
-#### Im Client prüfen
+#### Im Client prüfen (T13 erledigt)
 
 - Zauberkarte in der Hand und im Rahmen: Biomfarben, Schachbrett der leeren Pixel, Symbole (Lage, Größe, unter dem
   Spieler-Symbol), unsichtbare Markierung zeichnet nichts.
@@ -360,3 +362,36 @@ Klassen: `TFMaps` (Register, Biomfarben, Kartendaten mit genauer Mitte), `item/T
 - Leere Karten benutzen: Mitte, Maßstab, Höhe, Name „#n“; 32 Ticks in der Hand malen Biom-IDs + 1 (TF und
   Oberwelt), Bauwerks-Symbole an den Rasterpunkten (z. B. Hügel bei 0,0, Labyrinth bei 0,32), Labyrinth- und Erzkarte
   Farben der Schicht. Crafter: alle vier Rezepte, Klonen behält Name/Höhe, falsche leere Karte klont nicht.
+
+## T13 – Client-Sichtprüfung
+
+Testserver (Hexxit Legacy) + Headless-Client, Szene auf einer Plattform bei 1000/150/1000 im Zwielichtwald.
+
+**Behoben:**
+- Glühwürmchen-Block, -Partikel und die Glühwürmchen im Glas zeigten die Fehltextur: `firefly-tiny.png` steht in
+  `original-assets.txt` zweimal (Partikel und Entity), `ImportOriginalAssets` nahm nur das letzte Ziel. Der Importer
+  schreibt jetzt alle Ziele einer Quelldatei (betraf auch eine Tinkers-1.4.3-Textur).
+- Weißer Glüh-Umriss um Hydra-/Ur-Ghast-Trophäen, Mondwurm, Schleimkäfer-Würfel, Geist-Leuchten, Fragewidder-Linien:
+  `submitModel(…, light, overlay, -1)` – das letzte Argument ist die Umrissfarbe. Block-Entities jetzt `0`, Layer
+  `state.outlineColor`.
+- Sonne (und Morgenrot) am Himmel: das Original zeichnete nur Himmelsfarbe und Sterne. `TFClient.sky`.
+
+**Im Bild geprüft, in Ordnung:** Himmel/Nebel/Sterne/Helligkeit, Wolken; Portal (abgesenkt, Partikel); Wasserfarben
+Sumpf (blassgrün) und Feuersumpf (rotbraun), Gras/Laub des Feuersumpfs; Nagastein (Gesichter aufrecht, je eine Seite);
+magisches Laub, alle Laubfarben; Moos-/Kleefleck; Kritter (Glühwürmchen, Zikade, Mondwurm an Wand und Boden),
+Glühwürmchenglas; Turmholz (Tönung), Turmgeräte, Ghast-Falle aktiv, Reaktor-Kernschmelze; alle Mobs außer Boggard (Hüte
+von Redcap/Druide/Kobold, Fragewidder, Mückenschwarm, Todesbuch, Schleimkäfer, Nebelwolf, Turm-Ghast, Goblin mit Kette,
+Ritter); Bosse Naga (Kopf, Segmente), Lich (Krone, Schildgürtel, Umhang), Minoshroom, Ur-Ghast, Hydra (Hälse, Köpfe,
+Flammen, rotes Aufleuchten beim Tod); Boss-Leisten; Trophäen (Boden und Wand); alle Item-Modelle; vier Rüstungssätze am
+Ständer; Entwerkbank-GUI (Rezept, XP-Kosten); Zauber-, Labyrinth- und Erzkarte in der Hand und im Rahmen (Biomfarben,
+Bauwerks-Symbole, Schicht).
+- Nahkampf-Treffer am Hydra-Körper kommen an (360 → 359, Panzer /8). Mit `NoAI:1b` stehen die Teile serverseitig still
+  und sind nicht treffbar (kein Fehler, nur beim Testen beachten).
+- Lich-Diener und treuer Zombie ohne Stärke brennen im Zwielichtwald (Himmelslicht 13 = Tag, wie 1.5.2).
+- Magisches Laub ohne Stamm zerfällt (normale Blatt-Logik); zum Ansehen `[persistent=true]`.
+
+### T13 – nicht im Bild (→ T13b)
+
+- Lich-Klone (grau, durchsichtig) und Lich-Bomben, Amulett-Effekt (Charm), Magnet/Mondwurm-Königin beim Benutzen.
+- Hydra: sterbender Kopf kippt, Explosionen am Hals, Mörser, Kopf-Treffer mit offenem Maul, Pfeile auf Teile.
+- Karminit-Baumeister und Turmschlüssel mit einem Spieler, Bilderrahmen in der Turmschmiede, Funken (`sparkle`).
