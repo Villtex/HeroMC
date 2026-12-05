@@ -2,16 +2,22 @@ package tconstruct.compat;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import tconstruct.TBlocks;
+import tconstruct.client.PartBuilderScreen;
+import tconstruct.client.StencilTableScreen;
+import tconstruct.client.ToolStationScreen;
 import tconstruct.TConstruct;
 import tconstruct.TItems;
 import tconstruct.items.PatternBuilder;
@@ -46,6 +52,29 @@ public class TConstructJeiPlugin implements IModPlugin {
     @Override
     public Identifier getPluginUid() {
         return TConstruct.id("jei_plugin");
+    }
+
+    /** Panels drawn beside the window (description, tool buttons, pattern buttons) are kept free of JEI's lists. */
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(ToolStationScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(ToolStationScreen screen) {
+                return screen.extraAreas();
+            }
+        });
+        registration.addGuiContainerHandler(PartBuilderScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(PartBuilderScreen screen) {
+                return screen.extraAreas();
+            }
+        });
+        registration.addGuiContainerHandler(StencilTableScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<Rect2i> getGuiExtraAreas(StencilTableScreen screen) {
+                return screen.extraAreas();
+            }
+        });
     }
 
     @Override

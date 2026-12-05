@@ -19,7 +19,7 @@ import tconstruct.entity.TinkerArrow;
 
 /**
  * ArrowRender / DaggerRender: the arrow or dagger item (its layered tool model) along the flight direction, tilted by
- * 45 degrees, 1.35 times the item size, shaking when it hits. The dagger also turns about its own axis. Client check open.
+ * 45 degrees, 1.35 times the item size, shaking when it hits. The dagger also turns about its own axis. Checked in the client (T12).
  */
 public class ToolProjectileRenderer<T extends AbstractArrow> extends EntityRenderer<T, ToolProjectileRenderer.State> {
     private final ItemModelResolver itemModelResolver;
@@ -56,8 +56,10 @@ public class ToolProjectileRenderer<T extends AbstractArrow> extends EntityRende
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
-        poseStack.rotateDegrees(Axis.YP, state.yRot - 90.0F);
-        poseStack.rotateDegrees(Axis.ZP, state.xRot - 45.0F);
+        // 1.5.2 drew the icon mirrored in X (renderItemIn2D), so its tip pointed to +X+Y and "yaw - 90, pitch - 45"
+        // laid it along the flight. The 26.3 item model is not mirrored (tip at -X+Y): turn the other way round.
+        poseStack.rotateDegrees(Axis.YP, state.yRot + 90.0F);
+        poseStack.rotateDegrees(Axis.ZP, 45.0F - state.xRot);
         if (state.dagger) {
             poseStack.rotateDegrees(Axis.ZP, state.yRot + 90.0F);
             poseStack.rotateDegrees(Axis.ZP, state.xRot * 15.0F);

@@ -1,5 +1,6 @@
 package tconstruct.client;
 
+import net.minecraft.client.renderer.Rect2i;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -296,5 +297,12 @@ public class ToolStationScreen extends AbstractContainerScreen<ToolStationMenu> 
         protected void updateWidgetNarration(NarrationElementOutput output) {
             this.defaultButtonNarrationText(output);
         }
+    }
+
+    /** Areas outside the main window (tool buttons, description panel), kept free of JEI's item list. */
+    public List<Rect2i> extraAreas() {
+        int rows = (this.buttons.size() + 4) / 5;
+        return List.of(new Rect2i(this.leftPos - 110, this.topPos, 110, 22 * rows),
+                new Rect2i(this.leftPos + this.imageWidth, this.topPos, 126, this.imageHeight + 30));
     }
 }

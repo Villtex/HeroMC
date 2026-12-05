@@ -93,19 +93,34 @@ public class HeatingStructureScreen extends MultiModuleScreen<HeatingStructureCo
   }
   @Override
   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
-    // draw stuff with background
-    GuiUtil.drawBackground(graphics, this, BACKGROUND);
-    // fuel
-    if (fuel != null) {
-      fuel.draw(graphics);
+    // Port 26.3: dim the world once, before the texture (a second super call darkened the whole window)
+    extractScreenBackground(graphics, mouseX, mouseY, partialTicks);
+    // Port 26.3: Screen calls this outside extractRenderState, so leftPos/imageWidth still span the side inventory.
+    // 1.20.1 drew it with the main window's bounds (MultiModuleScreen#render swaps to cornerX/realWidth): do the same.
+    int oldX = this.leftPos, oldY = this.topPos, oldW = this.imageWidth, oldH = this.imageHeight;
+    this.leftPos = this.cornerX;
+    this.topPos = this.cornerY;
+    this.imageWidth = this.realWidth;
+    this.imageHeight = this.realHeight;
+    try {
+      // draw stuff with background
+      GuiUtil.drawBackground(graphics, this, BACKGROUND);
+      // fuel
+      if (fuel != null) {
+        fuel.draw(graphics);
+      }
+
+      // draw other components
+      extractModuleBackgrounds(graphics, mouseX, mouseY, partialTicks);
+
+      // render fluids
+      if (tank != null) tank.renderFluids(graphics);
+    } finally {
+      this.leftPos = oldX;
+      this.topPos = oldY;
+      this.imageWidth = oldW;
+      this.imageHeight = oldH;
     }
-
-    // draw other components
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
-
-    // render fluids
-    if (tank != null) tank.renderFluids(graphics);
   }
 
   /** Checks if the bucket button is hovered */

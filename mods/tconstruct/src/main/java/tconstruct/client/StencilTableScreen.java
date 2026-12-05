@@ -1,5 +1,7 @@
 package tconstruct.client;
 
+import java.util.List;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -41,5 +43,10 @@ public class StencilTableScreen extends AbstractContainerScreen<StencilTableMenu
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         g.text(this.font, this.title, 50, 6, 0xFF404040, false);
         g.text(this.font, Component.translatable("container.inventory"), 8, this.imageHeight - 96 + 2, 0xFF404040, false);
+    }
+
+    /** The pattern buttons left of the window, kept free of JEI's bookmarks. */
+    public List<Rect2i> extraAreas() {
+        return List.of(new Rect2i(this.leftPos - 120, this.topPos, 120, 40));
     }
 }

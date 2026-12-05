@@ -114,3 +114,22 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
   übernehmen (nicht nur aus der Mausposition beim Zeichnen); dann `mousedown 1` am Start, `mousemove`, `mouseup 1`.
 - Item-Animationen (Overlays nach Spielzeit): Bildserie der Hotbar (`import -crop 50x24+X+Y` in einer Schleife,
   dann `montage … -tile 8x5 -scale 300%`) und mit Read ansehen.
+
+## Erfahrungen aus T12 (Tinkers-Sichtprüfung)
+
+- Gamerules heißen in 26.3 anders: `gamerule minecraft:advance_time false`, `minecraft:spawn_mobs`, `minecraft:advance_weather`.
+- Welttyp wechseln: Server stoppen, `run/server/world` wegschieben, in `server.properties` `level-type=hexxit\:legacy`
+  setzen oder löschen (Integrated), neu starten. Szene auf einer Plattform hoch in der Luft bauen (`fill … smooth_stone`).
+- Ansichten ohne Schwerkraft und ohne Hand: `gamemode spectator Dev`; für GUIs/Klicks zurück auf `creative`.
+- **Linksklick in die Welt baut im Kreativmodus den Block im Fadenkreuz ab.** „Back to Game“ (638,275) nur klicken, wenn
+  das Pausenmenü sicher offen ist (ein `Escape` ohne offenen Bildschirm öffnet es, mit offenem schließt es ihn).
+- Zielen: Neigung aus Augenhöhe (+1,62) und Abstand ausrechnen. Tische mit Beinen nur an der Platte treffen; Hohl-Hitboxen
+  (Tinkers-3-Hahn) nicht in der Mitte – der Strahl geht durch und trifft den Block dahinter. Gegenprobe, welcher Block
+  getroffen wird: Linksklick im Kreativmodus und `execute if block … minecraft:air`.
+- `setblock` meldet Multiblöcken nichts: nachträglich gesetzte Abflüsse/Tanks erst nach Neu-Setzen des Controllers verbunden.
+- Ausschnitte aus `import -crop`-Bildern: `convert a.png +repage -crop WxH+X+Y +repage -scale 200% z.png` (ohne `+repage`
+  zählt der Versatz vom alten Bildschirm).
+- Items mit Komponenten in eine andere Welt mitnehmen: `data get entity Dev Inventory[{Slot:1b}]` speichern, `Slot`
+  entfernen und als `summon item … {Item:<snbt>}` bzw. `summon <pfeil> … {item:<snbt>,Motion:[…]}` wieder erzeugen.
+- JEI im Bild: Suchfeld unten rechts (bei 1280×720 etwa 943,567), Linksklick auf ein Item = Rezepte, Rechtsklick = Verwendung,
+  Reiter oben anklicken. Kreativsuche: Kompass-Reiter (811,202).

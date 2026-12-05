@@ -108,6 +108,13 @@ abstract class ImportTagAssets extends DefaultTask {
                         // subtitle keys point into the renamed lang keys (Teil 27g2)
                         text = text.replaceAll(/("subtitle"\s*:\s*")([^"]*)"/) { all, pre, key -> pre + key.replaceAll(keyPattern, to) + '"' }
                     }
+                    if (ext == 'json' && !rel.contains('/lang/')) {
+                        // whole strings that are lang keys of the namespace ("gui.tconstruct.fluid.ingot" in
+                        // mantle/fluid_tooltips, "stat.tconstruct.slot" in mantle/colors.json, book suffixes): renamed
+                        // like the keys of the lang files, else they show untranslated (T12)
+                        def langKey = ~/"([a-z_]+\.${java.util.regex.Pattern.quote(from)}\.[a-z0-9_.\/]+)"/
+                        text = text.replaceAll(langKey) { all, key -> '"' + key.replaceAll(keyPattern, to) + '"' }
+                    }
                     if (rel.contains('/atlases/')) {
                         text = ImportTagAssets.trimPalettes(text)
                     }

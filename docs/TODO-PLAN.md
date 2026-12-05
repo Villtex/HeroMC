@@ -40,7 +40,8 @@ Aufgaben.
 | T9 | Fehlende Renderer: LegendGear, Falling Meteors | Opus 5.5, hoch | erledigt |
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | erledigt |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | erledigt |
-| T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | offen |
+| T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | erledigt (Rest → T12b) |
+| T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | offen |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
 
@@ -416,6 +417,27 @@ Quellen: `mods/tconstruct/TODO.md` („Client-Prüfung offen“ 25b–25f), `mod
 - **Mantle:** verbundenes Glas, Tische mit Holz, Gauge-Tooltip, Nebenhand-Anzeige.
 
 Jeden gefundenen Fehler sofort beheben, wenn klein. Sonst als neuen Unterteil hier eintragen.
+
+**Stand T12 (erledigt):** Geprüft und Befunde in `mods/tconstruct/TODO.md`, `mods/tconstruct3/TODO.md` („T12“) und
+`mods/mantle/TODO.md`. Behoben: Absturz beim Öffnen des Kreativinventars (Tinkers-3-Muster doppelt im Reiter
+„General“), Schmelzerei-Bildschirm von Tinkers 3 (Abdunklung, Lage von Fenster/Flüssigkeiten), unübersetzte
+Flüssigkeits-Einheiten (ImportTagAssets benennt Lang-Schlüssel in JSON-Assets um), Tinkers-1.4.3-Pfeile um 90° verdreht,
+JEI über den Seitenpanels von Werkzeugstation, Teilbauer und Schablonentisch. Offen als Abweichung: JEI-Brennstoffdauer
+fester Brennstoffe (Client kennt den Brennwert nicht). Rest → T12b.
+
+## T12b – Client-Sichtprüfung: Tinkers-Reste
+
+Quellen: `mods/tconstruct/TODO.md` und `mods/tconstruct3/TODO.md` (jeweils „Noch nicht im Bild (T12b)“), `mods/mantle/TODO.md`.
+Skill `headless-client` (Abschnitt „Erfahrungen aus T12“).
+
+- **Tinkers 1.4.3 (Legacy):** JEI-Ausschlussbereiche an Werkzeugstation/Teilbauer/Schablonentisch im Bild, Dolch im Flug,
+  Bratpfanne (Item, Anzeigen), Kanal, Trockengestell mit Inhalt, Schmelzerei-Scrollen ab 3 Lagen, Rucksack-Tab, Taste O,
+  Essenzkristall, Schleiminsel, Tüftler-Handel, JEI-Kategorien.
+- **Tinkers 3 (Integrated):** Kanal, Kanonen, Werkzeug-Tank, Angelhaken, Flüssigkeitsstrahl, Werkzeug-Inventar, Tasten,
+  Ladebalken, Abbau-Umrisse, Karten im Rahmen, Schleimschädel mit Köpfen am Spieler, Legierer mit Heizer, Foundry;
+  JEI: Abtrennen, Teilebauer, Arbeitstisch, Werkbank-Erweiterungen, Transfer-Knöpfe.
+- **Hover-Tooltips** (Gauge, Nebenhand, Werte-Panels): unter Xvfb kommt keine Mausbewegung an; nur im Code prüfen oder
+  einen Weg finden (z. B. Mausposition beim Klick merken, Skill T10).
 
 ## T13 – Client-Sichtprüfung: Twilight Forest
 

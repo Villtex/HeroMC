@@ -10,7 +10,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
-import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -194,7 +193,6 @@ import slimeknights.tconstruct.library.tools.capability.inventory.InventoryMenuM
 import slimeknights.tconstruct.library.tools.capability.inventory.InventoryModule;
 import slimeknights.tconstruct.library.tools.capability.inventory.InventorySlotMenuModule;
 import slimeknights.tconstruct.shared.TinkerEffects;
-import slimeknights.tconstruct.tables.TinkerTables;
 import slimeknights.tconstruct.tools.entity.CustomFireball;
 import slimeknights.tconstruct.tools.entity.FluidEffectProjectile;
 import slimeknights.tconstruct.tools.item.CreativeSlotItem;
@@ -1092,7 +1090,7 @@ public final class TinkerModifiers extends TinkerModule {
     // dragon scale is handled by world
     output.accept(emeraldReinforcement);
     output.accept(slimesteelReinforcement);
-    output.accept(TinkerTables.pattern, TabVisibility.PARENT_TAB_ONLY); // extra listing of pattern, also in table as you need it for part builder usage
+    // pattern: already in this tab through TinkerTables.addTabItems (a second accept in the same tab crashes the creative screen)
     output.accept(ironReinforcement);
     output.accept(searedReinforcement);
     output.accept(goldReinforcement);

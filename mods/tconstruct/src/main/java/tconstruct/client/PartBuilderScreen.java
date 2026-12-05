@@ -1,5 +1,7 @@
 package tconstruct.client;
 
+import java.util.List;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -93,5 +95,11 @@ public class PartBuilderScreen extends AbstractContainerScreen<PartBuilderMenu> 
         g.text(this.font, Component.translatable("gui.tconstruct.attack",
                 Component.translatable(attack == 2 ? "gui.tconstruct.heart" : "gui.tconstruct.hearts", hearts)), x, offset + 60, WHITE, false);
         return true;
+    }
+
+    /** Areas outside the main window (pattern chest, description panel), kept free of JEI's item list. */
+    public List<Rect2i> extraAreas() {
+        Rect2i panel = new Rect2i(this.leftPos + this.imageWidth, this.topPos, 126, this.imageHeight);
+        return this.menu.hasChest() ? List.of(new Rect2i(this.leftPos - 116, this.topPos + 11, 116, this.imageHeight), panel) : List.of(panel);
     }
 }

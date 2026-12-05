@@ -74,8 +74,10 @@ Erledigt (geprüft in T1): Item-NBT von `SingleItemHandler` (`write(ValueOutput)
 - **Mantle-Shader** (Nebel-Fix, Fullbright) gestrichen; `MantleRenderTypes` nimmt Vanilla-Typen.
 - **Effekt-Tönung von Item-Symbolen** in Buch-Auswahlseiten (gesperrte Abschnitte) nur als Farbfläche (kein globaler
   Shader-Farbwert in 26.3).
-- **Im Client prüfen (T12):** verbundenes Glas, Tische mit Holz, Flüssigkeiten in
-  Tanks, Gauge-Tooltip, Nebenhand-Anzeige.
+- **Im Client geprüft (T12):** verbundenes Glas (Mantle-Verbundmodell), Tische mit Holz (Retextur), Flüssigkeiten in
+  Schmelzerei/Tank. `MultiModuleScreen`: 26.3 ruft `extractBackground` vor `extractRenderState`, also ohne den Tausch
+  auf `cornerX`/`realWidth`; Unterklassen, die mit `leftPos` zeichnen, tauschen selbst (siehe `HeatingStructureScreen`).
+  Offen (T12b): Gauge-Tooltip, Nebenhand-Anzeige (Hover unter Xvfb nicht prüfbar).
 
 ## Hinweise für Tinkers (27d–27h)
 - Konverter: `"neoforge:ingredient_type": "mantle:tag"/"mantle:set"/... sind Mantle-**Prädikate** (Schlüssel

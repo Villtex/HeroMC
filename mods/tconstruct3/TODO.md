@@ -124,7 +124,7 @@ Client (world, gadgets) auf 26.3, vereinfacht oder offen:
 - Im Client geprüft (Testserver, Teil 27j): Himmels-/Enderschleim, Terracube (mit Eisenhelm, Lohenkopf, Kürbis,
   Reisebrille), alle Tinkers-Köpfe als Block, Schleimgras/-blätter/-farn/-gras getönt, Rahmen (Gold, Diamant,
   Manyullyn hell, Klar leer/gefüllt, Netherit), Bambus-/Knochen-Ständer, Glowball, Schleim-/Lehm-Partikel ohne Fehler.
-  Nicht im Bild geprüft: Schleimschädel mit Tinkers-Köpfen am Spieler, Karten im Rahmen, Klarer Rüstungsständer.
+  Nicht im Bild geprüft: Schleimschädel mit Tinkers-Köpfen am Spieler, Karten im Rahmen. Klarer Rüstungsständer: T12 geprüft.
 
 ## Teil 27k – JEI
 
@@ -141,9 +141,12 @@ Offen / vereinfacht:
   `IRecipeTooltipReplacement`, `PotionSubtypeInterpreter` (Trank-Subtypen über `POTION_CONTENTS`), `ImmersiveEngineering`,
   `craftingtweaks`, `jsonthings`, `DietPlugin`.
 - **Werkzeug-Gießen in JEI:** erledigt (27k-Rest), siehe unten.
-- Nicht im Bild geprüft: Modifikatoren, Abtrennen, Entity-Schmelzen, Gießerei, Brennstoff, Teilebauer, Arbeitstisch,
-  Werkbank-Erweiterungen (Materials/Overslime/Reparatur), Transfer-Knöpfe, Tank-Klick in Schmelzerei-Bildschirmen,
-  Hexxit Legacy (alles tconstruct3 ausgeblendet?).
+- T12 im Bild geprüft: Werkzeugbau, Teile-Tausch, Legieren, Entity-Schmelzen, Gießerei, Brennstoff, Schmelzen,
+  Modifikatoren, Block-Tags; Hexxit Legacy blendet alles `tconstruct3` aus (JEI-Suche `@tconstruct3` leer).
+  Noch nicht im Bild: Abtrennen, Teilebauer, Arbeitstisch, Werkbank-Erweiterungen, Transfer-Knöpfe, Tank-Klick.
+- **Abweichung Brennstoff-Dauer (T12):** JEI zeigt für feste Brennstoffe am Client pauschal 10 s (Kohle im Original 80 s).
+  Der Brennwert ist in 26.3 ein `context_int_provider` der Server-Registry (kontextabhängig, nicht zum Client
+  synchronisiert); `FuelHelper` nimmt ohne `ServerLevel` 200 Ticks. Abhilfe wäre, die Dauern vom Server mitzuschicken.
 - `SlotIngredientRenderer`: Slot-Symbole fest aus `models/item/creative_slot.json` übernommen (keine Overrides mehr).
 - Entity-Darstellung (`EntityIngredientRenderer`) und das halbtransparente Werkzeug in „Werkzeugbau“ nur kurz gesehen.
 
@@ -169,5 +172,21 @@ Offen / vereinfacht:
   (`ToolEvents.verifyTools`); Stapel in Kisten erst beim Benutzen.
 - **Config.toolTweaks:** entfällt (Feuer-/Explosionsschutz-Slots sind in 26.3 Verzauberungsdaten).
 - **Extra-Herzen** (Mantle): portiert, im Client geprüft (60 Leben = eine gelbe Reihe, Absorption darüber).
+
+## T12 – Client-Sichtprüfung
+
+Im Client geprüft (Testserver, Integrated): alle Tische, Ambosse, Arbeitstisch, Kisten, Schmelzer, Legierer, Gießtisch/
+-becken, Laterne, Tanks, Messgeräte als Blockmodell; Bildschirme von Werkbank-Station, Teilbauer, Tüftlerstation, Amboss,
+Arbeitstisch, Tüftler-/Teilekiste, Schmelzer, Schmelzerei; Schmelzerei-Inhalt, Hahnstrahl in das Becken (die Hahn-Hitbox
+ist wie im Original ein hohles Rohr), verbundenes Klar-/Seelen-/Seared-Seelenglas und Scheibe, Reisende-, Platten- und
+Schleimrüstung am Ständer, Klarer und Knochen-Rüstungsständer, Werkzeuge mit Materialfarben in JEI, Buch „Materials and
+You“ mit den Symbolen „Tier 1 General/Ranged“ und „Basic Ammo“.
+Behoben: Kreativinventar stürzte ab (Muster doppelt im Reiter „General“, dadurch fehlte der Reiter auch in JEI);
+Schmelzerei-Bildschirm abgedunkelt und mit dem Hauptfenster über dem Seiteninventar (26.3 ruft `extractBackground`
+außerhalb des Positions-Tauschs von `MultiModuleScreen`); unübersetzte Einheiten im Flüssigkeits-Tooltip
+(`gui.tconstruct.fluid.*`, auch `stat.tconstruct.slot` und Buch-Suffixe: ImportTagAssets benennt jetzt Lang-Schlüssel in
+allen JSON-Assets um).
+Noch nicht im Bild (T12b): Kanal, Kanonen, Werkzeug-Tank, Angelhaken, Flüssigkeitsstrahl, Werkzeug-Inventar, Tasten,
+Ladebalken, Abbau-Umrisse, Karten im Rahmen, Schleimschädel mit Köpfen am Spieler, Foundry/Legierer-Bildschirm mit Heizer.
 
 Noch offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer mit Vorlagen-Welt, T6).

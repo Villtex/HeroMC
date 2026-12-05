@@ -82,23 +82,20 @@ Stand nach 25a (Werkzeug-Kern) und 25b (Werkzeuge im Einsatz, Darstellung). Was 
 - Verbundenes Glas: Mehrteil-Modell aus der Original-Tabelle (`gen_deco.py` liest `GlassBlockConnected.java`); Ausrichtung
   der Randtexturen (v. a. Unterseite) nur im Client prüfbar.
 
-## Client-Prüfung offen
+## Client-Prüfung (T12)
 
-- 25f: verbundene Glastexturen (alle 6 Seiten), Scheiben, Tarnung von Zugbrücke und Landmine (Modell, Tönung, Licht),
-  Landmine- und Zugbrücken-GUI (Knöpfe), Buch auf dem Essenz-Extraktor, Barrikaden-/Punji-Modelle, Steinfackel, Tooltips.
+Im Client geprüft (Testserver, Hexxit Legacy): alle Tische/Stationen als Blockmodell, Werkzeugstation, Schmiede,
+Teilbauer, Schablonentisch, Musterkiste, Werkbank-Station, Bratpfanne, Landmine und Zugbrücke (GUI), Essenz-Extraktor (Buch,
+Chat-Anzeige), Schmelzerei (Blöcke, Inhalt in Lagen, GUI mit Flüssigkeiten und Lava-Tank, Abfluss/Hahn/Gießtisch),
+Tarnung von Zugbrücke (Moosbruchstein) und Landmine (Gras mit Biom-Tönung), Klarglas verbunden (Scheiben wie im Original
+`PaneBase` einzeln), Büsche je Stufe (reif mit Erz), Schleimgras/-blätter/-setzling/-gras, Barrikade, Punji, Steinfackel,
+flüssige Metalle/Schleim/Glas, Blauer Schleim und Königsschleim (Bossleiste), Werkzeuge aus Schichten im Kreativ-Reiter,
+Bögen, Pfeile, Trankwerfer, Bogen-Spannzustände, Rüstungs-Tab mit Leerplatz-Bildern, Handbuch (Layout 412×200, Blättern,
+Werkzeug-Seiten), in Legacy kein `tconstruct3` in JEI/Kreativsuche.
+Behoben in T12: Pfeil-/Dolch-Renderer lag um 90° verdreht (1.5.2 spiegelte das Icon, `ToolProjectileRenderer`), JEI-Liste
+überdeckte die Seitenpanels von Werkzeugstation/Schmiede, Teilbauer und Schablonentisch (`extraAreas` + Gui-Handler,
+nur im Code geprüft).
 
-- 25e: Tabs über Inventar/Rüstung/Rucksack, beide GUIs (Leerplatz-Bilder, Spielerfigur), Taste O, Handbuch (Layout, Schrift,
-  Bilder, Umblättern), Item-Modelle, Ei-Farbe, Essenzkristall-Animation.
-
-- 25d: Busch-Modelle je Stufe (reif, animierte Essenzbeere), Schleimgras/-blätter/-setzling/-gras, flüssiger Schleim
-  (animiert), blauer Schleim und Königsschleim (Textur, Bossleiste), Tüftler-Textur, Handel im Menü.
-
-- 25c: Flüssigkeiten (Quelle/Fließen, animiert), Schmelzerei-GUI (Scrollen ab 3 Lagen, Hitzebalken, Tooltips), Renderer von
-  Tank, Gießtisch/-becken (Flüssigkeit + Gegenstände), Hahnstrahl, Kanal, Trockengestell, Inhalt der Schmelzerei; Blockmodelle
-  (Tisch, Becken, Hahn, Kanal, Gestell), JEI-Kategorien mit Flüssigkeiten.
-
-- 25b: Werkzeugmodelle aus Schichten (alle Materialien, Effekte, kaputt), Bogen-Spannzustände und Pfeil im Bogen,
-  Pfeil-/Dolch-Renderer (Lage, Drehung), Bratpfanne (Modell mit Griff, GUI-Anzeigen), Gehtempo beim Benutzen.
-- Alle GUIs (Werkzeugstation mit Knöpfen und Werte-Panel, Schmiede, Teilbauer mit Musterkiste, Schablonentisch,
-  Musterkiste, Werkbank-Station), Tischmodelle, Stufen, Item-Symbole, JEI-Kategorien.
-- Das Verschieben der Eingabe-Slots je Werkzeug (Reflection auf `Slot.x/y`, nur Client).
+Noch nicht im Bild (T12b): Dolch im Flug, Bratpfanne als Item und ihre Anzeigen, Kanal, Trockengestell mit Inhalt,
+Schmelzerei-Scrollen ab 3 Lagen, Rucksack-Tab, Taste O, Essenzkristall, Schleiminsel, Tüftler/Handel, JEI-Kategorien von
+1.4.3, Hover-Tooltips (unter Xvfb keine Mausbewegung) und das Verschieben der Eingabe-Slots je Werkzeug.
