@@ -41,7 +41,7 @@ Aufgaben.
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | erledigt |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | erledigt |
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | erledigt (Rest → T12b) |
-| T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | offen |
+| T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | in Arbeit |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
 
@@ -438,6 +438,13 @@ Skill `headless-client` (Abschnitt „Erfahrungen aus T12“).
   JEI: Abtrennen, Teilebauer, Arbeitstisch, Werkbank-Erweiterungen, Transfer-Knöpfe.
 - **Hover-Tooltips** (Gauge, Nebenhand, Werte-Panels): unter Xvfb kommt keine Mausbewegung an; nur im Code prüfen oder
   einen Weg finden (z. B. Mausposition beim Klick merken, Skill T10).
+
+**Zwischenstand T12b (work in progress, Lauf am Nutzungslimit abgebrochen):** Behoben, gebaut, im Bild noch nicht
+bestätigt: Gauge-Tooltip im HUD (Mantle-Block-Tags `#mantle:gauges` u. a. in `data-enabled.txt` von Mantle und Tinkers 3
+eingeschaltet; `MantleHud` zeichnet den Tooltip sofort, weil 26.3 aufgeschobene Tooltips nur in Bildschirmen zeichnet),
+Flüssigkeit in Werkzeug-Item-Modellen (`TinkerSprites`: Vorder-/Rückseite je undurchsichtigem Maskenpixel ein Quad statt
+einer vollen Fläche, die das ganze Item verdeckte). Die übrige Liste oben ist noch offen. Weiter mit neuem, kurzem Lauf
+(nicht den abgebrochenen fortsetzen); zuerst die beiden Fixes im Bild prüfen (Spitzhacke mit Flüssigkeit, Gauge anschauen).
 
 ## T13 – Client-Sichtprüfung: Twilight Forest
 

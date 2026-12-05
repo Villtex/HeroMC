@@ -157,5 +157,7 @@ public final class MantleHud {
       tooltip = FluidTooltipHandler.getFluidTooltip(fluid);
     }
     graphics.setComponentTooltipForNextFrame(minecraft.font, tooltip, graphics.guiWidth() / 2, graphics.guiHeight() / 2);
+    // 26.3: only screens draw the deferred tooltip, the HUD layers never do, so draw it right away
+    graphics.extractDeferredElements(graphics.guiWidth() / 2, graphics.guiHeight() / 2, delta.getGameTimeDeltaPartialTick(false));
   }
 }

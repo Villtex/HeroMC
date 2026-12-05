@@ -4,3 +4,5 @@
 data/mantle/mantle/fluid_transfer/
 # Teil 27k: fluid tags mantle:water/lava/soup (Tinkers recipes use mantle:water, e.g. tip clearing; vanilla fluids only)
 data/mantle/tags/fluid/
+# T12b: gauge block tag (the Mantle HUD shows the fluid tooltip only for blocks in #mantle:gauges)
+data/mantle/tags/block/

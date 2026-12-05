@@ -65,3 +65,7 @@ data/tconstruct3/mantle/remove_recipes/
 data/tconstruct3/recipe/compat/
 data/tconstruct3/loot_table/gameplay/
 data/tconstruct3/function/
+# T12b: Mantle tags of Tinkers (gauges for the HUD tooltip, gauge amount hiding, replaceable menus)
+data/mantle/tags/block/
+data/mantle/tags/block_entity_type/
+data/mantle/tags/menu/

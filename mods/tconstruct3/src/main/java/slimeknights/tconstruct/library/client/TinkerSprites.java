@@ -112,7 +112,49 @@ public final class TinkerSprites {
     int color = FluidRenderer.getColor(fluid);
     int light = fluid.getFluid().getFluidType().getLightLevel(fluid);
     List<BakedQuad> quads = MantleItemLayerModel.getQuadsForSprite(color, -1, mask, transform.compose(FLUID_TRANSFORM), light, pixels);
-    return quads.stream().map(quad -> swapSprite(quad, still)).toList();
+    // the front and back of getQuadsForSprite are full faces that the mask cuts out with its alpha; swapped to the fluid
+    // (opaque) they would cover the whole item, so give them one small quad per opaque mask pixel (1.20.1 convertTexture)
+    List<BakedQuad> shaped = new java.util.ArrayList<>(quads.size());
+    for (BakedQuad quad : quads) {
+      if (quad.direction() == net.minecraft.core.Direction.NORTH || quad.direction() == net.minecraft.core.Direction.SOUTH) {
+        pixelQuads(quad, mask, shaped);
+      } else {
+        shaped.add(quad);
+      }
+    }
+    return shaped.stream().map(quad -> swapSprite(quad, still)).toList();
+  }
+
+  /** Splits a full front/back face of {@code getQuadsForSprite} into one quad per opaque pixel of the mask. */
+  private static void pixelQuads(BakedQuad face, TextureAtlasSprite mask, List<BakedQuad> out) {
+    boolean front = face.direction() == net.minecraft.core.Direction.SOUTH;
+    // front: p0 (0,0), p1 (1,0), p2 (1,1), p3 (0,1); back: p0 (0,0), p1 (0,1), p2 (1,1), p3 (1,0), x = right, y = up
+    org.joml.Vector3fc p0 = face.position0();
+    org.joml.Vector3fc px = front ? face.position1() : face.position3();
+    org.joml.Vector3fc py = front ? face.position3() : face.position1();
+    long uv0 = face.packedUV(0), uvx = front ? face.packedUV(1) : face.packedUV(3), uvy = front ? face.packedUV(3) : face.packedUV(1);
+    int w = mask.contents().width(), h = mask.contents().height();
+    for (int row = 0; row < h; row++) {
+      for (int x = 0; x < w; x++) {
+        if ((mask.getPixelARGB(0, x, row) >> 24 & 0xFF) / 255f <= 0.1f) {
+          continue;
+        }
+        float s0 = x / (float) w, s1 = (x + 1) / (float) w;
+        float t0 = (h - 1 - row) / (float) h, t1 = (h - row) / (float) h;
+        float[][] st = front ? new float[][] {{s0, t0}, {s1, t0}, {s1, t1}, {s0, t1}} : new float[][] {{s0, t0}, {s0, t1}, {s1, t1}, {s1, t0}};
+        org.joml.Vector3f[] pos = new org.joml.Vector3f[4];
+        long[] uvs = new long[4];
+        for (int i = 0; i < 4; i++) {
+          float s = st[i][0], t = st[i][1];
+          pos[i] = new org.joml.Vector3f(p0.x() + s * (px.x() - p0.x()) + t * (py.x() - p0.x()),
+            p0.y() + s * (px.y() - p0.y()) + t * (py.y() - p0.y()), p0.z() + s * (px.z() - p0.z()) + t * (py.z() - p0.z()));
+          float u = UVPair.unpackU(uv0) + s * (UVPair.unpackU(uvx) - UVPair.unpackU(uv0)) + t * (UVPair.unpackU(uvy) - UVPair.unpackU(uv0));
+          float v = UVPair.unpackV(uv0) + s * (UVPair.unpackV(uvx) - UVPair.unpackV(uv0)) + t * (UVPair.unpackV(uvy) - UVPair.unpackV(uv0));
+          uvs[i] = UVPair.pack(u, v);
+        }
+        out.add(new BakedQuad(pos[0], pos[1], pos[2], pos[3], uvs[0], uvs[1], uvs[2], uvs[3], face.direction(), face.materialInfo(), face.bakedNormals(), face.bakedColors()));
+      }
+    }
   }
 
   /** Checks if the sprite is a missing sprite */
