@@ -96,6 +96,16 @@ Behoben in T12: Pfeil-/Dolch-Renderer lag um 90° verdreht (1.5.2 spiegelte das 
 überdeckte die Seitenpanels von Werkzeugstation/Schmiede, Teilbauer und Schablonentisch (`extraAreas` + Gui-Handler,
 nur im Code geprüft).
 
-Noch nicht im Bild (T12b): Dolch im Flug, Bratpfanne als Item und ihre Anzeigen, Kanal, Trockengestell mit Inhalt,
-Schmelzerei-Scrollen ab 3 Lagen, Rucksack-Tab, Taste O, Essenzkristall, Schleiminsel, Tüftler/Handel, JEI-Kategorien von
-1.4.3, Hover-Tooltips (unter Xvfb keine Mausbewegung) und das Verschieben der Eingabe-Slots je Werkzeug.
+## T12b (Client, Testserver Hexxit Legacy)
+
+Im Bild geprüft: Bratpfanne als Item (Hand und Tooltip), geworfener Dolch (steckt als Modell im Boden, Halten ~1 s wirft),
+Trockengestell mit Rindfleisch (Rechtsklick), Rucksack-Tab, Taste O (Rüstungs-Tab mit Zusatz-Slots), Essenzkristall
+(Item und Tooltip), Tüftler-Dorfbewohner mit Handelsfenster (Holz gegen Erze), Eingabe-Slots je Werkzeug in der
+Werkzeugstation (Kurzbogen, Breitschwert, Schlachtschild, Mattock), JEI-Kategorie „Casting Table“ (Zinnbarren,
+Geschmolzene-Bronze-Eimer) und Herd-Rezepte, Hover-Tooltips (Trick siehe Skill `headless-client`).
+Nur im Code geprüft: Schmelzerei-Scrollen ab 3 Lagen (`SmelteryScreen`, Scrollleiste bei `layers() > 2`).
+Nicht im Bild: Kanal mit Flüssigkeit (nur der Block gesetzt), Schleiminsel (`/place feature tconstruct:slime_islands`
+liefert immer „Failed“, die Generatoren laufen nur über die Chunk-Brücke), JEI-Kategorien Schmelzen, Legieren,
+Trockengestell, Werkzeugbau, Modifikatoren, Meißel (nur die Registrierung im Code gesehen).
+Hinweis zum Prüfen: ein Werkzeug ohne `tconstruct:tool`-Komponente (`give tconstruct:dagger`) zeigt kein Symbol; Stapel aus dem
+Kreativ-Suchreiter holen oder Komponente mit `head/handle/stats/durability` per `item replace` setzen.

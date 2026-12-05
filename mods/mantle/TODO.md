@@ -77,7 +77,7 @@ Erledigt (geprüft in T1): Item-NBT von `SingleItemHandler` (`write(ValueOutput)
 - **Im Client geprüft (T12):** verbundenes Glas (Mantle-Verbundmodell), Tische mit Holz (Retextur), Flüssigkeiten in
   Schmelzerei/Tank. `MultiModuleScreen`: 26.3 ruft `extractBackground` vor `extractRenderState`, also ohne den Tausch
   auf `cornerX`/`realWidth`; Unterklassen, die mit `leftPos` zeichnen, tauschen selbst (siehe `HeatingStructureScreen`).
-  Offen (T12b): Gauge-Tooltip, Nebenhand-Anzeige (Hover unter Xvfb nicht prüfbar).
+  T12b: Gauge-Tooltip im Bild bestätigt (HUD, Tinkers-3-Tank). Nebenhand-Anzeige: weder im Bild noch im Code in T12b geprüft.
 
 ## Hinweise für Tinkers (27d–27h)
 - Konverter: `"neoforge:ingredient_type": "mantle:tag"/"mantle:set"/... sind Mantle-**Prädikate** (Schlüssel

@@ -133,3 +133,25 @@ DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 nohup ./gradlew runCli
   entfernen und als `summon item … {Item:<snbt>}` bzw. `summon <pfeil> … {item:<snbt>,Motion:[…]}` wieder erzeugen.
 - JEI im Bild: Suchfeld unten rechts (bei 1280×720 etwa 943,567), Linksklick auf ein Item = Rezepte, Rechtsklick = Verwendung,
   Reiter oben anklicken. Kreativsuche: Kompass-Reiter (811,202).
+
+## Erfahrungen aus T12b (Hover, Klicks, Items holen)
+
+- **Klicks kommen nur an, wenn vorher `xdotool mousemove 640 360` lief** (sonst gehen `click 3`/`key` ins Leere, auch ohne Fokusverlust).
+  Danach `key 1`..`9` für die Schnellleiste, `click 3`; Halten mit `mousedown 3; sleep 1.2; mouseup 3` (Dolch, Bogen).
+- **Hover-Tooltips gehen:** die Maus steht in Bildschirmen fest in der Mitte (bei 854×480 und Maßstab 2: GUI 213,120). Das Item
+  dorthin legen: erst Bildschirm öffnen, am Rand ein Feld finden, das die Mitte trifft (Inventar: `inventory.4`), dann
+  `item replace entity Dev inventory.4 from entity Dev hotbar.0`, kurz warten, Screenshot. Tooltips von JEI-Liste und Werkzeugstation
+  kamen so ins Bild.
+- Items ohne Komponenten zeigen kein Symbol (`give tconstruct:dagger`): aus dem Kreativ-Suchreiter holen (Kompass 811,202, Text
+  tippen, Item anklicken, dann Schnellleistenfeld anklicken; Mod-fremde Treffer mit gleichem Namen aussortieren) oder die
+  Komponente per `item replace … with tconstruct:dagger[tconstruct:tool={head:2,handle:0,stats:{…},durability:{…}}]` setzen.
+- Tinkers 3: Werkzeug mit Flüssigkeit `tconstruct3:persistent_data={"tconstruct3:tank_fluid":{id:"minecraft:lava",amount:600}}` plus
+  Modifikatoren `tank` und `tank_handler`; Behälter per `data merge block x y z {tank:{id:"minecraft:lava",amount:2000}}`.
+- Hahn/Kanal/Kanone per Redstoneblock daneben auslösen (Rechtsklick geht zuerst an die Weste/Taschen). Kanal-Seiten:
+  `seared_channel[west=in,east=out]`, unten `down=true`. Foundry: `fill … tconstruct3:scorched_bricks hollow`, Controller
+  `foundry_controller[facing=north]` in die Wandmitte, `data get block` zeigt `multiblock` bei gültigem Aufbau.
+- Plattform nicht größer denken als gefüllt: ein Schritt daneben im Überlebensmodus ist Absturz. `gamemode creative Dev` nach dem
+  Wiederbeleben. Karten: Leere Karte per Rechtsklick nur im Überlebensmodus füllen (Kreativ tut nichts).
+- Ansicht von vorn: `F5` zweimal. Spielerbild vergrößern: `convert a.png +repage -crop … -scale 180% z.png`.
+- Entity-Bilder in JEI/Bildschirmen zeigen „?“, wenn `getId()` wirft: Entities, die nie in einer Welt waren, brauchen `setId`.
+

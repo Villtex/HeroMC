@@ -41,7 +41,8 @@ Aufgaben.
 | T10 | Kleine Client-Reste: BetterStorage, Reliquary, Damage Indicators, MapWriter | Opus 5.5, mittel | erledigt |
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | erledigt |
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | erledigt (Rest → T12b) |
-| T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | in Arbeit |
+| T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | erledigt (Rest → T12c) |
+| T12c | Tinkers-Reste im Bild: Schleiminsel, Kanal 1.4.3 mit Flüssigkeit, JEI-Kategorien 1.4.3 | Sonnet 5.5, niedrig | offen |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
 
@@ -439,12 +440,24 @@ Skill `headless-client` (Abschnitt „Erfahrungen aus T12“).
 - **Hover-Tooltips** (Gauge, Nebenhand, Werte-Panels): unter Xvfb kommt keine Mausbewegung an; nur im Code prüfen oder
   einen Weg finden (z. B. Mausposition beim Klick merken, Skill T10).
 
-**Zwischenstand T12b (work in progress, Lauf am Nutzungslimit abgebrochen):** Behoben, gebaut, im Bild noch nicht
-bestätigt: Gauge-Tooltip im HUD (Mantle-Block-Tags `#mantle:gauges` u. a. in `data-enabled.txt` von Mantle und Tinkers 3
-eingeschaltet; `MantleHud` zeichnet den Tooltip sofort, weil 26.3 aufgeschobene Tooltips nur in Bildschirmen zeichnet),
-Flüssigkeit in Werkzeug-Item-Modellen (`TinkerSprites`: Vorder-/Rückseite je undurchsichtigem Maskenpixel ein Quad statt
-einer vollen Fläche, die das ganze Item verdeckte). Die übrige Liste oben ist noch offen. Weiter mit neuem, kurzem Lauf
-(nicht den abgebrochenen fortsetzen); zuerst die beiden Fixes im Bild prüfen (Spitzhacke mit Flüssigkeit, Gauge anschauen).
+**Stand T12b (erledigt, Rest → T12c):** Im Bild geprüft, Einzelheiten in `mods/tconstruct/TODO.md`, `mods/tconstruct3/TODO.md`
+(je „T12b“) und `mods/mantle/TODO.md`. Beide ungeprüften Fixes aus dem Zwischenstand bestätigt (Flüssigkeit im
+Werkzeugkopf, Gauge-Tooltip im HUD). Tinkers 3: Kanal, Kanonen, Werkzeug-Inventar, Ladebalken, Hammer-Umriss, Angelhaken,
+Karten im Rahmen, Schleimschädel am Spieler und Ständer, Foundry- und Heizer-Bildschirm, JEI Abtrennen/Teilebauer/Werkbank.
+Tinkers 1.4.3: Bratpfanne, geworfener Dolch, Trockengestell, Rucksack-Tab, Taste O, Essenzkristall, Tüftler-Handel,
+Eingabe-Slots je Werkzeug, JEI Casting Table. Behoben: JEI „Severing“ zeigte „?“ statt des Mobs
+(`EntityIngredientRenderer`, Entity-ID unzugewiesen), Rechtsklick mit Gegenstand in der Hand öffnete die Taschen der
+Reisenden Weste (`ClientInteractionHandler`, Prüfung auf leere Hand); beides im Bild bestätigt. Nur im Code: Schmelzerei-
+Scrollen ab 3 Lagen, Tasten Z/I. Hover-Tooltips gehen doch (Trick im Skill `headless-client`, „Erfahrungen aus T12b“).
+**Offen → T12c:** Schleiminsel (nicht auslösbar), Kanal 1.4.3 mit Flüssigkeit, übrige JEI-Kategorien 1.4.3 (Schmelzen,
+Legieren, Trockengestell, Werkzeugbau, Modifikatoren, Meißel), Nebenhand-Anzeige (Mantle), Foundry mit Inhalt.
+
+## T12c – Tinkers-Reste im Bild (klein)
+
+Quellen: die „T12b“-Abschnitte in `mods/tconstruct/TODO.md`, `mods/tconstruct3/TODO.md`, `mods/mantle/TODO.md`.
+Schleiminsel über `tconstruct:slime_islands` sehen (ein Weltgenerator-Test mit `tools/expect.sh` oder ein Chunk, in dem
+`SlimeIslandGen` zuschlägt), Kanal 1.4.3 mit Flüssigkeit (Schmelzerei + Hahn), JEI-Kategorien 1.4.3 einzeln anklicken
+(Items über das Kreativ-Suchfeld und `item replace` holen), Nebenhand-Anzeige und Foundry mit Inhalt.
 
 ## T13 – Client-Sichtprüfung: Twilight Forest
 

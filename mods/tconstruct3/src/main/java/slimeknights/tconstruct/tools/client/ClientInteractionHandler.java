@@ -38,7 +38,7 @@ public class ClientInteractionHandler {
     // figure out if we have a chestplate making us care
     Player player = event.getEntity();
     ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
-    if (!player.isSpectator() && chestplate.is(TinkerTags.Items.INTERACTABLE_ARMOR)) {
+    if (!player.isSpectator() && event.getItemStack().isEmpty() && chestplate.is(TinkerTags.Items.INTERACTABLE_ARMOR)) {
       // found an interaction, time to notify the server and run logic for the client
       InteractionHand hand = event.getHand();
       TinkerNetwork.getInstance().sendToServer(InteractWithAirPacket.fromChestplate(hand));

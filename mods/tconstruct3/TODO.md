@@ -187,7 +187,21 @@ Schmelzerei-Bildschirm abgedunkelt und mit dem Hauptfenster über dem Seiteninve
 außerhalb des Positions-Tauschs von `MultiModuleScreen`); unübersetzte Einheiten im Flüssigkeits-Tooltip
 (`gui.tconstruct.fluid.*`, auch `stat.tconstruct.slot` und Buch-Suffixe: ImportTagAssets benennt jetzt Lang-Schlüssel in
 allen JSON-Assets um).
-Noch nicht im Bild (T12b): Kanal, Kanonen, Werkzeug-Tank, Angelhaken, Flüssigkeitsstrahl, Werkzeug-Inventar, Tasten,
-Ladebalken, Abbau-Umrisse, Karten im Rahmen, Schleimschädel mit Köpfen am Spieler, Foundry/Legierer-Bildschirm mit Heizer.
+## T12b (Client, Testserver Integrated)
+
+Im Bild geprüft: Gauge-Tooltip im HUD („Molten Iron … Capacity“, Mantle-Block-Tags eingeschaltet), Flüssigkeit im Werkzeugkopf
+(Item-Modell, `TinkerSprites`), Kanal mit Lava (Hahn unter Tank, Redstone), Ladebalken am beschädigten Werkzeug, Kanonen
+(Seared Fluid Cannon mit Lava feuert, Feuer-/Lava-Effekt am Ziel sichtbar), Werkzeug-Inventar (Reisende Weste öffnet 2×9-Fenster),
+Abbau-Umriss des Hammers (3×3, mit anderem Werkzeug nur 1 Block), Angelhaken mit Schnur und Köder im Wasser, Karten im
+Rahmen (Gold, Diamant, Klar, Manyullyn, Netherit, Invertiert-Gold), Schleimschädel am Spieler und Ständer (Blaze, Husk, Spinne,
+Zombie-Piglin, Knightmetal-Kanonenkopf; Kopf mit Schleimfarbe getönt), Foundry-Bildschirm (Controller, 2×3 Seitenfenster, Tank-Tooltip
+„Capacity: 600 ingots“) und Heizer-Bildschirm, JEI: Abtrennen („Severing“), Teilebauer, Arbeitstisch, Werkzeugstation,
+Werkbank-Erweiterungen (Werkzeug-Rezepte).
+Behoben: JEI „Severing“ zeigte „?“ statt der Mob-Figur (`EntityIngredientRenderer`: 26.3 wirft bei nicht gesetzter
+Entity-ID, jetzt Dummy-ID), Rechtsklick mit Gegenstand in der Hand öffnete die Taschen der Weste (`ClientInteractionHandler`
+prüft jetzt `event.getItemStack().isEmpty()`; nach Neubau im Bild bestätigt, siehe unten).
+Nur im Code geprüft: Tasten Z (Helm) und I (Hose) in `ToolClientEvents` (Standard `key.keyboard.z`/`i`), Bogen-Spannen.
+Nicht im Bild: Legierer-Bildschirm (der Legierer hat keinen eigenen, er arbeitet an Tanks), Foundry mit Inhalt, Werkzeug-Tank
+Befüllen im Spiel (nur per Daten gesetzt), Transfer-Knöpfe und Werkbank-Erweiterung „Teilebauer“-Pfeile in JEI.
 
 Noch offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer mit Vorlagen-Welt, T6).

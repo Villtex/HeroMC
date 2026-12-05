@@ -71,7 +71,14 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityInput
         entity = Minecraft.getInstance().player;
       } else {
         // entity is created with the client world, but the entity map is thrown away when JEI restarts so they should be okay I think
-        entity = ENTITY_MAP.computeIfAbsent(type, t -> t.create(world, EntitySpawnReason.LOAD));
+        entity = ENTITY_MAP.computeIfAbsent(type, t -> {
+          Entity created = t.create(world, EntitySpawnReason.LOAD);
+          if (created != null) {
+            // 26.3: the item model resolver reads the entity ID while drawing, an unassigned ID throws
+            created.setId(-1 - ENTITY_MAP.size());
+          }
+          return created;
+        });
       }
       // only can draw living entities, plus non-living ones don't get recipes anyways
       if (entity instanceof LivingEntity livingEntity) {

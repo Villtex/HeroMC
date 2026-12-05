@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796485927.9773989,
-    "seen": 1796486161.9917364,
+    "mtime": 1796487957.8334715,
+    "seen": 1796488109.2032192,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -20148,9 +20148,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/headless-client/SKILL.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.0363233,
-    "ast_hash": "67e33dbf268ab5e52685bcce17c17bf5",
+    "mtime": 1796487975.6090422,
+    "seen": 1796488109.2407959,
+    "ast_hash": "5c458b7173f7f068156ee462aacaa073",
     "semantic_hash": ""
   },
   "mods/asgardshield-addons/src/main/java/asaddons/ASAddons.java": {
@@ -55590,9 +55590,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/TODO.md": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0364563,
-    "ast_hash": "9fbe230ea231819f1cdd0bfba2df12e3",
+    "mtime": 1796487864.4271536,
+    "seen": 1796488109.2409337,
+    "ast_hash": "d972dc3e0c87eb15b67a2056f03aa2db",
     "semantic_hash": ""
   },
   "mods/tconstruct/original-assets.txt": {
@@ -129384,9 +129384,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/TODO.md": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0364606,
-    "ast_hash": "a241ccb9e2d049d3295d318b56c26f56",
+    "mtime": 1796487869.617376,
+    "seen": 1796488109.2409375,
+    "ast_hash": "2f7b43c203dbc6242d85a1f2b5c0688e",
     "semantic_hash": ""
   },
   "mods/tconstruct3/data-enabled.txt": {
@@ -130932,9 +130932,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/TODO.md": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0364177,
-    "ast_hash": "175646010c5e8ec22437c7ba8ab77f8d",
+    "mtime": 1796487869.6162918,
+    "seen": 1796488109.2409027,
+    "ast_hash": "fdee82a73ebd985d4877b82e1bec5e72",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/GaugeBlock.java": {
@@ -140100,9 +140100,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/client/ClientInteractionHandler.java": {
-    "mtime": 1796399523.981548,
-    "seen": 1796468242.810199,
-    "ast_hash": "9aa764af210eacd9eec6a6d46afa0d63",
+    "mtime": 1796486841.4898586,
+    "seen": 1796488109.2366195,
+    "ast_hash": "41f1d87753a53964cd6934691f1eadbc",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/client/CrystalshotRenderer.java": {
@@ -141870,9 +141870,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/plugin/jei/entity/EntityIngredientRenderer.java": {
-    "mtime": 1796399523.7220707,
-    "seen": 1796468242.7845945,
-    "ast_hash": "d0e46b989130cda2f50c168f87aaf3d5",
+    "mtime": 1796487298.9855316,
+    "seen": 1796488109.214192,
+    "ast_hash": "942b3d882dff33910cb78e3354897ce6",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/plugin/jei/entity/package-info.java": {
@@ -142122,9 +142122,9 @@
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796486112.4059203,
-    "seen": 1796486162.0363655,
-    "ast_hash": "7c3ea4b0f0d6477bb9e169823767c428",
+    "mtime": 1796487975.6087155,
+    "seen": 1796488109.2408319,
+    "ast_hash": "1c8df89e5c893257001829c815e3daa9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
