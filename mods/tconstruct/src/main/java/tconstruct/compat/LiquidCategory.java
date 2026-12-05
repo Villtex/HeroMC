@@ -67,8 +67,16 @@ public class LiquidCategory implements IRecipeCategory<LiquidCategory.Row> {
         return this.icon;
     }
 
-    private static int capacity(FluidStack liquid) {
-        return Math.max(144, liquid.getAmount());
+    /** The largest amount of the row: the fullest slot is full (alloy rows have amounts of 1 to 3, a fixed 144 drew a stripe). */
+    private static int capacity(Row row) {
+        int max = 1;
+        for (FluidStack liquid : row.liquids()) {
+            max = Math.max(max, liquid.getAmount());
+        }
+        for (FluidStack liquid : row.liquidResults()) {
+            max = Math.max(max, liquid.getAmount());
+        }
+        return max;
     }
 
     @Override
@@ -80,7 +88,7 @@ public class LiquidCategory implements IRecipeCategory<LiquidCategory.Row> {
         }
         for (FluidStack liquid : row.liquids()) {
             IRecipeSlotBuilder slot = builder.addInputSlot(x, 1).setStandardSlotBackground();
-            slot.addFluidStack(liquid.getFluid(), liquid.getAmount()).setFluidRenderer(capacity(liquid), false, 16, 16);
+            slot.addFluidStack(liquid.getFluid(), liquid.getAmount()).setFluidRenderer(capacity(row), false, 16, 16);
             x += 18;
         }
         x = this.inputs * 18 + 30;
@@ -90,7 +98,7 @@ public class LiquidCategory implements IRecipeCategory<LiquidCategory.Row> {
         }
         for (FluidStack liquid : row.liquidResults()) {
             IRecipeSlotBuilder slot = builder.addOutputSlot(x, 1).setOutputSlotBackground();
-            slot.addFluidStack(liquid.getFluid(), liquid.getAmount()).setFluidRenderer(capacity(liquid), false, 16, 16);
+            slot.addFluidStack(liquid.getFluid(), liquid.getAmount()).setFluidRenderer(capacity(row), false, 16, 16);
             x += 18;
         }
     }

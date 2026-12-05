@@ -36,9 +36,18 @@ public class TinkerCategory implements IRecipeCategory<TinkerCategory.Row> {
     private final int outputs;
 
     public TinkerCategory(IGuiHelper gui, IRecipeType<Row> type, Component title, ItemLike icon, int inputs, int outputs) {
+        this(gui, type, title, gui.createDrawableItemLike(icon), inputs, outputs);
+    }
+
+    /** A tool needs its {@code tconstruct:tool} component to be drawn, so the icon is a built stack. */
+    public TinkerCategory(IGuiHelper gui, IRecipeType<Row> type, Component title, net.minecraft.world.item.ItemStack icon, int inputs, int outputs) {
+        this(gui, type, title, gui.createDrawableIngredient(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, icon), inputs, outputs);
+    }
+
+    private TinkerCategory(IGuiHelper gui, IRecipeType<Row> type, Component title, IDrawable icon, int inputs, int outputs) {
         this.type = type;
         this.title = title;
-        this.icon = gui.createDrawableItemLike(icon);
+        this.icon = icon;
         this.arrow = gui.getRecipeArrow();
         this.inputs = inputs;
         this.outputs = outputs;

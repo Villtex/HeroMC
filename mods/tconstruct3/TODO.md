@@ -205,3 +205,12 @@ Nicht im Bild: Legierer-Bildschirm (der Legierer hat keinen eigenen, er arbeitet
 Befüllen im Spiel (nur per Daten gesetzt), Transfer-Knöpfe und Werkbank-Erweiterung „Teilebauer“-Pfeile in JEI.
 
 Noch offen: Bauwerk-Vorschau im Buch (`mods/mantle/todo-27k`, braucht Bild-im-Bild-Renderer mit Vorlagen-Welt, T6).
+
+## T12c (Client, Testserver Hexxit Integrated)
+
+Im Bild geprüft: Foundry mit Inhalt. Controller-Bildschirm mit drei Metallen (Eisen, Gold, Kupfer als Schichten, Tooltip
+„111 blocks / 1 ingots“, Fortschrittsachse links als feine Strichleiste) und Block-Renderer von innen (Metalloberfläche im
+Innenraum). Aufbau: `fill … tconstruct3:scorched_bricks hollow` 9x6x9, Controller `foundry_controller[facing=north]` in der
+Wandmitte, nach `setblock` einmal neu setzen; Inhalt per `data merge block … {tank:{fluids:[{id:"tconstruct3:molten_iron",amount:90000}]}}`.
+Offen/Beobachtung: Die blauen Strichmarken links am Tank des Foundry-Bildschirms (verschieden lang, bei Füllungen sichtbar)
+nicht gegen das Original verglichen; sie sehen wie eine Tank-Skala aus.

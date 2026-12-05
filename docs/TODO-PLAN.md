@@ -42,7 +42,7 @@ Aufgaben.
 | T11 | Twilight Forest: Boggard, Turm-Schneemann, `CommandTFLocate`, Abgleich | Opus 5.5, hoch | erledigt |
 | T12 | Client-Sichtprüfung: Tinkers 1.4.3 und Tinkers 3 | Opus 5.5, mittel | erledigt (Rest → T12b) |
 | T12b | Client-Sichtprüfung: Tinkers-Reste (Kanal, Kanonen, Haken, Tasten, Hover) | Sonnet 5.5, mittel | erledigt (Rest → T12c) |
-| T12c | Tinkers-Reste im Bild: Schleiminsel, Kanal 1.4.3 mit Flüssigkeit, JEI-Kategorien 1.4.3 | Sonnet 5.5, niedrig | offen |
+| T12c | Tinkers-Reste im Bild: Schleiminsel, Kanal 1.4.3 mit Flüssigkeit, JEI-Kategorien 1.4.3 | Sonnet 5.5, niedrig | erledigt |
 | T13 | Client-Sichtprüfung: Twilight Forest | Opus 5.5, mittel | offen |
 | T14 | Client-Sichtprüfung: übrige Mods | Sonnet 5.5, mittel | offen |
 
@@ -458,6 +458,14 @@ Quellen: die „T12b“-Abschnitte in `mods/tconstruct/TODO.md`, `mods/tconstruc
 Schleiminsel über `tconstruct:slime_islands` sehen (ein Weltgenerator-Test mit `tools/expect.sh` oder ein Chunk, in dem
 `SlimeIslandGen` zuschlägt), Kanal 1.4.3 mit Flüssigkeit (Schmelzerei + Hahn), JEI-Kategorien 1.4.3 einzeln anklicken
 (Items über das Kreativ-Suchfeld und `item replace` holen), Nebenhand-Anzeige und Foundry mit Inhalt.
+
+**Stand T12c (erledigt):** Alles im Bild geprüft, Einzelheiten in `mods/tconstruct/TODO.md`, `mods/tconstruct3/TODO.md` und
+`mods/mantle/TODO.md` (je „T12c“). Schleiminsel: neuer Modus `tools/expect.sh <seed> slimeislands <n>` (Hook
+`SlimeIslandGen.built`) liefert die Chunks, Insel bei 224,32 (Seed 1234) im Bild. Kanal 1.4.3 mit Eisen, Foundry-Bildschirm
+und -Block-Renderer mit drei Metallen, Nebenhand-Anzeige (nur sichtbar mit Kampf 26.3, siehe Mantle-TODO: combat152 setzt
+Abklingzeit auf 0 und „Attack Indicator“ auf OFF) und alle JEI-Kategorien 1.4.3 (Schmelzen, Legieren, Trockengestell,
+Werkzeugbau, Modifikatoren, Meißel). Behoben: JEI „Alloying“ (Flüssigkeitsbalken gegen feste Kapazität 144) und das Symbol des
+Reiters „Chisel“. Kein Rest.
 
 ## T13 – Client-Sichtprüfung: Twilight Forest
 

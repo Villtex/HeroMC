@@ -7,6 +7,7 @@
 #   tools/expect.sh <seed> ruins <count> [cx cz]     > expect.txt   (chunks of the first <count> Ruins ruins found around 0,0 or chunk cx,cz)
 #   tools/expect.sh <seed> towers <count>            > expect.txt   (chunks of the first <count> Battle Towers around 0,0)
 #   tools/expect.sh <seed> rifts <count>             > expect.txt   (chunks of the first <count> Dimensional Doors rift gateways and clusters around 0,0)
+#   tools/expect.sh <seed> slimeislands <count>      (chunk corners of the first <count> Tinkers 1.4.3 slime islands around 0,0)
 #   tools/expect.sh <seed> spawn                     (the world spawn)
 #   tools/expect.sh <seed> twilight find <radius>    (the Twilight Forest: one chunk per biome, centre chunks of the features)
 #   tools/expect.sh <seed> twilight <chunkX> <chunkZ> [...]

@@ -226,6 +226,18 @@ public class Expect {
             battletowers.gen.BTWorldGen.built = null;
             for (String t : new LinkedHashSet<>(found)) System.err.println("tower " + t);
             System.err.println(tried + " towers tried, " + new LinkedHashSet<>(found).size() + " built");
+        } else if (a[1].equals("slimeislands")) {
+            // Tinkers' Construct 1.4.3 slime islands: chunk corners of the first <count> islands around 0,0 (chunk spiral)
+            int count = Integer.parseInt(a[2]);
+            List<String> found = Collections.synchronizedList(new ArrayList<>());
+            tconstruct.gen.SlimeIslandGen.built = found::add;
+            for (int d = 0; d <= 300 && found.size() < count; d++) for (int cx = -d; cx <= d && found.size() < count; cx++) for (int cz = -d; cz <= d && found.size() < count; cz++) {
+                if (Math.max(Math.abs(cx), Math.abs(cz)) != d) continue;
+                decoration.chunk(cx, cz);
+            }
+            tconstruct.gen.SlimeIslandGen.built = null;
+            for (String t : found) System.err.println(t);
+            return;
         } else if (a[1].equals("rifts")) {
             // Dimensional Doors: populate the tiles around 0,0 ring by ring until <count> rift gateways and clusters were made;
             // their chunk and its neighbours towards -x/-z (the ruin of a gateway reaches 4 blocks out)

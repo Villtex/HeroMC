@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "build.gradle": {
-    "mtime": 1796487957.8334715,
-    "seen": 1796488109.2032192,
+    "mtime": 1796491626.9264214,
+    "seen": 1796491823.1697752,
     "ast_hash": "42456e89a5792b1a71c489e7e60c868f",
     "semantic_hash": ""
   },
@@ -642,14 +642,14 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.036355,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2103183,
     "ast_hash": "45f66e36efb90ba2d07e59acebec4ea9",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.0363567,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2103195,
     "ast_hash": "5912e260475888a653af71d619f44122",
     "semantic_hash": ""
   },
@@ -660,15 +660,15 @@
     "semantic_hash": ""
   },
   "tools/expect.sh": {
-    "mtime": 1796399524.032476,
-    "seen": 1796468242.8142676,
-    "ast_hash": "2e8141e0a5a53d78a1b4a311fe1bf48b",
+    "mtime": 1796489078.7442236,
+    "seen": 1796491823.2102535,
+    "ast_hash": "abc2073e76037ab4cfd9c3486c962c13",
     "semantic_hash": ""
   },
   "tools/java/Expect.java": {
-    "mtime": 1796399524.032476,
-    "seen": 1796468242.8142793,
-    "ast_hash": "3f2711180821104a8cef269ca763b43a",
+    "mtime": 1796489078.7405128,
+    "seen": 1796491823.210265,
+    "ast_hash": "8e7a050fa69765ca64897259a93dd945",
     "semantic_hash": ""
   },
   "tools/verify_blocks.py": {
@@ -684,8 +684,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN.md": {
-    "mtime": 1796480179.7230062,
-    "seen": 1796486162.0363634,
+    "mtime": 1796488996.9863272,
+    "seen": 1796491823.2103248,
     "ast_hash": "2b4954c2ea2d29dad890d21e5176277b",
     "semantic_hash": ""
   },
@@ -804,8 +804,8 @@
     "semantic_hash": ""
   },
   ".claude/skills/worldgen152/SKILL.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.0363533,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2103167,
     "ast_hash": "3c17012b9175e10bd34029bc92c543c0",
     "semantic_hash": ""
   },
@@ -1146,8 +1146,8 @@
     "semantic_hash": ""
   },
   "tools/compare_original.py": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0362706,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2102447,
     "ast_hash": "9844478c20449c0ff2a5876bb770cdf7",
     "semantic_hash": ""
   },
@@ -3120,8 +3120,8 @@
     "semantic_hash": ""
   },
   "mods/worldgen152/src/main/java/hexxit/worldgen152/OldLiveGen.java": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0355725,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2094433,
     "ast_hash": "012b9545aeef0fc41f0a878c5b2f5b1c",
     "semantic_hash": ""
   },
@@ -3780,8 +3780,8 @@
     "semantic_hash": ""
   },
   ".claude/skills/client-render-263/SKILL.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.036314,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2102911,
     "ast_hash": "c7a7a6946be75378865fa61a1c3d78be",
     "semantic_hash": ""
   },
@@ -4902,8 +4902,8 @@
     "semantic_hash": ""
   },
   "mods/wildcaves3/src/main/java/wildcaves/gen/WildCavesGen.java": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0353117,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2091227,
     "ast_hash": "c2593765596f99789b4c08bd51e5cf06",
     "semantic_hash": ""
   },
@@ -6114,8 +6114,8 @@
     "semantic_hash": ""
   },
   ".claude/skills/menu-gui-263/SKILL.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.0363324,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2103014,
     "ast_hash": "7603332f5c21f2840511f3f57fb172c4",
     "semantic_hash": ""
   },
@@ -16974,8 +16974,8 @@
     "semantic_hash": ""
   },
   ".claude/skills/wood-sets-263/SKILL.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.036351,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2103152,
     "ast_hash": "d19ae84a42951cb25ae965d661653c15",
     "semantic_hash": ""
   },
@@ -17532,8 +17532,8 @@
     "semantic_hash": ""
   },
   "mods/artifice/src/main/java/artifice/gen/ArtificeWorldGen.java": {
-    "mtime": 1796480181.0470061,
-    "seen": 1796486161.9918005,
+    "mtime": 1796488998.5943274,
+    "seen": 1796491823.1698253,
     "ast_hash": "b0a2f74f7b2f118f7b9e909a83cc5c78",
     "semantic_hash": ""
   },
@@ -20148,9 +20148,9 @@
     "semantic_hash": ""
   },
   ".claude/skills/headless-client/SKILL.md": {
-    "mtime": 1796487975.6090422,
-    "seen": 1796488109.2407959,
-    "ast_hash": "5c458b7173f7f068156ee462aacaa073",
+    "mtime": 1796491752.758426,
+    "seen": 1796491823.2102945,
+    "ast_hash": "484dfc3414a677f02b5e31b74aedc27f",
     "semantic_hash": ""
   },
   "mods/asgardshield-addons/src/main/java/asaddons/ASAddons.java": {
@@ -25026,8 +25026,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/resources/assets/projectzulu/lang/en_us.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.007929,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1839283,
     "ast_hash": "fde2689f7808a3f6f5db99fc5ad6f1e7",
     "semantic_hash": ""
   },
@@ -25830,8 +25830,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/original-assets.txt": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0364368,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.2103834,
     "ast_hash": "21c2b9f4534e84310fc29aeb6e4a4163",
     "semantic_hash": ""
   },
@@ -26646,8 +26646,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/entity/HauntedArmorEntity.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007502,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1835327,
     "ast_hash": "1af6b46d4b85e81307a1550eee52718a",
     "semantic_hash": ""
   },
@@ -26670,8 +26670,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/entity/MimicEntity.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007511,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1835413,
     "ast_hash": "bf137bf7ccb3435ee1c941e23b2a1018",
     "semantic_hash": ""
   },
@@ -26868,8 +26868,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/ZuluWorld.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007308,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1833732,
     "ast_hash": "8d050fff0716b9d02a26a96638cc53ee",
     "semantic_hash": ""
   },
@@ -26892,8 +26892,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/WorldClient.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007359,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1834128,
     "ast_hash": "0731f67b2a7060ff942f3d4877b45620",
     "semantic_hash": ""
   },
@@ -26910,8 +26910,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/gen/ZuluWorldGen.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007552,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1836069,
     "ast_hash": "ba946f8e85c54362557d5f3bb84470d2",
     "semantic_hash": ""
   },
@@ -36456,8 +36456,8 @@
     "semantic_hash": ""
   },
   "mods/betterstorage/src/main/java/betterstorage/client/BSClient.java": {
-    "mtime": 1796480181.0470061,
-    "seen": 1796486161.9942527,
+    "mtime": 1796488998.5943274,
+    "seen": 1796491823.1721263,
     "ast_hash": "357c1bb73a059eb7970b3ff9de236373",
     "semantic_hash": ""
   },
@@ -36852,8 +36852,8 @@
     "semantic_hash": ""
   },
   "mods/betterstorage/src/main/resources/assets/betterstorage/lang/en_us.json": {
-    "mtime": 1796480181.0470061,
-    "seen": 1796486161.99437,
+    "mtime": 1796488998.5943274,
+    "seen": 1796491823.17223,
     "ast_hash": "f50c76f453dac0fd41668a613926f356",
     "semantic_hash": ""
   },
@@ -37734,8 +37734,8 @@
     "semantic_hash": ""
   },
   "mods/betterstorage/TODO.md": {
-    "mtime": 1796480181.0470061,
-    "seen": 1796486162.0363832,
+    "mtime": 1796488998.5943274,
+    "seen": 1796491823.2103415,
     "ast_hash": "de4feecbd5496aee5d425bab0cd924fa",
     "semantic_hash": ""
   },
@@ -37878,8 +37878,8 @@
     "semantic_hash": ""
   },
   "mods/chococraft/src/main/java/chococraft/gen/ChocoWorldGen.java": {
-    "mtime": 1796480181.0470061,
-    "seen": 1796486161.9953988,
+    "mtime": 1796488998.5943274,
+    "seen": 1796491823.1731472,
     "ast_hash": "5540b418534333603d5e1465a8c08182",
     "semantic_hash": ""
   },
@@ -38868,8 +38868,8 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/LGEvents.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.002157,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1781647,
     "ast_hash": "b729b710d11a1490f4b7a4177d80a8e8",
     "semantic_hash": ""
   },
@@ -38994,14 +38994,14 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/FallingStarRenderer.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0021899,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782024,
     "ast_hash": "089be6e5209f13a5fe96d7cdc581c61a",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/LGClient.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.002191,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782043,
     "ast_hash": "a0844e919b1389703daf8473cb7ae401",
     "semantic_hash": ""
   },
@@ -39024,8 +39024,8 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/entity/BombEntity.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0022078,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782246,
     "ast_hash": "a45298bb8945fe13e198b4543f21126f",
     "semantic_hash": ""
   },
@@ -39048,8 +39048,8 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/entity/GrindStarEntity.java": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.002212,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782315,
     "ast_hash": "1803d63400d77047e5e3edc590fdb0e1",
     "semantic_hash": ""
   },
@@ -39096,14 +39096,14 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/gen/LGWorldGen.java": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.002222,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.178242,
     "ast_hash": "dd2fd66221010300fd4c697ab7ee3165",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/item/AmmoBagItem.java": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.0022237,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782434,
     "ast_hash": "0a928ffca03989fb67fe84a564277050",
     "semantic_hash": ""
   },
@@ -39312,14 +39312,14 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/bomb.json": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.0022697,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782908,
     "ast_hash": "1397d4fc2497912eb6383d45107e4ec4",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/bomb_bag.json": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.002271,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782923,
     "ast_hash": "19ed40086991b80a3b9471484415f349",
     "semantic_hash": ""
   },
@@ -39510,8 +39510,8 @@
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/items/quiver.json": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.002312,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1783373,
     "ast_hash": "c132e028ea82d3c307d19e4ac02916c6",
     "semantic_hash": ""
   },
@@ -40368,8 +40368,8 @@
     "semantic_hash": ""
   },
   "mods/legendgear/tools/gen.py": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0025816,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178647,
     "ast_hash": "dd3005b73cd85a302b356c691cfc6d86",
     "semantic_hash": ""
   },
@@ -40440,8 +40440,8 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/block/MeteorShieldBlockEntity.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.003462,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1796162,
     "ast_hash": "e3a06622ab2c5929e6aa7f5316d32355",
     "semantic_hash": ""
   },
@@ -40488,8 +40488,8 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/client/MeteorsClient.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.003471,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1796272,
     "ast_hash": "fd7a29869df80bf94f817e9cb546f3c2",
     "semantic_hash": ""
   },
@@ -42306,8 +42306,8 @@
     "semantic_hash": ""
   },
   "mods/meteorsmod/tools/gen.py": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0039406,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1801567,
     "ast_hash": "d2898cb95f76882db6f6128dace1d60f",
     "semantic_hash": ""
   },
@@ -42318,26 +42318,26 @@
     "semantic_hash": ""
   },
   "mods/legendgear/TODO.md": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0364144,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.2103653,
     "ast_hash": "a464ad6774b2d0d5108cc5db3df2f0a9",
     "semantic_hash": ""
   },
   "mods/legendgear/original-assets.txt": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0364163,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.2103667,
     "ast_hash": "a9d89c71b9b4c5853eb7eba650fcc771",
     "semantic_hash": ""
   },
   "mods/meteorsmod/TODO.md": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0364213,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.2103717,
     "ast_hash": "379a885cdcc227e4fb765c4c1c2d5e36",
     "semantic_hash": ""
   },
   "mods/meteorsmod/original-assets.txt": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0364234,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.2103732,
     "ast_hash": "7dba75095996712ca371d2f1c7d92600",
     "semantic_hash": ""
   },
@@ -42582,14 +42582,14 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/world/LimitedMobSpawnerBlock.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0075762,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1836307,
     "ast_hash": "2691973de226100c60a835a1ea19acb9",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/world/LimitedMobSpawnerBlockEntity.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0075781,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1836326,
     "ast_hash": "7a4c2caf2638b3a9d265552e4199f4a5",
     "semantic_hash": ""
   },
@@ -44778,8 +44778,8 @@
     "semantic_hash": ""
   },
   "mods/projectzulu/TODO.md": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.036434,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.2103813,
     "ast_hash": "8de4871e30ce3d160143c1f5ac96d4f9",
     "semantic_hash": ""
   },
@@ -45846,8 +45846,8 @@
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/java/xreliquary/client/XRClient.java": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0357873,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2097614,
     "ast_hash": "e5d00559eadd699b521fe30dd7666e7a",
     "semantic_hash": ""
   },
@@ -46446,8 +46446,8 @@
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/items/salamander_eye.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0359554,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.209903,
     "ast_hash": "fc8639707b8b8ff14889d853ab8c6ecb",
     "semantic_hash": ""
   },
@@ -46512,8 +46512,8 @@
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/items/wraith_eye.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.035968,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099202,
     "ast_hash": "d79337c7d261439767cd817542668a6d",
     "semantic_hash": ""
   },
@@ -47736,8 +47736,8 @@
     "semantic_hash": ""
   },
   "mods/xreliquary/TODO.md": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0364742,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2104113,
     "ast_hash": "43010bb3011cda10c60262c5ea975021",
     "semantic_hash": ""
   },
@@ -47820,8 +47820,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/client/PartBuilderScreen.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.00964,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185456,
     "ast_hash": "40a29072fa88c0aec98a0298d319db06",
     "semantic_hash": ""
   },
@@ -47832,8 +47832,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/client/StencilTableScreen.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.009648,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185464,
     "ast_hash": "638639d29fe3f01d9701bec7d8051f8c",
     "semantic_hash": ""
   },
@@ -47850,21 +47850,21 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/client/ToolStationScreen.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.00966,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185475,
     "ast_hash": "76c1d83fa7ca67853d08dc870e8e2967",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/compat/TConstructJeiPlugin.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0096912,
-    "ast_hash": "49fa1e02596655a139fea7a1e1f34bca",
+    "mtime": 1796490468.3986967,
+    "seen": 1796491823.1855032,
+    "ast_hash": "9101d3fdd4de4b71797631a20c6d05d7",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/compat/TinkerCategory.java": {
-    "mtime": 1796399523.7861867,
-    "seen": 1796468242.7912788,
-    "ast_hash": "343676add2f8ca9586b99719a37e81f7",
+    "mtime": 1796490468.398032,
+    "seen": 1796491823.185505,
+    "ast_hash": "6435403daeb044340caf870e4491c45f",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/items/CustomMaterials.java": {
@@ -51624,14 +51624,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/resources/assets/tconstruct/lang/de_de.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0118816,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1873846,
     "ast_hash": "e18013a4aca6b5440345024285d5bb37",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/resources/assets/tconstruct/lang/en_us.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0118837,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1873863,
     "ast_hash": "a3930518207a5f84df2460cb383e3c07",
     "semantic_hash": ""
   },
@@ -55590,9 +55590,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/TODO.md": {
-    "mtime": 1796487864.4271536,
-    "seen": 1796488109.2409337,
-    "ast_hash": "d972dc3e0c87eb15b67a2056f03aa2db",
+    "mtime": 1796491747.02115,
+    "seen": 1796491823.210398,
+    "ast_hash": "c4b8de31e1b35651dd7b4dd9bda01796",
     "semantic_hash": ""
   },
   "mods/tconstruct/original-assets.txt": {
@@ -55626,8 +55626,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/client/ToolProjectileRenderer.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0096576,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1854734,
     "ast_hash": "9ac78110ed09351122379eebce9520ec",
     "semantic_hash": ""
   },
@@ -67146,8 +67146,8 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/java/twilightforest/TwilightForest.java": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0329165,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2070186,
     "ast_hash": "4c07c776999f39ab3176fdf3ad1cdeb7",
     "semantic_hash": ""
   },
@@ -67176,8 +67176,8 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/java/twilightforest/gen/TFFeature.java": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0331566,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2072785,
     "ast_hash": "0feee7eb26c6e048932788a3f51102a6",
     "semantic_hash": ""
   },
@@ -67308,8 +67308,8 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/resources/data/twilightforest/worldgen/biome/dark_forest.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.035273,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2090797,
     "ast_hash": "76ce29c46016a0cdb688e27bb5e7a2fb",
     "semantic_hash": ""
   },
@@ -67332,8 +67332,8 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/resources/data/twilightforest/worldgen/biome/fire_swamp.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0352802,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2090864,
     "ast_hash": "cac7685fe97f2c0517d8704e925c7360",
     "semantic_hash": ""
   },
@@ -67404,20 +67404,20 @@
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/resources/data/twilightforest/worldgen/biome/twilight_swamp.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.035295,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2091036,
     "ast_hash": "45cde1ea6494a6de64066c80cf228f50",
     "semantic_hash": ""
   },
   "mods/twilightforest/tools/gen.py": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.035296,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2091055,
     "ast_hash": "0a38eee3c0ac8bd0d65896df186ff254",
     "semantic_hash": ""
   },
   "mods/twilightforest/TODO.md": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0364676,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2104065,
     "ast_hash": "2842a9d52f416a7a05cf092ca1415085",
     "semantic_hash": ""
   },
@@ -69816,9 +69816,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/compat/LiquidCategory.java": {
-    "mtime": 1796399523.7860682,
-    "seen": 1796468242.7912726,
-    "ast_hash": "67a317c085e8f9b27e8678afe48906c4",
+    "mtime": 1796490400.7063775,
+    "seen": 1796491823.1854994,
+    "ast_hash": "e111bbaf3879b893ce31fb1c69321fd1",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/compat/SmelteryJei.java": {
@@ -74034,8 +74034,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/TWorld.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.009609,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1854298,
     "ast_hash": "4ae31c6ad64a980b697ef5a2913eeeea",
     "semantic_hash": ""
   },
@@ -74064,9 +74064,9 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/gen/SlimeIslandGen.java": {
-    "mtime": 1796399523.7866619,
-    "seen": 1796468242.7913022,
-    "ast_hash": "30bc7c975a67900e596b6ddd4504a9bd",
+    "mtime": 1796490268.8841453,
+    "seen": 1796491823.1855764,
+    "ast_hash": "a175db56e42ef2a4984a764b3f6c32e5",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/gen/TCWorldGen.java": {
@@ -74082,8 +74082,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/world/OreberryItem.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0098634,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185702,
     "ast_hash": "6173852b63f5af54f0e9197da85b1e00",
     "semantic_hash": ""
   },
@@ -74820,8 +74820,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/TPlayer.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0095925,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185423,
     "ast_hash": "0d4c0ec715fba90084cd1dfc8f4afd7b",
     "semantic_hash": ""
   },
@@ -74862,8 +74862,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/client/player/TPlayerClient.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.009685,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185497,
     "ast_hash": "b9f7c32b94dc917063afd493193c81d8",
     "semantic_hash": ""
   },
@@ -74886,8 +74886,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/player/PlayerEvents.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0097852,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.185633,
     "ast_hash": "4ed7839e7a5e519e58d1f2ec342fab11",
     "semantic_hash": ""
   },
@@ -94818,8 +94818,8 @@
     "semantic_hash": ""
   },
   "buildSrc/src/main/groovy/hexxit/ImportTagAssets.groovy": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486161.9917524,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.1697848,
     "ast_hash": "d54eec3d2c99c73cdc784ffa505885e4",
     "semantic_hash": ""
   },
@@ -97212,8 +97212,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/foundry/blaze.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0217764,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1962564,
     "ast_hash": "aef3b45b913e262c2c9c897c9e34eefc",
     "semantic_hash": ""
   },
@@ -97230,8 +97230,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/foundry/manyullyn_lanterns.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0217822,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.196262,
     "ast_hash": "b9e23897c2855b36fa67faecfafc62f8",
     "semantic_hash": ""
   },
@@ -97284,8 +97284,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/internal/starting_book.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0217967,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1962764,
     "ast_hash": "d08ee30915a5fc7cb1e7e5f8f5494333",
     "semantic_hash": ""
   },
@@ -99522,14 +99522,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/recipes/smeltery/scorched/scorched_brick_kiln.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0224776,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.1968844,
     "ast_hash": "1fe31b34a9ae51590c00a8f6e20b07fb",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/recipes/smeltery/seared/seared_brick_kiln.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0224824,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.1968875,
     "ast_hash": "915c7ac02354faf14a04405f4121a31f",
     "semantic_hash": ""
   },
@@ -129348,20 +129348,20 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/TConstruct.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0305371,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2039363,
     "ast_hash": "4049abadcfacc44147d92746b477f3ca",
     "semantic_hash": ""
   },
   "mods/tconstruct3/tools/convert_data.py": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032861,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069516,
     "ast_hash": "38a29424480520e195288a8df695ecaf",
     "semantic_hash": ""
   },
   "mods/worldgen152/src/main/java/hexxit/worldgen152/HexxitWorldType.java": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.035555,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2094238,
     "ast_hash": "d5fe6be2cacd122a27d8b9ebb9c7fb87",
     "semantic_hash": ""
   },
@@ -129372,38 +129372,38 @@
     "semantic_hash": ""
   },
   ".claude/skills/tinkers3-263/SKILL.md": {
-    "mtime": 1796480179.7192373,
-    "seen": 1796486162.0363445,
+    "mtime": 1796488996.98383,
+    "seen": 1796491823.2103105,
     "ast_hash": "5a0ecb569d5bac493d7160031c88411d",
     "semantic_hash": ""
   },
   "mods/mantle/data-enabled.txt": {
-    "mtime": 1796481194.0110424,
-    "seen": 1796486162.0364196,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.2103703,
     "ast_hash": "034405c67ababeaedd945a01a41a613f",
     "semantic_hash": ""
   },
   "mods/tconstruct3/TODO.md": {
-    "mtime": 1796487869.617376,
-    "seen": 1796488109.2409375,
-    "ast_hash": "2f7b43c203dbc6242d85a1f2b5c0688e",
+    "mtime": 1796491747.0216339,
+    "seen": 1796491823.2104013,
+    "ast_hash": "007038b6de1179d8b939ecf8156ccfa5",
     "semantic_hash": ""
   },
   "mods/tconstruct3/data-enabled.txt": {
-    "mtime": 1796481194.0110424,
-    "seen": 1796486162.0364625,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.2104034,
     "ast_hash": "c5b0fd36f6f08353a7e5096ae1e1a1bc",
     "semantic_hash": ""
   },
   "mods/tconstruct3/tools/convert_report.md": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0364647,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2104049,
     "ast_hash": "68e88aefc2d4cac38784543cba0ca6b2",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/client/MantleClient.java": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0026608,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1787348,
     "ast_hash": "99604ccbada246d9c72b42a5015d27e3",
     "semantic_hash": ""
   },
@@ -130620,8 +130620,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/recipe/helper/ItemOutput.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0033092,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.179422,
     "ast_hash": "0ba9c06bfc8fa68e67a091403cfa4670",
     "semantic_hash": ""
   },
@@ -130770,8 +130770,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/util/OffhandCooldownTracker.java": {
-    "mtime": 1796399523.724129,
-    "seen": 1796468242.7847576,
+    "mtime": 1796491607.7470412,
+    "seen": 1796491823.179532,
     "ast_hash": "930148cfaed2260d820077639c3d610f",
     "semantic_hash": ""
   },
@@ -130932,9 +130932,9 @@
     "semantic_hash": ""
   },
   "mods/mantle/TODO.md": {
-    "mtime": 1796487869.6162918,
-    "seen": 1796488109.2409027,
-    "ast_hash": "fdee82a73ebd985d4877b82e1bec5e72",
+    "mtime": 1796491747.0218546,
+    "seen": 1796491823.2103682,
+    "ast_hash": "388c751c0d1e759e994311736a3a8a41",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/GaugeBlock.java": {
@@ -130980,8 +130980,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/block/StrippableLogBlock.java": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002638,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.17871,
     "ast_hash": "a52b93a1b3f75103046e8f65b28943e6",
     "semantic_hash": ""
   },
@@ -131346,14 +131346,14 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/loot/LootTableInjection.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0032148,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1793137,
     "ast_hash": "979ca5cb633ce49fb18c3f715f503d10",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/loot/LootTableInjector.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.003216,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1793149,
     "ast_hash": "0a870fb0cd5e79e600e595248cfec322",
     "semantic_hash": ""
   },
@@ -131448,8 +131448,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/loot/function/SetFluidLootFunction.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0032358,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1793363,
     "ast_hash": "a1f4a111734964908e8bbea4e717f7dd",
     "semantic_hash": ""
   },
@@ -131544,8 +131544,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/registration/deferred/BlockDeferredRegister.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0033495,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1794703,
     "ast_hash": "9a441e85924d76c53153529d404ec7d1",
     "semantic_hash": ""
   },
@@ -131826,8 +131826,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/client/MantleHud.java": {
-    "mtime": 1796481904.490812,
-    "seen": 1796486162.0026624,
+    "mtime": 1796491607.7465322,
+    "seen": 1796491823.1787362,
     "ast_hash": "b47aa38832f5851d3267a27a2ee20fe3",
     "semantic_hash": ""
   },
@@ -132156,8 +132156,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/command/client/BookCommand.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0027883,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.178877,
     "ast_hash": "b7561421913795af2cd2cca63477cd69",
     "semantic_hash": ""
   },
@@ -132348,8 +132348,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/common/config/Config.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0305476,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2039516,
     "ast_hash": "0bf3e6b0f3f2d8b071cb5c21a394700f",
     "semantic_hash": ""
   },
@@ -132390,8 +132390,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/common/network/TinkerNetwork.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0305667,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2039766,
     "ast_hash": "2b13a29b47bc59bbe7cb0df0d55d5bb8",
     "semantic_hash": ""
   },
@@ -134748,8 +134748,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/tools/helper/ToolAttackUtil.java": {
-    "mtime": 1796399523.965544,
-    "seen": 1796468242.809509,
+    "mtime": 1796491418.4271905,
+    "seen": 1796491823.205434,
     "ast_hash": "cdd95274072ff705096cad63a490ac2b",
     "semantic_hash": ""
   },
@@ -134934,8 +134934,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/tools/nbt/ToolStack.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0316873,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.205563,
     "ast_hash": "0a6c048bea97b2bc14b6691827a974e1",
     "semantic_hash": ""
   },
@@ -135228,20 +135228,20 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerCommons.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0317688,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2056782,
     "ast_hash": "739b7e38faceb0d1c94407f36e52448e",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerEffects.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0317705,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2056801,
     "ast_hash": "52bbc47ec418b3880ab5929871829b2b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/TinkerToolParts.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0322292,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.20618,
     "ast_hash": "99efe4d47a1a9a5f717c915867bafa6e",
     "semantic_hash": ""
   },
@@ -135714,8 +135714,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/modifiers/modules/behavior/BlockItemProviderModule.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0312116,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2048666,
     "ast_hash": "bd1253e70977e8558a52eb140dbf3de0",
     "semantic_hash": ""
   },
@@ -135882,8 +135882,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/modifiers/modules/combat/ProjectileExplosionModule.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.031252,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.204922,
     "ast_hash": "8200c50698d222936f83c71dcc2ddaa1",
     "semantic_hash": ""
   },
@@ -136074,8 +136074,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/recipe/TagPredicate.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0313268,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2050226,
     "ast_hash": "aee9ae9684578d208fe70ebbeb5233f4",
     "semantic_hash": ""
   },
@@ -136410,8 +136410,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/tools/capability/inventory/ToolInventoryCapability.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0315335,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2052972,
     "ast_hash": "8347d38e3205692951a696b73d529160",
     "semantic_hash": ""
   },
@@ -136428,8 +136428,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/utils/CustomExplosion.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.03173,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2056272,
     "ast_hash": "1052c6b653c58b333de5bfd7297ba952",
     "semantic_hash": ""
   },
@@ -136446,8 +136446,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/TinkerModifiers.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0322258,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.206176,
     "ast_hash": "9ef47a6672c39f4abb256268eb19d3db",
     "semantic_hash": ""
   },
@@ -137010,8 +137010,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/TinkerSmeltery.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0318894,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2057836,
     "ast_hash": "5615d5ae9d709f9eca53d5d4318166f9",
     "semantic_hash": ""
   },
@@ -137052,14 +137052,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/LibraryClientEvents.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.030671,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2041314,
     "ast_hash": "f0bf61722427ec20854514b7af061150",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/TinkerSprites.java": {
-    "mtime": 1796481747.5394127,
-    "seen": 1796486162.0306761,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2041397,
     "ast_hash": "30afd24a4d8cbe5af602b7071210e4f6",
     "semantic_hash": ""
   },
@@ -137100,8 +137100,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/TinkerItemProperties.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0307138,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2041922,
     "ast_hash": "6886a8f6116e7b5b3d52c920586c68c9",
     "semantic_hash": ""
   },
@@ -137112,8 +137112,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/tools/ToolModel.java": {
-    "mtime": 1796481747.540933,
-    "seen": 1796486162.030726,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2042074,
     "ast_hash": "b14e1de67a4da989d5d06a76f77064d6",
     "semantic_hash": ""
   },
@@ -137202,8 +137202,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/modifiers/model/FluidModifierModel.java": {
-    "mtime": 1796481747.5403225,
-    "seen": 1796486162.0307467,
+    "mtime": 1796399523.944775,
+    "seen": 1796491823.2042363,
     "ast_hash": "7a4f88740020c2ec391ee9f947a3c9b8",
     "semantic_hash": ""
   },
@@ -138516,8 +138516,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/logic/ModifierEvents.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0322886,
+    "mtime": 1796488998.6223273,
+    "seen": 1796491823.206264,
     "ast_hash": "671a77bbdbb213b61d75696417537b37",
     "semantic_hash": ""
   },
@@ -139794,8 +139794,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/modules/ranged/common/PunchModule.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0325701,
+    "mtime": 1796488998.6223273,
+    "seen": 1796491823.206632,
     "ast_hash": "a3e8103fd8425b66fd5b1566b8625d79",
     "semantic_hash": ""
   },
@@ -140100,8 +140100,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/tools/client/ClientInteractionHandler.java": {
-    "mtime": 1796486841.4898586,
-    "seen": 1796488109.2366195,
+    "mtime": 1796488998.6223273,
+    "seen": 1796491823.206188,
     "ast_hash": "41f1d87753a53964cd6934691f1eadbc",
     "semantic_hash": ""
   },
@@ -140292,8 +140292,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/TinkerRenderTypes.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0306747,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2041376,
     "ast_hash": "22ed5e710ffae7db4fafa00194b08ff6",
     "semantic_hash": ""
   },
@@ -140322,14 +140322,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/utils/FuelHelper.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0317347,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2056324,
     "ast_hash": "f8ee0f904ee8e63e44c122e58a565729",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/SmelteryClientEvents.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0318875,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.205782,
     "ast_hash": "2afe1e19a84c71c2e0c440ad7a422ad9",
     "semantic_hash": ""
   },
@@ -140580,8 +140580,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/block/entity/ITankBlockEntity.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.031945,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.205854,
     "ast_hash": "6ba298e7468abcb08f2dcd90b29fa15b",
     "semantic_hash": ""
   },
@@ -140904,8 +140904,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/CastingBlockEntityRenderer.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0320148,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2059405,
     "ast_hash": "b5358c6718cf042850724f9fc9119838",
     "semantic_hash": ""
   },
@@ -140928,14 +140928,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/HeatingStructureBlockEntityRenderer.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0320187,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2059467,
     "ast_hash": "0ab071128cb96429b219e1a748daea2e",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/ProxyTankBlockEntityRenderer.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0320203,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2059486,
     "ast_hash": "097b651862da87ef1397d0fe9dd850e1",
     "semantic_hash": ""
   },
@@ -140946,14 +140946,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/TankBlockEntityRenderer.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0320225,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2059515,
     "ast_hash": "d425a659e34bd82c47b4914e8ad88296",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/render/TankInventoryBlockEntityRenderer.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.032024,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2059534,
     "ast_hash": "9c61085b394855cdba9b046ddfbc2e80",
     "semantic_hash": ""
   },
@@ -140970,8 +140970,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/client/screen/HeatingStructureScreen.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0320272,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2059574,
     "ast_hash": "fddf9b6ac7e2e6d113570f3c3bf47b25",
     "semantic_hash": ""
   },
@@ -141270,14 +141270,14 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/GadgetClientEvents.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0306113,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2040448,
     "ast_hash": "33c71c6de466e2b1c59d656e326cc39f",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/TinkerGadgets.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0306125,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2040465,
     "ast_hash": "6ceeef536cb64759e51572088646ded6",
     "semantic_hash": ""
   },
@@ -141288,8 +141288,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/block/FoodCakeBlock.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.030615,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2040513,
     "ast_hash": "1387a713713aaa47a9026debf83ebe5c",
     "semantic_hash": ""
   },
@@ -141360,8 +141360,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/entity/EFLNExplosion.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0306342,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2040782,
     "ast_hash": "3632a9e9f7009f8e884d8a005d43810b",
     "semantic_hash": ""
   },
@@ -141444,8 +141444,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/item/PiggyBackPackItem.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0306504,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2041037,
     "ast_hash": "5d7ba7ccb86f2fa8fbcf2e75ccb53832",
     "semantic_hash": ""
   },
@@ -141492,8 +141492,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/world/TinkerWorld.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0326405,
+    "mtime": 1796488998.6223273,
+    "seen": 1796491823.2067041,
     "ast_hash": "5f33d11e9a173d60b84927f2ed582811",
     "semantic_hash": ""
   },
@@ -141822,8 +141822,8 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/neoforge/data_maps/block/flammable.json": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0327432,
+    "mtime": 1796488998.6223273,
+    "seen": 1796491823.2068098,
     "ast_hash": "3290cae977ebbd29632242d12234ab61",
     "semantic_hash": ""
   },
@@ -141870,8 +141870,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/plugin/jei/entity/EntityIngredientRenderer.java": {
-    "mtime": 1796487298.9855316,
-    "seen": 1796488109.214192,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1793857,
     "ast_hash": "942b3d882dff33910cb78e3354897ce6",
     "semantic_hash": ""
   },
@@ -142074,8 +142074,8 @@
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/client/ExtraHeartRenderHandler.java": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0026581,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1787326,
     "ast_hash": "8b64d8fbfa226c09bfafe0355916ae39",
     "semantic_hash": ""
   },
@@ -142116,836 +142116,836 @@
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/neoforge/data_maps/block/transformables.json": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.032747,
+    "mtime": 1796488998.6223273,
+    "seen": 1796491823.2068133,
     "ast_hash": "bfd1a55d9a1d751a32c85280b7017380",
     "semantic_hash": ""
   },
   "docs/TODO-PLAN.md": {
-    "mtime": 1796487975.6087155,
-    "seen": 1796488109.2408319,
-    "ast_hash": "1c8df89e5c893257001829c815e3daa9",
+    "mtime": 1796491747.034265,
+    "seen": 1796491823.2103267,
+    "ast_hash": "4409426b132eaf311e1ce41345cd9d72",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/shared/TinkerItemComponents.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0317733,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.205684,
     "ast_hash": "920db99ab48e4ccb63aec272087b2e8a",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/compostable/chance_35.json": {
-    "mtime": 1796480181.0732598,
-    "seen": 1796486162.032751,
+    "mtime": 1796488998.6268654,
+    "seen": 1796491823.2068179,
     "ast_hash": "4c74fd184540e1c7b2393221ba5354c4",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/compostable/chance_40.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327528,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206819,
     "ast_hash": "d140aea3caf0bb74a99473f22cf61181",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/context_int_provider/cooking/time_blazing_blood_bucket.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327551,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068207,
     "ast_hash": "b9c9c04eceb88ee92ddf5339d89bc5ac",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/block/FluidTextureModel.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0307188,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2041976,
     "ast_hash": "fbe10ea8beda2da593544947c77ebce7",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/library/client/model/block/TankModel.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0307207,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2042,
     "ast_hash": "8af972747168f86b49f264b63a9d9925",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/recipes/smeltery/scorched/scorched_brick_kiln_alt1.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0224807,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.1968865,
     "ast_hash": "3a9b3eabf0cce5a1567b4f05840f224b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/converted/data/tconstruct3/advancement/recipes/smeltery/seared/seared_brick_kiln_alt1.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.022485,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.196889,
     "ast_hash": "a7c7283948730d80ed5ee8dac9eefc98",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/earth_slime_bottle.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327575,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068229,
     "ast_hash": "bf3d07401a2e0a8eb79175a6de2ccc1b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/ender_slime_bottle.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032759,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206825,
     "ast_hash": "af35afa6367d9192f03e16dce2a73535",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/ichor_slime_bottle.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327604,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068267,
     "ast_hash": "d64439cfac81c2ce95a35661b1cfd09d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_awkward_earth_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327644,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068305,
     "ast_hash": "68662366b5d158e35e64e59f77ed390a",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_awkward_ender_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032766,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206833,
     "ast_hash": "a29d77f2a3bbfe4a9071596d81aed8f9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_awkward_ichor_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032768,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068353,
     "ast_hash": "172b0b07e0b9c6bb97509153b2e2b92c",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_awkward_sky_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327692,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206837,
     "ast_hash": "a147d9b6c1753b1be1f5380cbbfdce5b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_enderference_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327702,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068386,
     "ast_hash": "ce7aa862449294d464ea7fd3180fa463",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_enderference_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032771,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068403,
     "ast_hash": "be265c16a754159ad4d32ca422c264b8",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_experienced_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032772,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068417,
     "ast_hash": "534a277e7db9ed1b95a4e9b8a09f872d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_experienced_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032774,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068434,
     "ast_hash": "1a3e1a032102a7cca2c7629e6599ef34",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_experienced_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327754,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068446,
     "ast_hash": "4afba3207b5eb94399f8249aee17aa2d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_levitation_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327764,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068465,
     "ast_hash": "a3d26304094bd6818a2ff61bd537deb7",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_levitation_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327775,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206848,
     "ast_hash": "f581ae6094b02630f194a3a6fb2c21b4",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_levitation_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327787,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068496,
     "ast_hash": "f6eccc3e85534afe717020a42dfe330c",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_long_enderference_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.03278,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206851,
     "ast_hash": "bb200df8a8b22518bab1e0e25898a0cc",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_long_experienced_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032782,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068532,
     "ast_hash": "415bdfd4c64eb10742165f5fac33150d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_long_levitation_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327833,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068548,
     "ast_hash": "0bb8701185997b66c9519fef4031a68e",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_long_ricochet_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327847,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068567,
     "ast_hash": "56e225faebba75fe65ea1c660694afa9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_ricochet_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032786,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068584,
     "ast_hash": "6aa9adbf7d45f1ce5f9bb34b68517768",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_ricochet_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327868,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.20686,
     "ast_hash": "e0b631aaa5c536867ab7ece2d0e2e2e5",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_ricochet_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327883,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068615,
     "ast_hash": "1f4fb7082ca267ae0b359cf40acc213b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_strong_experienced_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327892,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068632,
     "ast_hash": "a9e54ab06b8e26f3a5a5037bf7e8373c",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_strong_levitation_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327902,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068646,
     "ast_hash": "5663531f91ddaceed10bc392f24d74c4",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/lingering_potion_strong_ricochet_dragon_breath.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327916,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068663,
     "ast_hash": "9f9a2276659f3df32349a8185291e12d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_awkward_earth_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032794,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206869,
     "ast_hash": "3f3728e54631ac0876e45a0dff7c30d5",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_awkward_ender_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327954,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206871,
     "ast_hash": "94e10393f23313416d8e478b58ea8ae0",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_awkward_ichor_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327966,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068732,
     "ast_hash": "3ca6ac735b73aad665d2df21354c33f4",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_awkward_sky_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327978,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068748,
     "ast_hash": "3755d37956d53364b395e92432243d0c",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_enderference_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0327988,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068763,
     "ast_hash": "73a59fb4f2cf453bd02a5ab29e6966ba",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_experienced_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328004,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206878,
     "ast_hash": "036088e1faffdc75d73e616d380eb958",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_experienced_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328016,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068794,
     "ast_hash": "b778fd55f19bbd803547cf3e86b68cde",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_levitation_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328026,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068813,
     "ast_hash": "fdd96ecde9e55ec904ba6d4c09f94e7d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_levitation_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328035,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068827,
     "ast_hash": "af44952af933362e21a9677d7d486b4b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_ricochet_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328045,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068846,
     "ast_hash": "fe167d364db9351e2448e226e71cd221",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/potion_ricochet_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032806,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068858,
     "ast_hash": "57c0e77d1f6acaa856017d05735f0e55",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/sky_slime_bottle.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032807,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068875,
     "ast_hash": "48c2d4ae0bbcaffd8ae9f96d70ddf448",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_awkward_earth_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328107,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068915,
     "ast_hash": "4ed7072010059f346101da6f72eb7fe8",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_awkward_ender_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032812,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206893,
     "ast_hash": "3340997b3496039e2cfce4afeacfe049",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_awkward_ichor_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032814,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068949,
     "ast_hash": "bef9300ba818725d939b0c7fc5e908a1",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_awkward_sky_congealed_slime.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328162,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068968,
     "ast_hash": "1645e02714b9935205cf2b9b428e56c5",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_enderference_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328174,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2068987,
     "ast_hash": "77ef700354671f852209a5a6972ff277",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_enderference_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328188,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069008,
     "ast_hash": "88581cd2d1668de98952166b620d6c6b",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_experienced_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328197,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069025,
     "ast_hash": "28104862bbaa02e8bd851ac445efa48e",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_experienced_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328212,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069046,
     "ast_hash": "18a9856fb58f9e237116376623fd9424",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_experienced_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328228,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069063,
     "ast_hash": "27f077419d7649fa09a0482a0f1d03b4",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_levitation_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328245,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069085,
     "ast_hash": "4b56ead879404d515f6e320f35a90032",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_levitation_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328267,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069106,
     "ast_hash": "9657ec2c96d4f377bd21f87d3e60772d",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_levitation_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328279,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069128,
     "ast_hash": "cbe1207b145d3973815c83b49b62a5e7",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_long_enderference_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328293,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069142,
     "ast_hash": "ab6f8b10bc088e9690974ef0f8e0f9d9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_long_experienced_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328305,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206916,
     "ast_hash": "c068e785e24b375e4af359a2370e97ac",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_long_levitation_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328314,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206918,
     "ast_hash": "dde9a9ac85134e39bef321f8756c4ec1",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_long_ricochet_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.032833,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069197,
     "ast_hash": "c059681eebe6eef68d420a3ae418aa72",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_ricochet_glowstone_dust.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328345,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069209,
     "ast_hash": "0bf1a8f156348da01e75172870983692",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_ricochet_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328357,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069228,
     "ast_hash": "d97eef3d2763f724be1d105be08d70fc",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_ricochet_redstone.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328372,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069242,
     "ast_hash": "048b0907ece00631529eccbef9f7d853",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_strong_experienced_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328386,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.206926,
     "ast_hash": "ba24a969029f28e74b1cfa3a1ae52eb9",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_strong_levitation_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328398,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069278,
     "ast_hash": "cf872433837dc48410ee386e01024815",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/resources/data/tconstruct3/recipe/brewing/splash_potion_strong_ricochet_gunpowder.json": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328412,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069294,
     "ast_hash": "eef52c39ba29efee0df6e9341398bf2c",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/gadgets/client/CarryEffectClientExtension.java": {
-    "mtime": 1796480181.0670063,
-    "seen": 1796486162.0306273,
+    "mtime": 1796488998.6143274,
+    "seen": 1796491823.2040658,
     "ast_hash": "abac39b22f1bfa69fb7156527564b57b",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/client/screen/book/element/AnimationToggleElement.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.002725,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1788056,
     "ast_hash": "faf0629fab31a85d30fefe964f7db5c6",
     "semantic_hash": ""
   },
   "mods/mantle/src/main/java/slimeknights/mantle/client/screen/book/element/StructureElement.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0027452,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1788285,
     "ast_hash": "3d6f79d0a6af1d7eaf77791bb65616ba",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/client/player/LegacyHearts.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0096831,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1854956,
     "ast_hash": "86abbf6342517f0d54e8ae128469786c",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/player/FoodRegen.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0097797,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1856277,
     "ast_hash": "187e225553fff3ace23ddfb59f888a09",
     "semantic_hash": ""
   },
   "mods/tconstruct/src/main/java/tconstruct/world/OreberryBushItem.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0098612,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1857007,
     "ast_hash": "814e7af5af5d6b4ceabe580339c3905f",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/item/world/StructurePlacerItem.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0075612,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1836162,
     "ast_hash": "a950ec1929866df2b2afaad9dc05a471",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/resources/assets/projectzulu/items/cemetary_structure_placer.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0076673,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1837182,
     "ast_hash": "b26f13ea89cfb98ca9f207bb34a645ec",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/resources/assets/projectzulu/items/labyrinth_structure_placer.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0077522,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1837974,
     "ast_hash": "b26f13ea89cfb98ca9f207bb34a645ec",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/resources/assets/projectzulu/items/oasis_structure_placer.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0077987,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.1838455,
     "ast_hash": "b26f13ea89cfb98ca9f207bb34a645ec",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/resources/assets/projectzulu/items/pyramid_structure_placer.json": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0078263,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.183871,
     "ast_hash": "b26f13ea89cfb98ca9f207bb34a645ec",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/world/LimitedMobSpawnerScreen.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0074654,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1834996,
     "ast_hash": "8c270a8eee10187e65e0ce225c2558ef",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/world/NameNode.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0074687,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.183501,
     "ast_hash": "d1826d389966c82556a9ced04cf2b8a5",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/world/NbtNode.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007471,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.183503,
     "ast_hash": "5755fb3a3a8029404361d7e800d20877",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/client/world/SpawnerEditorModel.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0074728,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1835046,
     "ast_hash": "92beb0b3d01e12f1d503983d9fbb1828",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/network/world/LimitedMobSpawnerEditPayload.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.007567,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1836216,
     "ast_hash": "4030a214da5cb2b8169892eec29038fe",
     "semantic_hash": ""
   },
   "mods/projectzulu/src/main/java/projectzulu/network/world/OpenLimitedMobSpawnerPayload.java": {
-    "mtime": 1796480181.06313,
-    "seen": 1796486162.0075686,
+    "mtime": 1796488998.6115205,
+    "seen": 1796491823.183623,
     "ast_hash": "94fad26fea0bf70aa1f494eaddeb9382",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/AmmoDigit.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0021873,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782,
     "ast_hash": "305bccad842bde40e8cc86729beb7c91",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/LGEntityRenderers.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0021927,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782062,
     "ast_hash": "a513872a197201f0cac4ead7c7ce0528",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/LGRenderTypes.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0021951,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782098,
     "ast_hash": "1ed893cf1908bd86dec0da0d0e037ca0",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/PedestalRenderer.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0021968,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.178212,
     "ast_hash": "cf341768d23d15e0045eceb7e119d6de",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/SkybeamRenderer.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0022006,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.178216,
     "ast_hash": "ddd6b2d4496ae05bcb240c248b939e04",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/java/legendgear/client/StarstoneRenderer.java": {
-    "mtime": 1796480181.0510063,
-    "seen": 1796486162.0022035,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1782193,
     "ast_hash": "ec522d4c06aaefa1b4f56997e26fc6ef",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/bomb_flash.json": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.002361,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.178397,
     "ast_hash": "8c7178017bad96e10b03e9d60d09bee5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/00.json": {
-    "mtime": 1796480181.0550063,
-    "seen": 1796486162.0023668,
+    "mtime": 1796488998.5983274,
+    "seen": 1796491823.1784053,
     "ast_hash": "1510656cdcb85f506041a6367adc8988",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/01.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023682,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784074,
     "ast_hash": "4f456b91fa37332261f7174f5c4040ef",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/02.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023696,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784089,
     "ast_hash": "ac1893bcb6254b91244223ff2511d076",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/03.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023718,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784108,
     "ast_hash": "26cb05a32ce1a4a9e20b1f41937a6261",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/04.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023737,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784124,
     "ast_hash": "f98036bb14eba76801c2fe29656a438e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/05.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023751,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178414,
     "ast_hash": "e772722bded7874a185a13ed2047f23e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/06.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023766,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784155,
     "ast_hash": "e4e9e485c71d035485381b9accb3da49",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/07.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023777,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178417,
     "ast_hash": "5dab8acae187d7dc676ca810664bc374",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/08.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023801,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784186,
     "ast_hash": "62c75d836ddec3a228bff508bc40ab93",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/09.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023818,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178421,
     "ast_hash": "6801bb2e1a5a58a2a2fb03c599930f72",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/10.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002383,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784222,
     "ast_hash": "9e113afdc78e46a68ac66387dd0f2d9d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/11.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023842,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178424,
     "ast_hash": "abe1edbc2e14810c2f1de8d093fb03e0",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/12.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023856,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784258,
     "ast_hash": "c5c1d51ac8deb9111776887a256d0367",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/13.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023878,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784282,
     "ast_hash": "e8ea9d1405d1bc24c5883b02e572911d",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/14.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002389,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784296,
     "ast_hash": "27743a099372c9637e75d3a967310dd2",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/15.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023909,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784317,
     "ast_hash": "c3398fa27e6d35b7a190075a2723bdf5",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/16.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002392,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784334,
     "ast_hash": "82ffeceacb7b85d7ef7151b05eff43ec",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/17.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023935,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784358,
     "ast_hash": "5d52363a8b4de7606115012a5d7d105c",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/18.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002395,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784372,
     "ast_hash": "65ed3bff45fbaf2f16d59b7cf9710e15",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/19.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023966,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784384,
     "ast_hash": "3464bc9e98289e940ca65192af1df232",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/20.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002398,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784399,
     "ast_hash": "b0971adf8b488d8e7d72acded507435e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/21.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0023994,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784413,
     "ast_hash": "3595fdee057e9eb93834324ba8fe8fe1",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/22.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024097,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784427,
     "ast_hash": "c37690538b7f06b12f632d3d8aa092cc",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/23.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024116,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784446,
     "ast_hash": "2762b2f2f4c8dfa684606defea78013e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/24.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024128,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178446,
     "ast_hash": "f8ef3c9ada704d258cde5c0fded9b891",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/25.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024147,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178448,
     "ast_hash": "a6d4f925dd858ab57df2832914b5ce73",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/26.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024164,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784499,
     "ast_hash": "3c3cb61753bfc3a398aa02e579015510",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/27.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024188,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178452,
     "ast_hash": "d6f36929dac63013478337d8df9a6c7b",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/28.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.002421,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.1784554,
     "ast_hash": "24bbdff002e41cfacc28f7c68b10f89e",
     "semantic_hash": ""
   },
   "mods/legendgear/src/main/resources/assets/legendgear/models/item/digits/29.json": {
-    "mtime": 1796480181.0570388,
-    "seen": 1796486162.0024233,
+    "mtime": 1796488998.6041985,
+    "seen": 1796491823.178457,
     "ast_hash": "8aad8cef156332a66808806b99c5adbb",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/client/MeteorsRenderers.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0034728,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.179629,
     "ast_hash": "24183a5f83ac71b60bbab8e455332e7d",
     "semantic_hash": ""
   },
   "mods/meteorsmod/src/main/java/meteors/client/ShieldParticle.java": {
-    "mtime": 1796480181.0593767,
-    "seen": 1796486162.0034747,
+    "mtime": 1796488998.6064842,
+    "seen": 1796491823.1796305,
     "ast_hash": "201a05ca4463c0df497538b18c9e655d",
     "semantic_hash": ""
   },
   "mods/betterstorage/src/main/java/betterstorage/client/ArmorStandHighlight.java": {
-    "mtime": 1796480181.0470061,
-    "seen": 1796486161.99425,
+    "mtime": 1796488998.5943274,
+    "seen": 1796491823.1721234,
     "ast_hash": "0753dd9004db3e3175cb3c74afb461d9",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/java/xreliquary/client/EyeBlink.java": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0357847,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.209757,
     "ast_hash": "7eb3b50b7c0fcf5b01e54403c5c8db57",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/salamander_eye_blink0.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0360115,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099783,
     "ast_hash": "b7150f1553ae9ed2dd1aa8fb9e5501e6",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/salamander_eye_blink1.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0360131,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099805,
     "ast_hash": "bea45a59956984f0a38d0f0273e1a608",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/salamander_eye_blink2.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.036014,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099824,
     "ast_hash": "bdba2efc7a85f55ad454a32401c2d789",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/salamander_eye_blink3.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.036015,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099838,
     "ast_hash": "acfdf71bfde1aae309a78c347f85324f",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/wraith_eye_blink0.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0360231,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.209993,
     "ast_hash": "4e7ec96d5db2c28b185718722c3c1119",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/wraith_eye_blink1.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0360243,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099948,
     "ast_hash": "0e701e90852b534fc4b2904a9d4efa9c",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/wraith_eye_blink2.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0360258,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099967,
     "ast_hash": "f2ed3123b2080aacfe6d81ab349d5e22",
     "semantic_hash": ""
   },
   "mods/xreliquary/src/main/resources/assets/xreliquary/models/item/wraith_eye_blink3.json": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.036027,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2099984,
     "ast_hash": "1e3da5790ea04afb1c49968011247b14",
     "semantic_hash": ""
   },
   "mods/twilightforest/src/main/java/twilightforest/TFCommand.java": {
-    "mtime": 1796480181.0732932,
-    "seen": 1796486162.0328987,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.2069983,
     "ast_hash": "594529260de98c209972c75701850311",
     "semantic_hash": ""
   },
   "tools/original/TFGenMod.java": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0362964,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.210273,
     "ast_hash": "6de03257c107e14601d118400d94b4e2",
     "semantic_hash": ""
   },
   "tools/original_twilight.sh": {
-    "mtime": 1796480181.0750062,
-    "seen": 1796486162.0363007,
+    "mtime": 1796488998.6268892,
+    "seen": 1796491823.210277,
     "ast_hash": "228308614ca562b38930c6015a07a9da",
     "semantic_hash": ""
   },
   "mods/tconstruct3/src/main/java/slimeknights/tconstruct/smeltery/network/SyncFuelDurationsPacket.java": {
-    "mtime": 1796480181.0710063,
-    "seen": 1796486162.0320985,
+    "mtime": 1796488998.6183274,
+    "seen": 1796491823.2060184,
     "ast_hash": "b395eb6af0c3cbda53c99adbaefca3c6",
     "semantic_hash": ""
   }

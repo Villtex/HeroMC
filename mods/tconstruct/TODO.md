@@ -109,3 +109,19 @@ liefert immer „Failed“, die Generatoren laufen nur über die Chunk-Brücke),
 Trockengestell, Werkzeugbau, Modifikatoren, Meißel (nur die Registrierung im Code gesehen).
 Hinweis zum Prüfen: ein Werkzeug ohne `tconstruct:tool`-Komponente (`give tconstruct:dagger`) zeigt kein Symbol; Stapel aus dem
 Kreativ-Suchreiter holen oder Komponente mit `head/handle/stats/durability` per `item replace` setzen.
+
+## T12c (Client, Testserver Hexxit Legacy, Seed 1234)
+
+Im Bild geprüft: Schleiminsel (Chunk gefunden mit `tools/expect.sh 1234 slimeislands 2` -> Inseln bei 224,32 und -64,176;
+bei 224,32 im Bild: Schleimgras, Schleimteich, blaue Schleimbäume), Kanal mit geschmolzenem Eisen (Tank per
+`data merge block … {Liquid:{id:"tconstruct:molten_iron",amount:4000}}`, drei Kanäle `casting_channel[west=true,east=true]`
+daneben, Rechtsklick auf den Kanal am Tank; Flüssigkeit im Kanal und im Tankfenster zu sehen), JEI Schmelzen, Legieren,
+Trockengestell (Leder), Werkzeugbau, Modifikatoren, Meißel (Katalysator-Reiter über Rechtsklick auf Controller, Trockengestell,
+Werkzeugstation, Meißel in der JEI-Liste).
+Behoben: JEI „Alloying“ zeigte die Flüssigkeiten als leere Kästen mit Streifen (Kapazität fest 144, die Mengen sind 1 bis 3);
+jetzt gilt der größte Betrag der Zeile als voll (`LiquidCategory.capacity`). JEI-Reiter „Chisel“ ohne Symbol (Werkzeug ohne
+`tconstruct:tool`-Komponente): Symbol ist jetzt ein gebautes Werkzeug (`TinkerCategory` mit `ItemStack`-Symbol).
+Hilfsmittel: `SlimeIslandGen.built` (Hook für `tools/expect.sh`), Modus `slimeislands <anzahl>`.
+Hinweis: Inseln liegen bei y 100 bis 152; nicht mit `execute if block` an einem Punkt suchen (Ränder ausgehöhlt), sondern ins
+Bild fliegen (Spectator, ab ca. y 135, Wolken stören unterhalb von 192 nicht).
+Nur im Code: nichts. Nicht im Bild: nichts mehr offen.

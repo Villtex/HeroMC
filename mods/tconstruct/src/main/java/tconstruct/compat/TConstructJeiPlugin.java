@@ -89,7 +89,7 @@ public class TConstructJeiPlugin implements IModPlugin {
                 new LiquidCategory(gui, TABLE, Component.translatable("jei.tconstruct.table"), tconstruct.TSmeltery.CASTING_TABLE.get(), 2),
                 new LiquidCategory(gui, BASIN, Component.translatable("jei.tconstruct.basin"), tconstruct.TSmeltery.CASTING_BASIN.get(), 2),
                 new LiquidCategory(gui, DRYING, Component.translatable("jei.tconstruct.drying"), tconstruct.TSmeltery.DRYING_RACK.get(), 1),
-                new TinkerCategory(gui, CHISEL, Component.translatable("jei.tconstruct.chisel"), TItems.tool(ToolType.CHISEL), 2, 1));
+                new TinkerCategory(gui, CHISEL, Component.translatable("jei.tconstruct.chisel"), ToolBuilder.creativeTool(ToolType.CHISEL, TMaterial.IRON, TMaterial.IRON, TMaterial.IRON), 2, 1));
     }
 
     @Override

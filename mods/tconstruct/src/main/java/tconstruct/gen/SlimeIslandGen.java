@@ -36,10 +36,17 @@ public final class SlimeIslandGen {
         return new Random(seed ^ chunkX * 341873128712L ^ chunkZ * 132897987541L ^ 0x7C0451E15L);
     }
 
+    /** Told of every island ("island x z" of the chunk corner), for tools/expect.sh; {@code null} in the game. */
+    public static volatile java.util.function.Consumer<String> built;
+
     /** IWorldGenerator.generate: the overworld and dimensions from 2 on (the Twilight Forest). */
     static void generate(Random random, int chunkX, int chunkZ, OldWorld world) {
         int dim = world.dimension();
         if ((dim == 0 || dim >= 2) && random.nextInt(TCWorldGen.ISLAND_RARITY) == 0) {
+            java.util.function.Consumer<String> report = built;
+            if (report != null) {
+                report.accept("island " + chunkX * 16 + " " + chunkZ * 16);
+            }
             generateIsland(world, random, islandRandom(world.seed(), chunkX, chunkZ), chunkX * 16, chunkZ * 16);
         }
     }
