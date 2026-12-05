@@ -68,6 +68,13 @@ BIOMES = {
     'deep_mushrooms': (0.8, 1.0, None), 'major_feature': (0.5, 0.5, None), 'minor_feature': (0.5, 0.5, None),
     'dark_forest': (0.7, 0.8, None), 'enchanted_forest': (0.5, 0.5, None), 'fire_swamp': (1.0, 0.4, 7089196),
 }
+# getBiomeGrassColor/getBiomeFoliageColor of TFBiomeDarkForest, TFBiomeSwamp (colormap at the biome's temperature and
+# rainfall, & 0xFEFEFE, plus a tint, halved) and TFBiomeFireSwamp (fixed), worked out with the colormaps of 26.3, which
+# are those of 1.5.2. TFBiomeEnchantedForest drew a random colour on every call; that has no counterpart, it keeps the
+# colormap colour.
+COLORS = {
+    'dark_forest': (0x4B6754, 0x3B5E3F), 'twilight_swamp': (0x5C694E, 0x496137), 'fire_swamp': (5713443, 6563343),
+}
 EMPTY_SPAWNS = {k: [] for k in ['ambient', 'axolotls', 'creature', 'misc', 'monster', 'underground_water_creature',
                                 'water_ambient', 'water_creature']}
 for name, (temp, rain, water) in BIOMES.items():
@@ -79,7 +86,8 @@ for name, (temp, rain, water) in BIOMES.items():
         },
         'carvers': [],
         'downfall': rain,
-        'effects': {'water_color': '#%06x' % water if water is not None else '#3f76e4'},
+        'effects': {'water_color': '#%06x' % water if water is not None else '#3f76e4',
+                    **({'grass_color': '#%06x' % COLORS[name][0], 'foliage_color': '#%06x' % COLORS[name][1]} if name in COLORS else {})},
         'features': [],
         'has_precipitation': True,
         'temperature': temp,

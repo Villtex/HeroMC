@@ -138,6 +138,7 @@ public final class TwilightForest {
             twilightforest.client.TFClient.register(modBus);
         }
         NeoForge.EVENT_BUS.addListener(TwilightForest::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.RegisterCommandsEvent.class, event -> TFCommand.register(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(TwilightForest::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(TFEnchantment::onHurt);
         NeoForge.EVENT_BUS.addListener(TFEventListener::onDamage);

@@ -80,8 +80,9 @@ public final class ArtificeWorldGen {
 
     /** ArtificeWorldGen.generateWorld with newGen = true. */
     static void generate(Random random, int chunkX, int chunkZ, OldWorld world) {
-        // dimension blacklist 1 and -1; the world type blacklist ("flat") never applies to the 1.5.2 generator
-        if (world.dimension() != 0) {
+        // dimension blacklist 1 and -1 (compat.vanilla.Vanilla; the pack's config adds none), so also the Twilight
+        // Forest; the world type blacklist ("flat") never applies to the 1.5.2 generator
+        if (world.dimension() == 1 || world.dimension() == -1) {
             return;
         }
         for (int i = 0; i < FLORA_FREQUENCY; i++) {

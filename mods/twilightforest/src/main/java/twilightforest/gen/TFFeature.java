@@ -57,6 +57,22 @@ public final class TFFeature {
         return this;
     }
 
+    /** All features in id order, for /twilightforest locate. */
+    public static java.util.List<TFFeature> all() {
+        java.util.List<TFFeature> list = new java.util.ArrayList<>();
+        for (TFFeature feature : FEATURE_LIST) {
+            if (feature != null) {
+                list.add(feature);
+            }
+        }
+        return list;
+    }
+
+    /** The name as a command word: "Knight Stronghold" → knight_stronghold. */
+    public String key() {
+        return this.name.toLowerCase(java.util.Locale.ROOT).replace(' ', '_');
+    }
+
     public static TFFeature byId(int id) {
         TFFeature feature = FEATURE_LIST[id & 255];
         return feature != null ? feature : NOTHING;

@@ -1,7 +1,7 @@
 # Twilight Forest – offen und Abweichungen
 
-Stand nach T1 (Einhängepunkte der Teile 24a–24f im Code geprüft und abgehakt). Offen: Boggard und Turm-Schneemann,
-`CommandTFLocate` (T11), „Kern gegen Original“ (T11, Abgleich), alle „Client-Prüfung offen“-Punkte (T13).
+Stand nach T11 (Boggard, Turm-Schneemann, `/twilightforest locate`, Graskolorierung, Abgleich mit dem Original,
+Hydra am Server). Offen: alle „Client-Prüfung offen“-Punkte (T13).
 
 ## Einhängepunkte
 
@@ -14,14 +14,26 @@ Erledigt (geprüft in T1): Strukturen in `TFPopulator.populate`, `TFFeature.stru
   Abstand, nur y < 128).
 - Funken über dem Diamanten: Partikel `effect` statt „spell“.
 - Lichtwerte des Himmels (Sonnenwinkel 81°, Himmelslicht 13) nachgebildet, nicht verglichen.
-- `CommandTFLocate` (Debug-Ausgabe auf die Konsole) nicht portiert.
+- `CommandTFLocate` („tflocate“, schrieb die Monsterliste der Spielerstelle auf die Konsole) ist jetzt
+  `/twilightforest locate` (OP 2, `TFCommand`): Biom, Bauwerk der Stelle (`getNearestFeature`), nächster
+  Bauwerks-Chunk mit Art und die Monsterliste der Stelle im Chat; `/twilightforest locate <art> [zellen]` sucht den
+  nächsten Bauwerks-Chunk einer Art (Ringe aus Zellen von 16 × 16 Chunks, Standard 64). Geht aus jeder Dimension
+  (x/z der Quelle im Zwielichtwald).
+- Graskolorierung: Dunkler Wald und Sumpf (Farbtabelle bei Temperatur/Regen, `& 0xFEFEFE`, plus Tönung, halbiert) und
+  Feuersumpf (feste Farben) stehen als `grass_color`/`foliage_color` in den Biomen (`tools/gen.py`, `COLORS`). Der
+  Verzauberte Wald zog bei jedem Aufruf eine Zufallsfarbe; das gibt es in 26.3 nicht, er hat die Farbe der Tabelle.
+- Boggard: im Original „[NYI]“, registriert (Mob-Id 201), aber ohne Ei, nirgends gespawnt und ohne Spawner-Eintrag.
+  Er gehört nicht zum Spiel und ist nicht portiert, auch nicht als leere Registrierung: Welten von 1.5.2 lassen sich
+  in 26.3 ohnehin nicht laden, eine alte Id braucht also niemand.
+- Turm-Schneemann: gibt es in Twilight Forest 1.18.1 (der Version des Packs) nicht, erst in späteren Versionen.
+  Nichts zu portieren.
 
 ## Prüfung
 
 - Kern gegen Spiel: `tools/expect.sh 1234 twilight find 120` + `verify_blocks.py`: 0 Abweichungen.
 - Kern gegen Original: offen. Der 1.5.2-Server erzeugt ohne Spieler keine Chunks der Dimension 7.
 - Client-Prüfung offen: Himmel, Nebel, Sterne, Helligkeit; Portalmodell und Partikel; Wasserfarben der Sümpfe; die
-  zufälligen Graskolorierungen des Verzauberten Walds (`getBiomeGrassColor` mit Zufall) sind nicht nachgebaut.
+  Graskolorierung (siehe oben, Verzauberter Wald ohne Zufallsfarben).
 
 ## Teil 24b – Dekoration (Kern)
 
@@ -95,8 +107,7 @@ Sounds, Loot, Biom-Spawnlisten), Spawn-Logik `world/TFSpawns` (getPossibleCreatu
 ### Einhängepunkte für andere Teile
 
 Erledigt (geprüft in T1): Bauwerks-Spawnlisten mit `spawnListIndexAt`, Diener/Ghast-Falle, Zerbröselhorn, Eisenholz-Werkzeuge,
-Fortschritte, Minoshroom, treuer Zombie, Lich-Diener. Offen: Boggard (registriert, ohne Ei, nirgends gespawnt, „[NYI]“) und
-Turm-Schneemann nicht portiert (T11).
+Fortschritte, Minoshroom, treuer Zombie, Lich-Diener. Boggard und Turm-Schneemann: siehe „Abweichungen“ oben (T11).
 
 ### Abweichungen
 

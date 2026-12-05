@@ -8,6 +8,7 @@ populated and whose neighbours it has populated too (a chunk next to an unpopula
 what that neighbour will put into it), asks tools/expect.sh for the same chunks and counts the blocks that
 differ, per chunk and per pair of block ids. Also compares the world spawn in level.dat.
 "vanilla" leaves the biomes of mods out of the prediction (for a world of the vanilla server).
+"twilight" compares the Twilight Forest (DIM7 of the world, made by tools/original_twilight.sh) instead.
 """
 import base64, collections, gzip, os, struct, subprocess, sys, zlib
 
@@ -95,8 +96,11 @@ def main():
     show = int(args[args.index('--show') + 1]) if '--show' in args else 15
     world, seed = args[0], args[1]
     vanilla = ['vanilla'] if 'vanilla' in args else []
+    twilight = 'twilight' in args
+    if twilight:
+        vanilla = ['twilight']
     original, populated = {}, set()
-    region_dir = os.path.join(world, 'region')
+    region_dir = os.path.join(world, 'DIM7', 'region') if twilight else os.path.join(world, 'region')
     for name in sorted(os.listdir(region_dir)):
         if name.endswith('.mca'):
             for level in region_chunks(os.path.join(region_dir, name)):
@@ -111,9 +115,10 @@ def main():
     reach = range(-interior, interior + 1)
     final = sorted(k for k in populated if all((k[0] + dx, k[1] + dz) in populated for dx in reach for dz in reach))[:limit]
     print(f'{len(original)} chunks in the world, {len(populated)} populated, {len(final)} compared ({interior} chunks inside the populated area)')
-    spawn = read_nbt(gzip.open(os.path.join(world, 'level.dat')).read())['Data']
-    predicted = subprocess.run([os.path.join(ROOT, 'tools/expect.sh'), seed, *vanilla, 'spawn'], capture_output=True, text=True).stdout.split()
-    print(f"spawn: original {spawn['SpawnX']} {spawn['SpawnZ']}, predicted {' '.join(predicted[1:])}")
+    if not twilight:
+        spawn = read_nbt(gzip.open(os.path.join(world, 'level.dat')).read())['Data']
+        predicted = subprocess.run([os.path.join(ROOT, 'tools/expect.sh'), seed, *vanilla, 'spawn'], capture_output=True, text=True).stdout.split()
+        print(f"spawn: original {spawn['SpawnX']} {spawn['SpawnZ']}, predicted {' '.join(predicted[1:])}")
     if not final:
         return
     coords = [str(v) for k in final for v in k]
